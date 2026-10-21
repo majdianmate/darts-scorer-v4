@@ -9,6 +9,7 @@ import {
 } from '@tanstack/react-router'
 import '#/styles.css'
 import { useAuthListener } from '#/features/auth/hooks/use-auth-listener';
+import { Toaster } from '#/components/ui/sonner'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -38,6 +39,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       </head>
       <body>
         {children}
+        <Toaster richColors />
         <Scripts />
       </body>
     </html>

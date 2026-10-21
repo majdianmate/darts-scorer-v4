@@ -14,3 +14,7 @@ export type AuthErrorCode =
   | 'ACCOUNT_CREATION_FAILED'
   | 'UNKNOWN'
   | 'UNAUTHENTICATED'
+  | 'SAME_PASSWORD'
+  | 'INVALID_FILE'
+  | 'UPLOAD_FAILED'
+  | 'FORBIDDEN'

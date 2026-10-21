@@ -24,6 +24,12 @@ export function mapAuthError(error: SupabaseLikeError, ctx: MapContext = {}): Au
     case 'over_request_rate_limit':
     case 'over_email_send_rate_limit':
       return new AuthError('RATE_LIMIT', 'Too many attempts. Please try again later.', opts)
+    case 'same_password':
+        return new AuthError('SAME_PASSWORD', 'The new password must be different from the old one.', opts)
+    case '23505':
+        return new AuthError('USERNAME_TAKEN', 'This username is already taken.', { ...opts, field: 'username' })
+    case '42501':
+      return new AuthError('FORBIDDEN', "You don't have permission to do that.", opts)
   }
 
   // A DB trigger elbukott (pl. unique violation)
