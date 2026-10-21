@@ -8,6 +8,7 @@ import {
   Scripts,
 } from '@tanstack/react-router'
 import '#/styles.css'
+import { useAuthListener } from '#/features/auth/hooks/use-auth-listener';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -21,6 +22,7 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  useAuthListener();
   return (
     <RootDocument>
       <Outlet />
