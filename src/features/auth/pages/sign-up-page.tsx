@@ -4,6 +4,8 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { AuthCard } from '../components/auth-card'
 import { CheckEmailNotice } from '../components/check-email-notice'
 import { SignUpForm } from '../components/sign-up-form'
+import { GoogleButton } from '../components/google-button'
+import { OrDivider } from '../components/or-divider'
 
 export function SignUpPage() {
   const navigate = useNavigate()
@@ -25,7 +27,10 @@ export function SignUpPage() {
       footer={
         <>
           Already have an account?
-          <Link to="/sign-in" className="ml-1 font-medium text-foreground underline">
+          <Link
+            to="/sign-in"
+            className="ml-1 font-medium text-foreground underline"
+          >
             Sign in
           </Link>
         </>
@@ -37,6 +42,8 @@ export function SignUpPage() {
           else navigate({ to: '/' }) // ha a Supabase-ben nincs megerősítés, már be van lépve
         }}
       />
+      <OrDivider />
+      <GoogleButton label="Sign up with Google" />
     </AuthCard>
   )
 }
