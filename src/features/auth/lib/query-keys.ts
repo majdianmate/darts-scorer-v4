@@ -4,3 +4,8 @@ export const authKeys = {
     profiles: ['auth', 'profile'] as const,
     profile: (userId: string) => ['auth', 'profile', userId] as const,
   }
+
+  // features/auth/lib/query-keys.ts → egészítsd ki:
+export const adminKeys = {
+    users: ['admin', 'users'] as const,
+  }

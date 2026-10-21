@@ -18,3 +18,4 @@ export type AuthErrorCode =
   | 'INVALID_FILE'
   | 'UPLOAD_FAILED'
   | 'FORBIDDEN'
+  | 'DELETE_FAILED'
