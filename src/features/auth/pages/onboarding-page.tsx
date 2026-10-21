@@ -1,9 +1,8 @@
-// features/auth/pages/onboarding-page.tsx
 import { useEffect } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { Loader2 } from 'lucide-react'
 import { AuthCard } from '../components/auth-card'
 import { OnboardingForm } from '../components/onboarding-form'
+import { PageSpinner } from '../components/page-spinner'
 import { useCurrentUser } from '../hooks/use-current-user'
 
 export function OnboardingPage() {
@@ -15,12 +14,13 @@ export function OnboardingPage() {
     if (profile?.isOnboarded) navigate({ to: '/', replace: true })
   }, [profile?.isOnboarded, navigate])
 
-  if (isLoading || !profile) {
-    return <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-  }
+  if (isLoading || !profile) return <PageSpinner />
 
   return (
-    <AuthCard title="Finish setting up" description="Choose how others will see you">
+    <AuthCard
+      title="Finish your profile"
+      description="We picked a username from your account. Change it now if you like, it can't be changed later."
+    >
       <OnboardingForm profile={profile} onSuccess={() => navigate({ to: '/' })} />
     </AuthCard>
   )

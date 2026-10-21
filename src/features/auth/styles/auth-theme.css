@@ -1,0 +1,45 @@
+/*
+ * Dartboard téma az auth felülethez.
+ * Használat: a src/styles.css-ben, a tailwindcss import UTÁN:
+ *   @import "./features/auth/styles/auth-theme.css";
+ * (Tailwind v4 kell hozzá. A shadcn init ezt használja.)
+ */
+
+:root {
+  --board-ink: #0b1210;
+  --board-green: #0d3b2c;
+  --board-green-2: #15553d;
+  --board-cream: #f3ecd9;
+  --board-red: #e23b36;
+  --board-brass: #d9b04b;
+}
+
+@theme inline {
+  --color-board-ink: var(--board-ink);
+  --color-board-green: var(--board-green);
+  --color-board-green-2: var(--board-green-2);
+  --color-board-cream: var(--board-cream);
+  --color-board-red: var(--board-red);
+  --color-board-brass: var(--board-brass);
+
+  /* Csak a címsorokhoz (font-display). A törzsszöveg marad a projekt saját betűtípusa. */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Az egyetlen "mozgó" pillanat az egész felületen: a nyíl beleáll a táblába. */
+@keyframes dart-land {
+  0% { transform: translate(90px, -90px); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: translate(0, 0); }
+  72% { transform: translate(-3px, 3px); }
+  84% { transform: translate(1.5px, -1.5px); }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+.dart-land {
+  animation: dart-land 1s cubic-bezier(0.2, 0.7, 0.3, 1) 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dart-land { animation: none; }
+}

@@ -1,6 +1,5 @@
-// features/auth/components/delete-account-dialog.tsx
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Loader2, TriangleAlert } from 'lucide-react'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -15,7 +14,7 @@ import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
 import { useDeleteAccount } from '../hooks/use-delete-account'
-import type { UserType } from '../types/auth.types'
+import type { UserType } from '../types/user.types'
 import { FormAlert } from './form-alert'
 
 export function DeleteAccountDialog({ profile }: { profile: UserType }) {
@@ -43,9 +42,13 @@ export function DeleteAccountDialog({ profile }: { profile: UserType }) {
 
       <AlertDialogContent>
         <AlertDialogHeader>
+          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+            <TriangleAlert aria-hidden className="h-6 w-6" />
+          </div>
           <AlertDialogTitle>Delete your account?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes your account, profile and picture. This cannot be undone.
+            Your profile and picture are removed for good. You can sign up again later with the same email, but this
+            account can't be restored.
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -56,6 +59,7 @@ export function DeleteAccountDialog({ profile }: { profile: UserType }) {
           </Label>
           <Input
             id="confirm-username"
+            className="h-11"
             value={confirmation}
             autoComplete="off"
             onChange={(e) => setConfirmation(e.target.value)}
@@ -63,11 +67,11 @@ export function DeleteAccountDialog({ profile }: { profile: UserType }) {
         </div>
 
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isPending}>Cancel</AlertDialogCancel>
-          {/* Sima Button, hogy a hiba esetén ne záródjon be az ablak */}
-          <Button variant="destructive" disabled={!confirmed || isPending} onClick={() => mutate()}>
-            {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Delete permanently
+          <AlertDialogCancel disabled={isPending}>Keep my account</AlertDialogCancel>
+          {/* Sima Button, hogy hiba esetén ne záródjon be az ablak */}
+          <Button variant="destructive" className="gap-2" disabled={!confirmed || isPending} onClick={() => mutate()}>
+            {isPending && <Loader2 aria-hidden className="h-4 w-4 animate-spin" />}
+            Delete account
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

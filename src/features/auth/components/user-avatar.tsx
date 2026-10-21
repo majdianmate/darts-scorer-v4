@@ -1,7 +1,6 @@
-// features/auth/components/user-avatar.tsx
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar'
 import { cn } from '#/lib/utils'
-import type { UserType } from '../types/auth.types'
+import type { UserType } from '../types/user.types'
 
 const initials = (name: string) =>
   name
@@ -20,7 +19,9 @@ export function UserAvatar({ user, className }: UserAvatarProps) {
   return (
     <Avatar className={cn('h-9 w-9', className)}>
       {user.image && <AvatarImage src={user.image} alt={user.displayName} />}
-      <AvatarFallback>{initials(user.displayName) || '?'}</AvatarFallback>
+      <AvatarFallback className="bg-board-green font-display font-semibold text-board-cream">
+        {initials(user.displayName) || '?'}
+      </AvatarFallback>
     </Avatar>
   )
 }

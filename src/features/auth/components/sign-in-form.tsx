@@ -1,15 +1,14 @@
-// features/auth/components/sign-in-form.tsx
 import type { FormEvent } from 'react'
-import { Loader2 } from 'lucide-react'
-import { Button } from '#/components/ui/button'
+import { Link } from '@tanstack/react-router'
+import { Mail } from 'lucide-react'
 import { useSignIn } from '../hooks/use-sign-in'
 import { useZodForm } from '../hooks/use-zod-form'
 import { signInSchema } from '../schemas/auth.schemas'
 import { FormAlert } from './form-alert'
 import { PasswordField } from './password-field'
 import { ResendVerificationButton } from './resend-verification-button'
+import { SubmitButton } from './submit-button'
 import { TextField } from './text-field'
-import { Link } from '@tanstack/react-router'
 
 export function SignInForm({ onSuccess }: { onSuccess: () => void }) {
   const form = useZodForm(signInSchema, { email: '', password: '' })
@@ -22,37 +21,27 @@ export function SignInForm({ onSuccess }: { onSuccess: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {error && (
         <FormAlert message={error.message}>
           {/* Nem megerősített fiók: újraküldhető a levél */}
-          {error.code === 'NOT_VERIFIED' && error.email && (
-            <ResendVerificationButton email={error.email} />
-          )}
+          {error.code === 'NOT_VERIFIED' && error.email && <ResendVerificationButton email={error.email} />}
         </FormAlert>
       )}
 
-      <TextField
-        label="Email"
-        type="email"
-        autoComplete="email"
-        {...form.field('email')}
-      />
+      <TextField label="Email" type="email" icon={Mail} autoComplete="email" {...form.field('email')} />
       <PasswordField
         label="Password"
         autoComplete="current-password"
+        labelAction={
+          <Link to="/forgot-password" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
+            Forgot password?
+          </Link>
+        }
         {...form.field('password')}
       />
 
-      <Button type="submit" className="w-full" disabled={isPending}>
-        {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        Sign in
-      </Button>
-      <div className="text-right">
-        <Link to="/forgot-password" className="text-sm underline">
-          Forgot password?
-        </Link>
-      </div>
+      <SubmitButton pending={isPending}>Sign in</SubmitButton>
     </form>
   )
 }

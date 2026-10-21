@@ -1,80 +1,78 @@
-// features/auth/pages/settings-page.tsx
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '#/components/ui/card'
-import { NewPasswordForm } from '../components/new-password-form'
-import { ProfileForm } from '../components/profile-form'
-import { useCurrentUser } from '../hooks/use-current-user'
+import { Separator } from '#/components/ui/separator'
+import { Skeleton } from '#/components/ui/skeleton'
 import { AvatarUploader } from '../components/avatar-uploader'
 import { DeleteAccountDialog } from '../components/delete-account-dialog'
+import { NewPasswordForm } from '../components/new-password-form'
+import { ProfileForm } from '../components/profile-form'
+import { SettingsSection } from '../components/settings-section'
+import { useCurrentUser } from '../hooks/use-current-user'
 
 export function SettingsPage() {
   const { profile, isLoading } = useCurrentUser()
-  const [passwordFormKey, setPasswordFormKey] = useState(0) // siker után kiüríti a mezőket
 
   if (isLoading || !profile) {
     return (
-      <Loader2 className="m-6 h-8 w-8 animate-spin text-muted-foreground" />
+      <div className="space-y-6">
+        <Skeleton className="h-9 w-40" />
+        <Skeleton className="h-64 w-full rounded-xl" />
+      </div>
     )
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 p-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Profile picture</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <AvatarUploader profile={profile} />
-        </CardContent>
-      </Card>
+    <div>
+      <header>
+        <h1 className="font-display text-3xl font-bold tracking-tight">Settings</h1>
+        <p className="mt-1 text-muted-foreground">
+          Signed in as @{profile.username} ({profile.email})
+        </p>
+      </header>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Profile</CardTitle>
-          <CardDescription>
-            @{profile.username} · {profile.email}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ProfileForm profile={profile} />
-        </CardContent>
-      </Card>
+      <Separator className="mt-6" />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Change password</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <NewPasswordForm
-            key={passwordFormKey}
-            submitLabel="Change password"
-            onSuccess={() => {
-              toast.success('Password updated')
-              setPasswordFormKey((k) => k + 1)
-            }}
-          />
-        </CardContent>
-      </Card>
+      <SettingsSection title="Profile picture" description="Shown next to your name for other players.">
+        <AvatarUploader profile={profile} />
+      </SettingsSection>
 
-      <Card className="border-destructive/50">
-        <CardHeader>
-          <CardTitle className="text-destructive">Danger zone</CardTitle>
-          <CardDescription>
-            Permanently delete your account and all of its data.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <DeleteAccountDialog profile={profile} />
-        </CardContent>
-      </Card>
+      <Separator />
+
+      <SettingsSection title="Profile" description="Your name and how it appears to others.">
+        <ProfileForm profile={profile} />
+      </SettingsSection>
+
+      <Separator />
+
+      <SettingsSection title="Password" description="Use a password you don't use anywhere else.">
+        <PasswordSection />
+      </SettingsSection>
+
+      <Separator />
+
+      <SettingsSection
+        tone="danger"
+        title="Delete account"
+        description="Remove your account and all of its data."
+      >
+        <DeleteAccountDialog profile={profile} />
+      </SettingsSection>
     </div>
+  )
+}
+
+
+function PasswordSection() {
+  const [formKey, setFormKey] = useState(0)
+  return (
+    <NewPasswordForm
+      key={formKey}
+      compact
+      submitLabel="Change password"
+      onSuccess={() => {
+        toast.success('Password changed')
+        setFormKey((k) => k + 1)
+      }}
+    />
   )
 }

@@ -1,31 +1,26 @@
-// features/auth/pages/verify-email-page.tsx
 import { Link } from '@tanstack/react-router'
-import { CheckCircle2, Loader2 } from 'lucide-react'
+import { CheckCircle2, TriangleAlert } from 'lucide-react'
 import { buttonVariants } from '#/components/ui/button'
+import { cn } from '#/lib/utils'
 import { AuthCard } from '../components/auth-card'
+import { PageSpinner } from '../components/page-spinner'
 import { ResendVerificationForm } from '../components/resend-verification-form'
+import { brandButtonClasses } from '../components/submit-button'
 import { useAuthLinkStatus } from '../hooks/use-auth-link-status'
 
 export function VerifyEmailPage() {
   const { status, errorCode } = useAuthLinkStatus()
 
-  if (status === 'checking') {
-    return (
-      <AuthCard title="Verifying your email">
-        <div className="flex justify-center py-6">
-          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-        </div>
-      </AuthCard>
-    )
-  }
+  if (status === 'checking') return <PageSpinner />
 
   if (status === 'ready') {
     return (
-      <AuthCard title="Email verified">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <CheckCircle2 className="h-10 w-10 text-primary" />
-          <p className="text-sm text-muted-foreground">Your email address is confirmed.</p>
-          <Link to="/" className={buttonVariants()}>
+      <AuthCard title="Email confirmed" description="Your account is active.">
+        <div className="space-y-6">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-board-green text-board-cream">
+            <CheckCircle2 aria-hidden className="h-6 w-6" />
+          </div>
+          <Link to="/" className={cn(buttonVariants(), brandButtonClasses, 'w-full')}>
             Continue
           </Link>
         </div>
@@ -35,20 +30,23 @@ export function VerifyEmailPage() {
 
   return (
     <AuthCard
-      title="Link problem"
+      title="This link doesn't work"
       description={
         errorCode === 'otp_expired'
-          ? 'This link has expired or was already used.'
-          : "We couldn't verify this link."
+          ? 'It has expired or was already used.'
+          : "We couldn't confirm your email with this link."
       }
     >
-      <div className="space-y-4">
+      <div className="space-y-6">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+          <TriangleAlert aria-hidden className="h-6 w-6" />
+        </div>
         <p className="text-sm text-muted-foreground">
-          If you opened the link on a different device, your email may already be confirmed, so try
-          signing in. Otherwise request a new link:
+          If you opened the link on another device, your email may already be confirmed, so try signing in. Otherwise
+          request a new link:
         </p>
         <ResendVerificationForm />
-        <Link to="/sign-in" className="block text-center text-sm underline">
+        <Link to="/sign-in" className="block text-center text-sm font-medium underline underline-offset-4">
           Back to sign in
         </Link>
       </div>

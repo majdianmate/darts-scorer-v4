@@ -1,35 +1,31 @@
-// features/auth/pages/sign-in-page.tsx
 import { Link, useRouter } from '@tanstack/react-router'
 import { AuthCard } from '../components/auth-card'
+import { GoogleButton } from '../components/google-button'
+import { OrDivider } from '../components/or-divider'
 import { SignInForm } from '../components/sign-in-form'
 import { safeRedirect } from '../utils/safe-redirect'
-import { OrDivider } from '../components/or-divider'
-import { GoogleButton } from '../components/google-button'
 
 export function SignInPage({ redirectTo }: { redirectTo?: string }) {
   const router = useRouter()
 
   return (
     <AuthCard
-      title="Welcome back"
-      description="Sign in with your email"
+      title="Sign in"
+      description="Welcome back. Enter your details to continue."
       footer={
         <>
-          No account yet?
-          <Link
-            to="/sign-up"
-            className="ml-1 font-medium text-foreground underline"
-          >
-            Sign up
+          New here?
+          <Link to="/sign-up" className="ml-1 font-medium text-foreground underline underline-offset-4">
+            Create an account
           </Link>
         </>
       }
     >
-      <SignInForm
-        onSuccess={() => router.history.push(safeRedirect(redirectTo))}
-      />
-      <OrDivider />
-      <GoogleButton redirectTo={redirectTo} />
-      </AuthCard>
+      <div className="space-y-6">
+        <GoogleButton redirectTo={redirectTo} />
+        <OrDivider />
+        <SignInForm onSuccess={() => router.history.push(safeRedirect(redirectTo))} />
+      </div>
+    </AuthCard>
   )
 }
