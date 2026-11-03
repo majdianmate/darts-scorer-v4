@@ -33,7 +33,7 @@ export function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-1">
-        <h1 className="font-display text-3xl font-bold tracking-tight">Users</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Users</h1>
         <p className="text-muted-foreground">
           {users ? `${users.length} in total, ${verified} verified, ${admins} with admin access` : 'Loading users…'}
         </p>
@@ -46,13 +46,13 @@ export function AdminUsersPage() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by name, username or email"
           aria-label="Search users"
-          className="h-10 pl-9"
+          className="glass-input h-11 rounded-full pl-9"
         />
       </div>
 
       {setAdmin.error && <FormAlert message={setAdmin.error.message} />}
 
-      <div className="rounded-xl border">
+      <div className="glass overflow-hidden rounded-3xl">
         <Table>
           <TableHeader>
             <TableRow>
@@ -109,6 +109,7 @@ export function AdminUsersPage() {
                     <Button
                       size="sm"
                       variant="outline"
+                      className="glass-pill rounded-full"
                       disabled={isMe || setAdmin.isPending}
                       title={isMe ? "You can't change your own access" : undefined}
                       onClick={() =>

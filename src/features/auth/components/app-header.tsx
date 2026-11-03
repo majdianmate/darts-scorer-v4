@@ -8,8 +8,8 @@ export function AppHeader() {
   const { isAdmin } = useCurrentUser()
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
+    <header className="sticky top-0 z-40 px-4 pt-3">
+      <div className="glass mx-auto flex h-16 w-full max-w-5xl items-center justify-between rounded-full pl-4 pr-3">
         <div className="flex items-center gap-6">
           <BrandLogo />
           {isAdmin && (

@@ -8,12 +8,12 @@ interface AuthCardProps {
   children: ReactNode
 }
 
-/** Egy auth oldal tartalma: cím, leírás, törzs, lábléc. Nincs doboz, a háttéren ül. */
+/** Egy auth oldal tartalma: üvegkártya címmel, leírással, törzzsel, lábléccel. */
 export function AuthCard({ title, description, footer, children }: AuthCardProps) {
   return (
-    <section className="w-full max-w-sm">
+    <section className="glass w-full max-w-md rounded-[2rem] p-7 sm:p-10">
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight">{title}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
         {description && <p className="text-muted-foreground">{description}</p>}
       </header>
       <div className="mt-8">{children}</div>

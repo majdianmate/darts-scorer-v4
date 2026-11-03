@@ -5,6 +5,7 @@ import { Toaster } from '#/components/ui/sonner'
 import { useAuthListener } from '#/features/auth/hooks/use-auth-listener'
 import { ErrorPage } from '#/components/error-page'
 import { NotFound } from '#/components/not-found'
+import { ThemeProvider } from '#/providers/theme-provider'
 import appCss from '#/styles.css?url'
 
 export const Route = createRootRoute({
@@ -16,12 +17,6 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap',
-      },
     ],
   }),
   component: RootComponent,
@@ -49,7 +44,9 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
         <Toaster richColors />
         <Scripts />
       </body>

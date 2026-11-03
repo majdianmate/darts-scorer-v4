@@ -27,7 +27,7 @@ export function GoogleButton({ label = 'Continue with Google', redirectTo }: Goo
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full gap-2.5 font-medium"
+        className="glass-pill h-12 w-full gap-2.5 rounded-full font-medium"
         disabled={isPending}
         onClick={() => mutate(redirectTo)}
       >

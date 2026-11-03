@@ -89,7 +89,7 @@ export function SignUpForm({ step, onStepChange, onSuccess }: SignUpFormProps) {
         <Button
           type="button"
           variant="outline"
-          className="h-11 gap-2"
+          className="glass-pill h-12 gap-2 rounded-full px-5"
           disabled={isPending}
           onClick={() => onStepChange(1)}
         >

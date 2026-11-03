@@ -3,11 +3,8 @@ import { Loader2 } from 'lucide-react'
 import { Button } from '#/components/ui/button'
 import { cn } from '#/lib/utils'
 
-/** A márkaszínű gomb osztályai (linkeken is használható: cn(buttonVariants(), brandButtonClasses)). */
-export const brandButtonClasses = cn(
-  'h-11 gap-2 bg-board-green font-semibold text-board-cream hover:bg-board-green-2',
-  'dark:bg-board-brass dark:text-board-ink dark:hover:bg-board-brass/90',
-)
+/** A fő (színezett üveg) gomb osztályai (linkeken is használható: cn(buttonVariants(), brandButtonClasses)). */
+export const brandButtonClasses = cn('glass-button h-12 gap-2 font-semibold')
 
 type SubmitButtonProps = Omit<ComponentProps<typeof Button>, 'type'> & { pending?: boolean }
 

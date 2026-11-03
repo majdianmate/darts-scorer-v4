@@ -46,8 +46,8 @@ export function AvatarUploader({ profile }: { profile: UserType }) {
           if (!busy) send(e.dataTransfer.files[0])
         }}
         className={cn(
-          'flex flex-col items-start gap-5 rounded-xl border border-dashed p-4 transition-colors sm:flex-row sm:items-center',
-          dragging && 'border-board-green bg-board-green/5',
+          'flex flex-col items-start gap-5 rounded-2xl border border-dashed border-foreground/20 p-4 transition-colors sm:flex-row sm:items-center',
+          dragging && 'border-tint bg-tint/10',
         )}
       >
         <button

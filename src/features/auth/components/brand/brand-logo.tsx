@@ -8,12 +8,14 @@ export function BrandLogo({ className }: { className?: string }) {
     <Link
       to="/"
       className={cn(
-        'inline-flex items-center gap-2.5 rounded-md font-display text-lg font-bold tracking-tight',
-        'outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        'inline-flex items-center gap-2.5 rounded-full text-base font-semibold tracking-tight',
+        'outline-none focus-visible:ring-2 focus-visible:ring-tint focus-visible:ring-offset-2',
         className,
       )}
     >
-      <Bullseye />
+      <span className="glass-pill grid h-9 w-9 place-items-center rounded-xl">
+        <Bullseye className="h-5 w-5" />
+      </span>
       {APP_NAME}
     </Link>
   )

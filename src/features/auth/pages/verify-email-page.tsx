@@ -17,7 +17,7 @@ export function VerifyEmailPage() {
     return (
       <AuthCard title="Email confirmed" description="Your account is active.">
         <div className="space-y-6">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-board-green text-board-cream">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-tint text-white shadow-lg shadow-tint/30">
             <CheckCircle2 aria-hidden className="h-6 w-6" />
           </div>
           <Link to="/" className={cn(buttonVariants(), brandButtonClasses, 'w-full')}>

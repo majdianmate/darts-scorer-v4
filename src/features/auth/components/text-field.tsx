@@ -35,7 +35,7 @@ export function TextField({
         {Icon && (
           <Icon
             aria-hidden
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
           />
         )}
         <Input
@@ -43,7 +43,7 @@ export function TextField({
           name={name}
           aria-invalid={!!error}
           aria-describedby={describedBy || undefined}
-          className={cn('h-11', Icon && 'pl-9', trailing && 'pr-10', className)}
+          className={cn('glass-input h-12', Icon && 'pl-10', trailing && 'pr-11', className)}
           {...props}
         />
         {trailing && <div className="absolute right-3 top-1/2 -translate-y-1/2">{trailing}</div>}

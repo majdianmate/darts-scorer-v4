@@ -19,7 +19,7 @@ export function UserAvatar({ user, className }: UserAvatarProps) {
   return (
     <Avatar className={cn('h-9 w-9', className)}>
       {user.image && <AvatarImage src={user.image} alt={user.displayName} />}
-      <AvatarFallback className="bg-board-green font-display font-semibold text-board-cream">
+      <AvatarFallback className="bg-tint font-semibold text-white">
         {initials(user.displayName) || '?'}
       </AvatarFallback>
     </Avatar>

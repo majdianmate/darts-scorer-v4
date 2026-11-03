@@ -37,10 +37,10 @@ export function DeleteAccountDialog({ profile }: { profile: UserType }) {
       }}
     >
       <AlertDialogTrigger asChild>
-        <Button variant="destructive">Delete account</Button>
+        <Button variant="destructive" className="rounded-full">Delete account</Button>
       </AlertDialogTrigger>
 
-      <AlertDialogContent>
+      <AlertDialogContent className="glass rounded-3xl">
         <AlertDialogHeader>
           <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
             <TriangleAlert aria-hidden className="h-6 w-6" />
@@ -59,7 +59,7 @@ export function DeleteAccountDialog({ profile }: { profile: UserType }) {
           </Label>
           <Input
             id="confirm-username"
-            className="h-11"
+            className="glass-input h-12"
             value={confirmation}
             autoComplete="off"
             onChange={(e) => setConfirmation(e.target.value)}
@@ -69,7 +69,7 @@ export function DeleteAccountDialog({ profile }: { profile: UserType }) {
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>Keep my account</AlertDialogCancel>
           {/* Sima Button, hogy hiba esetén ne záródjon be az ablak */}
-          <Button variant="destructive" className="gap-2" disabled={!confirmed || isPending} onClick={() => mutate()}>
+          <Button variant="destructive" className="gap-2 rounded-full" disabled={!confirmed || isPending} onClick={() => mutate()}>
             {isPending && <Loader2 aria-hidden className="h-4 w-4 animate-spin" />}
             Delete account
           </Button>

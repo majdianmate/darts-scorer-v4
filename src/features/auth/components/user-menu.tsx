@@ -24,13 +24,13 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="h-10 gap-2 rounded-full pl-1 pr-3">
+        <Button variant="ghost" className="glass-pill h-11 gap-2 rounded-full pl-1 pr-3">
           <UserAvatar user={profile} className="h-8 w-8" />
           <span className="hidden max-w-[10rem] truncate text-sm font-medium sm:inline">{profile.displayName}</span>
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-60">
+      <DropdownMenuContent align="end" className="glass w-64 rounded-2xl p-1.5">
         <DropdownMenuLabel className="font-normal">
           <p className="truncate font-medium">{profile.displayName}</p>
           <p className="truncate text-xs text-muted-foreground">{profile.email}</p>

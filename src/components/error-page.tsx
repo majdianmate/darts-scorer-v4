@@ -10,7 +10,7 @@ export function ErrorPage({ error }: { error: unknown }) {
         <TriangleAlert aria-hidden className="h-7 w-7" />
       </div>
       <div className="space-y-1">
-        <h1 className="font-display text-2xl font-bold">That throw went wild</h1>
+        <h1 className="text-2xl font-semibold">That throw went wild</h1>
         <p className="max-w-md text-muted-foreground">{message}</p>
       </div>
       <a href="/" className={brandButtonClasses}>

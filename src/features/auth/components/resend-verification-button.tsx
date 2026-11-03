@@ -15,7 +15,7 @@ export function ResendVerificationButton({ email }: { email: string }) {
 
   return (
     <div className="space-y-1">
-      <Button type="button" variant="outline" size="sm" className="gap-2" disabled={isPending} onClick={() => mutate(email)}>
+      <Button type="button" variant="outline" size="sm" className="glass-pill gap-2 rounded-full" disabled={isPending} onClick={() => mutate(email)}>
         {isPending && <Loader2 aria-hidden className="h-3.5 w-3.5 animate-spin" />}
         Resend email
       </Button>

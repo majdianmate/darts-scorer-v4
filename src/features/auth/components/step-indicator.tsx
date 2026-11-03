@@ -15,7 +15,7 @@ export function StepIndicator({ current, steps }: StepIndicatorProps) {
             key={step}
             className={cn(
               'h-1.5 flex-1 rounded-full transition-colors',
-              index < current ? 'bg-board-green dark:bg-board-brass' : 'bg-muted',
+              index < current ? 'bg-tint' : 'bg-foreground/10',
             )}
           />
         ))}

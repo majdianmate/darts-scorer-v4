@@ -12,7 +12,7 @@ export function PasswordStrength({ password }: { password: string }) {
         {[1, 2, 3, 4].map((segment) => (
           <span
             key={segment}
-            className={cn('h-1 flex-1 rounded-full bg-muted', segment <= score && COLORS[score])}
+            className={cn('h-1 flex-1 rounded-full bg-foreground/10', segment <= score && COLORS[score])}
           />
         ))}
       </div>

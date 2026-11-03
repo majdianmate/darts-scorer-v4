@@ -3,8 +3,9 @@ import { routeTree } from './routeTree.gen'
 
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { getContext } from './integrations/tanstack-query/root-provider'
-import { NotFound } from './features/auth/components/not-found'
-import { ErrorPage } from './features/auth/components/error-page'
+import { NotFound } from './components/not-found'
+import { ErrorPage } from './components/error-page'
+
 
 export function getRouter() {
   const context = getContext()

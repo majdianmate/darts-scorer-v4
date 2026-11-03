@@ -13,7 +13,7 @@ export function ResendVerificationForm() {
   const { mutate, isPending, isSuccess, error } = useResendVerification()
 
   if (isSuccess) {
-    return <p className="rounded-lg border bg-muted/40 p-3 text-sm">New email sent. Check your inbox.</p>
+    return <p className="glass rounded-2xl p-3 text-sm">New email sent. Check your inbox.</p>
   }
 
   const handleSubmit = (e: FormEvent) => {

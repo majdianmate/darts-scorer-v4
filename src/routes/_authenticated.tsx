@@ -4,6 +4,7 @@ import { AppHeader } from '#/features/auth/components/app-header'
 import { OnboardingGate } from '#/features/auth/components/onboarding-gate'
 import { useSession } from '#/features/auth/hooks/use-session'
 import { requireAuth } from '#/features/auth/lib/route-guards'
+import { Sidebar } from '#/components/Sidebar/Sidebar'
 
 export const Route = createFileRoute('/_authenticated')({
   ssr: false,
@@ -23,10 +24,11 @@ function AuthenticatedLayout() {
 
   return (
     <div className="min-h-screen">
-      <AppHeader />
-      <main className="mx-auto w-full max-w-5xl px-4 py-8">
+      <main className="w-full">
         <OnboardingGate>
-          <Outlet />
+          <Sidebar>
+            <Outlet />
+          </Sidebar>
         </OnboardingGate>
       </main>
     </div>

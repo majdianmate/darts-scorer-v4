@@ -18,7 +18,7 @@ export function HomePage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="font-display text-3xl font-bold tracking-tight">Welcome back, {profile.displayName}</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Welcome back, {profile.displayName}</h1>
 
       <PlayerCard profile={profile} />
 
@@ -34,7 +34,7 @@ function QuickLink({ to, title, description }: { to: '/settings' | '/admin'; tit
   return (
     <Link
       to={to}
-      className="group flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors hover:bg-muted/50"
+      className="group glass flex items-center justify-between gap-4 rounded-3xl p-5 transition-transform hover:-translate-y-0.5"
     >
       <div>
         <p className="font-medium">{title}</p>
