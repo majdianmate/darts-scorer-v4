@@ -1,0 +1,57 @@
+/*
+ * Roster Wall — a /friends oldal saját stílusai.
+ * Sima CSS (nem Tailwind @utility), így nem kell hozzányúlni a styles.css-hez.
+ * A színek a styles.css paletta-változóiból jönnek (--jet, --turquoise, --orange, --dark-cyan, --smoke).
+ */
+.roster {
+  --hard: 6px;
+  --hard-lg: 10px;
+  --r-ink: var(--jet);
+}
+.dark .roster { --r-ink: var(--smoke); }
+
+.display { font-family: 'Arial Black', 'Inter Variable', Impact, sans-serif; font-weight: 900; letter-spacing: -0.04em; line-height: 0.85; text-transform: uppercase; }
+
+.r-brut { border: 3px solid var(--r-ink); box-shadow: var(--hard) var(--hard) 0 var(--r-ink); }
+.r-brut-lg { border: 3px solid var(--r-ink); box-shadow: var(--hard-lg) var(--hard-lg) 0 var(--r-ink); }
+.r-press { transition: transform .1s ease, box-shadow .1s ease; }
+.r-press:hover:not(:disabled) { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--jet) !important; }
+.r-press:active:not(:disabled) { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--jet) !important; }
+.r-press:disabled { opacity: .5; cursor: not-allowed; }
+
+.halftone { background-image: radial-gradient(var(--jet) 1.4px, transparent 1.6px); background-size: 9px 9px; }
+.hatch { background-image: repeating-linear-gradient(45deg, transparent 0 10px, rgb(255 255 255 / .08) 10px 20px); }
+.stripes { background-image: repeating-linear-gradient(-45deg, var(--turquoise) 0 14px, color-mix(in oklab, var(--turquoise) 80%, var(--jet)) 14px 28px); }
+.perforated {
+  mask: radial-gradient(12px at 0 center, #0000 98%, #000) 0 center / 51% 100% no-repeat,
+        radial-gradient(12px at 100% center, #0000 98%, #000) 100% center / 51% 100% no-repeat;
+}
+
+.tilt-card { transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); transform: rotate(var(--tilt, 0deg)); }
+.tilt-card:hover { transform: rotate(0deg) translateY(-6px); }
+
+@keyframes r-marquee { to { transform: translateX(-50%); } }
+@keyframes r-wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) translateX(3px); } }
+@keyframes r-pop { 0% { transform: scale(0) rotate(-20deg); } 70% { transform: scale(1.2) rotate(6deg); } 100% { transform: scale(1) rotate(-4deg); } }
+@keyframes r-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes r-dart-in { 0% { transform: translate(120px, -120px) rotate(12deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translate(0, 0) rotate(0); opacity: 1; } }
+@keyframes r-spin { to { transform: rotate(360deg); } }
+@keyframes r-stamp { 0% { transform: scale(2.4) rotate(-24deg); opacity: 0; } 60% { transform: scale(.92) rotate(-9deg); opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
+@keyframes r-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes r-rise { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.r-marquee { animation: r-marquee 28s linear infinite; }
+.r-wiggle:hover .r-wiggle-target, .r-wiggle:focus-visible .r-wiggle-target { animation: r-wiggle .5s ease-in-out infinite; }
+.r-pop { animation: r-pop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.r-ping { animation: r-ping 1.4s cubic-bezier(0, 0, .2, 1) infinite; }
+.r-dart-in { animation: r-dart-in .55s cubic-bezier(.2, .8, .3, 1) both; }
+.r-spin { animation: r-spin 1s linear infinite; }
+.r-spin-slow { animation: r-spin 60s linear infinite; }
+.r-stamp { animation: r-stamp .5s cubic-bezier(.3, 1.2, .5, 1) both; }
+.r-slide { animation: r-slide .35s cubic-bezier(.2, .8, .2, 1) both; }
+.r-rise { animation: r-rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .r-marquee, .r-wiggle:hover .r-wiggle-target, .r-pop, .r-ping, .r-dart-in, .r-spin-slow, .r-stamp, .r-slide, .r-rise { animation: none !important; }
+  .tilt-card, .tilt-card:hover { transition: none; }
+}

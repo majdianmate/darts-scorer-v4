@@ -6,6 +6,7 @@ import {
   Settings,
   Shield,
   Swords,
+  Users,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -32,6 +33,11 @@ export const mainSidebarMenus: Array<SidebarMenuItem> = [
     icon: Swords,
     title: 'Match',
     href: '/match',
+  },
+  {
+    icon: Users,
+    title: 'Friends',
+    href: '/friends',
   },
 ]
 
