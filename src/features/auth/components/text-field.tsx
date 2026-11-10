@@ -1,53 +1,38 @@
-import type { ComponentProps, ReactNode } from 'react'
-import type { LucideIcon } from 'lucide-react'
-import { Input } from '#/components/ui/input'
+import type { ComponentProps } from 'react'
 import { cn } from '#/lib/utils'
-import { FormField } from './form-field'
 
 interface TextFieldProps extends Omit<ComponentProps<'input'>, 'name'> {
   name: string
   label: string
   error?: string
-  hint?: ReactNode
-  /** Ikon a mező bal oldalán */
-  icon?: LucideIcon
-  /** Elem a mező jobb szélén (pl. állapotjelző) */
-  trailing?: ReactNode
-  labelAction?: ReactNode
 }
 
-export function TextField({
-  name,
-  label,
-  error,
-  hint,
-  icon: Icon,
-  trailing,
-  labelAction,
-  className,
-  ...props
-}: TextFieldProps) {
-  const describedBy = [error && `${name}-error`, !error && hint && `${name}-hint`].filter(Boolean).join(' ')
-
+/** Címke + mező + hibaüzenet. Jelszóhoz: type="password". */
+export function TextField({ name, label, error, className, ...props }: TextFieldProps) {
   return (
-    <FormField name={name} label={label} error={error} hint={hint} labelAction={labelAction}>
-      <div className="relative">
-        {Icon && (
-          <Icon
-            aria-hidden
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-          />
+    <div className="space-y-2">
+      <label htmlFor={name} className="text-sm font-bold">
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${name}-error` : undefined}
+        className={cn(
+          'brut-sm h-12 w-full rounded-xl bg-card px-4 font-medium outline-none transition-shadow',
+          'placeholder:font-normal placeholder:text-muted-foreground/70',
+          'focus:shadow-[4px_4px_0_var(--warning)]',
+          'aria-invalid:border-destructive aria-invalid:shadow-[3px_3px_0_var(--destructive)]',
+          className,
         )}
-        <Input
-          id={name}
-          name={name}
-          aria-invalid={!!error}
-          aria-describedby={describedBy || undefined}
-          className={cn('glass-input h-12', Icon && 'pl-10', trailing && 'pr-11', className)}
-          {...props}
-        />
-        {trailing && <div className="absolute right-3 top-1/2 -translate-y-1/2">{trailing}</div>}
-      </div>
-    </FormField>
+        {...props}
+      />
+      {error && (
+        <p id={`${name}-error`} role="alert" className="text-sm font-semibold text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
   )
 }

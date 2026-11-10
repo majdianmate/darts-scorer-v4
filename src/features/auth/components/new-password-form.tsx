@@ -3,18 +3,16 @@ import { useUpdatePassword } from '../hooks/use-update-password'
 import { useZodForm } from '../hooks/use-zod-form'
 import { newPasswordSchema } from '../schemas/auth.schemas'
 import { FormAlert } from './form-alert'
-import { PasswordField } from './password-field'
 import { SubmitButton } from './submit-button'
+import { TextField } from './text-field'
 
 interface NewPasswordFormProps {
   onSuccess: () => void
   submitLabel?: string
-  /** true: a gomb nem tölti ki a teljes szélességet (beállítások oldalon) */
-  compact?: boolean
 }
 
 /** Jelszó-visszaállító oldalon és a beállításokban is ez a form cseréli a jelszót. */
-export function NewPasswordForm({ onSuccess, submitLabel = 'Update password', compact = false }: NewPasswordFormProps) {
+export function NewPasswordForm({ onSuccess, submitLabel = 'Update password' }: NewPasswordFormProps) {
   const form = useZodForm(newPasswordSchema, { password: '', confirmPassword: '' })
   const { mutate, isPending, error } = useUpdatePassword()
 
@@ -25,13 +23,11 @@ export function NewPasswordForm({ onSuccess, submitLabel = 'Update password', co
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {error && <FormAlert message={error.message} />}
-      <PasswordField label="New password" autoComplete="new-password" showStrength {...form.field('password')} />
-      <PasswordField label="Repeat new password" autoComplete="new-password" {...form.field('confirmPassword')} />
-      <SubmitButton pending={isPending} className={compact ? 'w-auto px-6' : undefined}>
-        {submitLabel}
-      </SubmitButton>
+      <TextField label="New password" type="password" autoComplete="new-password" {...form.field('password')} />
+      <TextField label="Repeat new password" type="password" autoComplete="new-password" {...form.field('confirmPassword')} />
+      <SubmitButton pending={isPending}>{submitLabel}</SubmitButton>
     </form>
   )
 }

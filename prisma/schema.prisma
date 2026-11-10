@@ -5,6 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  schemas  = ["public", "auth"]
 }
 
 model User {
@@ -20,5 +21,137 @@ model User {
   updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
   isOnboarded Boolean @default(false) @map("is_onboarded")
 
+  matchesCreated Match[]
+  matchPlayers   MatchPlayer[]
+
   @@map("users")
+  @@schema("public")
+}
+
+// ── Enumok ──────────────────────────────────────────────
+enum MatchStatus {
+  ONGOING
+  ENDED
+  ABANDONED
+  @@schema("public")
+}
+
+enum MatchFormat {
+  FIRST_TO
+  BEST_OF
+  @@schema("public")
+}
+
+enum GameMode {
+  X01
+  BULLS
+  @@schema("public")
+}
+
+// ── Meccs ───────────────────────────────────────────────
+model Match {
+  id          String      @id @default(uuid()) @db.Uuid
+  // clubId   String?     @db.Uuid          // később: ha klub meccs
+  status      MatchStatus @default(ONGOING)
+  startedAt   DateTime    @default(now())
+  endedAt     DateTime?
+  createdById String      @db.Uuid
+  createdBy   User        @relation(fields: [createdById], references: [id])
+
+  // Beállítások
+  gameMode       GameMode
+  matchFormat    MatchFormat
+  numberOfLegs   Int
+  startingTeamId String?     @db.Uuid // MatchTeam.id (nincs FK, így nincs körkörös kapcsolat)
+  gameConfig     Json                  // módonként más: x01 -> { startingScore, checkoutMode }, bulls -> { targetScore }
+
+  winnerTeamId String? @db.Uuid        // MatchTeam.id, a meccs végén töltődik ki
+
+  teams MatchTeam[]
+  legs  Leg[]
+  turns Turn[]
+
+  @@index([createdById])
+  @@map("matches")
+  @@schema("public")
+}
+
+// A meccs indulásakor másolt pillanatkép: a későbbi átnevezés nem írja át a régi meccseket.
+model MatchTeam {
+  id      String @id @default(uuid()) @db.Uuid
+  matchId String @db.Uuid
+  match   Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  name    String
+  color   String
+  icon    String?
+  order   Int    // a meccsen belüli sorrend
+
+  // squadId String? @db.Uuid               // később: ha mentett klub csapat
+  players MatchPlayer[]
+  turns   Turn[]
+
+  @@unique([matchId, order])
+  @@map("match_teams")
+  @@schema("public")
+}
+
+// Játékos: regisztrált user VAGY vendég (userId nélkül).
+model MatchPlayer {
+  id     String    @id @default(uuid()) @db.Uuid
+  teamId String    @db.Uuid
+  team   MatchTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId String?   @db.Uuid
+  user   User?     @relation(fields: [userId], references: [id])
+  name   String
+  image  String?
+  order  Int       // dobási sorrend a csapaton belül
+
+  // clubMemberId String? @db.Uuid          // később: ha klub meccs
+  turns Turn[]
+
+  @@unique([teamId, order])
+  @@index([userId])
+  @@map("match_players")
+  @@schema("public")
+}
+
+model Leg {
+  id             String    @id @default(uuid()) @db.Uuid
+  matchId        String    @db.Uuid
+  match          Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  number         Int       // hányadik leg (1-től)
+  startingTeamId String    @db.Uuid // MatchTeam.id
+  startedAt      DateTime  @default(now())
+  endedAt        DateTime?
+  winnerTeamId   String?   @db.Uuid // MatchTeam.id, a leg végén töltődik ki
+
+  turns Turn[]
+
+  @@unique([matchId, number])
+  @@map("legs")
+  @@schema("public")
+}
+
+// Egy kör = egy beírt szám. Az állás (hátralévő pont, ki dob, ki nyert) ebből számolódik.
+model Turn {
+  id               String      @id @default(uuid()) @db.Uuid
+  matchId          String      @db.Uuid
+  match            Match       @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  legId            String      @db.Uuid
+  leg              Leg         @relation(fields: [legId], references: [id], onDelete: Cascade)
+  teamId           String      @db.Uuid
+  team             MatchTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  playerId         String      @db.Uuid
+  player           MatchPlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  score            Int         // a körben dobott pont
+  dartsThrown      Int         @default(3) // 0-3
+  checkoutAttempts Int         @default(0) // 0-3, x01 statisztikához
+  forced           Boolean     @default(false) // F: kierőszakolt, nem validálták
+  createdAt        DateTime    @default(now())
+
+  @@index([legId, createdAt])
+  @@index([matchId])
+  @@map("turns")
+  @@schema("public")
 }

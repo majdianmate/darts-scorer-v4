@@ -1,5 +1,3 @@
-import { Loader2 } from 'lucide-react'
-import { Button } from '#/components/ui/button'
 import { useGoogleSignIn } from '../hooks/use-google-sign-in'
 import { FormAlert } from './form-alert'
 
@@ -14,26 +12,20 @@ function GoogleIcon() {
   )
 }
 
-interface GoogleButtonProps {
-  label?: string
-  redirectTo?: string
-}
-
-export function GoogleButton({ label = 'Continue with Google', redirectTo }: GoogleButtonProps) {
+export function GoogleButton({ label = 'Continue with Google', redirectTo }: { label?: string; redirectTo?: string }) {
   const { mutate, isPending, error } = useGoogleSignIn()
 
   return (
     <div className="space-y-3">
-      <Button
+      <button
         type="button"
-        variant="outline"
-        className="glass-pill h-12 w-full gap-2.5 rounded-full font-medium"
+        className="brut-sm brut-press flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-card font-bold"
         disabled={isPending}
         onClick={() => mutate(redirectTo)}
       >
-        {isPending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <GoogleIcon />}
+        <GoogleIcon />
         {label}
-      </Button>
+      </button>
       {error && <FormAlert message={error.message} />}
     </div>
   )

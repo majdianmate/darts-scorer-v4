@@ -1,5 +1,4 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { toast } from 'sonner'
 import { AuthCard } from '../components/auth-card'
 import { NewPasswordForm } from '../components/new-password-form'
 import { PageSpinner } from '../components/page-spinner'
@@ -14,7 +13,7 @@ export function ResetPasswordPage() {
   if (status === 'error') {
     return (
       <AuthCard title="This link doesn't work" description="It is invalid or has expired. Request a new one.">
-        <Link to="/forgot-password" className="text-sm font-medium underline underline-offset-4">
+        <Link to="/forgot-password" className="text-foreground font-bold text-foreground underline decoration-warning decoration-2 underline-offset-4">
           Request a new link
         </Link>
       </AuthCard>
@@ -23,13 +22,7 @@ export function ResetPasswordPage() {
 
   return (
     <AuthCard title="Choose a new password" description="You'll be signed in once it's saved.">
-      <NewPasswordForm
-        submitLabel="Save password"
-        onSuccess={() => {
-          toast.success('Password updated')
-          navigate({ to: '/' })
-        }}
-      />
+      <NewPasswordForm submitLabel="Save password" onSuccess={() => navigate({ to: '/' })} />
     </AuthCard>
   )
 }

@@ -11,20 +11,20 @@ export function SignInPage({ redirectTo }: { redirectTo?: string }) {
   return (
     <AuthCard
       title="Sign in"
-      description="Welcome back. Enter your details to continue."
+      description="Welcome back."
       footer={
         <>
-          New here?
-          <Link to="/sign-up" className="ml-1 font-medium text-foreground underline underline-offset-4">
+          New here?{' '}
+          <Link to="/sign-up" className="text-foreground font-bold text-foreground underline decoration-warning decoration-2 underline-offset-4">
             Create an account
           </Link>
         </>
       }
     >
-      <div className="space-y-6">
-        <GoogleButton redirectTo={redirectTo} />
-        <OrDivider />
+      <div className="space-y-5">
         <SignInForm onSuccess={() => router.history.push(safeRedirect(redirectTo))} />
+        <OrDivider />
+        <GoogleButton redirectTo={redirectTo} />
       </div>
     </AuthCard>
   )

@@ -1,27 +1,17 @@
-import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar'
-import { cn } from '#/lib/utils'
 import type { UserType } from '../types/user.types'
+import { cn } from '#/lib/utils'
 
 const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join('')
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('')
 
-interface UserAvatarProps {
-  user: Pick<UserType, 'displayName' | 'image'>
-  className?: string
-}
-
-export function UserAvatar({ user, className }: UserAvatarProps) {
+/** Profilkép, vagy a kezdőbetűk. A méretet a className adja (pl. "size-9"). */
+export function UserAvatar({ user, className = 'size-9' }: { user: Pick<UserType, 'displayName' | 'image'>; className?: string }) {
+  if (user.image) {
+    return <img src={user.image} alt={user.displayName} className={cn(className, 'shrink-0 rounded-full border-2 border-foreground object-cover')} />
+  }
   return (
-    <Avatar className={cn('h-9 w-9', className)}>
-      {user.image && <AvatarImage src={user.image} alt={user.displayName} />}
-      <AvatarFallback className="bg-tint font-semibold text-white">
-        {initials(user.displayName) || '?'}
-      </AvatarFallback>
-    </Avatar>
+    <span className={cn(className, 'flex shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-primary text-sm font-extrabold text-primary-foreground')}>
+      {initials(user.displayName) || '?'}
+    </span>
   )
 }

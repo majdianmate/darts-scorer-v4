@@ -1,14 +1,7 @@
-import { cn } from '#/lib/utils'
-import { Bullseye } from './brand/bullseye'
-
-/** Betöltés-jelző: pulzáló céltábla. */
-export function PageSpinner({ fullScreen = false, className }: { fullScreen?: boolean; className?: string }) {
+export function PageSpinner({ fullScreen = false }: { fullScreen?: boolean }) {
   return (
-    <div
-      role="status"
-      className={cn('flex items-center justify-center', fullScreen ? 'min-h-screen' : 'min-h-[40vh]', className)}
-    >
-      <Bullseye className="h-10 w-10 animate-pulse" />
+    <div role="status" className={`flex items-center justify-center ${fullScreen ? 'min-h-screen' : 'min-h-[40vh]'}`}>
+      <span className="size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
       <span className="sr-only">Loading</span>
     </div>
   )

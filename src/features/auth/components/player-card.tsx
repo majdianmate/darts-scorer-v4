@@ -1,5 +1,5 @@
+import type { UserType } from '../types/auth.types'
 import { UserAvatar } from './user-avatar'
-import type { UserType } from '../types/user.types'
 
 /** A belépett user kártyája a főoldalon (üveg, színes fénnyel). */
 export function PlayerCard({ profile }: { profile: UserType }) {

@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { createFileRoute, Outlet, useNavigate, useLocation } from '@tanstack/react-router'
-import { AppHeader } from '#/features/auth/components/app-header'
 import { OnboardingGate } from '#/features/auth/components/onboarding-gate'
 import { useSession } from '#/features/auth/hooks/use-session'
 import { requireAuth } from '#/features/auth/lib/route-guards'
@@ -27,7 +26,9 @@ function AuthenticatedLayout() {
       <main className="w-full">
         <OnboardingGate>
           <Sidebar>
-            <Outlet />
+          <div className='py-10 w-full flex justify-center'>
+              <Outlet />
+            </div>
           </Sidebar>
         </OnboardingGate>
       </main>

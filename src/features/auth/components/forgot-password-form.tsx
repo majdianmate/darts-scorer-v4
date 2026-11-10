@@ -1,5 +1,4 @@
 import type { FormEvent } from 'react'
-import { Mail } from 'lucide-react'
 import { useRequestPasswordReset } from '../hooks/use-request-password-reset'
 import { useZodForm } from '../hooks/use-zod-form'
 import { forgotPasswordSchema } from '../schemas/auth.schemas'
@@ -18,9 +17,9 @@ export function ForgotPasswordForm({ onSuccess }: { onSuccess: (email: string) =
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {error && <FormAlert message={error.message} />}
-      <TextField label="Email" type="email" icon={Mail} autoComplete="email" {...form.field('email')} />
+      <TextField label="Email" type="email" autoComplete="email" {...form.field('email')} />
       <SubmitButton pending={isPending}>Send reset link</SubmitButton>
     </form>
   )

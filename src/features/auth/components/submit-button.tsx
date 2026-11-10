@@ -1,24 +1,18 @@
 import type { ComponentProps } from 'react'
-import { Loader2 } from 'lucide-react'
-import { Button } from '#/components/ui/button'
 import { cn } from '#/lib/utils'
 
-/** A fő (színezett üveg) gomb osztályai (linkeken is használható: cn(buttonVariants(), brandButtonClasses)). */
-export const brandButtonClasses = cn('glass-button h-12 gap-2 font-semibold')
+/** A fő gomb osztályai (linken is használható): turquoise, vastag kerettel, lenyomódik. */
+export const primaryButtonClasses =
+  'brut brut-press inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 font-extrabold text-primary-foreground'
+/** Régi név, hogy a meglévő importok működjenek. */
+export const brandButtonClasses = primaryButtonClasses
 
-type SubmitButtonProps = Omit<ComponentProps<typeof Button>, 'type'> & { pending?: boolean }
+type SubmitButtonProps = Omit<ComponentProps<'button'>, 'type'> & { pending?: boolean }
 
-/** Az auth űrlapok fő gombja (márkaszínű, betöltés-jelzéssel). */
 export function SubmitButton({ pending, disabled, className, children, ...props }: SubmitButtonProps) {
   return (
-    <Button
-      type="submit"
-      disabled={pending || disabled}
-      className={cn(brandButtonClasses, 'w-full', className)}
-      {...props}
-    >
-      {pending && <Loader2 aria-hidden className="h-4 w-4 animate-spin" />}
-      {children}
-    </Button>
+    <button type="submit" disabled={pending || disabled} className={cn(primaryButtonClasses, 'w-full', className)} {...props}>
+      {pending ? 'Please wait…' : children}
+    </button>
   )
 }
