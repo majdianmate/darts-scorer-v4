@@ -38,6 +38,9 @@
 @keyframes r-spin { to { transform: rotate(360deg); } }
 @keyframes r-stamp { 0% { transform: scale(2.4) rotate(-24deg); opacity: 0; } 60% { transform: scale(.92) rotate(-9deg); opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
 @keyframes r-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes r-slide-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes r-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes r-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes r-rise { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
 .r-marquee { animation: r-marquee 28s linear infinite; }
@@ -49,9 +52,12 @@
 .r-spin-slow { animation: r-spin 60s linear infinite; }
 .r-stamp { animation: r-stamp .5s cubic-bezier(.3, 1.2, .5, 1) both; }
 .r-slide { animation: r-slide .35s cubic-bezier(.2, .8, .2, 1) both; }
+.r-slide-out { animation: r-slide-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+.r-fade-in { animation: r-fade-in .25s ease both; }
+.r-fade-out { animation: r-fade-out .28s ease both; }
 .r-rise { animation: r-rise .5s cubic-bezier(.2, .8, .2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .r-marquee, .r-wiggle:hover .r-wiggle-target, .r-pop, .r-ping, .r-dart-in, .r-spin-slow, .r-stamp, .r-slide, .r-rise { animation: none !important; }
+  .r-marquee, .r-wiggle:hover .r-wiggle-target, .r-pop, .r-ping, .r-dart-in, .r-spin-slow, .r-stamp, .r-slide, .r-slide-out, .r-fade-in, .r-fade-out, .r-rise { animation: none !important; }
   .tilt-card, .tilt-card:hover { transition: none; }
 }

@@ -57,7 +57,7 @@ export function PlayerCard({ entry, index, busy, onRemove, onBlock }: PlayerCard
         </div>
 
         {/* Átfordulós műveletpanel */}
-        <div className={cn('stripes absolute inset-0 flex flex-col justify-center gap-3 p-5 transition-transform duration-300', open ? 'translate-x-0' : 'invisible translate-x-full')}>
+        <div className={cn('stripes absolute inset-0 flex flex-col justify-center gap-3 p-5 transition-[transform,visibility] duration-300', open ? 'translate-x-0' : 'invisible translate-x-full')}>
           <button type="button" onClick={close} aria-label="Close actions"
             className="r-brut r-press absolute right-3 top-3 grid size-9 place-items-center bg-card text-foreground">
             <X className="size-5" strokeWidth={3} />

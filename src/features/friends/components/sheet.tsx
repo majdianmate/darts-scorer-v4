@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { cn } from '#/lib/utils'
 
@@ -14,6 +14,13 @@ interface SheetProps {
 /** Jobbról becsúszó, teljes magasságú panel. Esc-re és a háttérre kattintva bezárul. */
 export function Sheet({ open, onClose, label, widthClass = 'max-w-none', children }: SheetProps) {
   const panel = useRef<HTMLDivElement>(null)
+  // Bezáráskor a panel még kicsúszik, és csak az animáció végén tűnik el a DOM-ból.
+  const [mounted, setMounted] = useState(open)
+  useEffect(() => {
+    if (open) { setMounted(true); return }
+    const t = setTimeout(() => setMounted(false), 320)
+    return () => clearTimeout(t)
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -28,11 +35,11 @@ export function Sheet({ open, onClose, label, widthClass = 'max-w-none', childre
     }
   }, [open, onClose])
 
-  if (!open) return null
+  if (!mounted) return null
   return (
-    <div className="roster fixed inset-0 z-50 flex justify-end bg-[color-mix(in_oklab,var(--jet)_70%,transparent)]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={cn('roster fixed inset-0 z-50 flex justify-end bg-[color-mix(in_oklab,var(--jet)_70%,transparent)]', open ? 'r-fade-in' : 'r-fade-out pointer-events-none')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={panel} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}
-        className={cn('r-slide relative flex h-full w-full flex-col overflow-y-auto border-l-[3px] border-foreground bg-background outline-none', widthClass)}>
+        className={cn(open ? 'r-slide' : 'r-slide-out', 'relative flex h-full w-full flex-col overflow-y-auto border-l-[3px] border-foreground bg-background outline-none', widthClass)}>
         {children}
       </div>
     </div>
