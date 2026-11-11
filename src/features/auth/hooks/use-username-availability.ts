@@ -1,31 +1,31 @@
-import { useQuery } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
 import { USERNAME_REGEX } from '../schemas/auth.schemas'
-import { checkUsernameAvailable } from '../services/username.service'
-import { useDebouncedValue } from './use-debounced-value'
+import { isUsernameAvailable } from '../services/username.service'
 
-export type UsernameStatus = 'idle' | 'checking' | 'available' | 'taken'
+export type UsernameStatus = 'idle' | 'invalid' | 'checking' | 'available' | 'taken' | 'error'
 
-/**
- * Gépelés közben ellenőrzi, hogy szabad-e a username (debounce-olva).
- * `ignore`: a user jelenlegi username-je (onboardingnál), azt nem kell ellenőrizni.
- */
-export function useUsernameAvailability(raw: string, ignore?: string): UsernameStatus {
-  const username = raw.trim().toLowerCase()
-  const debounced = useDebouncedValue(username, 450)
+/** Élő foglaltság-ellenőrzés (400 ms késleltetéssel). A saját, jelenlegi neved mindig szabad. */
+export function useUsernameAvailability(username: string, current?: string): UsernameStatus {
+  const [status, setStatus] = useState<UsernameStatus>('idle')
 
-  const valid = USERNAME_REGEX.test(username)
-  const skip = !valid || username === ignore
-  const settled = debounced === username // a debounce már utolérte a beírt értéket
+  useEffect(() => {
+    const u = username.trim().toLowerCase()
+    if (!u) return setStatus('idle')
+    if (!USERNAME_REGEX.test(u)) return setStatus('invalid')
+    if (u === current) return setStatus('available')
 
-  const { data, isFetching } = useQuery({
-    queryKey: ['auth', 'username-available', debounced],
-    queryFn: () => checkUsernameAvailable(debounced),
-    enabled: valid && username !== ignore && settled,
-    staleTime: 30_000,
-    retry: false,
-  })
+    setStatus('checking')
+    let stale = false
+    const id = setTimeout(async () => {
+      try {
+        const free = await isUsernameAvailable(u)
+        if (!stale) setStatus(free ? 'available' : 'taken')
+      } catch {
+        if (!stale) setStatus('error') // a végső ellenőrzést a mentés úgyis elvégzi
+      }
+    }, 400)
+    return () => { stale = true; clearTimeout(id) }
+  }, [username, current])
 
-  if (skip) return 'idle'
-  if (!settled || isFetching || data === undefined) return 'checking'
-  return data ? 'available' : 'taken'
+  return status
 }

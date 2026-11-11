@@ -1,16 +1,17 @@
 import { useResendVerification } from '../hooks/use-resend-verification'
+import { AuButton } from './au-ui'
 
 export function ResendVerificationButton({ email }: { email: string }) {
   const { mutate, isPending, isSuccess, error } = useResendVerification()
 
-  if (isSuccess) return <p className="text-sm">New email sent. Check your inbox.</p>
+  if (isSuccess) return <p className="au-mono text-xs font-bold">New email sent. Check your inbox.</p>
 
   return (
     <div className="space-y-1">
-      <button type="button" className="brut-sm brut-press rounded-xl bg-card font-bold h-9 px-4 text-sm" disabled={isPending} onClick={() => mutate(email)}>
-        {isPending ? 'Sending…' : 'Resend email'}
-      </button>
-      {error && <p className="text-sm text-destructive">{error.message}</p>}
+      <AuButton size="sm" auto variant="secondary" pending={isPending} onClick={() => mutate(email)}>
+        Resend email
+      </AuButton>
+      {error && <p className="text-xs font-bold">{error.message}</p>}
     </div>
   )
 }

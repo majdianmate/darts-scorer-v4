@@ -22,12 +22,27 @@ interface DartboardProps {
   className?: string
   /** Megjelenjen-e a beleálló nyíl (animált) */
   withDart?: boolean
+  /** 3 nyíl a táblában (statikus), a tábla lassan forog (auth oldalak) */
+  poster?: boolean
+}
+
+/** Egy nyíl a (0,0) hegyponttal, a test jobbra-felfelé nyúlik. */
+function PosterDart({ x, y, rot, flight }: { x: number; y: number; rot: number; flight: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <path d="M0 0 L-3 -14 L3 -14 Z" fill="var(--smoke)" />
+      <rect x="-4.5" y="-52" width="9" height="38" rx="3" fill="var(--jet)" stroke="var(--smoke)" strokeWidth="1.5" />
+      <rect x="-2" y="-62" width="4" height="10" fill="var(--smoke)" />
+      <path d="M0 -60 L-17 -92 L0 -84 L17 -92 Z" fill={flight} stroke="var(--jet)" strokeWidth="2" />
+    </g>
+  )
 }
 
 /** Színes céltábla a paletta színeivel. Fix színek, mindkét témában ugyanúgy néz ki. */
-export function Dartboard({ className, withDart = false }: DartboardProps) {
+export function Dartboard({ className, withDart = false, poster = false }: DartboardProps) {
   return (
     <svg viewBox="0 0 400 400" aria-hidden className={cn('overflow-visible', className)}>
+      <g className={poster ? 'au-spin' : undefined}>
       <circle cx={C} cy={C} r={R.frame} fill="var(--jet)" />
       {NUMBERS.map((n, i) => {
         const a0 = i * 18 - 9
@@ -58,6 +73,15 @@ export function Dartboard({ className, withDart = false }: DartboardProps) {
       })}
       <circle cx={C} cy={C} r={R.bullOut} fill="var(--dark-cyan)" />
       <circle cx={C} cy={C} r={R.bull} fill="var(--orange)" />
+      </g>
+
+      {poster && (
+        <>
+          <PosterDart x={TIP.x} y={TIP.y} rot={45} flight="var(--orange)" />
+          <PosterDart x={C + 12} y={C - 52} rot={38} flight="var(--smoke)" />
+          <PosterDart x={C + 96} y={C - 22} rot={72} flight="var(--turquoise)" />
+        </>
+      )}
 
       {withDart && (
         <g transform={`translate(${TIP.x} ${TIP.y})`}>

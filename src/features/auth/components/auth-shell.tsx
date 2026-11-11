@@ -1,50 +1,158 @@
-import type { ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
-import { Target } from 'lucide-react'
-import { APP_NAME } from '../lib/brand'
+import { useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { Link, useRouterState } from '@tanstack/react-router'
+import { Moon, Sun } from 'lucide-react'
+import { useThemeMode } from '#/components/Sidebar/use-theme-mode'
+import { usePosterOverride, type Poster } from '../lib/poster-store'
 import { Dartboard } from './dartboard'
+import '../styles/auth.css'
 
-function Brand({ className }: { className?: string }) {
+const POSTERS: Record<string, Poster> = {
+  '/sign-in': {
+    word: '180', headline: 'Game\non.',
+    stickers: [{ text: 'Double out!', tone: 'orange', pos: 'tl' }, { text: 'No bust', tone: 'smoke', pos: 'br' }],
+  },
+  '/sign-up': {
+    word: '501', headline: 'New\nplayer.',
+    stickers: [{ text: 'First leg free', tone: 'turq', pos: 'tl' }, { text: 'Treble 20', tone: 'orange', pos: 'br' }],
+  },
+  '/forgot-password': {
+    word: '?', headline: 'No\nbust.',
+    stickers: [{ text: 'Happens to the best', tone: 'smoke', pos: 'tl' }],
+  },
+  '/reset-password': {
+    word: '701', headline: 'Fresh\nflights.',
+    stickers: [{ text: 'Lock it in', tone: 'turq', pos: 'br' }],
+  },
+  '/verify-email': {
+    word: '@', headline: 'Almost\nthere.',
+    stickers: [{ text: 'One click', tone: 'turq', pos: 'tl' }],
+  },
+  '/onboarding': {
+    word: '1/4', headline: 'Warm\nup.',
+    stickers: [{ text: 'Practice makes 180', tone: 'orange', pos: 'tl' }, { text: 'Nice arrows', tone: 'smoke', pos: 'br' }],
+  },
+}
+const FALLBACK = POSTERS['/sign-in']
+
+const MARQUEE = ['Game on', 'No bust', 'Bullseye', '180', 'Double out', 'Checkout']
+
+function Wordmark() {
   return (
-    <Link to="/" className={`flex w-fit items-center gap-3 ${className ?? ''}`}>
-      <span className="brut-sm flex size-10 items-center justify-center rounded-xl bg-foreground text-background">
-        <Target className="size-5" />
+    <Link to="/" className="au-brand" aria-label="Darts Scorer">
+      <span className="au-display au-brand-word">
+        DAR
+        {/* a "T" helyén egy nyíl */}
+        <svg viewBox="0 0 20 26" width="18" height="24" aria-hidden className="mx-px mb-px">
+          <rect x="0" y="0" width="20" height="6" fill="currentColor" />
+          <rect x="7" y="6" width="6" height="11" fill="currentColor" />
+          <path d="M7 17 L13 17 L10 25 Z" fill="var(--orange)" />
+        </svg>
+        S
       </span>
-      <span className="text-lg font-extrabold tracking-tight">{APP_NAME}</span>
+      <span className="au-display au-brand-tag">Scorer</span>
     </Link>
   )
 }
 
-/** Auth váz (desktop-first): bal oldalt a nagy, színes plakát, jobb oldalt az űrlap. */
-export function AuthShell({ children }: { children: ReactNode }) {
+/** A <html> "dark" osztályát figyeli, így a téma-váltás és az első betöltés is azonnal látszik. */
+function useIsDark() {
+  return useSyncExternalStore(
+    (cb) => {
+      const obs = new MutationObserver(cb)
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+      return () => obs.disconnect()
+    },
+    () => document.documentElement.classList.contains('dark'),
+    () => false,
+  )
+}
+
+function ThemeToggle() {
+  const [mode, setMode] = useThemeMode()
+  const dark = useIsDark()
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.15fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-primary p-12 text-primary-foreground lg:flex lg:flex-col lg:gap-16">
-        <Brand />
+    <button type="button" className="au-theme" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setMode(dark ? 'light' : 'dark')}>
+      {dark ? <Sun className="size-[18px]" strokeWidth={2.5} /> : <Moon className="size-[18px]" strokeWidth={2.5} />}
+      <span className="sr-only">{mode}</span>
+    </button>
+  )
+}
 
-        <div className="relative z-10">
-          <h2 className="text-[5rem] font-black uppercase leading-[0.85] tracking-tighter">
-            Keep
-            <br />
-            score.
-            <br />
-            <span className="brut mt-3 inline-block -rotate-2 bg-foreground px-4 pb-2 pt-1 text-background">Win legs.</span>
+function Marquee() {
+  const items = [...MARQUEE, ...MARQUEE]
+  return (
+    <div className="au-marquee" aria-hidden>
+      <div className="au-marquee-track">
+        {[0, 1].map((k) => (
+          <span key={k} className="inline-flex items-center">
+            {items.map((t, i) => (
+              <span key={`${k}-${i}`} className="inline-flex items-center">
+                <span className="au-display au-marquee-item">{t}</span>
+                <span className="au-marquee-dia" />
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Auth váz: felső sáv, bal oldalt plakát (tábla, matricák, futószalag), jobb oldalt az űrlap. */
+export function AuthShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const override = usePosterOverride()
+  const poster = override ?? POSTERS[pathname] ?? FALLBACK
+
+  // A téma-osztályt az oldal betöltésekor is alkalmazzuk (az auth oldalak a Sidebar nélkül futnak)
+  useEffect(() => {
+    try {
+      const m = localStorage.getItem('theme')
+      const dark = m === 'dark' || ((m === null || m === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.classList.toggle('dark', dark)
+    } catch { /* nincs localStorage */ }
+  }, [])
+
+  return (
+    <div className="au-root">
+      <header className="au-topbar">
+        <Wordmark />
+        <ThemeToggle />
+      </header>
+
+      <div className="au-split">
+        <aside className="au-poster" aria-hidden>
+          <div className="au-poster-word au-display">{poster.word}</div>
+          <div className="au-poster-board-wrap">
+            <div className="au-board">
+              <Dartboard poster className="size-full" />
+              {poster.stickers.map((s) => (
+                <span key={s.text} className="au-sticker au-display" data-tone={s.tone} data-pos={s.pos}>
+                  {s.text}
+                </span>
+              ))}
+            </div>
+          </div>
+          <h2 className="au-poster-headline au-display">
+            {poster.headline.split('\n').map((l, i) => (
+              <span key={i} className="block">{l}</span>
+            ))}
           </h2>
-          <p className="mt-8 max-w-xs text-lg font-semibold">Every leg, every checkout, every 180. Settled.</p>
+          <Marquee />
+        </aside>
+
+        <div className="au-formside">
+          <main className="au-main">
+            <div className="au-col">{children}</div>
+          </main>
+          <footer className="au-foot au-label">
+            <span>© {new Date().getFullYear()} Darts</span>
+            <span>
+              <a href="/terms">Terms</a>
+              <a href="/privacy">Privacy</a>
+            </span>
+          </footer>
         </div>
-
-        <Dartboard withDart className="pointer-events-none absolute -bottom-[34%] -right-[30%] w-[96%] max-w-[900px]" />
-
-        <span className="sticker-pop brut absolute right-[12%] top-[14%] z-10 flex size-28 items-center justify-center rounded-full bg-warning text-4xl font-black text-[var(--jet)]">
-          180!
-        </span>
-      </aside>
-
-      <div className="flex flex-col bg-background px-8 py-10">
-        <Brand className="lg:hidden" />
-        <main className="flex flex-1 items-center justify-center py-10">
-          <div className="w-full max-w-md">{children}</div>
-        </main>
       </div>
     </div>
   )

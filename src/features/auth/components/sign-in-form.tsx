@@ -3,10 +3,8 @@ import { Link } from '@tanstack/react-router'
 import { useSignIn } from '../hooks/use-sign-in'
 import { useZodForm } from '../hooks/use-zod-form'
 import { signInSchema } from '../schemas/auth.schemas'
-import { FormAlert } from './form-alert'
+import { AuAlert, AuButton, AuField } from './au-ui'
 import { ResendVerificationButton } from './resend-verification-button'
-import { SubmitButton } from './submit-button'
-import { TextField } from './text-field'
 
 export function SignInForm({ onSuccess }: { onSuccess: () => void }) {
   const form = useZodForm(signInSchema, { email: '', password: '' })
@@ -19,19 +17,23 @@ export function SignInForm({ onSuccess }: { onSuccess: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate>
       {error && (
-        <FormAlert message={error.message}>
+        <AuAlert message={error.message}>
           {/* Nem megerősített fiók: újraküldhető a levél */}
           {error.code === 'NOT_VERIFIED' && error.email && <ResendVerificationButton email={error.email} />}
-        </FormAlert>
+        </AuAlert>
       )}
-      <TextField label="Email" type="email" autoComplete="email" {...form.field('email')} />
-      <TextField label="Password" type="password" autoComplete="current-password" {...form.field('password')} />
-      <Link to="/forgot-password" className="block text-right text-sm text-muted-foreground hover:text-foreground">
-        Forgot password?
-      </Link>
-      <SubmitButton pending={isPending}>Sign in</SubmitButton>
+      <AuField label="Email" type="email" autoComplete="email" placeholder="you@darts.gg" {...form.field('email')} />
+      <AuField
+        label="Password"
+        type="password"
+        autoComplete="current-password"
+        placeholder="••••••••"
+        aside={<Link to="/forgot-password" className="au-link">Forgot password?</Link>}
+        {...form.field('password')}
+      />
+      <AuButton type="submit" pending={isPending}>{isPending ? 'Throwing…' : 'Sign in'}</AuButton>
     </form>
   )
 }

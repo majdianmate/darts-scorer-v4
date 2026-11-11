@@ -1,9 +1,9 @@
 import { supabase } from '#/lib/supabase'
 import { mapAuthError } from '../errors'
 
-/** Szabad-e a username? (a `username_available` RPC-t hívja, amit az anon is elérhet) */
-export async function checkUsernameAvailable(username: string): Promise<boolean> {
+/** Szabad-e a felhasználónév (a DB username_available függvénye, kis/nagybetű-független). */
+export async function isUsernameAvailable(username: string): Promise<boolean> {
   const { data, error } = await supabase.rpc('username_available', { u: username })
   if (error) throw mapAuthError(error)
-  return Boolean(data)
+  return !!data
 }

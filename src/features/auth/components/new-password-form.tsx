@@ -2,16 +2,14 @@ import type { FormEvent } from 'react'
 import { useUpdatePassword } from '../hooks/use-update-password'
 import { useZodForm } from '../hooks/use-zod-form'
 import { newPasswordSchema } from '../schemas/auth.schemas'
-import { FormAlert } from './form-alert'
-import { SubmitButton } from './submit-button'
-import { TextField } from './text-field'
+import { AuAlert, AuButton, AuField, PasswordStrength } from './au-ui'
 
 interface NewPasswordFormProps {
   onSuccess: () => void
   submitLabel?: string
 }
 
-/** Jelszó-visszaállító oldalon és a beállításokban is ez a form cseréli a jelszót. */
+/** Jelszó-visszaállító oldalon használt form. */
 export function NewPasswordForm({ onSuccess, submitLabel = 'Update password' }: NewPasswordFormProps) {
   const form = useZodForm(newPasswordSchema, { password: '', confirmPassword: '' })
   const { mutate, isPending, error } = useUpdatePassword()
@@ -23,11 +21,12 @@ export function NewPasswordForm({ onSuccess, submitLabel = 'Update password' }: 
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {error && <FormAlert message={error.message} />}
-      <TextField label="New password" type="password" autoComplete="new-password" {...form.field('password')} />
-      <TextField label="Repeat new password" type="password" autoComplete="new-password" {...form.field('confirmPassword')} />
-      <SubmitButton pending={isPending}>{submitLabel}</SubmitButton>
+    <form onSubmit={handleSubmit} noValidate>
+      {error && <AuAlert message={error.message} />}
+      <AuField label="New password" type="password" autoComplete="new-password" placeholder="Make it a treble" {...form.field('password')} />
+      <PasswordStrength value={form.values.password} />
+      <AuField label="Confirm password" type="password" autoComplete="new-password" placeholder="Once more" {...form.field('confirmPassword')} />
+      <AuButton type="submit" pending={isPending}>{submitLabel}</AuButton>
     </form>
   )
 }

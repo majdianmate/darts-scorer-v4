@@ -55,6 +55,7 @@ export const onboardingSchema = z.object({ displayName: displayNameField, userna
 export const profileSchema = z.object({ name: nameField, displayName: displayNameField })
 
 export type SignUpValues = z.infer<typeof signUpSchema>
+export type SignUpAccountValues = z.infer<typeof signUpAccountSchema>
 export type SignInValues = z.infer<typeof signInSchema>
 export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>
 export type NewPasswordValues = z.infer<typeof newPasswordSchema>

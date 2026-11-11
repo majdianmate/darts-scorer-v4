@@ -1,8 +1,6 @@
 import { useEffect } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { AuthCard } from '../components/auth-card'
-import { OnboardingForm } from '../components/onboarding-form'
-import { PageSpinner } from '../components/page-spinner'
+import { OnboardingWizard } from '../components/onboarding-wizard'
 import { useCurrentUser } from '../hooks/use-current-user'
 
 export function OnboardingPage() {
@@ -14,14 +12,14 @@ export function OnboardingPage() {
     if (profile?.isOnboarded) navigate({ to: '/', replace: true })
   }, [profile?.isOnboarded, navigate])
 
-  if (isLoading || !profile) return <PageSpinner />
+  if (isLoading || !profile) {
+    return (
+      <div role="status" className="grid place-items-center py-24">
+        <span className="au-spinner" style={{ width: 40, height: 40 }} />
+        <span className="sr-only">Loading</span>
+      </div>
+    )
+  }
 
-  return (
-    <AuthCard
-      title="Finish your profile"
-      description="We picked a username from your account. Change it now if you like, it can't be changed later."
-    >
-      <OnboardingForm profile={profile} onSuccess={() => navigate({ to: '/' })} />
-    </AuthCard>
-  )
+  return <OnboardingWizard profile={profile} />
 }

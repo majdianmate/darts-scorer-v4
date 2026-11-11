@@ -2,9 +2,7 @@ import type { FormEvent } from 'react'
 import { useRequestPasswordReset } from '../hooks/use-request-password-reset'
 import { useZodForm } from '../hooks/use-zod-form'
 import { forgotPasswordSchema } from '../schemas/auth.schemas'
-import { FormAlert } from './form-alert'
-import { SubmitButton } from './submit-button'
-import { TextField } from './text-field'
+import { AuAlert, AuButton, AuField } from './au-ui'
 
 export function ForgotPasswordForm({ onSuccess }: { onSuccess: (email: string) => void }) {
   const form = useZodForm(forgotPasswordSchema, { email: '' })
@@ -17,10 +15,10 @@ export function ForgotPasswordForm({ onSuccess }: { onSuccess: (email: string) =
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {error && <FormAlert message={error.message} />}
-      <TextField label="Email" type="email" autoComplete="email" {...form.field('email')} />
-      <SubmitButton pending={isPending}>Send reset link</SubmitButton>
+    <form onSubmit={handleSubmit} noValidate>
+      {error && <AuAlert message={error.message} />}
+      <AuField label="Email" type="email" autoComplete="email" placeholder="you@darts.gg" {...form.field('email')} />
+      <AuButton type="submit" pending={isPending}>{isPending ? 'Sending…' : 'Send reset link'}</AuButton>
     </form>
   )
 }
