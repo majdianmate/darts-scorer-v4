@@ -28,7 +28,7 @@ export function FriendsPage() {
       <RosterHero friendCount={friends.length} incomingCount={incoming?.length ?? 0} onAdd={() => setSheet('add')} onInvites={() => setSheet('invites')} />
       <Marquee />
 
-      <section>
+      <section className='px-5'>
         <div className="mb-10 flex flex-wrap items-end gap-4">
           <h2 className="display text-6xl md:text-8xl">Your crew</h2>
           <Tag className="-rotate-3 bg-warning text-primary-foreground">{friends.length} on the wall</Tag>
