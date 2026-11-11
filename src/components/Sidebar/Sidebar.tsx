@@ -3,6 +3,7 @@ import { Link, useRouterState } from '@tanstack/react-router'
 import { ChevronsLeft, ChevronsRight, CircleHelp, LayoutDashboard, Megaphone, Menu, Settings, Shield, Swords, Target, Users, X } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
 import { cn } from '#/lib/utils'
+import { applyStoredReduceMotion } from '#/features/auth/components/settings/use-reduce-motion'
 import { useLiveMatch } from './live-match'
 import { LiveMatchCard } from './live-match-card'
 import { MenuList, type MenuEntry } from './menu-list'
@@ -35,6 +36,8 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const liveMatch = useLiveMatch()
 
   const collapsed = isDesktop && collapsedPref
+
+  useEffect(() => { applyStoredReduceMotion() }, [])
 
   useEffect(() => { try { localStorage.setItem(COLLAPSE_KEY, collapsedPref ? '1' : '0') } catch { /* nincs tároló */ } }, [collapsedPref])
   useEffect(() => setMobileOpen(false), [pathname])

@@ -34,7 +34,7 @@ export function MenuList({ items, activeTo, collapsed, onNavigate, quiet }: Menu
       setBox(el ? { top: el.offsetTop, height: el.offsetHeight } : null)
     }
     measure()
-    // Összecsukáskor a sor méretei animálva változnak, ezért újramérünk, ha a lista mérete módosul
+    // Összecsukáskor a sorok mérete animálva változik, ezért újramérünk
     const ro = new ResizeObserver(measure)
     ro.observe(ul)
     return () => ro.disconnect()

@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useSyncExternalStore } from 'react'
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 const KEY = 'theme'
+const EVENT = 'theme-mode-change'
 
 const read = (): ThemeMode => {
   try {
@@ -15,18 +16,25 @@ const apply = (mode: ThemeMode) => {
   document.documentElement.classList.toggle('dark', dark)
 }
 
+const subscribe = (cb: () => void) => {
+  window.addEventListener(EVENT, cb)
+  window.addEventListener('storage', cb)
+  return () => { window.removeEventListener(EVENT, cb); window.removeEventListener('storage', cb) }
+}
+
 /**
  * Téma-váltó (Light / Dark / System). A választást a localStorage-ben tárolja ("theme"),
- * és a <html> elemre teszi rá a "dark" osztályt. Ha már van saját téma-megoldásod,
- * ezt a hookot cseréld le arra (a visszatérési érték: [mode, setMode]).
+ * és a <html> elemre teszi rá a "dark" osztályt. Több komponens is használhatja egyszerre
+ * (pl. a Sidebar és a Settings), a változás mindenhol azonnal megjelenik.
+ * Ha már van saját téma-megoldásod, ezt a hookot cseréld le arra (visszatérés: [mode, setMode]).
  */
 export function useThemeMode(): [ThemeMode, (m: ThemeMode) => void] {
-  const [mode, setModeState] = useState<ThemeMode>(read)
+  const mode = useSyncExternalStore(subscribe, read, () => 'system' as ThemeMode)
 
   const setMode = useCallback((m: ThemeMode) => {
-    setModeState(m)
     try { localStorage.setItem(KEY, m) } catch { /* privát mód */ }
     apply(m)
+    window.dispatchEvent(new Event(EVENT))
   }, [])
 
   useEffect(() => {

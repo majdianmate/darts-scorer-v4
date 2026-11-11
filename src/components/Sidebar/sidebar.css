@@ -48,3 +48,9 @@
   .sb-rise, .sb-ping, .sb-pop, .sb-menu-in, .sb-menu-out, .sb-fade-in, .sb-fade-out, .sb-icon-wiggle:hover .sb-wiggle-target { animation: none !important; }
   .sb *, .sb { transition-duration: 0s !important; }
 }
+
+/* Settings → Appearance → Reduce motion */
+html[data-reduce-motion='true'] .sb-rise, html[data-reduce-motion='true'] .sb-ping, html[data-reduce-motion='true'] .sb-pop,
+html[data-reduce-motion='true'] .sb-menu-in, html[data-reduce-motion='true'] .sb-menu-out, html[data-reduce-motion='true'] .sb-fade-in,
+html[data-reduce-motion='true'] .sb-fade-out { animation: none !important; }
+html[data-reduce-motion='true'] .sb, html[data-reduce-motion='true'] .sb * { transition-duration: 0s !important; }
