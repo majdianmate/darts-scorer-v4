@@ -19,9 +19,12 @@ import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/_admin'
+import { Route as AuthenticatedClubsRouteImport } from './routes/_authenticated/clubs'
 import { Route as AuthenticatedFriendsRouteImport } from './routes/_authenticated/friends'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedAdminAdminRouteImport } from './routes/_authenticated/_admin/admin'
+import { Route as AuthenticatedClubsIndexRouteImport } from './routes/_authenticated/clubs.index'
+import { Route as AuthenticatedClubsClubIdRouteImport } from './routes/_authenticated/clubs.$clubId'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -70,6 +73,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/_admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedClubsRoute = AuthenticatedClubsRouteImport.update({
+  id: '/clubs',
+  path: '/clubs',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedFriendsRoute = AuthenticatedFriendsRouteImport.update({
   id: '/friends',
   path: '/friends',
@@ -85,6 +93,17 @@ const AuthenticatedAdminAdminRoute = AuthenticatedAdminAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedClubsIndexRoute = AuthenticatedClubsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedClubsRoute,
+} as any)
+const AuthenticatedClubsClubIdRoute =
+  AuthenticatedClubsClubIdRouteImport.update({
+    id: '/$clubId',
+    path: '/$clubId',
+    getParentRoute: () => AuthenticatedClubsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -94,9 +113,12 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
+  '/clubs': typeof AuthenticatedClubsRouteWithChildren
   '/friends': typeof AuthenticatedFriendsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
+  '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
+  '/clubs/': typeof AuthenticatedClubsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
@@ -109,6 +131,8 @@ export interface FileRoutesByTo {
   '/friends': typeof AuthenticatedFriendsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
+  '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
+  '/clubs': typeof AuthenticatedClubsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -121,10 +145,13 @@ export interface FileRoutesById {
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
   '/_authenticated/_admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/clubs': typeof AuthenticatedClubsRouteWithChildren
   '/_authenticated/friends': typeof AuthenticatedFriendsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/_admin/admin': typeof AuthenticatedAdminAdminRoute
+  '/_authenticated/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
+  '/_authenticated/clubs/': typeof AuthenticatedClubsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -136,9 +163,12 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/sign-in'
     | '/sign-up'
+    | '/clubs'
     | '/friends'
     | '/settings'
     | '/admin'
+    | '/clubs/$clubId'
+    | '/clubs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -151,6 +181,8 @@ export interface FileRouteTypes {
     | '/friends'
     | '/settings'
     | '/admin'
+    | '/clubs/$clubId'
+    | '/clubs'
   id:
     | '__root__'
     | '/_auth'
@@ -162,10 +194,13 @@ export interface FileRouteTypes {
     | '/_auth/sign-in'
     | '/_auth/sign-up'
     | '/_authenticated/_admin'
+    | '/_authenticated/clubs'
     | '/_authenticated/friends'
     | '/_authenticated/settings'
     | '/_authenticated/'
     | '/_authenticated/_admin/admin'
+    | '/_authenticated/clubs/$clubId'
+    | '/_authenticated/clubs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -248,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/clubs': {
+      id: '/_authenticated/clubs'
+      path: '/clubs'
+      fullPath: '/clubs'
+      preLoaderRoute: typeof AuthenticatedClubsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/friends': {
       id: '/_authenticated/friends'
       path: '/friends'
@@ -268,6 +310,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminAdminRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/clubs/': {
+      id: '/_authenticated/clubs/'
+      path: '/'
+      fullPath: '/clubs/'
+      preLoaderRoute: typeof AuthenticatedClubsIndexRouteImport
+      parentRoute: typeof AuthenticatedClubsRoute
+    }
+    '/_authenticated/clubs/$clubId': {
+      id: '/_authenticated/clubs/$clubId'
+      path: '/$clubId'
+      fullPath: '/clubs/$clubId'
+      preLoaderRoute: typeof AuthenticatedClubsClubIdRouteImport
+      parentRoute: typeof AuthenticatedClubsRoute
     }
   }
 }
@@ -297,8 +353,22 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
 const AuthenticatedAdminRouteWithChildren =
   AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
+interface AuthenticatedClubsRouteChildren {
+  AuthenticatedClubsClubIdRoute: typeof AuthenticatedClubsClubIdRoute
+  AuthenticatedClubsIndexRoute: typeof AuthenticatedClubsIndexRoute
+}
+
+const AuthenticatedClubsRouteChildren: AuthenticatedClubsRouteChildren = {
+  AuthenticatedClubsClubIdRoute: AuthenticatedClubsClubIdRoute,
+  AuthenticatedClubsIndexRoute: AuthenticatedClubsIndexRoute,
+}
+
+const AuthenticatedClubsRouteWithChildren =
+  AuthenticatedClubsRoute._addFileChildren(AuthenticatedClubsRouteChildren)
+
 interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedClubsRoute: typeof AuthenticatedClubsRouteWithChildren
   AuthenticatedFriendsRoute: typeof AuthenticatedFriendsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
@@ -306,6 +376,7 @@ interface AuthenticatedRouteChildren {
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedClubsRoute: AuthenticatedClubsRouteWithChildren,
   AuthenticatedFriendsRoute: AuthenticatedFriendsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,

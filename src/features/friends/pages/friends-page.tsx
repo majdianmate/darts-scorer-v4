@@ -42,7 +42,7 @@ export function FriendsPage() {
             <button type="button" onClick={() => setSheet('add')} className="r-brut r-press display bg-warning px-8 py-4 text-3xl text-primary-foreground">Add friend</button>
           </div>
         ) : (
-          <ul className="columns-1 gap-8 sm:columns-2 lg:columns-3">
+          <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
             {friends.map((f, i) => (
               <PlayerCard key={f.requestId} entry={f} index={i} busy={remove.isPending || block.isPending}
                 onRemove={() => remove.mutate(f.user.id)} onBlock={() => block.mutate(f.user.id)} />

@@ -10,7 +10,7 @@ import { AuthError } from '../errors'
 import { AVATAR_PRESETS, presetToFile } from '../lib/avatar-presets'
 import { usePoster } from '../lib/poster-store'
 import { onboardingSchema } from '../schemas/auth.schemas'
-import type { UserType } from '../types/user.types'
+import type { UserType } from '../types/auth.types'
 
 const TITLES = ["Who's throwing?", 'Pick your face', 'Ready?']
 const FACE_TYPES = ['image/jpeg', 'image/png', 'image/webp']

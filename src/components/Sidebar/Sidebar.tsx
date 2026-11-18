@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { ChevronsLeft, ChevronsRight, CircleHelp, LayoutDashboard, Megaphone, Menu, Settings, Shield, Swords, Target, Users, X } from 'lucide-react'
+import { useIncomingClubInvites } from '#/features/clubs/hooks/use-clubs'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
 import { cn } from '#/lib/utils'
 import { applyStoredReduceMotion } from '#/features/auth/components/settings/use-reduce-motion'
@@ -19,8 +20,6 @@ const readCollapsed = () => { try { return localStorage.getItem(COLLAPSE_KEY) ==
 
 const ICON = { className: 'size-[18px]', strokeWidth: 2.5 } as const
 
-// Ide jön majd a klub-meghívók száma, ha kész a klubrendszer.
-const CLUB_INVITES = 0
 // Ha új patch notes jelenik meg, állítsd igazra (vagy kösd valódi adathoz): "NEW" matrica lesz rajta.
 const PATCH_NOTES_UNREAD = false
 
@@ -33,6 +32,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const [themeMode, setThemeMode] = useThemeMode()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const { data: incoming } = useIncomingRequests()
+  const { data: clubInvites } = useIncomingClubInvites()
   const liveMatch = useLiveMatch()
 
   const collapsed = isDesktop && collapsedPref
@@ -55,7 +55,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
 
   const menu: MenuEntry[] = [
     { to: '/', label: 'Dashboard', icon: <LayoutDashboard {...ICON} /> },
-    { to: '/clubs', label: 'Clubs', icon: <Shield {...ICON} />, badge: { count: CLUB_INVITES } },
+    { to: '/clubs', label: 'Clubs', icon: <Shield {...ICON} />, badge: { count: clubInvites?.length ?? 0 } },
     { to: '/match', label: 'Match', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
     { to: '/friends', label: 'Friends', icon: <Users {...ICON} />, badge: { count: incoming?.length ?? 0 } },
   ]

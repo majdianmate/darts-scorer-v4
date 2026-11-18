@@ -26,7 +26,7 @@ function AuthenticatedLayout() {
       <main className="w-full">
         <OnboardingGate>
           <Sidebar>
-          <div className='py-10 w-full flex justify-center'>
+          <div className='w-full flex justify-center'>
               <Outlet />
             </div>
           </Sidebar>
