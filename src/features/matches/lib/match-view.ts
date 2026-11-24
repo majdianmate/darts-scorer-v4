@@ -12,6 +12,10 @@ export interface X01Config {
   startingScore: number
   inMode: 'STRAIGHT' | 'DOUBLE'
   outMode: 'DOUBLE' | 'STRAIGHT' | 'MASTER'
+  /** Kiszállónál megkérdezi, hány nyilat dobtál és hányat a kiszállóra (total módban). Alapból be. */
+  askCheckout: boolean
+  /** Mentés után teljes képernyős pontszám + konfetti. Alapból be. */
+  celebrate: boolean
 }
 
 /** A meccs `gameConfig` JSON-jából az X01 beállítások (hiányzó/hibás mezőre alapértékkel). */
@@ -21,6 +25,8 @@ export function x01Config(raw: unknown): X01Config {
     startingScore: typeof o.startingScore === 'number' ? o.startingScore : 501,
     inMode: o.inMode === 'DOUBLE' ? 'DOUBLE' : 'STRAIGHT',
     outMode: o.outMode === 'STRAIGHT' || o.outMode === 'MASTER' ? o.outMode : 'DOUBLE',
+    askCheckout: o.askCheckout !== false,
+    celebrate: o.celebrate !== false,
   }
 }
 

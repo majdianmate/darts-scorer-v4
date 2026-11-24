@@ -18,10 +18,17 @@ import { TeamsSection } from '../components/teams-section'
 import { ThrowOrder } from '../components/throw-order'
 import { useCreateMatch } from '../hooks/use-create-match'
 import { useMe } from '../hooks/use-me'
+import { useUserElos } from '../hooks/use-user-elos'
 import {
   addTeams, buildInput, DEFAULT_SETTINGS, MAX_PLAYERS, problems, randomTeams,
   type Candidate, type MatchSettings, type Source, type TeamDraft,
 } from '../lib/new-match-state'
+
+/** A user ELO-ja, ha a lekérdezés tartalmazza (különben null: ismeretlen). */
+const eloOf = (u: unknown): number | null => {
+  const e = (u as { elo?: unknown } | null | undefined)?.elo
+  return typeof e === 'number' ? e : null
+}
 
 export function NewMatchPage({ clubId }: { clubId?: string }) {
   const navigate = useNavigate()
@@ -39,7 +46,12 @@ export function NewMatchPage({ clubId }: { clubId?: string }) {
 
   const club = source.kind === 'CLUB' ? clubs.find((c) => c.id === source.clubId) ?? null : null
 
-  // A választható játékosok (profilképpel): klub-meccsnél a klub tagjai (vendéggel), barát-meccsnél te + a barátaid.
+  // A barátok ELO-ja külön kérdésből jön (a barátlista egy SQL függvényből érkezik, abban nincs ELO).
+  const friendIds = useMemo(() => friends.map(({ user }) => user.id), [friends])
+  const { data: elos } = useUserElos(source.kind === 'FRIENDS' ? friendIds : [])
+
+  // A választható játékosok (profilképpel és ELO-val): klub-meccsnél a klub tagjai (vendéggel), barát-meccsnél te + a barátaid.
+  // A vendégnek nincs ELO-ja (null).
   const candidates = useMemo<Candidate[]>(() => {
     if (source.kind === 'CLUB') {
       if (!club) return []
@@ -49,11 +61,22 @@ export function NewMatchPage({ clubId }: { clubId?: string }) {
         name: memberName(m),
         image: m.user?.image ?? null,
         isGuest: m.role === 'GUEST',
+        elo: m.role === 'GUEST' ? null : eloOf(m.user),
       }))
     }
-    const mine: Candidate[] = me ? [{ key: me.id, userId: me.id, name: me.name, image: me.image, isGuest: false }] : []
-    return [...mine, ...friends.map(({ user }) => ({ key: user.id, userId: user.id, name: user.displayName, image: user.image, isGuest: false }))]
-  }, [source.kind, club, friends, me])
+    const mine: Candidate[] = me ? [{ key: me.id, userId: me.id, name: me.name, image: me.image, isGuest: false, elo: eloOf(me) }] : []
+    return [
+      ...mine,
+      ...friends.map(({ user }) => ({
+        key: user.id,
+        userId: user.id,
+        name: user.displayName,
+        image: user.image,
+        isGuest: false,
+        elo: elos?.[user.id] ?? null,
+      })),
+    ]
+  }, [source.kind, club, friends, me, elos])
 
   // Te kerülsz az A csapat élére, de csak akkor, ha MÉG SENKI nincs egyik csapatban sem (a frissítő belül is ellenőrzi,
   // így soha nem ír felül importált vagy kézzel hozzáadott játékosokat).
@@ -76,8 +99,8 @@ export function NewMatchPage({ clubId }: { clubId?: string }) {
       const fresh = players.filter((p) => !taken.has(p.key))
       return ts.map((t, k) => (k === i ? { ...t, players: [...t.players, ...fresh].slice(0, MAX_PLAYERS) } : t))
     })
-  
-      // Squad import: a tagok mellé a squad nevét és ikonját is átveszi, a színét pedig akkor, ha másik csapat nem használja.
+
+  // Squad import: a tagok mellé a squad nevét és ikonját is átveszi, a színét pedig akkor, ha másik csapat nem használja.
   const importSquad = (i: number, players: Candidate[], squad: { name: string; color: string; icon: string | null }) =>
     setTeams((ts) => {
       const taken = new Set(ts.flatMap((t) => t.players.map((p) => p.key)))

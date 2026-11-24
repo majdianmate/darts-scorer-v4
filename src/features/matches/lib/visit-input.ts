@@ -11,12 +11,20 @@ export interface DartEntry {
   aimMult: Mult | null
 }
 
+/** Kiszállónál (total módban) megadott adatok: hány nyíl ment el, és ebből hány a kiszállóra. */
+export interface Finish {
+  dartsThrown: number
+  doubleAttempts: number
+}
+
 /** Egy beírt kör. `setRemaining`: az "r" parancs, a score ilyenkor a (korábbi maradék − megadott maradék). */
 export interface Visit {
   score: number
   force: boolean
   setRemaining: boolean
   darts: DartEntry[] | null
+  /** Csak kiszállónál, ha a játék kéri (total módban). */
+  finish?: Finish
 }
 
 export type Check =

@@ -23,9 +23,11 @@ interface Props {
   showStarter?: boolean
   /** A kezdőpont és az in mód zárolása (az első kör után). */
   lockStart?: boolean
+  /** A kiszálló-kérdezés és a pontszám-animáció kapcsolói. */
+  showAssist?: boolean
 }
 
-export function GameSettings({ settings: s, onChange, teamNames, showStarter = true, lockStart = false }: Props) {
+export function GameSettings({ settings: s, onChange, teamNames, showStarter = true, lockStart = false, showAssist = true }: Props) {
   const set = <K extends keyof MatchSettings>(key: K, value: MatchSettings[K]) => onChange({ ...s, [key]: value })
   const setFormat = (format: MatchSettings['format']) =>
     onChange({ ...s, format, legs: format === 'BEST_OF' && s.legs % 2 === 0 ? Math.min(21, s.legs + 1) : s.legs })
@@ -78,6 +80,16 @@ export function GameSettings({ settings: s, onChange, teamNames, showStarter = t
               )}
             </div>
           </Row>
+        )}
+        {showAssist && (
+          <>
+            <Row label="Checkout darts" hint="On a checkout, ask how many darts you threw and how many at the finish (total entry).">
+              <Switch label="Checkout darts" checked={s.askCheckout ?? true} onChange={(v) => set('askCheckout', v)} />
+            </Row>
+            <Row label="Big score" hint="Show the visit's score full screen, with one confetti per point.">
+              <Switch label="Big score" checked={s.celebrate ?? true} onChange={(v) => set('celebrate', v)} />
+            </Row>
+          </>
         )}
       </div>
     </section>

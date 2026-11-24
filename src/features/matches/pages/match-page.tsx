@@ -134,6 +134,8 @@ export function MatchPage({ matchId }: { matchId: string }) {
         mode: v.force ? 'FORCE' : v.setRemaining ? 'REMAINING' : 'NORMAL',
         value: v.setRemaining ? remaining - v.score : v.score,
         darts: v.darts,
+        // kiszállónál: hány nyíl ment el, és ebből hány a kiszállóra (total mód)
+        ...(v.finish ? { finish: v.finish } : {}),
       },
       { onError },
     )
@@ -143,6 +145,11 @@ export function MatchPage({ matchId }: { matchId: string }) {
     if (!lastTurn) return
     undoVisit.mutate({ matchId: m.id, turnId: lastTurn.id }, { onError })
   }
+
+  // 3–4 csapatnál a kártyáknak minimum magasságuk van: ha nem fér ki, a csapatok területe belül görgethető.
+  const many = m.teams.length > 2
+  // Páratlan csapatszámnál (3) az utolsó kártya két oszlopon át, teljes szélességben jelenik meg.
+  const oddLast = m.teams.length % 2 === 1 ? m.teams.length - 1 : -1
 
   return (
     <div className="flex h-[calc(100dvh-5rem)] w-full flex-col gap-4 overflow-hidden px-5">
@@ -225,45 +232,48 @@ export function MatchPage({ matchId }: { matchId: string }) {
 
       {chart && <VisitsChart match={m} />}
 
-      <div
-        className={cn(
-          'grid min-h-0 flex-1 auto-rows-[minmax(0,1fr)] gap-4 lg:grid-cols-2',
-          chart && 'hidden',
-        )}
-      >
-        {m.teams.map((t, i) => {
-          const standing = table.get(t.id)
-          if (!standing) return null
-          return (
-            <TeamPanel
-              key={t.id}
-              index={i}
-              team={t}
-              start={cfg.startingScore}
-              legsToWin={toWin}
-              setsToWin={m.setsToWin}
-              standing={standing}
-              stats={stats}
-              view={view}
-              rows={rows.filter((r) => r.teamId === t.id)}
-              currentLegId={leg?.id ?? null}
-              isLeader={(key) => leaders[key] === t.id}
-              isCurrent={t.id === throwingId}
-              currentPlayerId={currentPlayerId(t)}
-              won={m.winnerTeamId === t.id}
-              canControl={canControl}
-              onSelectTeam={() =>
-                setTeam.mutate({ matchId: m.id, teamId: t.id }, { onError })
-              }
-              onSelectPlayer={(playerId) =>
-                setPlayer.mutate(
-                  { matchId: m.id, teamId: t.id, playerId },
-                  { onError },
-                )
-              }
-            />
-          )
-        })}
+      <div className={cn('min-h-0 flex-1', many && 'overflow-y-auto', chart && 'hidden')}>
+        <div
+          className={cn(
+            'grid gap-4 lg:grid-cols-2',
+            many ? 'min-h-full auto-rows-[minmax(26rem,1fr)]' : 'h-full auto-rows-[minmax(0,1fr)]',
+          )}
+        >
+          {m.teams.map((t, i) => {
+            const standing = table.get(t.id)
+            if (!standing) return null
+            return (
+              <div key={t.id} className={cn('h-full min-h-0 min-w-0', i === oddLast && 'lg:col-span-2')}>
+                <TeamPanel
+                  index={i}
+                  team={t}
+                  start={cfg.startingScore}
+                  legsToWin={toWin}
+                  setsToWin={m.setsToWin}
+                  standing={standing}
+                  stats={stats}
+                  view={view}
+                  rows={rows.filter((r) => r.teamId === t.id)}
+                  currentLegId={leg?.id ?? null}
+                  isLeader={(key) => leaders[key] === t.id}
+                  isCurrent={t.id === throwingId}
+                  currentPlayerId={currentPlayerId(t)}
+                  won={m.winnerTeamId === t.id}
+                  canControl={canControl}
+                  onSelectTeam={() =>
+                    setTeam.mutate({ matchId: m.id, teamId: t.id }, { onError })
+                  }
+                  onSelectPlayer={(playerId) =>
+                    setPlayer.mutate(
+                      { matchId: m.id, teamId: t.id, playerId },
+                      { onError },
+                    )
+                  }
+                />
+              </div>
+            )
+          })}
+        </div>
       </div>
 
       {canControl && throwing && thrower && throwingRemaining !== null && (
@@ -273,6 +283,8 @@ export function MatchPage({ matchId }: { matchId: string }) {
           outMode={cfg.outMode}
           lastVisit={lastVisit}
           enabled={!settingsOpen && !chart}
+          askCheckout={cfg.askCheckout}
+          celebrate={cfg.celebrate}
           onSubmit={(v) => save(v, throwingRemaining)}
         />
       )}

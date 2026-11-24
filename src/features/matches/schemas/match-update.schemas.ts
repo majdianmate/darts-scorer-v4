@@ -11,6 +11,10 @@ export const updateMatchSettingsSchema = z
     legs: z.number().int().min(1).max(21),
     /** null = nincs szett. */
     setsToWin: z.number().int().min(1).max(11).nullable(),
+    /** Kiszállónál kérdezi a nyilak számát. Ha hiányzik, a meccs értéke marad. */
+    askCheckout: z.boolean().optional(),
+    /** Mentés után teljes képernyős pontszám + konfetti. Ha hiányzik, a meccs értéke marad. */
+    celebrate: z.boolean().optional(),
     /** A meccs MINDEN csapata (a játékosok nem módosíthatók). */
     teams: z.array(z.object({ id, name: smallName, color, icon })).min(2).max(4),
   })

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Crown, Shield, Target, X, Zap } from 'lucide-react'
+import { X } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '#/lib/utils'
 import { FormAlert } from '#/features/auth/components/form-alert'
@@ -13,7 +13,6 @@ import {
 } from '../lib/new-match-state'
 import type { MatchDetail } from '../types/match.types'
 import { GameSettings } from './game-settings'
-import { SquadIcon } from '#/features/clubs/components/squad-icon'
 import { SQUAD_ICONS } from '#/features/clubs/lib/squad-icons'
 import { SquadGlyph } from '#/features/clubs/components/squad-glyph'
 
@@ -145,6 +144,8 @@ function Content({
     setsToWin: match.setsToWin ?? 3,
     starter: match.starterMode,
     startingTeam: 0,
+    askCheckout: cfg.askCheckout,
+    celebrate: cfg.celebrate,
   }))
   const [teams, setTeams] = useState<TeamStyle[]>(() =>
     match.teams.map((t) => ({
@@ -173,6 +174,8 @@ function Content({
         format: settings.format,
         legs: settings.legs,
         setsToWin: settings.sets ? settings.setsToWin : null,
+        askCheckout: settings.askCheckout ?? true,
+        celebrate: settings.celebrate ?? true,
         teams: teams.map((t) => ({
           id: t.id,
           name: t.name.trim(),

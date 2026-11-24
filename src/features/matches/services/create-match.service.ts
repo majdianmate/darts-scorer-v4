@@ -13,6 +13,7 @@ interface Identity { memberId: string | null; userId: string | null; name: strin
  * CREATE MATCH: klub-meccs (a klub tagjaiból) vagy barát-meccs (a barátaidból).
  *  - a csapatok, a játékosok és a dobási sorrend egyetlen nested create-tel jönnek létre
  *  - RANDOM / PICK kezdőnél azonnal létrejön az 1. leg is; BULL_OFF esetén a kezdő csapatot a meccs indulásakor döntik el
+ *  - a gameConfig tartalmazza a kiszálló-kérdezés és a pontszám-animáció kapcsolóját is
  */
 export const createMatch = createServerFn({ method: 'POST' })
   .middleware([authed])
@@ -75,7 +76,13 @@ export const createMatch = createServerFn({ method: 'POST' })
           numberOfLegs: data.legs,
           setsToWin: data.setsToWin,
           starterMode: data.starter,
-          gameConfig: { startingScore: data.startingScore, inMode: data.inMode, outMode: data.outMode },
+          gameConfig: {
+            startingScore: data.startingScore,
+            inMode: data.inMode,
+            outMode: data.outMode,
+            askCheckout: data.askCheckout,
+            celebrate: data.celebrate,
+          },
           teams: {
             create: data.teams.map((t, order) => ({
               name: t.name,

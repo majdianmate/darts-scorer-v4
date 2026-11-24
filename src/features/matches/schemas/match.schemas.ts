@@ -29,6 +29,11 @@ export const createMatchSchema = z
     /** PICK esetén a kezdő csapat indexe. */
     startingTeam: z.number().int().min(0).max(3).optional(),
 
+    /** Kiszállónál megkérdezi, hány nyilat dobtál és hányat a kiszállóra (total módban). */
+    askCheckout: z.boolean().default(true),
+    /** Mentés után teljes képernyős pontszám + konfetti. */
+    celebrate: z.boolean().default(true),
+
     teams: z.array(team).min(2).max(4),
   })
   // "best of" csak páratlan lehet

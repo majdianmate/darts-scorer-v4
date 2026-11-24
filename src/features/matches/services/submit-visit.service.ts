@@ -3,6 +3,7 @@ import { prisma } from '#/db'
 import type { Prisma } from '#/generated/prisma/client'
 import { ClubError } from '#/features/clubs/errors/club-error'
 import { authed } from '#/features/clubs/server/authed'
+import { checkoutIssue } from '../lib/checkout'
 import { progress } from '../lib/match-progress'
 import { legsToWin } from '../lib/match-state'
 import { x01Config } from '../lib/match-view'
@@ -19,6 +20,7 @@ import { matchDetailSelect } from '../server/match-selects'
  * SUBMIT VISIT: egy kör mentése a dobó csapat / játékos nevében.
  *  - a szerver dönti el, ki dob (currentTeamId ?? startingTeamId, a csapat soron következő játékosa)
  *  - NORMAL: bust / max 180 / double-out ellenőrzéssel · REMAINING: a maradékból számolt pont · FORCE: ellenőrzés nélkül
+ *  - total módban kiszállónál a kliens megadhatja (`finish`), hány nyíl ment el és ebből hány a kiszállóra: ezt ellenőrizzük
  *  - a statisztika-motor megkapja a kört (és a leg / meccs végét), az állapota a meccsen tárolódik
  *  - checkoutnál lezárja a leget (szett / meccs végét is), új legnél a kezdő csapat forog
  *  - a meccs végén az ELO is frissül (ugyanabban a tranzakcióban)
@@ -106,6 +108,15 @@ export const submitVisit = createServerFn({ method: 'POST' })
 
       const finished = remaining - score <= 0
 
+      // Total módú kiszálló: a megadott nyilak száma és a kiszállóra dobottak (ellenőrizve)
+      let attempts: number | null = null
+      if (finished && data.finish && !darts && data.mode !== 'FORCE') {
+        const issue = checkoutIssue(remaining, data.finish.dartsThrown, data.finish.doubleAttempts, cfg.outMode)
+        if (issue) throw new ClubError('INVALID_MATCH', issue)
+        dartsThrown = data.finish.dartsThrown
+        attempts = data.finish.doubleAttempts
+      }
+
       // ACTION
       await tx.turn.create({
         data: {
@@ -115,7 +126,7 @@ export const submitVisit = createServerFn({ method: 'POST' })
           playerId: player.id,
           score,
           dartsThrown,
-          checkoutAttempts: darts ? finishAttempts(darts, remaining, cfg.outMode) : 0,
+          checkoutAttempts: darts ? finishAttempts(darts, remaining, cfg.outMode) : (attempts ?? 0),
           forced: data.mode === 'FORCE',
           darts: darts ?? undefined,
         },

@@ -6,6 +6,7 @@ import { ColorPicker } from './color-picker'
 import { PlayerAvatar } from './player-avatar'
 import { SquadIcon } from '#/features/clubs/components/squad-icon'
 import { SQUAD_ICONS } from '#/features/clubs/lib/squad-icons'
+import { EloBadge } from './elo-badge'
 
 interface Props {
   index: number
@@ -25,7 +26,7 @@ const Label = ({ children, right }: { children: ReactNode; right?: ReactNode }) 
   </div>
 )
 
-const iconBtn = 'grid size-8 place-items-center rounded-md border-2 border-[var(--mt-ink)] bg-card hover:bg-muted disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-card'
+const iconBtn = 'grid size-8 shrink-0 place-items-center rounded-md border-2 border-[var(--mt-ink)] bg-card hover:bg-muted disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-card'
 const action = 'mt-box-sm mt-press inline-flex items-center gap-2 px-5 py-3 text-sm font-black uppercase'
 
 export function TeamCard({ index, team, taken, onChange, onAdd, onImport }: Props) {
@@ -81,10 +82,13 @@ export function TeamCard({ index, team, taken, onChange, onAdd, onImport }: Prop
           ) : (
             <ul className="space-y-2.5">
               {team.players.map((p, n) => (
-                <li key={p.key} className="flex items-center gap-3 rounded-md border-2 border-[var(--mt-ink)] bg-background/50 px-3 py-2">
+                <li key={p.key} className="flex items-center gap-2.5 rounded-md border-2 border-[var(--mt-ink)] bg-background/50 px-3 py-2">
                   <span className="w-8 shrink-0 text-base font-black">{letter}{n + 1}</span>
                   <PlayerAvatar name={p.name} image={p.image} guest={p.isGuest} size={36} />
-                  <span className="min-w-0 flex-1 truncate text-base font-bold">{p.name}</span>
+                  <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                    <span className="w-full truncate text-base font-bold leading-tight">{p.name}</span>
+                    {!p.isGuest && <EloBadge elo={p.elo} />}
+                  </span>
                   <button type="button" onClick={() => move(n, n - 1)} disabled={n === 0} aria-label={`Move ${p.name} up`} className={iconBtn}><ArrowUp className="size-4" strokeWidth={3} /></button>
                   <button type="button" onClick={() => move(n, n + 1)} disabled={n === team.players.length - 1} aria-label={`Move ${p.name} down`} className={iconBtn}><ArrowDown className="size-4" strokeWidth={3} /></button>
                   <button type="button" onClick={() => setPlayers(team.players.filter((x) => x.key !== p.key))} aria-label={`Remove ${p.name}`} className={iconBtn}><X className="size-4" strokeWidth={3} /></button>

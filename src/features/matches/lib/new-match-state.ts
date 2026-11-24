@@ -10,8 +10,11 @@ const TEAM_ICONS = ['dart', 'shield', 'bolt', 'crown'] as const
 
 export type Source = { kind: 'CLUB'; clubId: string | null } | { kind: 'FRIENDS' }
 
-/** Egy választható játékos: klub-meccsnél klubtag (memberId), barát-meccsnél user (userId). */
-export interface Candidate { key: string; memberId?: string; userId?: string; name: string; image: string | null; isGuest: boolean }
+/**
+ * Egy választható játékos: klub-meccsnél klubtag (memberId), barát-meccsnél user (userId).
+ * `elo`: a játékos ELO-ja (vendégnek / ismeretlennek nincs), a random csapatgenerálás ez alapján egyensúlyoz.
+ */
+export interface Candidate { key: string; memberId?: string; userId?: string; name: string; image: string | null; isGuest: boolean; elo?: number | null }
 export interface TeamDraft { id: string; name: string; color: string; icon: string | null; players: Candidate[] }
 
 export interface MatchSettings {
@@ -25,6 +28,10 @@ export interface MatchSettings {
   setsToWin: number
   starter: 'RANDOM' | 'BULL_OFF' | 'PICK'
   startingTeam: number
+  /** Kiszállónál megkérdezi a nyilak számát (hiányzó érték = be). */
+  askCheckout?: boolean
+  /** Teljes képernyős pontszám + konfetti mentés után (hiányzó érték = be). */
+  celebrate?: boolean
 }
 
 export const DEFAULT_SETTINGS: MatchSettings = {
@@ -37,6 +44,8 @@ export const DEFAULT_SETTINGS: MatchSettings = {
   setsToWin: 3,
   starter: 'RANDOM',
   startingTeam: 0,
+  askCheckout: true,
+  celebrate: true,
 }
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
@@ -66,15 +75,49 @@ export function shuffle<T>(items: T[]): T[] {
   return a
 }
 
+/** Ennyi véletlen szétosztást próbálunk ki, és a legkiegyensúlyozottabbat választjuk. */
+const TRIES = 300
+
+/** Egy ELO nélküli játékosnak a többiek átlagát adjuk (ha senkinek nincs, 1000). */
+function eloOf(players: Candidate[]): (p: Candidate) => number {
+  const known = players.map((p) => p.elo).filter((e): e is number => typeof e === 'number')
+  const fallback = known.length > 0 ? known.reduce((s, e) => s + e, 0) / known.length : 1000
+  return (p) => (typeof p.elo === 'number' ? p.elo : fallback)
+}
+
 /**
- * Random csapatok: a kiválasztott játékosokat összekeveri és körbeosztja a csapatok között
- * (így a létszámok legfeljebb eggyel térnek el). A csapatok neve, színe és ikonja megmarad.
+ * Random csapatok ELO szerint kiegyensúlyozva: a kiválasztott játékosokat többször véletlenszerűen körbeosztja
+ * a csapatok között (a létszámok legfeljebb eggyel térnek el), és azt a felosztást választja, ahol a csapatok
+ * átlag-ELO-ja a legközelebb van egymáshoz; az egyformán jók közül véletlenszerűen. A csapatok neve, színe és ikonja megmarad.
  */
 export function randomTeams(existing: TeamDraft[], count: number, players: Candidate[]): TeamDraft[] {
   const base = count > existing.length ? addTeams(existing, count) : existing.slice(0, count)
-  const buckets: Candidate[][] = base.map(() => [])
-  shuffle(players).forEach((p, i) => buckets[i % base.length]?.push(p))
-  return base.map((t, i) => ({ ...t, players: buckets[i] ?? [] }))
+  const elo = eloOf(players)
+
+  let best: Candidate[][][] = []
+  let bestSpread = Infinity
+  for (let t = 0; t < TRIES; t++) {
+    const buckets: Candidate[][] = base.map(() => [])
+    shuffle(players).forEach((p, i) => buckets[i % base.length]?.push(p))
+    const means = buckets.filter((b) => b.length > 0).map((b) => b.reduce((s, p) => s + elo(p), 0) / b.length)
+    const spread = means.length > 1 ? Math.max(...means) - Math.min(...means) : 0
+    if (spread < bestSpread - 1e-9) {
+      bestSpread = spread
+      best = [buckets]
+    } else if (Math.abs(spread - bestSpread) <= 1e-9) {
+      best.push(buckets)
+    }
+  }
+  const pick = best[Math.floor(Math.random() * best.length)] ?? base.map(() => [])
+  // Mivel a szétosztás körbeosztás, a nagyobb létszámú csapatok mindig az elsők: ezt is keverjük
+  const order = shuffle(base.map((_, i) => i))
+  const sized = [...pick].sort((a, b) => b.length - a.length)
+  const placed: Candidate[][] = base.map(() => [])
+  sized.forEach((bucket, i) => {
+    const target = order[i]
+    if (target !== undefined) placed[target] = bucket
+  })
+  return base.map((t, i) => ({ ...t, players: placed[i] ?? [] }))
 }
 
 /** Minden ok, ami miatt még nem indítható a meccs (üres = indulhat). */
@@ -128,6 +171,8 @@ export function buildInput(source: Source, s: MatchSettings, teams: TeamDraft[])
     setsToWin: s.sets ? s.setsToWin : null,
     starter: s.starter,
     startingTeam: s.starter === 'PICK' ? Math.min(s.startingTeam, teams.length - 1) : undefined,
+    askCheckout: s.askCheckout ?? true,
+    celebrate: s.celebrate ?? true,
     teams: teams.map((t) => ({
       name: t.name.trim(),
       color: t.color,

@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
-import { prisma } from '#/db'
 import type { Prisma } from '#/generated/prisma/client'
+import { prisma } from '#/db'
 import { ClubError } from '#/features/clubs/errors/club-error'
 import { authed } from '#/features/clubs/server/authed'
 import { x01Config } from '../lib/match-view'
@@ -11,6 +11,7 @@ import { requireMatchPlayer } from '../server/match-checks'
  * UPDATE MATCH SETTINGS: a meccs beállításai és a csapatok kinézete (név, szín, ikon).
  *  - csak játékos / létrehozó, és csak futó meccsen
  *  - a kezdőpont és az in mód az első kör után zárolva van
+ *  - a kiszálló-kérdezés és a pontszám-animáció meccs közben is átkapcsolható
  */
 export const updateMatchSettings = createServerFn({ method: 'POST' })
   .middleware([authed])
@@ -34,7 +35,14 @@ export const updateMatchSettings = createServerFn({ method: 'POST' })
 
     // ACTION
     const base = match.gameConfig && typeof match.gameConfig === 'object' && !Array.isArray(match.gameConfig) ? (match.gameConfig as Prisma.InputJsonObject) : {}
-    const gameConfig: Prisma.InputJsonObject = { ...base, startingScore: data.startingScore, inMode: data.inMode, outMode: data.outMode }
+    const gameConfig: Prisma.InputJsonObject = {
+      ...base,
+      startingScore: data.startingScore,
+      inMode: data.inMode,
+      outMode: data.outMode,
+      ...(data.askCheckout === undefined ? {} : { askCheckout: data.askCheckout }),
+      ...(data.celebrate === undefined ? {} : { celebrate: data.celebrate }),
+    }
 
     await prisma.$transaction([
       prisma.match.update({
