@@ -3,6 +3,8 @@ import { Link, useRouterState } from '@tanstack/react-router'
 import { ChevronsLeft, ChevronsRight, CircleHelp, LayoutDashboard, Megaphone, Menu, Settings, Shield, Swords, Target, Users, X } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
 import { useActiveMatches } from '#/features/matches/hooks/use-active-matches'
+import { SpotifyPlayer } from '#/features/spotify/components/spotify-player'
+import { SpotifyProvider } from '#/features/spotify/components/spotify-provider'
 import { cn } from '#/lib/utils'
 import { applyStoredReduceMotion } from '#/features/auth/components/settings/use-reduce-motion'
 import { ActiveMatches } from './active-matches'
@@ -108,7 +110,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <div className={cn('flex flex-1 flex-col gap-6 overflow-y-auto overflow-x-hidden pb-5 pt-4', collapsed ? 'px-3' : 'px-3')}>
+      <div className="flex flex-1 flex-col gap-6 overflow-y-auto overflow-x-hidden px-3 pb-5 pt-4">
         <nav aria-label="Menu" className="flex flex-col gap-2">
           <SectionLabel collapsed={collapsed}>Menu</SectionLabel>
           <MenuList items={menu} activeTo={activeTo} collapsed={collapsed} onNavigate={close} />
@@ -130,6 +132,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
       </div>
 
       <div className="flex flex-col gap-3 border-t-[3px] border-[var(--sb-ink)] p-3">
+        <SpotifyPlayer collapsed={collapsed} />
         <ThemeSwitch mode={themeMode} onChange={setThemeMode} collapsed={collapsed} />
         <UserCard collapsed={collapsed} onNavigate={close} />
       </div>
@@ -137,31 +140,33 @@ export function Sidebar({ children }: { children: ReactNode }) {
   )
 
   return (
-    <div className="flex min-h-screen">
-      {isDesktop ? (
-        <div className="sticky top-0 h-screen shrink-0">{aside}</div>
-      ) : (
-        mobileMounted && (
-          <div className="fixed inset-0 z-50 flex">
-            <div className={cn('absolute inset-0 bg-[color-mix(in_oklab,var(--jet)_65%,transparent)]', mobileOpen ? 'sb-fade-in' : 'sb-fade-out')} onClick={close} />
-            <div className={cn('relative h-full transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]', mobileOpen ? 'translate-x-0' : '-translate-x-full')}>{aside}</div>
-          </div>
-        )
-      )}
-
-      <div className="min-w-0 flex-1">
-        {!isDesktop && (
-          <div className="sb sticky top-0 z-40 flex items-center gap-3 border-b-[3px] border-[var(--sb-ink)] bg-[var(--sb-paper)] px-4 py-3">
-            <button type="button" aria-label="Open menu" onClick={() => setMobileOpen(true)}
-              className="sb-focus sb-press-sm grid size-10 place-items-center border-[3px] border-[var(--sb-ink)] bg-primary text-primary-foreground">
-              <Menu className="size-5" strokeWidth={3} />
-            </button>
-            <span className="sb-display text-[16px]">Darts Scorer</span>
-          </div>
+    <SpotifyProvider>
+      <div className="flex min-h-screen">
+        {isDesktop ? (
+          <div className="sticky top-0 h-screen shrink-0">{aside}</div>
+        ) : (
+          mobileMounted && (
+            <div className="fixed inset-0 z-50 flex">
+              <div className={cn('absolute inset-0 bg-[color-mix(in_oklab,var(--jet)_65%,transparent)]', mobileOpen ? 'sb-fade-in' : 'sb-fade-out')} onClick={close} />
+              <div className={cn('relative h-full transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]', mobileOpen ? 'translate-x-0' : '-translate-x-full')}>{aside}</div>
+            </div>
+          )
         )}
-        {children}
+
+        <div className="min-w-0 flex-1">
+          {!isDesktop && (
+            <div className="sb sticky top-0 z-40 flex items-center gap-3 border-b-[3px] border-[var(--sb-ink)] bg-[var(--sb-paper)] px-4 py-3">
+              <button type="button" aria-label="Open menu" onClick={() => setMobileOpen(true)}
+                className="sb-focus sb-press-sm grid size-10 place-items-center border-[3px] border-[var(--sb-ink)] bg-primary text-primary-foreground">
+                <Menu className="size-5" strokeWidth={3} />
+              </button>
+              <span className="sb-display text-[16px]">Darts Scorer</span>
+            </div>
+          )}
+          {children}
+        </div>
       </div>
-    </div>
+    </SpotifyProvider>
   )
 }
 

@@ -29,6 +29,7 @@ import { Route as AuthenticatedClubsClubIdRouteImport } from './routes/_authenti
 import { Route as AuthenticatedMatchNewRouteImport } from './routes/_authenticated/match.new'
 import { Route as AuthenticatedMatchesIndexRouteImport } from './routes/_authenticated/matches.index'
 import { Route as AuthenticatedMatchesMatchIdRouteImport } from './routes/_authenticated/matches.$matchId'
+import { Route as AuthenticatedSpotifyCallbackRouteImport } from './routes/_authenticated/spotify/callback'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -130,6 +131,12 @@ const AuthenticatedMatchesMatchIdRoute =
     path: '/$matchId',
     getParentRoute: () => AuthenticatedMatchesRoute,
   } as any)
+const AuthenticatedSpotifyCallbackRoute =
+  AuthenticatedSpotifyCallbackRouteImport.update({
+    id: '/spotify/callback',
+    path: '/spotify/callback',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/match/new': typeof AuthenticatedMatchNewRoute
   '/matches/$matchId': typeof AuthenticatedMatchesMatchIdRoute
+  '/spotify/callback': typeof AuthenticatedSpotifyCallbackRoute
   '/clubs/': typeof AuthenticatedClubsIndexRoute
   '/matches/': typeof AuthenticatedMatchesIndexRoute
 }
@@ -164,6 +172,7 @@ export interface FileRoutesByTo {
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/match/new': typeof AuthenticatedMatchNewRoute
   '/matches/$matchId': typeof AuthenticatedMatchesMatchIdRoute
+  '/spotify/callback': typeof AuthenticatedSpotifyCallbackRoute
   '/clubs': typeof AuthenticatedClubsIndexRoute
   '/matches': typeof AuthenticatedMatchesIndexRoute
 }
@@ -187,6 +196,7 @@ export interface FileRoutesById {
   '/_authenticated/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/_authenticated/match/new': typeof AuthenticatedMatchNewRoute
   '/_authenticated/matches/$matchId': typeof AuthenticatedMatchesMatchIdRoute
+  '/_authenticated/spotify/callback': typeof AuthenticatedSpotifyCallbackRoute
   '/_authenticated/clubs/': typeof AuthenticatedClubsIndexRoute
   '/_authenticated/matches/': typeof AuthenticatedMatchesIndexRoute
 }
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/clubs/$clubId'
     | '/match/new'
     | '/matches/$matchId'
+    | '/spotify/callback'
     | '/clubs/'
     | '/matches/'
   fileRoutesByTo: FileRoutesByTo
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/clubs/$clubId'
     | '/match/new'
     | '/matches/$matchId'
+    | '/spotify/callback'
     | '/clubs'
     | '/matches'
   id:
@@ -247,6 +259,7 @@ export interface FileRouteTypes {
     | '/_authenticated/clubs/$clubId'
     | '/_authenticated/match/new'
     | '/_authenticated/matches/$matchId'
+    | '/_authenticated/spotify/callback'
     | '/_authenticated/clubs/'
     | '/_authenticated/matches/'
   fileRoutesById: FileRoutesById
@@ -401,6 +414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMatchesMatchIdRouteImport
       parentRoute: typeof AuthenticatedMatchesRoute
     }
+    '/_authenticated/spotify/callback': {
+      id: '/_authenticated/spotify/callback'
+      path: '/spotify/callback'
+      fullPath: '/spotify/callback'
+      preLoaderRoute: typeof AuthenticatedSpotifyCallbackRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -463,6 +483,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedMatchNewRoute: typeof AuthenticatedMatchNewRoute
+  AuthenticatedSpotifyCallbackRoute: typeof AuthenticatedSpotifyCallbackRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -473,6 +494,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedMatchNewRoute: AuthenticatedMatchNewRoute,
+  AuthenticatedSpotifyCallbackRoute: AuthenticatedSpotifyCallbackRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
