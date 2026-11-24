@@ -230,6 +230,18 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isOnboarded?: Prisma.BoolFilter<"User"> | boolean
+  matchesCreated?: Prisma.MatchListRelationFilter
+  matchPlayers?: Prisma.MatchPlayerListRelationFilter
+  clubMemberships?: Prisma.ClubMemberListRelationFilter
+  clubInvitesSent?: Prisma.ClubMemberListRelationFilter
+  guestsCreated?: Prisma.ClubMemberListRelationFilter
+  clubsCreated?: Prisma.ClubListRelationFilter
+  clubsUpdated?: Prisma.ClubListRelationFilter
+  squadsCreated?: Prisma.ClubSquadListRelationFilter
+  squadsUpdated?: Prisma.ClubSquadListRelationFilter
+  friendshipsSent?: Prisma.FriendshipListRelationFilter
+  friendshipsReceived?: Prisma.FriendshipListRelationFilter
+  friendshipsBlocked?: Prisma.FriendshipListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -244,6 +256,18 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isOnboarded?: Prisma.SortOrder
+  matchesCreated?: Prisma.MatchOrderByRelationAggregateInput
+  matchPlayers?: Prisma.MatchPlayerOrderByRelationAggregateInput
+  clubMemberships?: Prisma.ClubMemberOrderByRelationAggregateInput
+  clubInvitesSent?: Prisma.ClubMemberOrderByRelationAggregateInput
+  guestsCreated?: Prisma.ClubMemberOrderByRelationAggregateInput
+  clubsCreated?: Prisma.ClubOrderByRelationAggregateInput
+  clubsUpdated?: Prisma.ClubOrderByRelationAggregateInput
+  squadsCreated?: Prisma.ClubSquadOrderByRelationAggregateInput
+  squadsUpdated?: Prisma.ClubSquadOrderByRelationAggregateInput
+  friendshipsSent?: Prisma.FriendshipOrderByRelationAggregateInput
+  friendshipsReceived?: Prisma.FriendshipOrderByRelationAggregateInput
+  friendshipsBlocked?: Prisma.FriendshipOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -261,6 +285,18 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isOnboarded?: Prisma.BoolFilter<"User"> | boolean
+  matchesCreated?: Prisma.MatchListRelationFilter
+  matchPlayers?: Prisma.MatchPlayerListRelationFilter
+  clubMemberships?: Prisma.ClubMemberListRelationFilter
+  clubInvitesSent?: Prisma.ClubMemberListRelationFilter
+  guestsCreated?: Prisma.ClubMemberListRelationFilter
+  clubsCreated?: Prisma.ClubListRelationFilter
+  clubsUpdated?: Prisma.ClubListRelationFilter
+  squadsCreated?: Prisma.ClubSquadListRelationFilter
+  squadsUpdated?: Prisma.ClubSquadListRelationFilter
+  friendshipsSent?: Prisma.FriendshipListRelationFilter
+  friendshipsReceived?: Prisma.FriendshipListRelationFilter
+  friendshipsBlocked?: Prisma.FriendshipListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -309,6 +345,18 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -323,6 +371,18 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
 }
 
 export type UserUpdateInput = {
@@ -337,6 +397,18 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -351,6 +423,18 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -437,6 +521,16 @@ export type UserMinOrderByAggregateInput = {
   isOnboarded?: Prisma.SortOrder
 }
 
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -453,6 +547,1712 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type UserCreateNestedOneWithoutMatchesCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesCreatedInput, Prisma.UserUncheckedCreateWithoutMatchesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMatchesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesCreatedInput, Prisma.UserUncheckedCreateWithoutMatchesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesCreatedInput
+  upsert?: Prisma.UserUpsertWithoutMatchesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMatchesCreatedInput, Prisma.UserUpdateWithoutMatchesCreatedInput>, Prisma.UserUncheckedUpdateWithoutMatchesCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutMatchPlayersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchPlayersInput, Prisma.UserUncheckedCreateWithoutMatchPlayersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchPlayersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutMatchPlayersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchPlayersInput, Prisma.UserUncheckedCreateWithoutMatchPlayersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchPlayersInput
+  upsert?: Prisma.UserUpsertWithoutMatchPlayersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMatchPlayersInput, Prisma.UserUpdateWithoutMatchPlayersInput>, Prisma.UserUncheckedUpdateWithoutMatchPlayersInput>
+}
+
+export type UserCreateNestedOneWithoutClubsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubsCreatedInput, Prisma.UserUncheckedCreateWithoutClubsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutClubsUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubsUpdatedInput, Prisma.UserUncheckedCreateWithoutClubsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubsUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutClubsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubsCreatedInput, Prisma.UserUncheckedCreateWithoutClubsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutClubsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClubsCreatedInput, Prisma.UserUpdateWithoutClubsCreatedInput>, Prisma.UserUncheckedUpdateWithoutClubsCreatedInput>
+}
+
+export type UserUpdateOneWithoutClubsUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubsUpdatedInput, Prisma.UserUncheckedCreateWithoutClubsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubsUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutClubsUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClubsUpdatedInput, Prisma.UserUpdateWithoutClubsUpdatedInput>, Prisma.UserUncheckedUpdateWithoutClubsUpdatedInput>
+}
+
+export type UserCreateNestedOneWithoutClubMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutClubInvitesSentInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubInvitesSentInput, Prisma.UserUncheckedCreateWithoutClubInvitesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubInvitesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutGuestsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGuestsCreatedInput, Prisma.UserUncheckedCreateWithoutGuestsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGuestsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutClubMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutClubMembershipsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClubMembershipsInput, Prisma.UserUpdateWithoutClubMembershipsInput>, Prisma.UserUncheckedUpdateWithoutClubMembershipsInput>
+}
+
+export type UserUpdateOneWithoutClubInvitesSentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClubInvitesSentInput, Prisma.UserUncheckedCreateWithoutClubInvitesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubInvitesSentInput
+  upsert?: Prisma.UserUpsertWithoutClubInvitesSentInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClubInvitesSentInput, Prisma.UserUpdateWithoutClubInvitesSentInput>, Prisma.UserUncheckedUpdateWithoutClubInvitesSentInput>
+}
+
+export type UserUpdateOneWithoutGuestsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGuestsCreatedInput, Prisma.UserUncheckedCreateWithoutGuestsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGuestsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutGuestsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGuestsCreatedInput, Prisma.UserUpdateWithoutGuestsCreatedInput>, Prisma.UserUncheckedUpdateWithoutGuestsCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutSquadsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSquadsCreatedInput, Prisma.UserUncheckedCreateWithoutSquadsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSquadsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutSquadsUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSquadsUpdatedInput, Prisma.UserUncheckedCreateWithoutSquadsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSquadsUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSquadsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSquadsCreatedInput, Prisma.UserUncheckedCreateWithoutSquadsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSquadsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutSquadsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSquadsCreatedInput, Prisma.UserUpdateWithoutSquadsCreatedInput>, Prisma.UserUncheckedUpdateWithoutSquadsCreatedInput>
+}
+
+export type UserUpdateOneWithoutSquadsUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSquadsUpdatedInput, Prisma.UserUncheckedCreateWithoutSquadsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSquadsUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutSquadsUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSquadsUpdatedInput, Prisma.UserUpdateWithoutSquadsUpdatedInput>, Prisma.UserUncheckedUpdateWithoutSquadsUpdatedInput>
+}
+
+export type UserCreateNestedOneWithoutFriendshipsSentInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsSentInput, Prisma.UserUncheckedCreateWithoutFriendshipsSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendshipsSentInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutFriendshipsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendshipsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendshipsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutFriendshipsBlockedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsBlockedInput, Prisma.UserUncheckedCreateWithoutFriendshipsBlockedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendshipsBlockedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFriendshipsSentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsSentInput, Prisma.UserUncheckedCreateWithoutFriendshipsSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendshipsSentInput
+  upsert?: Prisma.UserUpsertWithoutFriendshipsSentInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFriendshipsSentInput, Prisma.UserUpdateWithoutFriendshipsSentInput>, Prisma.UserUncheckedUpdateWithoutFriendshipsSentInput>
+}
+
+export type UserUpdateOneRequiredWithoutFriendshipsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendshipsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendshipsReceivedInput
+  upsert?: Prisma.UserUpsertWithoutFriendshipsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFriendshipsReceivedInput, Prisma.UserUpdateWithoutFriendshipsReceivedInput>, Prisma.UserUncheckedUpdateWithoutFriendshipsReceivedInput>
+}
+
+export type UserUpdateOneWithoutFriendshipsBlockedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsBlockedInput, Prisma.UserUncheckedCreateWithoutFriendshipsBlockedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendshipsBlockedInput
+  upsert?: Prisma.UserUpsertWithoutFriendshipsBlockedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFriendshipsBlockedInput, Prisma.UserUpdateWithoutFriendshipsBlockedInput>, Prisma.UserUncheckedUpdateWithoutFriendshipsBlockedInput>
+}
+
+export type UserCreateWithoutMatchesCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutMatchesCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutMatchesCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesCreatedInput, Prisma.UserUncheckedCreateWithoutMatchesCreatedInput>
+}
+
+export type UserUpsertWithoutMatchesCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMatchesCreatedInput, Prisma.UserUncheckedUpdateWithoutMatchesCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesCreatedInput, Prisma.UserUncheckedCreateWithoutMatchesCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMatchesCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMatchesCreatedInput, Prisma.UserUncheckedUpdateWithoutMatchesCreatedInput>
+}
+
+export type UserUpdateWithoutMatchesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMatchesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserCreateWithoutMatchPlayersInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutMatchPlayersInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutMatchPlayersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchPlayersInput, Prisma.UserUncheckedCreateWithoutMatchPlayersInput>
+}
+
+export type UserUpsertWithoutMatchPlayersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMatchPlayersInput, Prisma.UserUncheckedUpdateWithoutMatchPlayersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchPlayersInput, Prisma.UserUncheckedCreateWithoutMatchPlayersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMatchPlayersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMatchPlayersInput, Prisma.UserUncheckedUpdateWithoutMatchPlayersInput>
+}
+
+export type UserUpdateWithoutMatchPlayersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMatchPlayersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserCreateWithoutClubsCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutClubsCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutClubsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubsCreatedInput, Prisma.UserUncheckedCreateWithoutClubsCreatedInput>
+}
+
+export type UserCreateWithoutClubsUpdatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutClubsUpdatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutClubsUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubsUpdatedInput, Prisma.UserUncheckedCreateWithoutClubsUpdatedInput>
+}
+
+export type UserUpsertWithoutClubsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClubsCreatedInput, Prisma.UserUncheckedUpdateWithoutClubsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubsCreatedInput, Prisma.UserUncheckedCreateWithoutClubsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClubsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClubsCreatedInput, Prisma.UserUncheckedUpdateWithoutClubsCreatedInput>
+}
+
+export type UserUpdateWithoutClubsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClubsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUpsertWithoutClubsUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClubsUpdatedInput, Prisma.UserUncheckedUpdateWithoutClubsUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubsUpdatedInput, Prisma.UserUncheckedCreateWithoutClubsUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClubsUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClubsUpdatedInput, Prisma.UserUncheckedUpdateWithoutClubsUpdatedInput>
+}
+
+export type UserUpdateWithoutClubsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClubsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserCreateWithoutClubMembershipsInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutClubMembershipsInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutClubMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>
+}
+
+export type UserCreateWithoutClubInvitesSentInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutClubInvitesSentInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutClubInvitesSentInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubInvitesSentInput, Prisma.UserUncheckedCreateWithoutClubInvitesSentInput>
+}
+
+export type UserCreateWithoutGuestsCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutGuestsCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutGuestsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGuestsCreatedInput, Prisma.UserUncheckedCreateWithoutGuestsCreatedInput>
+}
+
+export type UserUpsertWithoutClubMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClubMembershipsInput, Prisma.UserUncheckedUpdateWithoutClubMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClubMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClubMembershipsInput, Prisma.UserUncheckedUpdateWithoutClubMembershipsInput>
+}
+
+export type UserUpdateWithoutClubMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClubMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUpsertWithoutClubInvitesSentInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClubInvitesSentInput, Prisma.UserUncheckedUpdateWithoutClubInvitesSentInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClubInvitesSentInput, Prisma.UserUncheckedCreateWithoutClubInvitesSentInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClubInvitesSentInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClubInvitesSentInput, Prisma.UserUncheckedUpdateWithoutClubInvitesSentInput>
+}
+
+export type UserUpdateWithoutClubInvitesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClubInvitesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUpsertWithoutGuestsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGuestsCreatedInput, Prisma.UserUncheckedUpdateWithoutGuestsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGuestsCreatedInput, Prisma.UserUncheckedCreateWithoutGuestsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGuestsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGuestsCreatedInput, Prisma.UserUncheckedUpdateWithoutGuestsCreatedInput>
+}
+
+export type UserUpdateWithoutGuestsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGuestsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserCreateWithoutSquadsCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutSquadsCreatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutSquadsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSquadsCreatedInput, Prisma.UserUncheckedCreateWithoutSquadsCreatedInput>
+}
+
+export type UserCreateWithoutSquadsUpdatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutSquadsUpdatedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutSquadsUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSquadsUpdatedInput, Prisma.UserUncheckedCreateWithoutSquadsUpdatedInput>
+}
+
+export type UserUpsertWithoutSquadsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSquadsCreatedInput, Prisma.UserUncheckedUpdateWithoutSquadsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSquadsCreatedInput, Prisma.UserUncheckedCreateWithoutSquadsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSquadsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSquadsCreatedInput, Prisma.UserUncheckedUpdateWithoutSquadsCreatedInput>
+}
+
+export type UserUpdateWithoutSquadsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSquadsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUpsertWithoutSquadsUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSquadsUpdatedInput, Prisma.UserUncheckedUpdateWithoutSquadsUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSquadsUpdatedInput, Prisma.UserUncheckedCreateWithoutSquadsUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSquadsUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSquadsUpdatedInput, Prisma.UserUncheckedUpdateWithoutSquadsUpdatedInput>
+}
+
+export type UserUpdateWithoutSquadsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSquadsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserCreateWithoutFriendshipsSentInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutFriendshipsSentInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutFriendshipsSentInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsSentInput, Prisma.UserUncheckedCreateWithoutFriendshipsSentInput>
+}
+
+export type UserCreateWithoutFriendshipsReceivedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutFriendshipsReceivedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutFriendshipsReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendshipsReceivedInput>
+}
+
+export type UserCreateWithoutFriendshipsBlockedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+}
+
+export type UserUncheckedCreateWithoutFriendshipsBlockedInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+}
+
+export type UserCreateOrConnectWithoutFriendshipsBlockedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsBlockedInput, Prisma.UserUncheckedCreateWithoutFriendshipsBlockedInput>
+}
+
+export type UserUpsertWithoutFriendshipsSentInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFriendshipsSentInput, Prisma.UserUncheckedUpdateWithoutFriendshipsSentInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsSentInput, Prisma.UserUncheckedCreateWithoutFriendshipsSentInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFriendshipsSentInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFriendshipsSentInput, Prisma.UserUncheckedUpdateWithoutFriendshipsSentInput>
+}
+
+export type UserUpdateWithoutFriendshipsSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFriendshipsSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUpsertWithoutFriendshipsReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFriendshipsReceivedInput, Prisma.UserUncheckedUpdateWithoutFriendshipsReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendshipsReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFriendshipsReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFriendshipsReceivedInput, Prisma.UserUncheckedUpdateWithoutFriendshipsReceivedInput>
+}
+
+export type UserUpdateWithoutFriendshipsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFriendshipsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUpsertWithoutFriendshipsBlockedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFriendshipsBlockedInput, Prisma.UserUncheckedUpdateWithoutFriendshipsBlockedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendshipsBlockedInput, Prisma.UserUncheckedCreateWithoutFriendshipsBlockedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFriendshipsBlockedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFriendshipsBlockedInput, Prisma.UserUncheckedUpdateWithoutFriendshipsBlockedInput>
+}
+
+export type UserUpdateWithoutFriendshipsBlockedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFriendshipsBlockedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  matchesCreated: number
+  matchPlayers: number
+  clubMemberships: number
+  clubInvitesSent: number
+  guestsCreated: number
+  clubsCreated: number
+  clubsUpdated: number
+  squadsCreated: number
+  squadsUpdated: number
+  friendshipsSent: number
+  friendshipsReceived: number
+  friendshipsBlocked: number
+}
+
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  matchesCreated?: boolean | UserCountOutputTypeCountMatchesCreatedArgs
+  matchPlayers?: boolean | UserCountOutputTypeCountMatchPlayersArgs
+  clubMemberships?: boolean | UserCountOutputTypeCountClubMembershipsArgs
+  clubInvitesSent?: boolean | UserCountOutputTypeCountClubInvitesSentArgs
+  guestsCreated?: boolean | UserCountOutputTypeCountGuestsCreatedArgs
+  clubsCreated?: boolean | UserCountOutputTypeCountClubsCreatedArgs
+  clubsUpdated?: boolean | UserCountOutputTypeCountClubsUpdatedArgs
+  squadsCreated?: boolean | UserCountOutputTypeCountSquadsCreatedArgs
+  squadsUpdated?: boolean | UserCountOutputTypeCountSquadsUpdatedArgs
+  friendshipsSent?: boolean | UserCountOutputTypeCountFriendshipsSentArgs
+  friendshipsReceived?: boolean | UserCountOutputTypeCountFriendshipsReceivedArgs
+  friendshipsBlocked?: boolean | UserCountOutputTypeCountFriendshipsBlockedArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMatchesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMatchPlayersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchPlayerWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClubMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClubMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClubInvitesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClubMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountGuestsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClubMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClubsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClubWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClubsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClubWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSquadsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClubSquadWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSquadsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClubSquadWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFriendshipsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FriendshipWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFriendshipsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FriendshipWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFriendshipsBlockedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FriendshipWhereInput
+}
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -467,6 +2267,19 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   isOnboarded?: boolean
+  matchesCreated?: boolean | Prisma.User$matchesCreatedArgs<ExtArgs>
+  matchPlayers?: boolean | Prisma.User$matchPlayersArgs<ExtArgs>
+  clubMemberships?: boolean | Prisma.User$clubMembershipsArgs<ExtArgs>
+  clubInvitesSent?: boolean | Prisma.User$clubInvitesSentArgs<ExtArgs>
+  guestsCreated?: boolean | Prisma.User$guestsCreatedArgs<ExtArgs>
+  clubsCreated?: boolean | Prisma.User$clubsCreatedArgs<ExtArgs>
+  clubsUpdated?: boolean | Prisma.User$clubsUpdatedArgs<ExtArgs>
+  squadsCreated?: boolean | Prisma.User$squadsCreatedArgs<ExtArgs>
+  squadsUpdated?: boolean | Prisma.User$squadsUpdatedArgs<ExtArgs>
+  friendshipsSent?: boolean | Prisma.User$friendshipsSentArgs<ExtArgs>
+  friendshipsReceived?: boolean | Prisma.User$friendshipsReceivedArgs<ExtArgs>
+  friendshipsBlocked?: boolean | Prisma.User$friendshipsBlockedArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -512,10 +2325,40 @@ export type UserSelectScalar = {
 }
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "displayName" | "username" | "email" | "image" | "isAdmin" | "isVerified" | "createdAt" | "updatedAt" | "isOnboarded", ExtArgs["result"]["user"]>
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  matchesCreated?: boolean | Prisma.User$matchesCreatedArgs<ExtArgs>
+  matchPlayers?: boolean | Prisma.User$matchPlayersArgs<ExtArgs>
+  clubMemberships?: boolean | Prisma.User$clubMembershipsArgs<ExtArgs>
+  clubInvitesSent?: boolean | Prisma.User$clubInvitesSentArgs<ExtArgs>
+  guestsCreated?: boolean | Prisma.User$guestsCreatedArgs<ExtArgs>
+  clubsCreated?: boolean | Prisma.User$clubsCreatedArgs<ExtArgs>
+  clubsUpdated?: boolean | Prisma.User$clubsUpdatedArgs<ExtArgs>
+  squadsCreated?: boolean | Prisma.User$squadsCreatedArgs<ExtArgs>
+  squadsUpdated?: boolean | Prisma.User$squadsUpdatedArgs<ExtArgs>
+  friendshipsSent?: boolean | Prisma.User$friendshipsSentArgs<ExtArgs>
+  friendshipsReceived?: boolean | Prisma.User$friendshipsReceivedArgs<ExtArgs>
+  friendshipsBlocked?: boolean | Prisma.User$friendshipsBlockedArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
-  objects: {}
+  objects: {
+    matchesCreated: Prisma.$MatchPayload<ExtArgs>[]
+    matchPlayers: Prisma.$MatchPlayerPayload<ExtArgs>[]
+    clubMemberships: Prisma.$ClubMemberPayload<ExtArgs>[]
+    clubInvitesSent: Prisma.$ClubMemberPayload<ExtArgs>[]
+    guestsCreated: Prisma.$ClubMemberPayload<ExtArgs>[]
+    clubsCreated: Prisma.$ClubPayload<ExtArgs>[]
+    clubsUpdated: Prisma.$ClubPayload<ExtArgs>[]
+    squadsCreated: Prisma.$ClubSquadPayload<ExtArgs>[]
+    squadsUpdated: Prisma.$ClubSquadPayload<ExtArgs>[]
+    friendshipsSent: Prisma.$FriendshipPayload<ExtArgs>[]
+    friendshipsReceived: Prisma.$FriendshipPayload<ExtArgs>[]
+    friendshipsBlocked: Prisma.$FriendshipPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -922,6 +2765,18 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  matchesCreated<T extends Prisma.User$matchesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$matchesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchPlayers<T extends Prisma.User$matchPlayersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$matchPlayersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clubMemberships<T extends Prisma.User$clubMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clubMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clubInvitesSent<T extends Prisma.User$clubInvitesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clubInvitesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  guestsCreated<T extends Prisma.User$guestsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$guestsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clubsCreated<T extends Prisma.User$clubsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clubsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clubsUpdated<T extends Prisma.User$clubsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clubsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  squadsCreated<T extends Prisma.User$squadsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$squadsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubSquadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  squadsUpdated<T extends Prisma.User$squadsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$squadsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubSquadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friendshipsSent<T extends Prisma.User$friendshipsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$friendshipsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friendshipsReceived<T extends Prisma.User$friendshipsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$friendshipsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friendshipsBlocked<T extends Prisma.User$friendshipsBlockedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$friendshipsBlockedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -979,6 +2834,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -997,6 +2856,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1014,6 +2877,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which User to fetch.
    */
@@ -1063,6 +2930,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -1110,6 +2981,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which Users to fetch.
    */
@@ -1159,6 +3034,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The data needed to create a User.
    */
   data: Prisma.XOR<Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput>
@@ -1206,6 +3085,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to update a User.
    */
@@ -1273,6 +3156,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The filter to search for the User to update in case it exists.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1299,6 +3186,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter which User to delete.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1319,6 +3210,294 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.matchesCreated
+ */
+export type User$matchesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Match
+   */
+  select?: Prisma.MatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Match
+   */
+  omit?: Prisma.MatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchInclude<ExtArgs> | null
+  where?: Prisma.MatchWhereInput
+  orderBy?: Prisma.MatchOrderByWithRelationInput | Prisma.MatchOrderByWithRelationInput[]
+  cursor?: Prisma.MatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchScalarFieldEnum | Prisma.MatchScalarFieldEnum[]
+}
+
+/**
+ * User.matchPlayers
+ */
+export type User$matchPlayersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MatchPlayer
+   */
+  select?: Prisma.MatchPlayerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MatchPlayer
+   */
+  omit?: Prisma.MatchPlayerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchPlayerInclude<ExtArgs> | null
+  where?: Prisma.MatchPlayerWhereInput
+  orderBy?: Prisma.MatchPlayerOrderByWithRelationInput | Prisma.MatchPlayerOrderByWithRelationInput[]
+  cursor?: Prisma.MatchPlayerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchPlayerScalarFieldEnum | Prisma.MatchPlayerScalarFieldEnum[]
+}
+
+/**
+ * User.clubMemberships
+ */
+export type User$clubMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClubMember
+   */
+  select?: Prisma.ClubMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClubMember
+   */
+  omit?: Prisma.ClubMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubMemberInclude<ExtArgs> | null
+  where?: Prisma.ClubMemberWhereInput
+  orderBy?: Prisma.ClubMemberOrderByWithRelationInput | Prisma.ClubMemberOrderByWithRelationInput[]
+  cursor?: Prisma.ClubMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClubMemberScalarFieldEnum | Prisma.ClubMemberScalarFieldEnum[]
+}
+
+/**
+ * User.clubInvitesSent
+ */
+export type User$clubInvitesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClubMember
+   */
+  select?: Prisma.ClubMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClubMember
+   */
+  omit?: Prisma.ClubMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubMemberInclude<ExtArgs> | null
+  where?: Prisma.ClubMemberWhereInput
+  orderBy?: Prisma.ClubMemberOrderByWithRelationInput | Prisma.ClubMemberOrderByWithRelationInput[]
+  cursor?: Prisma.ClubMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClubMemberScalarFieldEnum | Prisma.ClubMemberScalarFieldEnum[]
+}
+
+/**
+ * User.guestsCreated
+ */
+export type User$guestsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClubMember
+   */
+  select?: Prisma.ClubMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClubMember
+   */
+  omit?: Prisma.ClubMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubMemberInclude<ExtArgs> | null
+  where?: Prisma.ClubMemberWhereInput
+  orderBy?: Prisma.ClubMemberOrderByWithRelationInput | Prisma.ClubMemberOrderByWithRelationInput[]
+  cursor?: Prisma.ClubMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClubMemberScalarFieldEnum | Prisma.ClubMemberScalarFieldEnum[]
+}
+
+/**
+ * User.clubsCreated
+ */
+export type User$clubsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Club
+   */
+  select?: Prisma.ClubSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Club
+   */
+  omit?: Prisma.ClubOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubInclude<ExtArgs> | null
+  where?: Prisma.ClubWhereInput
+  orderBy?: Prisma.ClubOrderByWithRelationInput | Prisma.ClubOrderByWithRelationInput[]
+  cursor?: Prisma.ClubWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClubScalarFieldEnum | Prisma.ClubScalarFieldEnum[]
+}
+
+/**
+ * User.clubsUpdated
+ */
+export type User$clubsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Club
+   */
+  select?: Prisma.ClubSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Club
+   */
+  omit?: Prisma.ClubOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubInclude<ExtArgs> | null
+  where?: Prisma.ClubWhereInput
+  orderBy?: Prisma.ClubOrderByWithRelationInput | Prisma.ClubOrderByWithRelationInput[]
+  cursor?: Prisma.ClubWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClubScalarFieldEnum | Prisma.ClubScalarFieldEnum[]
+}
+
+/**
+ * User.squadsCreated
+ */
+export type User$squadsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClubSquad
+   */
+  select?: Prisma.ClubSquadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClubSquad
+   */
+  omit?: Prisma.ClubSquadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubSquadInclude<ExtArgs> | null
+  where?: Prisma.ClubSquadWhereInput
+  orderBy?: Prisma.ClubSquadOrderByWithRelationInput | Prisma.ClubSquadOrderByWithRelationInput[]
+  cursor?: Prisma.ClubSquadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClubSquadScalarFieldEnum | Prisma.ClubSquadScalarFieldEnum[]
+}
+
+/**
+ * User.squadsUpdated
+ */
+export type User$squadsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClubSquad
+   */
+  select?: Prisma.ClubSquadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClubSquad
+   */
+  omit?: Prisma.ClubSquadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubSquadInclude<ExtArgs> | null
+  where?: Prisma.ClubSquadWhereInput
+  orderBy?: Prisma.ClubSquadOrderByWithRelationInput | Prisma.ClubSquadOrderByWithRelationInput[]
+  cursor?: Prisma.ClubSquadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClubSquadScalarFieldEnum | Prisma.ClubSquadScalarFieldEnum[]
+}
+
+/**
+ * User.friendshipsSent
+ */
+export type User$friendshipsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Friendship
+   */
+  select?: Prisma.FriendshipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Friendship
+   */
+  omit?: Prisma.FriendshipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FriendshipInclude<ExtArgs> | null
+  where?: Prisma.FriendshipWhereInput
+  orderBy?: Prisma.FriendshipOrderByWithRelationInput | Prisma.FriendshipOrderByWithRelationInput[]
+  cursor?: Prisma.FriendshipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FriendshipScalarFieldEnum | Prisma.FriendshipScalarFieldEnum[]
+}
+
+/**
+ * User.friendshipsReceived
+ */
+export type User$friendshipsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Friendship
+   */
+  select?: Prisma.FriendshipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Friendship
+   */
+  omit?: Prisma.FriendshipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FriendshipInclude<ExtArgs> | null
+  where?: Prisma.FriendshipWhereInput
+  orderBy?: Prisma.FriendshipOrderByWithRelationInput | Prisma.FriendshipOrderByWithRelationInput[]
+  cursor?: Prisma.FriendshipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FriendshipScalarFieldEnum | Prisma.FriendshipScalarFieldEnum[]
+}
+
+/**
+ * User.friendshipsBlocked
+ */
+export type User$friendshipsBlockedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Friendship
+   */
+  select?: Prisma.FriendshipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Friendship
+   */
+  omit?: Prisma.FriendshipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FriendshipInclude<ExtArgs> | null
+  where?: Prisma.FriendshipWhereInput
+  orderBy?: Prisma.FriendshipOrderByWithRelationInput | Prisma.FriendshipOrderByWithRelationInput[]
+  cursor?: Prisma.FriendshipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FriendshipScalarFieldEnum | Prisma.FriendshipScalarFieldEnum[]
+}
+
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1330,4 +3509,8 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
 }

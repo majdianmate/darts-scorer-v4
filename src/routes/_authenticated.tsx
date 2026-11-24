@@ -4,6 +4,7 @@ import { OnboardingGate } from '#/features/auth/components/onboarding-gate'
 import { useSession } from '#/features/auth/hooks/use-session'
 import { requireAuth } from '#/features/auth/lib/route-guards'
 import { Sidebar } from '#/components/Sidebar/Sidebar'
+import { useRealtime } from '../hooks/use-realtime'
 
 export const Route = createFileRoute('/_authenticated')({
   ssr: false,
@@ -15,6 +16,7 @@ function AuthenticatedLayout() {
   const { data: session, isSuccess } = useSession()
   const navigate = useNavigate()
   const { href } = useLocation()
+  useRealtime()
 
   // Ha közben megszűnik a munkamenet (kijelentkezés másik fülön, lejárt token)
   useEffect(() => {

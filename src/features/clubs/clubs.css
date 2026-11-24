@@ -1,0 +1,59 @@
+.clubs { --cl-hard: 6px; --cl-ink: var(--jet); }
+.dark .clubs, .dark.clubs { --cl-ink: var(--smoke); }
+
+.cl-display { font-family: 'Arial Black', 'Inter Variable', Impact, sans-serif; font-weight: 900; letter-spacing: -0.04em; line-height: 0.85; text-transform: uppercase; }
+.cl-brut { border: 3px solid var(--cl-ink); box-shadow: var(--cl-hard) var(--cl-hard) 0 var(--cl-ink); }
+.cl-brut-sm { border: 3px solid var(--cl-ink); box-shadow: 3px 3px 0 var(--cl-ink); }
+.cl-brut-lg { border: 3px solid var(--cl-ink); box-shadow: 10px 10px 0 var(--cl-ink); }
+.cl-press { transition: transform .1s ease, box-shadow .1s ease; }
+.cl-press:hover:not(:disabled) { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--cl-ink) !important; }
+.cl-press:active:not(:disabled) { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--cl-ink) !important; }
+.cl-press:disabled, .cl-locked { opacity: .45; cursor: not-allowed; }
+
+.cl-halftone { background-image: radial-gradient(rgb(0 0 0 / .35) 1.4px, transparent 1.6px); background-size: 9px 9px; }
+.cl-stripes { background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / .14) 0 14px, transparent 14px 28px); }
+
+.cl-tilt { transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); transform: rotate(var(--tilt, 0deg)); }
+.cl-tilt:hover { transform: rotate(0deg) translateY(-6px); }
+
+/* flip kártya: a két oldal ugyanabban a rács-cellában, így a magasság azonos */
+.cl-flip { perspective: 1200px; }
+.cl-flip-inner { display: grid; transition: transform .55s cubic-bezier(.3, 1.2, .4, 1); transform-style: preserve-3d; }
+.cl-flip.is-flipped .cl-flip-inner { transform: rotateY(180deg); }
+.cl-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cl-face-back { transform: rotateY(180deg); }
+.cl-flip:not(.is-flipped) .cl-face-back, .cl-flip.is-flipped .cl-face-front { pointer-events: none; }
+
+@keyframes cl-marquee { to { transform: translateX(-50%); } }
+@keyframes cl-rise { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes cl-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes cl-slide-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes cl-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cl-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cl-stamp { 0% { transform: scale(2.2) rotate(-20deg); opacity: 0; } 60% { transform: scale(.94) rotate(-7deg); opacity: 1; } 100% { transform: scale(1) rotate(-7deg); opacity: 1; } }
+@keyframes cl-spin { to { transform: rotate(360deg); } }
+@keyframes cl-wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) translateX(3px); } }
+@keyframes cl-pop { 0% { transform: scale(0) rotate(-20deg); } 70% { transform: scale(1.2) rotate(6deg); } 100% { transform: scale(1) rotate(6deg); } }
+@keyframes cl-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+
+.cl-marquee { animation: cl-marquee 28s linear infinite; }
+.cl-rise { animation: cl-rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+.cl-slide { animation: cl-slide .35s cubic-bezier(.2, .8, .2, 1) both; }
+.cl-slide-out { animation: cl-slide-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+.cl-fade-in { animation: cl-fade-in .25s ease both; }
+.cl-fade-out { animation: cl-fade-out .28s ease both; }
+.cl-stamp { animation: cl-stamp .5s cubic-bezier(.3, 1.2, .5, 1) both; }
+.cl-spin { animation: cl-spin 1s linear infinite; }
+.cl-spin-slow { animation: cl-spin 60s linear infinite; }
+.cl-wiggle:hover .cl-wiggle-target, .cl-wiggle:focus-visible .cl-wiggle-target { animation: cl-wiggle .5s ease-in-out infinite; }
+.cl-pop { animation: cl-pop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.cl-ping { animation: cl-ping 1.4s cubic-bezier(0, 0, .2, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-marquee, .cl-rise, .cl-slide, .cl-slide-out, .cl-fade-in, .cl-fade-out, .cl-stamp, .cl-spin,
+  .cl-spin-slow, .cl-wiggle-target, .cl-pop, .cl-ping { animation: none !important; }
+  .cl-flip-inner, .cl-tilt, .cl-press { transition: none !important; }
+}
+@keyframes cl-modal-in { from { transform: translateY(24px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.cl-modal-in { animation: cl-modal-in .3s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .cl-modal-in { animation: none !important; } }

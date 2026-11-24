@@ -51,7 +51,17 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Match: 'Match',
+  MatchTeam: 'MatchTeam',
+  MatchPlayer: 'MatchPlayer',
+  Leg: 'Leg',
+  Turn: 'Turn',
+  Club: 'Club',
+  ClubMember: 'ClubMember',
+  ClubSquad: 'ClubSquad',
+  ClubSquadMember: 'ClubSquadMember',
+  Friendship: 'Friendship'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -87,12 +97,160 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const MatchScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  createdById: 'createdById',
+  gameMode: 'gameMode',
+  matchFormat: 'matchFormat',
+  numberOfLegs: 'numberOfLegs',
+  startingTeamId: 'startingTeamId',
+  gameConfig: 'gameConfig',
+  winnerTeamId: 'winnerTeamId'
+} as const
+
+export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
+
+
+export const MatchTeamScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  name: 'name',
+  color: 'color',
+  icon: 'icon',
+  order: 'order'
+} as const
+
+export type MatchTeamScalarFieldEnum = (typeof MatchTeamScalarFieldEnum)[keyof typeof MatchTeamScalarFieldEnum]
+
+
+export const MatchPlayerScalarFieldEnum = {
+  id: 'id',
+  teamId: 'teamId',
+  userId: 'userId',
+  name: 'name',
+  image: 'image',
+  order: 'order'
+} as const
+
+export type MatchPlayerScalarFieldEnum = (typeof MatchPlayerScalarFieldEnum)[keyof typeof MatchPlayerScalarFieldEnum]
+
+
+export const LegScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  number: 'number',
+  startingTeamId: 'startingTeamId',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  winnerTeamId: 'winnerTeamId'
+} as const
+
+export type LegScalarFieldEnum = (typeof LegScalarFieldEnum)[keyof typeof LegScalarFieldEnum]
+
+
+export const TurnScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  legId: 'legId',
+  teamId: 'teamId',
+  playerId: 'playerId',
+  score: 'score',
+  dartsThrown: 'dartsThrown',
+  checkoutAttempts: 'checkoutAttempts',
+  forced: 'forced',
+  createdAt: 'createdAt'
+} as const
+
+export type TurnScalarFieldEnum = (typeof TurnScalarFieldEnum)[keyof typeof TurnScalarFieldEnum]
+
+
+export const ClubScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  banner: 'banner',
+  icon: 'icon',
+  color: 'color',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClubScalarFieldEnum = (typeof ClubScalarFieldEnum)[keyof typeof ClubScalarFieldEnum]
+
+
+export const ClubMemberScalarFieldEnum = {
+  id: 'id',
+  clubId: 'clubId',
+  userId: 'userId',
+  guestName: 'guestName',
+  joinCode: 'joinCode',
+  role: 'role',
+  status: 'status',
+  invitedById: 'invitedById',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClubMemberScalarFieldEnum = (typeof ClubMemberScalarFieldEnum)[keyof typeof ClubMemberScalarFieldEnum]
+
+
+export const ClubSquadScalarFieldEnum = {
+  id: 'id',
+  clubId: 'clubId',
+  name: 'name',
+  icon: 'icon',
+  color: 'color',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClubSquadScalarFieldEnum = (typeof ClubSquadScalarFieldEnum)[keyof typeof ClubSquadScalarFieldEnum]
+
+
+export const ClubSquadMemberScalarFieldEnum = {
+  id: 'id',
+  squadId: 'squadId',
+  clubMemberId: 'clubMemberId',
+  clubId: 'clubId',
+  createdAt: 'createdAt'
+} as const
+
+export type ClubSquadMemberScalarFieldEnum = (typeof ClubSquadMemberScalarFieldEnum)[keyof typeof ClubSquadMemberScalarFieldEnum]
+
+
+export const FriendshipScalarFieldEnum = {
+  id: 'id',
+  requesterId: 'requesterId',
+  addresseeId: 'addresseeId',
+  status: 'status',
+  blockedById: 'blockedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FriendshipScalarFieldEnum = (typeof FriendshipScalarFieldEnum)[keyof typeof FriendshipScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -109,4 +267,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

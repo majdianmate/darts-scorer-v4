@@ -9,7 +9,7 @@ datasource db {
 }
 
 model User {
-  id          String   @id @db.Uuid            // = auth.users.id
+  id          String   @id @db.Uuid // = auth.users.id
   name        String
   displayName String   @map("display_name")
   username    String   @unique
@@ -19,10 +19,20 @@ model User {
   isVerified  Boolean  @default(false) @map("is_verified")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
-  isOnboarded Boolean @default(false) @map("is_onboarded")
+  isOnboarded Boolean  @default(false) @map("is_onboarded")
 
-  matchesCreated Match[]
-  matchPlayers   MatchPlayer[]
+  matchesCreated      Match[]
+  matchPlayers        MatchPlayer[]
+  clubMemberships     ClubMember[]  @relation("ClubMemberUser")
+  clubInvitesSent     ClubMember[]  @relation("ClubMemberInvitedBy")
+  guestsCreated       ClubMember[]  @relation("ClubMemberCreatedBy")
+  clubsCreated        Club[]        @relation("ClubCreatedBy")
+  clubsUpdated        Club[]        @relation("ClubUpdatedBy")
+  squadsCreated       ClubSquad[]   @relation("SquadCreatedBy")
+  squadsUpdated       ClubSquad[]   @relation("SquadUpdatedBy")
+  friendshipsSent     Friendship[]  @relation("FriendshipRequester")
+  friendshipsReceived Friendship[]  @relation("FriendshipAddressee")
+  friendshipsBlocked  Friendship[]  @relation("FriendshipBlockedBy")
 
   @@map("users")
   @@schema("public")
@@ -33,18 +43,21 @@ enum MatchStatus {
   ONGOING
   ENDED
   ABANDONED
+
   @@schema("public")
 }
 
 enum MatchFormat {
   FIRST_TO
   BEST_OF
+
   @@schema("public")
 }
 
 enum GameMode {
   X01
   BULLS
+
   @@schema("public")
 }
 
@@ -63,9 +76,9 @@ model Match {
   matchFormat    MatchFormat
   numberOfLegs   Int
   startingTeamId String?     @db.Uuid // MatchTeam.id (nincs FK, így nincs körkörös kapcsolat)
-  gameConfig     Json                  // módonként más: x01 -> { startingScore, checkoutMode }, bulls -> { targetScore }
+  gameConfig     Json // módonként más: x01 -> { startingScore, checkoutMode }, bulls -> { targetScore }
 
-  winnerTeamId String? @db.Uuid        // MatchTeam.id, a meccs végén töltődik ki
+  winnerTeamId String? @db.Uuid // MatchTeam.id, a meccs végén töltődik ki
 
   teams MatchTeam[]
   legs  Leg[]
@@ -78,13 +91,13 @@ model Match {
 
 // A meccs indulásakor másolt pillanatkép: a későbbi átnevezés nem írja át a régi meccseket.
 model MatchTeam {
-  id      String @id @default(uuid()) @db.Uuid
-  matchId String @db.Uuid
-  match   Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  id      String  @id @default(uuid()) @db.Uuid
+  matchId String  @db.Uuid
+  match   Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
   name    String
   color   String
   icon    String?
-  order   Int    // a meccsen belüli sorrend
+  order   Int // a meccsen belüli sorrend
 
   // squadId String? @db.Uuid               // később: ha mentett klub csapat
   players MatchPlayer[]
@@ -104,7 +117,7 @@ model MatchPlayer {
   user   User?     @relation(fields: [userId], references: [id])
   name   String
   image  String?
-  order  Int       // dobási sorrend a csapaton belül
+  order  Int // dobási sorrend a csapaton belül
 
   // clubMemberId String? @db.Uuid          // később: ha klub meccs
   turns Turn[]
@@ -119,7 +132,7 @@ model Leg {
   id             String    @id @default(uuid()) @db.Uuid
   matchId        String    @db.Uuid
   match          Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  number         Int       // hányadik leg (1-től)
+  number         Int // hányadik leg (1-től)
   startingTeamId String    @db.Uuid // MatchTeam.id
   startedAt      DateTime  @default(now())
   endedAt        DateTime?
@@ -134,24 +147,186 @@ model Leg {
 
 // Egy kör = egy beírt szám. Az állás (hátralévő pont, ki dob, ki nyert) ebből számolódik.
 model Turn {
-  id               String      @id @default(uuid()) @db.Uuid
-  matchId          String      @db.Uuid
-  match            Match       @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  legId            String      @db.Uuid
-  leg              Leg         @relation(fields: [legId], references: [id], onDelete: Cascade)
-  teamId           String      @db.Uuid
-  team             MatchTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  playerId         String      @db.Uuid
-  player           MatchPlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  id       String      @id @default(uuid()) @db.Uuid
+  matchId  String      @db.Uuid
+  match    Match       @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  legId    String      @db.Uuid
+  leg      Leg         @relation(fields: [legId], references: [id], onDelete: Cascade)
+  teamId   String      @db.Uuid
+  team     MatchTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  playerId String      @db.Uuid
+  player   MatchPlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
-  score            Int         // a körben dobott pont
-  dartsThrown      Int         @default(3) // 0-3
-  checkoutAttempts Int         @default(0) // 0-3, x01 statisztikához
-  forced           Boolean     @default(false) // F: kierőszakolt, nem validálták
-  createdAt        DateTime    @default(now())
+  score            Int // a körben dobott pont
+  dartsThrown      Int      @default(3) // 0-3
+  checkoutAttempts Int      @default(0) // 0-3, x01 statisztikához
+  forced           Boolean  @default(false) // F: kierőszakolt, nem validálták
+  createdAt        DateTime @default(now())
 
   @@index([legId, createdAt])
   @@index([matchId])
   @@map("turns")
+  @@schema("public")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Clubs – Prisma séma (illeszd a schema.prisma-ba)
+//
+// FONTOS: a táblák már léteznek az adatbázisban (clubs.sql eleje). NE futtass
+// `prisma migrate dev/reset` vagy `db push` parancsot, csak:  npx prisma generate
+// (vagy `npx prisma db pull` után ellenőrizd, hogy a modellek egyeznek-e).
+//
+// A User modellhez add hozzá ezeket a relációmezőket:
+//   clubMemberships      ClubMember[] @relation("ClubMemberUser")
+//   clubInvitesSent      ClubMember[] @relation("ClubMemberInvitedBy")
+//   guestsCreated        ClubMember[] @relation("ClubMemberCreatedBy")
+//   clubsCreated         Club[]       @relation("ClubCreatedBy")
+//   clubsUpdated         Club[]       @relation("ClubUpdatedBy")
+//   squadsCreated        ClubSquad[]  @relation("SquadCreatedBy")
+//   squadsUpdated        ClubSquad[]  @relation("SquadUpdatedBy")
+//
+// Amit a Prisma NEM tud kifejezni (az adatbázis kényszeríti ki, a kód ne kerülje meg):
+//   • klubonként pontosan egy LEADER: UNIQUE INDEX club_members_one_leader (club_id) WHERE role = 'LEADER'
+//   • vendégnév egyedi kis/nagybetű nélkül: UNIQUE INDEX (club_id, lower(guest_name)) WHERE guest_name IS NOT NULL
+//   • CHECK-ek: vendég = role GUEST + user_id NULL + guest_name + join_code; GUEST mindig ACCEPTED;
+//     PENDING csak MEMBER lehet; clubs.name 1–40, color '#RRGGBB', banner ≤ 500, icon ≤ 60; guest_name 1–30
+//   • a squadtagság és a tag ugyanahhoz a klubhoz tartozik (összetett FK-k alább)
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum ClubRole {
+  GUEST
+  MEMBER
+  CAPTAIN
+  LEADER
+
+  @@map("club_role")
+  @@schema("public")
+}
+
+enum ClubMemberStatus {
+  PENDING
+  ACCEPTED
+
+  @@map("club_member_status")
+  @@schema("public")
+}
+
+model Club {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  /// Storage útvonal vagy URL (a klub bannere), max 500 karakter
+  banner      String?
+  icon        String?
+  color       String   @default("#0D9488")
+  createdById String?  @map("created_by_id") @db.Uuid
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  createdBy User?        @relation("ClubCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy User?        @relation("ClubUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  members   ClubMember[]
+  squads    ClubSquad[]
+
+  @@map("clubs")
+  @@schema("public")
+}
+
+/// Egy sor = egy tag, egy függő meghívó (status PENDING) vagy egy vendég (userId NULL).
+model ClubMember {
+  id          String           @id @default(uuid()) @db.Uuid
+  clubId      String           @map("club_id") @db.Uuid
+  /// NULL = vendég (fiók nélküli játékos)
+  userId      String?          @map("user_id") @db.Uuid
+  guestName   String?          @map("guest_name")
+  /// Csak vendégnek; regisztráció után ezzel kapcsolható a fiókhoz (claim)
+  joinCode    String?          @unique @map("join_code")
+  role        ClubRole         @default(MEMBER)
+  status      ClubMemberStatus @default(ACCEPTED)
+  invitedById String?          @map("invited_by_id") @db.Uuid
+  /// Vendégnél: aki felvette
+  createdById String?          @map("created_by_id") @db.Uuid
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  club      Club              @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  user      User?             @relation("ClubMemberUser", fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy User?             @relation("ClubMemberInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
+  createdBy User?             @relation("ClubMemberCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  squads    ClubSquadMember[]
+
+  @@unique([clubId, userId])
+  @@unique([id, clubId])
+  @@index([userId, status])
+  @@index([clubId, status])
+  @@map("club_members")
+  @@schema("public")
+}
+
+model ClubSquad {
+  id          String   @id @default(uuid()) @db.Uuid
+  clubId      String   @map("club_id") @db.Uuid
+  name        String
+  icon        String?
+  color       String   @default("#F59E0B")
+  createdById String?  @map("created_by_id") @db.Uuid
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  club      Club              @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  createdBy User?             @relation("SquadCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy User?             @relation("SquadUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  members   ClubSquadMember[]
+
+  @@unique([id, clubId])
+  @@index([clubId])
+  @@map("club_squads")
+  @@schema("public")
+}
+
+/// A squad tagjai: az összetett FK-k miatt csak ugyanazon klub tagja kerülhet a squadba.
+model ClubSquadMember {
+  id           String   @id @default(uuid()) @db.Uuid
+  squadId      String   @map("squad_id") @db.Uuid
+  clubMemberId String   @map("club_member_id") @db.Uuid
+  clubId       String   @map("club_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  squad  ClubSquad  @relation(fields: [squadId, clubId], references: [id, clubId], onDelete: Cascade)
+  member ClubMember @relation(fields: [clubMemberId, clubId], references: [id, clubId], onDelete: Cascade)
+
+  @@unique([squadId, clubMemberId])
+  @@index([clubMemberId])
+  @@map("club_squad_members")
+  @@schema("public")
+}
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+  BLOCKED
+
+  @@map("friendship_status")
+  @@schema("public")
+}
+
+model Friendship {
+  id          String           @id @default(uuid()) @db.Uuid
+  requesterId String           @map("requester_id") @db.Uuid
+  addresseeId String           @map("addressee_id") @db.Uuid
+  status      FriendshipStatus @default(PENDING)
+  blockedById String?          @map("blocked_by_id") @db.Uuid
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  requester User  @relation("FriendshipRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addressee User  @relation("FriendshipAddressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+  blockedBy User? @relation("FriendshipBlockedBy", fields: [blockedById], references: [id], onDelete: Cascade)
+
+  @@unique([requesterId, addresseeId])
+  @@index([addresseeId, status])
+  @@index([requesterId, status])
+  @@map("friendships")
   @@schema("public")
 }

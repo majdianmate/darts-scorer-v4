@@ -46,3 +46,53 @@ export { Prisma }
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Match
+ * 
+ */
+export type Match = Prisma.MatchModel
+/**
+ * Model MatchTeam
+ * 
+ */
+export type MatchTeam = Prisma.MatchTeamModel
+/**
+ * Model MatchPlayer
+ * 
+ */
+export type MatchPlayer = Prisma.MatchPlayerModel
+/**
+ * Model Leg
+ * 
+ */
+export type Leg = Prisma.LegModel
+/**
+ * Model Turn
+ * 
+ */
+export type Turn = Prisma.TurnModel
+/**
+ * Model Club
+ * 
+ */
+export type Club = Prisma.ClubModel
+/**
+ * Model ClubMember
+ * Egy sor = egy tag, egy függő meghívó (status PENDING) vagy egy vendég (userId NULL).
+ */
+export type ClubMember = Prisma.ClubMemberModel
+/**
+ * Model ClubSquad
+ * 
+ */
+export type ClubSquad = Prisma.ClubSquadModel
+/**
+ * Model ClubSquadMember
+ * A squad tagjai: az összetett FK-k miatt csak ugyanazon klub tagja kerülhet a squadba.
+ */
+export type ClubSquadMember = Prisma.ClubSquadMemberModel
+/**
+ * Model Friendship
+ * 
+ */
+export type Friendship = Prisma.FriendshipModel

@@ -9,7 +9,53 @@
 * 🟢 You can import this file directly.
 */
 
+export const MatchStatus = {
+  ONGOING: 'ONGOING',
+  ENDED: 'ENDED',
+  ABANDONED: 'ABANDONED'
+} as const
+
+export type MatchStatus = (typeof MatchStatus)[keyof typeof MatchStatus]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const MatchFormat = {
+  FIRST_TO: 'FIRST_TO',
+  BEST_OF: 'BEST_OF'
+} as const
+
+export type MatchFormat = (typeof MatchFormat)[keyof typeof MatchFormat]
+
+
+export const GameMode = {
+  X01: 'X01',
+  BULLS: 'BULLS'
+} as const
+
+export type GameMode = (typeof GameMode)[keyof typeof GameMode]
+
+
+export const ClubRole = {
+  GUEST: 'GUEST',
+  MEMBER: 'MEMBER',
+  CAPTAIN: 'CAPTAIN',
+  LEADER: 'LEADER'
+} as const
+
+export type ClubRole = (typeof ClubRole)[keyof typeof ClubRole]
+
+
+export const ClubMemberStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED'
+} as const
+
+export type ClubMemberStatus = (typeof ClubMemberStatus)[keyof typeof ClubMemberStatus]
+
+
+export const FriendshipStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  BLOCKED: 'BLOCKED'
+} as const
+
+export type FriendshipStatus = (typeof FriendshipStatus)[keyof typeof FriendshipStatus]

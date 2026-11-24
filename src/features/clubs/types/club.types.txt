@@ -1,0 +1,62 @@
+ClubInit
+- name                      String
+- color                     String
+- banner                    String
+- icon                      String
+- createdById               String
+- userIdsToInvite           String[]
+//- createdAt               Date                //Added by default
+
+Club                                            //Exxtends ClubInit + extra
+- id                        String
+- name                      String
+- color                     String
+- banner                    String
+- icon                      String
+- createdById               String
+- createdByUser             User
+- createdAt                 Date
+- updatedAt                 Date
+- updatedById               String
+- updatedByUser             String
+- members                   ClubMember[]
+- squads                    ClubSquad[]
+- _memberCount              Number
+- _squadCount               Number
+
+ClubMemberInit
+- clubId                    String
+- userId                    String
+- invitedById               String
+//- invitedAt               Date                //Added by default
+
+ClubMember                                      //extends ClubMemberInit + extra
+- id                        String
+- userId                    String
+- user                      User
+- joinedAt                  Date
+- invitedById               String
+- invitedByUser             User
+- role                      ClubRole
+- status                    ClubMemberStatus
+
+SquadInit
+- name                      String
+- color                     String
+- icon                      String
+- createdById               String
+- memberIdsToAdd            String[]            //user ids
+//- createdAt               Date                //Added by default
+
+Squad                                           //extends SquadInit + extra
+- id                        String
+- name                      String
+- color                     String
+- icon                      String
+- createdById               String
+- createdByUser             User
+- createdAt                 Date
+- updatedById               String
+- updatedByUser             User
+- updatedAt                 Date
+- members                   String[]            //Club member ids
