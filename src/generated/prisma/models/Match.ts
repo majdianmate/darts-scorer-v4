@@ -28,100 +28,136 @@ export type AggregateMatch = {
 
 export type MatchAvgAggregateOutputType = {
   numberOfLegs: number | null
+  setsToWin: number | null
 }
 
 export type MatchSumAggregateOutputType = {
   numberOfLegs: number | null
+  setsToWin: number | null
 }
 
 export type MatchMinAggregateOutputType = {
   id: string | null
+  clubId: string | null
   status: $Enums.MatchStatus | null
   startedAt: Date | null
   endedAt: Date | null
   createdById: string | null
+  eloApplied: boolean | null
   gameMode: $Enums.GameMode | null
   matchFormat: $Enums.MatchFormat | null
   numberOfLegs: number | null
+  setsToWin: number | null
   startingTeamId: string | null
+  starterMode: $Enums.StarterMode | null
   winnerTeamId: string | null
+  currentTeamId: string | null
 }
 
 export type MatchMaxAggregateOutputType = {
   id: string | null
+  clubId: string | null
   status: $Enums.MatchStatus | null
   startedAt: Date | null
   endedAt: Date | null
   createdById: string | null
+  eloApplied: boolean | null
   gameMode: $Enums.GameMode | null
   matchFormat: $Enums.MatchFormat | null
   numberOfLegs: number | null
+  setsToWin: number | null
   startingTeamId: string | null
+  starterMode: $Enums.StarterMode | null
   winnerTeamId: string | null
+  currentTeamId: string | null
 }
 
 export type MatchCountAggregateOutputType = {
   id: number
+  clubId: number
   status: number
   startedAt: number
   endedAt: number
   createdById: number
+  eloApplied: number
   gameMode: number
   matchFormat: number
   numberOfLegs: number
+  setsToWin: number
   startingTeamId: number
+  starterMode: number
   gameConfig: number
   winnerTeamId: number
+  currentTeamId: number
+  stats: number
   _all: number
 }
 
 
 export type MatchAvgAggregateInputType = {
   numberOfLegs?: true
+  setsToWin?: true
 }
 
 export type MatchSumAggregateInputType = {
   numberOfLegs?: true
+  setsToWin?: true
 }
 
 export type MatchMinAggregateInputType = {
   id?: true
+  clubId?: true
   status?: true
   startedAt?: true
   endedAt?: true
   createdById?: true
+  eloApplied?: true
   gameMode?: true
   matchFormat?: true
   numberOfLegs?: true
+  setsToWin?: true
   startingTeamId?: true
+  starterMode?: true
   winnerTeamId?: true
+  currentTeamId?: true
 }
 
 export type MatchMaxAggregateInputType = {
   id?: true
+  clubId?: true
   status?: true
   startedAt?: true
   endedAt?: true
   createdById?: true
+  eloApplied?: true
   gameMode?: true
   matchFormat?: true
   numberOfLegs?: true
+  setsToWin?: true
   startingTeamId?: true
+  starterMode?: true
   winnerTeamId?: true
+  currentTeamId?: true
 }
 
 export type MatchCountAggregateInputType = {
   id?: true
+  clubId?: true
   status?: true
   startedAt?: true
   endedAt?: true
   createdById?: true
+  eloApplied?: true
   gameMode?: true
   matchFormat?: true
   numberOfLegs?: true
+  setsToWin?: true
   startingTeamId?: true
+  starterMode?: true
   gameConfig?: true
   winnerTeamId?: true
+  currentTeamId?: true
+  stats?: true
   _all?: true
 }
 
@@ -213,16 +249,22 @@ export type MatchGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type MatchGroupByOutputType = {
   id: string
+  clubId: string | null
   status: $Enums.MatchStatus
   startedAt: Date
   endedAt: Date | null
   createdById: string
+  eloApplied: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin: number | null
   startingTeamId: string | null
+  starterMode: $Enums.StarterMode
   gameConfig: runtime.JsonValue
   winnerTeamId: string | null
+  currentTeamId: string | null
+  stats: runtime.JsonValue | null
   _count: MatchCountAggregateOutputType | null
   _avg: MatchAvgAggregateOutputType | null
   _sum: MatchSumAggregateOutputType | null
@@ -250,16 +292,23 @@ export type MatchWhereInput = {
   OR?: Prisma.MatchWhereInput[]
   NOT?: Prisma.MatchWhereInput | Prisma.MatchWhereInput[]
   id?: Prisma.UuidFilter<"Match"> | string
+  clubId?: Prisma.UuidNullableFilter<"Match"> | string | null
   status?: Prisma.EnumMatchStatusFilter<"Match"> | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFilter<"Match"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Match"> | Date | string | null
   createdById?: Prisma.UuidFilter<"Match"> | string
+  eloApplied?: Prisma.BoolFilter<"Match"> | boolean
   gameMode?: Prisma.EnumGameModeFilter<"Match"> | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFilter<"Match"> | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFilter<"Match"> | number
+  setsToWin?: Prisma.IntNullableFilter<"Match"> | number | null
   startingTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  starterMode?: Prisma.EnumStarterModeFilter<"Match"> | $Enums.StarterMode
   gameConfig?: Prisma.JsonFilter<"Match">
   winnerTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  currentTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  stats?: Prisma.JsonNullableFilter<"Match">
+  club?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   teams?: Prisma.MatchTeamListRelationFilter
   legs?: Prisma.LegListRelationFilter
@@ -268,16 +317,23 @@ export type MatchWhereInput = {
 
 export type MatchOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  clubId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  eloApplied?: Prisma.SortOrder
   gameMode?: Prisma.SortOrder
   matchFormat?: Prisma.SortOrder
   numberOfLegs?: Prisma.SortOrder
+  setsToWin?: Prisma.SortOrderInput | Prisma.SortOrder
   startingTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
+  starterMode?: Prisma.SortOrder
   gameConfig?: Prisma.SortOrder
   winnerTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
+  currentTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stats?: Prisma.SortOrderInput | Prisma.SortOrder
+  club?: Prisma.ClubOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   teams?: Prisma.MatchTeamOrderByRelationAggregateInput
   legs?: Prisma.LegOrderByRelationAggregateInput
@@ -289,16 +345,23 @@ export type MatchWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MatchWhereInput | Prisma.MatchWhereInput[]
   OR?: Prisma.MatchWhereInput[]
   NOT?: Prisma.MatchWhereInput | Prisma.MatchWhereInput[]
+  clubId?: Prisma.UuidNullableFilter<"Match"> | string | null
   status?: Prisma.EnumMatchStatusFilter<"Match"> | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFilter<"Match"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Match"> | Date | string | null
   createdById?: Prisma.UuidFilter<"Match"> | string
+  eloApplied?: Prisma.BoolFilter<"Match"> | boolean
   gameMode?: Prisma.EnumGameModeFilter<"Match"> | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFilter<"Match"> | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFilter<"Match"> | number
+  setsToWin?: Prisma.IntNullableFilter<"Match"> | number | null
   startingTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  starterMode?: Prisma.EnumStarterModeFilter<"Match"> | $Enums.StarterMode
   gameConfig?: Prisma.JsonFilter<"Match">
   winnerTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  currentTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  stats?: Prisma.JsonNullableFilter<"Match">
+  club?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   teams?: Prisma.MatchTeamListRelationFilter
   legs?: Prisma.LegListRelationFilter
@@ -307,16 +370,22 @@ export type MatchWhereUniqueInput = Prisma.AtLeast<{
 
 export type MatchOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  clubId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  eloApplied?: Prisma.SortOrder
   gameMode?: Prisma.SortOrder
   matchFormat?: Prisma.SortOrder
   numberOfLegs?: Prisma.SortOrder
+  setsToWin?: Prisma.SortOrderInput | Prisma.SortOrder
   startingTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
+  starterMode?: Prisma.SortOrder
   gameConfig?: Prisma.SortOrder
   winnerTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
+  currentTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stats?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MatchCountOrderByAggregateInput
   _avg?: Prisma.MatchAvgOrderByAggregateInput
   _max?: Prisma.MatchMaxOrderByAggregateInput
@@ -329,16 +398,22 @@ export type MatchScalarWhereWithAggregatesInput = {
   OR?: Prisma.MatchScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MatchScalarWhereWithAggregatesInput | Prisma.MatchScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Match"> | string
+  clubId?: Prisma.UuidNullableWithAggregatesFilter<"Match"> | string | null
   status?: Prisma.EnumMatchStatusWithAggregatesFilter<"Match"> | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"Match"> | Date | string
   endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Match"> | Date | string | null
   createdById?: Prisma.UuidWithAggregatesFilter<"Match"> | string
+  eloApplied?: Prisma.BoolWithAggregatesFilter<"Match"> | boolean
   gameMode?: Prisma.EnumGameModeWithAggregatesFilter<"Match"> | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatWithAggregatesFilter<"Match"> | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntWithAggregatesFilter<"Match"> | number
+  setsToWin?: Prisma.IntNullableWithAggregatesFilter<"Match"> | number | null
   startingTeamId?: Prisma.UuidNullableWithAggregatesFilter<"Match"> | string | null
+  starterMode?: Prisma.EnumStarterModeWithAggregatesFilter<"Match"> | $Enums.StarterMode
   gameConfig?: Prisma.JsonWithAggregatesFilter<"Match">
   winnerTeamId?: Prisma.UuidNullableWithAggregatesFilter<"Match"> | string | null
+  currentTeamId?: Prisma.UuidNullableWithAggregatesFilter<"Match"> | string | null
+  stats?: Prisma.JsonNullableWithAggregatesFilter<"Match">
 }
 
 export type MatchCreateInput = {
@@ -346,12 +421,18 @@ export type MatchCreateInput = {
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubCreateNestedOneWithoutMatchesInput
   createdBy: Prisma.UserCreateNestedOneWithoutMatchesCreatedInput
   teams?: Prisma.MatchTeamCreateNestedManyWithoutMatchInput
   legs?: Prisma.LegCreateNestedManyWithoutMatchInput
@@ -360,16 +441,22 @@ export type MatchCreateInput = {
 
 export type MatchUncheckedCreateInput = {
   id?: string
+  clubId?: string | null
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
   createdById: string
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedCreateNestedManyWithoutMatchInput
   legs?: Prisma.LegUncheckedCreateNestedManyWithoutMatchInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutMatchInput
@@ -380,12 +467,18 @@ export type MatchUpdateInput = {
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubUpdateOneWithoutMatchesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
   teams?: Prisma.MatchTeamUpdateManyWithoutMatchNestedInput
   legs?: Prisma.LegUpdateManyWithoutMatchNestedInput
@@ -394,16 +487,22 @@ export type MatchUpdateInput = {
 
 export type MatchUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedUpdateManyWithoutMatchNestedInput
   legs?: Prisma.LegUncheckedUpdateManyWithoutMatchNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutMatchNestedInput
@@ -411,16 +510,22 @@ export type MatchUncheckedUpdateInput = {
 
 export type MatchCreateManyInput = {
   id?: string
+  clubId?: string | null
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
   createdById: string
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type MatchUpdateManyMutationInput = {
@@ -428,26 +533,37 @@ export type MatchUpdateManyMutationInput = {
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type MatchUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type MatchListRelationFilter = {
@@ -460,57 +576,75 @@ export type MatchOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type MatchScalarRelationFilter = {
+  is?: Prisma.MatchWhereInput
+  isNot?: Prisma.MatchWhereInput
+}
+
 export type MatchCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  clubId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  eloApplied?: Prisma.SortOrder
   gameMode?: Prisma.SortOrder
   matchFormat?: Prisma.SortOrder
   numberOfLegs?: Prisma.SortOrder
+  setsToWin?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  starterMode?: Prisma.SortOrder
   gameConfig?: Prisma.SortOrder
   winnerTeamId?: Prisma.SortOrder
+  currentTeamId?: Prisma.SortOrder
+  stats?: Prisma.SortOrder
 }
 
 export type MatchAvgOrderByAggregateInput = {
   numberOfLegs?: Prisma.SortOrder
+  setsToWin?: Prisma.SortOrder
 }
 
 export type MatchMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  clubId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  eloApplied?: Prisma.SortOrder
   gameMode?: Prisma.SortOrder
   matchFormat?: Prisma.SortOrder
   numberOfLegs?: Prisma.SortOrder
+  setsToWin?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  starterMode?: Prisma.SortOrder
   winnerTeamId?: Prisma.SortOrder
+  currentTeamId?: Prisma.SortOrder
 }
 
 export type MatchMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  clubId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  eloApplied?: Prisma.SortOrder
   gameMode?: Prisma.SortOrder
   matchFormat?: Prisma.SortOrder
   numberOfLegs?: Prisma.SortOrder
+  setsToWin?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  starterMode?: Prisma.SortOrder
   winnerTeamId?: Prisma.SortOrder
+  currentTeamId?: Prisma.SortOrder
 }
 
 export type MatchSumOrderByAggregateInput = {
   numberOfLegs?: Prisma.SortOrder
-}
-
-export type MatchScalarRelationFilter = {
-  is?: Prisma.MatchWhereInput
-  isNot?: Prisma.MatchWhereInput
+  setsToWin?: Prisma.SortOrder
 }
 
 export type MatchCreateNestedManyWithoutCreatedByInput = {
@@ -555,6 +689,20 @@ export type MatchUncheckedUpdateManyWithoutCreatedByNestedInput = {
   deleteMany?: Prisma.MatchScalarWhereInput | Prisma.MatchScalarWhereInput[]
 }
 
+export type MatchCreateNestedOneWithoutTeamsInput = {
+  create?: Prisma.XOR<Prisma.MatchCreateWithoutTeamsInput, Prisma.MatchUncheckedCreateWithoutTeamsInput>
+  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutTeamsInput
+  connect?: Prisma.MatchWhereUniqueInput
+}
+
+export type MatchUpdateOneRequiredWithoutTeamsNestedInput = {
+  create?: Prisma.XOR<Prisma.MatchCreateWithoutTeamsInput, Prisma.MatchUncheckedCreateWithoutTeamsInput>
+  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutTeamsInput
+  upsert?: Prisma.MatchUpsertWithoutTeamsInput
+  connect?: Prisma.MatchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MatchUpdateToOneWithWhereWithoutTeamsInput, Prisma.MatchUpdateWithoutTeamsInput>, Prisma.MatchUncheckedUpdateWithoutTeamsInput>
+}
+
 export type EnumMatchStatusFieldUpdateOperationsInput = {
   set?: $Enums.MatchStatus
 }
@@ -571,26 +719,16 @@ export type EnumMatchFormatFieldUpdateOperationsInput = {
   set?: $Enums.MatchFormat
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
 }
 
-export type MatchCreateNestedOneWithoutTeamsInput = {
-  create?: Prisma.XOR<Prisma.MatchCreateWithoutTeamsInput, Prisma.MatchUncheckedCreateWithoutTeamsInput>
-  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutTeamsInput
-  connect?: Prisma.MatchWhereUniqueInput
-}
-
-export type MatchUpdateOneRequiredWithoutTeamsNestedInput = {
-  create?: Prisma.XOR<Prisma.MatchCreateWithoutTeamsInput, Prisma.MatchUncheckedCreateWithoutTeamsInput>
-  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutTeamsInput
-  upsert?: Prisma.MatchUpsertWithoutTeamsInput
-  connect?: Prisma.MatchWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MatchUpdateToOneWithWhereWithoutTeamsInput, Prisma.MatchUpdateWithoutTeamsInput>, Prisma.MatchUncheckedUpdateWithoutTeamsInput>
+export type EnumStarterModeFieldUpdateOperationsInput = {
+  set?: $Enums.StarterMode
 }
 
 export type MatchCreateNestedOneWithoutLegsInput = {
@@ -621,17 +759,65 @@ export type MatchUpdateOneRequiredWithoutTurnsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MatchUpdateToOneWithWhereWithoutTurnsInput, Prisma.MatchUpdateWithoutTurnsInput>, Prisma.MatchUncheckedUpdateWithoutTurnsInput>
 }
 
+export type MatchCreateNestedManyWithoutClubInput = {
+  create?: Prisma.XOR<Prisma.MatchCreateWithoutClubInput, Prisma.MatchUncheckedCreateWithoutClubInput> | Prisma.MatchCreateWithoutClubInput[] | Prisma.MatchUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutClubInput | Prisma.MatchCreateOrConnectWithoutClubInput[]
+  createMany?: Prisma.MatchCreateManyClubInputEnvelope
+  connect?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+}
+
+export type MatchUncheckedCreateNestedManyWithoutClubInput = {
+  create?: Prisma.XOR<Prisma.MatchCreateWithoutClubInput, Prisma.MatchUncheckedCreateWithoutClubInput> | Prisma.MatchCreateWithoutClubInput[] | Prisma.MatchUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutClubInput | Prisma.MatchCreateOrConnectWithoutClubInput[]
+  createMany?: Prisma.MatchCreateManyClubInputEnvelope
+  connect?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+}
+
+export type MatchUpdateManyWithoutClubNestedInput = {
+  create?: Prisma.XOR<Prisma.MatchCreateWithoutClubInput, Prisma.MatchUncheckedCreateWithoutClubInput> | Prisma.MatchCreateWithoutClubInput[] | Prisma.MatchUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutClubInput | Prisma.MatchCreateOrConnectWithoutClubInput[]
+  upsert?: Prisma.MatchUpsertWithWhereUniqueWithoutClubInput | Prisma.MatchUpsertWithWhereUniqueWithoutClubInput[]
+  createMany?: Prisma.MatchCreateManyClubInputEnvelope
+  set?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  disconnect?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  delete?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  connect?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  update?: Prisma.MatchUpdateWithWhereUniqueWithoutClubInput | Prisma.MatchUpdateWithWhereUniqueWithoutClubInput[]
+  updateMany?: Prisma.MatchUpdateManyWithWhereWithoutClubInput | Prisma.MatchUpdateManyWithWhereWithoutClubInput[]
+  deleteMany?: Prisma.MatchScalarWhereInput | Prisma.MatchScalarWhereInput[]
+}
+
+export type MatchUncheckedUpdateManyWithoutClubNestedInput = {
+  create?: Prisma.XOR<Prisma.MatchCreateWithoutClubInput, Prisma.MatchUncheckedCreateWithoutClubInput> | Prisma.MatchCreateWithoutClubInput[] | Prisma.MatchUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.MatchCreateOrConnectWithoutClubInput | Prisma.MatchCreateOrConnectWithoutClubInput[]
+  upsert?: Prisma.MatchUpsertWithWhereUniqueWithoutClubInput | Prisma.MatchUpsertWithWhereUniqueWithoutClubInput[]
+  createMany?: Prisma.MatchCreateManyClubInputEnvelope
+  set?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  disconnect?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  delete?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  connect?: Prisma.MatchWhereUniqueInput | Prisma.MatchWhereUniqueInput[]
+  update?: Prisma.MatchUpdateWithWhereUniqueWithoutClubInput | Prisma.MatchUpdateWithWhereUniqueWithoutClubInput[]
+  updateMany?: Prisma.MatchUpdateManyWithWhereWithoutClubInput | Prisma.MatchUpdateManyWithWhereWithoutClubInput[]
+  deleteMany?: Prisma.MatchScalarWhereInput | Prisma.MatchScalarWhereInput[]
+}
+
 export type MatchCreateWithoutCreatedByInput = {
   id?: string
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubCreateNestedOneWithoutMatchesInput
   teams?: Prisma.MatchTeamCreateNestedManyWithoutMatchInput
   legs?: Prisma.LegCreateNestedManyWithoutMatchInput
   turns?: Prisma.TurnCreateNestedManyWithoutMatchInput
@@ -639,15 +825,21 @@ export type MatchCreateWithoutCreatedByInput = {
 
 export type MatchUncheckedCreateWithoutCreatedByInput = {
   id?: string
+  clubId?: string | null
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedCreateNestedManyWithoutMatchInput
   legs?: Prisma.LegUncheckedCreateNestedManyWithoutMatchInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutMatchInput
@@ -684,16 +876,22 @@ export type MatchScalarWhereInput = {
   OR?: Prisma.MatchScalarWhereInput[]
   NOT?: Prisma.MatchScalarWhereInput | Prisma.MatchScalarWhereInput[]
   id?: Prisma.UuidFilter<"Match"> | string
+  clubId?: Prisma.UuidNullableFilter<"Match"> | string | null
   status?: Prisma.EnumMatchStatusFilter<"Match"> | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFilter<"Match"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Match"> | Date | string | null
   createdById?: Prisma.UuidFilter<"Match"> | string
+  eloApplied?: Prisma.BoolFilter<"Match"> | boolean
   gameMode?: Prisma.EnumGameModeFilter<"Match"> | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFilter<"Match"> | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFilter<"Match"> | number
+  setsToWin?: Prisma.IntNullableFilter<"Match"> | number | null
   startingTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  starterMode?: Prisma.EnumStarterModeFilter<"Match"> | $Enums.StarterMode
   gameConfig?: Prisma.JsonFilter<"Match">
   winnerTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  currentTeamId?: Prisma.UuidNullableFilter<"Match"> | string | null
+  stats?: Prisma.JsonNullableFilter<"Match">
 }
 
 export type MatchCreateWithoutTeamsInput = {
@@ -701,12 +899,18 @@ export type MatchCreateWithoutTeamsInput = {
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubCreateNestedOneWithoutMatchesInput
   createdBy: Prisma.UserCreateNestedOneWithoutMatchesCreatedInput
   legs?: Prisma.LegCreateNestedManyWithoutMatchInput
   turns?: Prisma.TurnCreateNestedManyWithoutMatchInput
@@ -714,16 +918,22 @@ export type MatchCreateWithoutTeamsInput = {
 
 export type MatchUncheckedCreateWithoutTeamsInput = {
   id?: string
+  clubId?: string | null
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
   createdById: string
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   legs?: Prisma.LegUncheckedCreateNestedManyWithoutMatchInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -749,12 +959,18 @@ export type MatchUpdateWithoutTeamsInput = {
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubUpdateOneWithoutMatchesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
   legs?: Prisma.LegUpdateManyWithoutMatchNestedInput
   turns?: Prisma.TurnUpdateManyWithoutMatchNestedInput
@@ -762,16 +978,22 @@ export type MatchUpdateWithoutTeamsInput = {
 
 export type MatchUncheckedUpdateWithoutTeamsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   legs?: Prisma.LegUncheckedUpdateManyWithoutMatchNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutMatchNestedInput
 }
@@ -781,12 +1003,18 @@ export type MatchCreateWithoutLegsInput = {
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubCreateNestedOneWithoutMatchesInput
   createdBy: Prisma.UserCreateNestedOneWithoutMatchesCreatedInput
   teams?: Prisma.MatchTeamCreateNestedManyWithoutMatchInput
   turns?: Prisma.TurnCreateNestedManyWithoutMatchInput
@@ -794,16 +1022,22 @@ export type MatchCreateWithoutLegsInput = {
 
 export type MatchUncheckedCreateWithoutLegsInput = {
   id?: string
+  clubId?: string | null
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
   createdById: string
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedCreateNestedManyWithoutMatchInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -829,12 +1063,18 @@ export type MatchUpdateWithoutLegsInput = {
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubUpdateOneWithoutMatchesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
   teams?: Prisma.MatchTeamUpdateManyWithoutMatchNestedInput
   turns?: Prisma.TurnUpdateManyWithoutMatchNestedInput
@@ -842,16 +1082,22 @@ export type MatchUpdateWithoutLegsInput = {
 
 export type MatchUncheckedUpdateWithoutLegsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedUpdateManyWithoutMatchNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutMatchNestedInput
 }
@@ -861,12 +1107,18 @@ export type MatchCreateWithoutTurnsInput = {
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubCreateNestedOneWithoutMatchesInput
   createdBy: Prisma.UserCreateNestedOneWithoutMatchesCreatedInput
   teams?: Prisma.MatchTeamCreateNestedManyWithoutMatchInput
   legs?: Prisma.LegCreateNestedManyWithoutMatchInput
@@ -874,16 +1126,22 @@ export type MatchCreateWithoutTurnsInput = {
 
 export type MatchUncheckedCreateWithoutTurnsInput = {
   id?: string
+  clubId?: string | null
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
   createdById: string
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedCreateNestedManyWithoutMatchInput
   legs?: Prisma.LegUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -909,12 +1167,18 @@ export type MatchUpdateWithoutTurnsInput = {
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubUpdateOneWithoutMatchesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
   teams?: Prisma.MatchTeamUpdateManyWithoutMatchNestedInput
   legs?: Prisma.LegUpdateManyWithoutMatchNestedInput
@@ -922,31 +1186,113 @@ export type MatchUpdateWithoutTurnsInput = {
 
 export type MatchUncheckedUpdateWithoutTurnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedUpdateManyWithoutMatchNestedInput
   legs?: Prisma.LegUncheckedUpdateManyWithoutMatchNestedInput
 }
 
-export type MatchCreateManyCreatedByInput = {
+export type MatchCreateWithoutClubInput = {
   id?: string
   status?: $Enums.MatchStatus
   startedAt?: Date | string
   endedAt?: Date | string | null
+  eloApplied?: boolean
   gameMode: $Enums.GameMode
   matchFormat: $Enums.MatchFormat
   numberOfLegs: number
+  setsToWin?: number | null
   startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
   gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdBy: Prisma.UserCreateNestedOneWithoutMatchesCreatedInput
+  teams?: Prisma.MatchTeamCreateNestedManyWithoutMatchInput
+  legs?: Prisma.LegCreateNestedManyWithoutMatchInput
+  turns?: Prisma.TurnCreateNestedManyWithoutMatchInput
+}
+
+export type MatchUncheckedCreateWithoutClubInput = {
+  id?: string
+  status?: $Enums.MatchStatus
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdById: string
+  eloApplied?: boolean
+  gameMode: $Enums.GameMode
+  matchFormat: $Enums.MatchFormat
+  numberOfLegs: number
+  setsToWin?: number | null
+  startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
+  gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  teams?: Prisma.MatchTeamUncheckedCreateNestedManyWithoutMatchInput
+  legs?: Prisma.LegUncheckedCreateNestedManyWithoutMatchInput
+  turns?: Prisma.TurnUncheckedCreateNestedManyWithoutMatchInput
+}
+
+export type MatchCreateOrConnectWithoutClubInput = {
+  where: Prisma.MatchWhereUniqueInput
+  create: Prisma.XOR<Prisma.MatchCreateWithoutClubInput, Prisma.MatchUncheckedCreateWithoutClubInput>
+}
+
+export type MatchCreateManyClubInputEnvelope = {
+  data: Prisma.MatchCreateManyClubInput | Prisma.MatchCreateManyClubInput[]
+  skipDuplicates?: boolean
+}
+
+export type MatchUpsertWithWhereUniqueWithoutClubInput = {
+  where: Prisma.MatchWhereUniqueInput
+  update: Prisma.XOR<Prisma.MatchUpdateWithoutClubInput, Prisma.MatchUncheckedUpdateWithoutClubInput>
+  create: Prisma.XOR<Prisma.MatchCreateWithoutClubInput, Prisma.MatchUncheckedCreateWithoutClubInput>
+}
+
+export type MatchUpdateWithWhereUniqueWithoutClubInput = {
+  where: Prisma.MatchWhereUniqueInput
+  data: Prisma.XOR<Prisma.MatchUpdateWithoutClubInput, Prisma.MatchUncheckedUpdateWithoutClubInput>
+}
+
+export type MatchUpdateManyWithWhereWithoutClubInput = {
+  where: Prisma.MatchScalarWhereInput
+  data: Prisma.XOR<Prisma.MatchUpdateManyMutationInput, Prisma.MatchUncheckedUpdateManyWithoutClubInput>
+}
+
+export type MatchCreateManyCreatedByInput = {
+  id?: string
+  clubId?: string | null
+  status?: $Enums.MatchStatus
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  eloApplied?: boolean
+  gameMode: $Enums.GameMode
+  matchFormat: $Enums.MatchFormat
+  numberOfLegs: number
+  setsToWin?: number | null
+  startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
+  gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type MatchUpdateWithoutCreatedByInput = {
@@ -954,12 +1300,18 @@ export type MatchUpdateWithoutCreatedByInput = {
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  club?: Prisma.ClubUpdateOneWithoutMatchesNestedInput
   teams?: Prisma.MatchTeamUpdateManyWithoutMatchNestedInput
   legs?: Prisma.LegUpdateManyWithoutMatchNestedInput
   turns?: Prisma.TurnUpdateManyWithoutMatchNestedInput
@@ -967,15 +1319,21 @@ export type MatchUpdateWithoutCreatedByInput = {
 
 export type MatchUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   teams?: Prisma.MatchTeamUncheckedUpdateManyWithoutMatchNestedInput
   legs?: Prisma.LegUncheckedUpdateManyWithoutMatchNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutMatchNestedInput
@@ -983,15 +1341,103 @@ export type MatchUncheckedUpdateWithoutCreatedByInput = {
 
 export type MatchUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
   matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
   numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
   gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+}
+
+export type MatchCreateManyClubInput = {
+  id?: string
+  status?: $Enums.MatchStatus
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdById: string
+  eloApplied?: boolean
+  gameMode: $Enums.GameMode
+  matchFormat: $Enums.MatchFormat
+  numberOfLegs: number
+  setsToWin?: number | null
+  startingTeamId?: string | null
+  starterMode?: $Enums.StarterMode
+  gameConfig: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  winnerTeamId?: string | null
+  currentTeamId?: string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+}
+
+export type MatchUpdateWithoutClubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
+  matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
+  numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
+  gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
+  teams?: Prisma.MatchTeamUpdateManyWithoutMatchNestedInput
+  legs?: Prisma.LegUpdateManyWithoutMatchNestedInput
+  turns?: Prisma.TurnUpdateManyWithoutMatchNestedInput
+}
+
+export type MatchUncheckedUpdateWithoutClubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
+  matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
+  numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
+  gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  teams?: Prisma.MatchTeamUncheckedUpdateManyWithoutMatchNestedInput
+  legs?: Prisma.LegUncheckedUpdateManyWithoutMatchNestedInput
+  turns?: Prisma.TurnUncheckedUpdateManyWithoutMatchNestedInput
+}
+
+export type MatchUncheckedUpdateManyWithoutClubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  eloApplied?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  gameMode?: Prisma.EnumGameModeFieldUpdateOperationsInput | $Enums.GameMode
+  matchFormat?: Prisma.EnumMatchFormatFieldUpdateOperationsInput | $Enums.MatchFormat
+  numberOfLegs?: Prisma.IntFieldUpdateOperationsInput | number
+  setsToWin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startingTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  starterMode?: Prisma.EnumStarterModeFieldUpdateOperationsInput | $Enums.StarterMode
+  gameConfig?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stats?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -1045,16 +1491,23 @@ export type MatchCountOutputTypeCountTurnsArgs<ExtArgs extends runtime.Types.Ext
 
 export type MatchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  clubId?: boolean
   status?: boolean
   startedAt?: boolean
   endedAt?: boolean
   createdById?: boolean
+  eloApplied?: boolean
   gameMode?: boolean
   matchFormat?: boolean
   numberOfLegs?: boolean
+  setsToWin?: boolean
   startingTeamId?: boolean
+  starterMode?: boolean
   gameConfig?: boolean
   winnerTeamId?: boolean
+  currentTeamId?: boolean
+  stats?: boolean
+  club?: boolean | Prisma.Match$clubArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   teams?: boolean | Prisma.Match$teamsArgs<ExtArgs>
   legs?: boolean | Prisma.Match$legsArgs<ExtArgs>
@@ -1064,50 +1517,71 @@ export type MatchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 
 export type MatchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  clubId?: boolean
   status?: boolean
   startedAt?: boolean
   endedAt?: boolean
   createdById?: boolean
+  eloApplied?: boolean
   gameMode?: boolean
   matchFormat?: boolean
   numberOfLegs?: boolean
+  setsToWin?: boolean
   startingTeamId?: boolean
+  starterMode?: boolean
   gameConfig?: boolean
   winnerTeamId?: boolean
+  currentTeamId?: boolean
+  stats?: boolean
+  club?: boolean | Prisma.Match$clubArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["match"]>
 
 export type MatchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  clubId?: boolean
   status?: boolean
   startedAt?: boolean
   endedAt?: boolean
   createdById?: boolean
+  eloApplied?: boolean
   gameMode?: boolean
   matchFormat?: boolean
   numberOfLegs?: boolean
+  setsToWin?: boolean
   startingTeamId?: boolean
+  starterMode?: boolean
   gameConfig?: boolean
   winnerTeamId?: boolean
+  currentTeamId?: boolean
+  stats?: boolean
+  club?: boolean | Prisma.Match$clubArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["match"]>
 
 export type MatchSelectScalar = {
   id?: boolean
+  clubId?: boolean
   status?: boolean
   startedAt?: boolean
   endedAt?: boolean
   createdById?: boolean
+  eloApplied?: boolean
   gameMode?: boolean
   matchFormat?: boolean
   numberOfLegs?: boolean
+  setsToWin?: boolean
   startingTeamId?: boolean
+  starterMode?: boolean
   gameConfig?: boolean
   winnerTeamId?: boolean
+  currentTeamId?: boolean
+  stats?: boolean
 }
 
-export type MatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "status" | "startedAt" | "endedAt" | "createdById" | "gameMode" | "matchFormat" | "numberOfLegs" | "startingTeamId" | "gameConfig" | "winnerTeamId", ExtArgs["result"]["match"]>
+export type MatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clubId" | "status" | "startedAt" | "endedAt" | "createdById" | "eloApplied" | "gameMode" | "matchFormat" | "numberOfLegs" | "setsToWin" | "startingTeamId" | "starterMode" | "gameConfig" | "winnerTeamId" | "currentTeamId" | "stats", ExtArgs["result"]["match"]>
 export type MatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  club?: boolean | Prisma.Match$clubArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   teams?: boolean | Prisma.Match$teamsArgs<ExtArgs>
   legs?: boolean | Prisma.Match$legsArgs<ExtArgs>
@@ -1115,15 +1589,18 @@ export type MatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   _count?: boolean | Prisma.MatchCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MatchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  club?: boolean | Prisma.Match$clubArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type MatchIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  club?: boolean | Prisma.Match$clubArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $MatchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Match"
   objects: {
+    club: Prisma.$ClubPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs>
     teams: Prisma.$MatchTeamPayload<ExtArgs>[]
     legs: Prisma.$LegPayload<ExtArgs>[]
@@ -1131,16 +1608,25 @@ export type $MatchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    clubId: string | null
     status: $Enums.MatchStatus
     startedAt: Date
     endedAt: Date | null
     createdById: string
+    eloApplied: boolean
     gameMode: $Enums.GameMode
     matchFormat: $Enums.MatchFormat
     numberOfLegs: number
+    /**
+     * null = nincs szett; különben "first to N szett" (ilyenkor a numberOfLegs a szetten belüli leg-szám)
+     */
+    setsToWin: number | null
     startingTeamId: string | null
+    starterMode: $Enums.StarterMode
     gameConfig: runtime.JsonValue
     winnerTeamId: string | null
+    currentTeamId: string | null
+    stats: runtime.JsonValue | null
   }, ExtArgs["result"]["match"]>
   composites: {}
 }
@@ -1535,6 +2021,7 @@ readonly fields: MatchFieldRefs;
  */
 export interface Prisma__MatchClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  club<T extends Prisma.Match$clubArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Match$clubArgs<ExtArgs>>): Prisma.Prisma__ClubClient<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   teams<T extends Prisma.Match$teamsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Match$teamsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchTeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   legs<T extends Prisma.Match$legsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Match$legsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LegPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1569,16 +2056,22 @@ export interface Prisma__MatchClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface MatchFieldRefs {
   readonly id: Prisma.FieldRef<"Match", 'String'>
+  readonly clubId: Prisma.FieldRef<"Match", 'String'>
   readonly status: Prisma.FieldRef<"Match", 'MatchStatus'>
   readonly startedAt: Prisma.FieldRef<"Match", 'DateTime'>
   readonly endedAt: Prisma.FieldRef<"Match", 'DateTime'>
   readonly createdById: Prisma.FieldRef<"Match", 'String'>
+  readonly eloApplied: Prisma.FieldRef<"Match", 'Boolean'>
   readonly gameMode: Prisma.FieldRef<"Match", 'GameMode'>
   readonly matchFormat: Prisma.FieldRef<"Match", 'MatchFormat'>
   readonly numberOfLegs: Prisma.FieldRef<"Match", 'Int'>
+  readonly setsToWin: Prisma.FieldRef<"Match", 'Int'>
   readonly startingTeamId: Prisma.FieldRef<"Match", 'String'>
+  readonly starterMode: Prisma.FieldRef<"Match", 'StarterMode'>
   readonly gameConfig: Prisma.FieldRef<"Match", 'Json'>
   readonly winnerTeamId: Prisma.FieldRef<"Match", 'String'>
+  readonly currentTeamId: Prisma.FieldRef<"Match", 'String'>
+  readonly stats: Prisma.FieldRef<"Match", 'Json'>
 }
     
 
@@ -1977,6 +2470,25 @@ export type MatchDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Matches to delete.
    */
   limit?: number
+}
+
+/**
+ * Match.club
+ */
+export type Match$clubArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Club
+   */
+  select?: Prisma.ClubSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Club
+   */
+  omit?: Prisma.ClubOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubInclude<ExtArgs> | null
+  where?: Prisma.ClubWhereInput
 }
 
 /**

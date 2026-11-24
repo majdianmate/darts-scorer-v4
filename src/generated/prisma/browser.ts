@@ -23,15 +23,15 @@ export * from './enums.ts';
  */
 export type User = Prisma.UserModel
 /**
- * Model Match
- * 
- */
-export type Match = Prisma.MatchModel
-/**
  * Model MatchTeam
  * 
  */
 export type MatchTeam = Prisma.MatchTeamModel
+/**
+ * Model Match
+ * 
+ */
+export type Match = Prisma.MatchModel
 /**
  * Model MatchPlayer
  * 

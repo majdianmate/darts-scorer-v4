@@ -3,6 +3,7 @@ import { cn } from '#/lib/utils'
 import { avatarTone, initials } from '../lib/colors'
 import { memberName } from '../lib/club-view'
 import type { ClubMember } from '../types/club.types'
+import { EloBadge } from '#/features/matches/components/elo-badge'
 
 const STAMP = {
   LEADER: { label: 'Leader', Icon: Crown, cls: 'bg-warning text-[#1F2937]' },
@@ -25,6 +26,7 @@ export function MemberCard({ member, isMe }: { member: ClubMember; isMe: boolean
         {member.user?.image ? <img src={member.user.image} alt="" className="size-full object-cover" /> : initials(name)}
       </span>
       <p className="mt-2 truncate text-sm font-extrabold">{name}{isMe && ' (you)'}</p>
+      <EloBadge elo={member.user?.elo} />
       <p className="truncate font-mono text-[11px] text-muted-foreground">{guest ? 'GUEST' : member.user?.username ? `@${member.user.username}` : ''}</p>
     </li>
   )

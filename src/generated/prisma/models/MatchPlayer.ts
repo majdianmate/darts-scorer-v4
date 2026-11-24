@@ -28,74 +28,100 @@ export type AggregateMatchPlayer = {
 
 export type MatchPlayerAvgAggregateOutputType = {
   order: number | null
+  eloBefore: number | null
+  eloAfter: number | null
 }
 
 export type MatchPlayerSumAggregateOutputType = {
   order: number | null
+  eloBefore: number | null
+  eloAfter: number | null
 }
 
 export type MatchPlayerMinAggregateOutputType = {
   id: string | null
   teamId: string | null
   userId: string | null
+  clubMemberId: string | null
   name: string | null
   image: string | null
   order: number | null
+  eloBefore: number | null
+  eloAfter: number | null
 }
 
 export type MatchPlayerMaxAggregateOutputType = {
   id: string | null
   teamId: string | null
   userId: string | null
+  clubMemberId: string | null
   name: string | null
   image: string | null
   order: number | null
+  eloBefore: number | null
+  eloAfter: number | null
 }
 
 export type MatchPlayerCountAggregateOutputType = {
   id: number
   teamId: number
   userId: number
+  clubMemberId: number
   name: number
   image: number
   order: number
+  eloBefore: number
+  eloAfter: number
   _all: number
 }
 
 
 export type MatchPlayerAvgAggregateInputType = {
   order?: true
+  eloBefore?: true
+  eloAfter?: true
 }
 
 export type MatchPlayerSumAggregateInputType = {
   order?: true
+  eloBefore?: true
+  eloAfter?: true
 }
 
 export type MatchPlayerMinAggregateInputType = {
   id?: true
   teamId?: true
   userId?: true
+  clubMemberId?: true
   name?: true
   image?: true
   order?: true
+  eloBefore?: true
+  eloAfter?: true
 }
 
 export type MatchPlayerMaxAggregateInputType = {
   id?: true
   teamId?: true
   userId?: true
+  clubMemberId?: true
   name?: true
   image?: true
   order?: true
+  eloBefore?: true
+  eloAfter?: true
 }
 
 export type MatchPlayerCountAggregateInputType = {
   id?: true
   teamId?: true
   userId?: true
+  clubMemberId?: true
   name?: true
   image?: true
   order?: true
+  eloBefore?: true
+  eloAfter?: true
   _all?: true
 }
 
@@ -189,9 +215,12 @@ export type MatchPlayerGroupByOutputType = {
   id: string
   teamId: string
   userId: string | null
+  clubMemberId: string | null
   name: string
   image: string | null
   order: number
+  eloBefore: number | null
+  eloAfter: number | null
   _count: MatchPlayerCountAggregateOutputType | null
   _avg: MatchPlayerAvgAggregateOutputType | null
   _sum: MatchPlayerSumAggregateOutputType | null
@@ -221,11 +250,15 @@ export type MatchPlayerWhereInput = {
   id?: Prisma.UuidFilter<"MatchPlayer"> | string
   teamId?: Prisma.UuidFilter<"MatchPlayer"> | string
   userId?: Prisma.UuidNullableFilter<"MatchPlayer"> | string | null
+  clubMemberId?: Prisma.UuidNullableFilter<"MatchPlayer"> | string | null
   name?: Prisma.StringFilter<"MatchPlayer"> | string
   image?: Prisma.StringNullableFilter<"MatchPlayer"> | string | null
   order?: Prisma.IntFilter<"MatchPlayer"> | number
+  eloBefore?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
+  eloAfter?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
   team?: Prisma.XOR<Prisma.MatchTeamScalarRelationFilter, Prisma.MatchTeamWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  clubMember?: Prisma.XOR<Prisma.ClubMemberNullableScalarRelationFilter, Prisma.ClubMemberWhereInput> | null
   turns?: Prisma.TurnListRelationFilter
 }
 
@@ -233,11 +266,15 @@ export type MatchPlayerOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  clubMemberId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   order?: Prisma.SortOrder
+  eloBefore?: Prisma.SortOrderInput | Prisma.SortOrder
+  eloAfter?: Prisma.SortOrderInput | Prisma.SortOrder
   team?: Prisma.MatchTeamOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  clubMember?: Prisma.ClubMemberOrderByWithRelationInput
   turns?: Prisma.TurnOrderByRelationAggregateInput
 }
 
@@ -249,11 +286,15 @@ export type MatchPlayerWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MatchPlayerWhereInput | Prisma.MatchPlayerWhereInput[]
   teamId?: Prisma.UuidFilter<"MatchPlayer"> | string
   userId?: Prisma.UuidNullableFilter<"MatchPlayer"> | string | null
+  clubMemberId?: Prisma.UuidNullableFilter<"MatchPlayer"> | string | null
   name?: Prisma.StringFilter<"MatchPlayer"> | string
   image?: Prisma.StringNullableFilter<"MatchPlayer"> | string | null
   order?: Prisma.IntFilter<"MatchPlayer"> | number
+  eloBefore?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
+  eloAfter?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
   team?: Prisma.XOR<Prisma.MatchTeamScalarRelationFilter, Prisma.MatchTeamWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  clubMember?: Prisma.XOR<Prisma.ClubMemberNullableScalarRelationFilter, Prisma.ClubMemberWhereInput> | null
   turns?: Prisma.TurnListRelationFilter
 }, "id" | "teamId_order">
 
@@ -261,9 +302,12 @@ export type MatchPlayerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  clubMemberId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   order?: Prisma.SortOrder
+  eloBefore?: Prisma.SortOrderInput | Prisma.SortOrder
+  eloAfter?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MatchPlayerCountOrderByAggregateInput
   _avg?: Prisma.MatchPlayerAvgOrderByAggregateInput
   _max?: Prisma.MatchPlayerMaxOrderByAggregateInput
@@ -278,9 +322,12 @@ export type MatchPlayerScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"MatchPlayer"> | string
   teamId?: Prisma.UuidWithAggregatesFilter<"MatchPlayer"> | string
   userId?: Prisma.UuidNullableWithAggregatesFilter<"MatchPlayer"> | string | null
+  clubMemberId?: Prisma.UuidNullableWithAggregatesFilter<"MatchPlayer"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"MatchPlayer"> | string
   image?: Prisma.StringNullableWithAggregatesFilter<"MatchPlayer"> | string | null
   order?: Prisma.IntWithAggregatesFilter<"MatchPlayer"> | number
+  eloBefore?: Prisma.IntNullableWithAggregatesFilter<"MatchPlayer"> | number | null
+  eloAfter?: Prisma.IntNullableWithAggregatesFilter<"MatchPlayer"> | number | null
 }
 
 export type MatchPlayerCreateInput = {
@@ -288,8 +335,11 @@ export type MatchPlayerCreateInput = {
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
+  clubMember?: Prisma.ClubMemberCreateNestedOneWithoutMatchPlayersInput
   turns?: Prisma.TurnCreateNestedManyWithoutPlayerInput
 }
 
@@ -297,9 +347,12 @@ export type MatchPlayerUncheckedCreateInput = {
   id?: string
   teamId: string
   userId?: string | null
+  clubMemberId?: string | null
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -308,8 +361,11 @@ export type MatchPlayerUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
+  clubMember?: Prisma.ClubMemberUpdateOneWithoutMatchPlayersNestedInput
   turns?: Prisma.TurnUpdateManyWithoutPlayerNestedInput
 }
 
@@ -317,9 +373,12 @@ export type MatchPlayerUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
@@ -327,9 +386,12 @@ export type MatchPlayerCreateManyInput = {
   id?: string
   teamId: string
   userId?: string | null
+  clubMemberId?: string | null
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
 }
 
 export type MatchPlayerUpdateManyMutationInput = {
@@ -337,15 +399,20 @@ export type MatchPlayerUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type MatchPlayerUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type MatchPlayerListRelationFilter = {
@@ -367,35 +434,48 @@ export type MatchPlayerCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  clubMemberId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  eloBefore?: Prisma.SortOrder
+  eloAfter?: Prisma.SortOrder
 }
 
 export type MatchPlayerAvgOrderByAggregateInput = {
   order?: Prisma.SortOrder
+  eloBefore?: Prisma.SortOrder
+  eloAfter?: Prisma.SortOrder
 }
 
 export type MatchPlayerMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  clubMemberId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  eloBefore?: Prisma.SortOrder
+  eloAfter?: Prisma.SortOrder
 }
 
 export type MatchPlayerMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  clubMemberId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  eloBefore?: Prisma.SortOrder
+  eloAfter?: Prisma.SortOrder
 }
 
 export type MatchPlayerSumOrderByAggregateInput = {
   order?: Prisma.SortOrder
+  eloBefore?: Prisma.SortOrder
+  eloAfter?: Prisma.SortOrder
 }
 
 export type MatchPlayerScalarRelationFilter = {
@@ -501,21 +581,69 @@ export type MatchPlayerUpdateOneRequiredWithoutTurnsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MatchPlayerUpdateToOneWithWhereWithoutTurnsInput, Prisma.MatchPlayerUpdateWithoutTurnsInput>, Prisma.MatchPlayerUncheckedUpdateWithoutTurnsInput>
 }
 
+export type MatchPlayerCreateNestedManyWithoutClubMemberInput = {
+  create?: Prisma.XOR<Prisma.MatchPlayerCreateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput> | Prisma.MatchPlayerCreateWithoutClubMemberInput[] | Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput[]
+  connectOrCreate?: Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput | Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput[]
+  createMany?: Prisma.MatchPlayerCreateManyClubMemberInputEnvelope
+  connect?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+}
+
+export type MatchPlayerUncheckedCreateNestedManyWithoutClubMemberInput = {
+  create?: Prisma.XOR<Prisma.MatchPlayerCreateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput> | Prisma.MatchPlayerCreateWithoutClubMemberInput[] | Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput[]
+  connectOrCreate?: Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput | Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput[]
+  createMany?: Prisma.MatchPlayerCreateManyClubMemberInputEnvelope
+  connect?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+}
+
+export type MatchPlayerUpdateManyWithoutClubMemberNestedInput = {
+  create?: Prisma.XOR<Prisma.MatchPlayerCreateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput> | Prisma.MatchPlayerCreateWithoutClubMemberInput[] | Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput[]
+  connectOrCreate?: Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput | Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput[]
+  upsert?: Prisma.MatchPlayerUpsertWithWhereUniqueWithoutClubMemberInput | Prisma.MatchPlayerUpsertWithWhereUniqueWithoutClubMemberInput[]
+  createMany?: Prisma.MatchPlayerCreateManyClubMemberInputEnvelope
+  set?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  disconnect?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  delete?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  connect?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  update?: Prisma.MatchPlayerUpdateWithWhereUniqueWithoutClubMemberInput | Prisma.MatchPlayerUpdateWithWhereUniqueWithoutClubMemberInput[]
+  updateMany?: Prisma.MatchPlayerUpdateManyWithWhereWithoutClubMemberInput | Prisma.MatchPlayerUpdateManyWithWhereWithoutClubMemberInput[]
+  deleteMany?: Prisma.MatchPlayerScalarWhereInput | Prisma.MatchPlayerScalarWhereInput[]
+}
+
+export type MatchPlayerUncheckedUpdateManyWithoutClubMemberNestedInput = {
+  create?: Prisma.XOR<Prisma.MatchPlayerCreateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput> | Prisma.MatchPlayerCreateWithoutClubMemberInput[] | Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput[]
+  connectOrCreate?: Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput | Prisma.MatchPlayerCreateOrConnectWithoutClubMemberInput[]
+  upsert?: Prisma.MatchPlayerUpsertWithWhereUniqueWithoutClubMemberInput | Prisma.MatchPlayerUpsertWithWhereUniqueWithoutClubMemberInput[]
+  createMany?: Prisma.MatchPlayerCreateManyClubMemberInputEnvelope
+  set?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  disconnect?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  delete?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  connect?: Prisma.MatchPlayerWhereUniqueInput | Prisma.MatchPlayerWhereUniqueInput[]
+  update?: Prisma.MatchPlayerUpdateWithWhereUniqueWithoutClubMemberInput | Prisma.MatchPlayerUpdateWithWhereUniqueWithoutClubMemberInput[]
+  updateMany?: Prisma.MatchPlayerUpdateManyWithWhereWithoutClubMemberInput | Prisma.MatchPlayerUpdateManyWithWhereWithoutClubMemberInput[]
+  deleteMany?: Prisma.MatchPlayerScalarWhereInput | Prisma.MatchPlayerScalarWhereInput[]
+}
+
 export type MatchPlayerCreateWithoutUserInput = {
   id?: string
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
+  clubMember?: Prisma.ClubMemberCreateNestedOneWithoutMatchPlayersInput
   turns?: Prisma.TurnCreateNestedManyWithoutPlayerInput
 }
 
 export type MatchPlayerUncheckedCreateWithoutUserInput = {
   id?: string
   teamId: string
+  clubMemberId?: string | null
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -552,9 +680,12 @@ export type MatchPlayerScalarWhereInput = {
   id?: Prisma.UuidFilter<"MatchPlayer"> | string
   teamId?: Prisma.UuidFilter<"MatchPlayer"> | string
   userId?: Prisma.UuidNullableFilter<"MatchPlayer"> | string | null
+  clubMemberId?: Prisma.UuidNullableFilter<"MatchPlayer"> | string | null
   name?: Prisma.StringFilter<"MatchPlayer"> | string
   image?: Prisma.StringNullableFilter<"MatchPlayer"> | string | null
   order?: Prisma.IntFilter<"MatchPlayer"> | number
+  eloBefore?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
+  eloAfter?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
 }
 
 export type MatchPlayerCreateWithoutTeamInput = {
@@ -562,16 +693,22 @@ export type MatchPlayerCreateWithoutTeamInput = {
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
+  clubMember?: Prisma.ClubMemberCreateNestedOneWithoutMatchPlayersInput
   turns?: Prisma.TurnCreateNestedManyWithoutPlayerInput
 }
 
 export type MatchPlayerUncheckedCreateWithoutTeamInput = {
   id?: string
   userId?: string | null
+  clubMemberId?: string | null
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -606,17 +743,23 @@ export type MatchPlayerCreateWithoutTurnsInput = {
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
+  clubMember?: Prisma.ClubMemberCreateNestedOneWithoutMatchPlayersInput
 }
 
 export type MatchPlayerUncheckedCreateWithoutTurnsInput = {
   id?: string
   teamId: string
   userId?: string | null
+  clubMemberId?: string | null
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
 }
 
 export type MatchPlayerCreateOrConnectWithoutTurnsInput = {
@@ -640,25 +783,84 @@ export type MatchPlayerUpdateWithoutTurnsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
+  clubMember?: Prisma.ClubMemberUpdateOneWithoutMatchPlayersNestedInput
 }
 
 export type MatchPlayerUncheckedUpdateWithoutTurnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type MatchPlayerCreateWithoutClubMemberInput = {
+  id?: string
+  name: string
+  image?: string | null
+  order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
+  team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
+  user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
+  turns?: Prisma.TurnCreateNestedManyWithoutPlayerInput
+}
+
+export type MatchPlayerUncheckedCreateWithoutClubMemberInput = {
+  id?: string
+  teamId: string
+  userId?: string | null
+  name: string
+  image?: string | null
+  order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
+  turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
+}
+
+export type MatchPlayerCreateOrConnectWithoutClubMemberInput = {
+  where: Prisma.MatchPlayerWhereUniqueInput
+  create: Prisma.XOR<Prisma.MatchPlayerCreateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput>
+}
+
+export type MatchPlayerCreateManyClubMemberInputEnvelope = {
+  data: Prisma.MatchPlayerCreateManyClubMemberInput | Prisma.MatchPlayerCreateManyClubMemberInput[]
+  skipDuplicates?: boolean
+}
+
+export type MatchPlayerUpsertWithWhereUniqueWithoutClubMemberInput = {
+  where: Prisma.MatchPlayerWhereUniqueInput
+  update: Prisma.XOR<Prisma.MatchPlayerUpdateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedUpdateWithoutClubMemberInput>
+  create: Prisma.XOR<Prisma.MatchPlayerCreateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedCreateWithoutClubMemberInput>
+}
+
+export type MatchPlayerUpdateWithWhereUniqueWithoutClubMemberInput = {
+  where: Prisma.MatchPlayerWhereUniqueInput
+  data: Prisma.XOR<Prisma.MatchPlayerUpdateWithoutClubMemberInput, Prisma.MatchPlayerUncheckedUpdateWithoutClubMemberInput>
+}
+
+export type MatchPlayerUpdateManyWithWhereWithoutClubMemberInput = {
+  where: Prisma.MatchPlayerScalarWhereInput
+  data: Prisma.XOR<Prisma.MatchPlayerUpdateManyMutationInput, Prisma.MatchPlayerUncheckedUpdateManyWithoutClubMemberInput>
 }
 
 export type MatchPlayerCreateManyUserInput = {
   id?: string
   teamId: string
+  clubMemberId?: string | null
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
 }
 
 export type MatchPlayerUpdateWithoutUserInput = {
@@ -666,33 +868,45 @@ export type MatchPlayerUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
+  clubMember?: Prisma.ClubMemberUpdateOneWithoutMatchPlayersNestedInput
   turns?: Prisma.TurnUpdateManyWithoutPlayerNestedInput
 }
 
 export type MatchPlayerUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
 export type MatchPlayerUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type MatchPlayerCreateManyTeamInput = {
   id?: string
   userId?: string | null
+  clubMemberId?: string | null
   name: string
   image?: string | null
   order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
 }
 
 export type MatchPlayerUpdateWithoutTeamInput = {
@@ -700,25 +914,80 @@ export type MatchPlayerUpdateWithoutTeamInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
+  clubMember?: Prisma.ClubMemberUpdateOneWithoutMatchPlayersNestedInput
   turns?: Prisma.TurnUpdateManyWithoutPlayerNestedInput
 }
 
 export type MatchPlayerUncheckedUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
 export type MatchPlayerUncheckedUpdateManyWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type MatchPlayerCreateManyClubMemberInput = {
+  id?: string
+  teamId: string
+  userId?: string | null
+  name: string
+  image?: string | null
+  order: number
+  eloBefore?: number | null
+  eloAfter?: number | null
+}
+
+export type MatchPlayerUpdateWithoutClubMemberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
+  user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
+  turns?: Prisma.TurnUpdateManyWithoutPlayerNestedInput
+}
+
+export type MatchPlayerUncheckedUpdateWithoutClubMemberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
+}
+
+export type MatchPlayerUncheckedUpdateManyWithoutClubMemberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -756,11 +1025,15 @@ export type MatchPlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   teamId?: boolean
   userId?: boolean
+  clubMemberId?: boolean
   name?: boolean
   image?: boolean
   order?: boolean
+  eloBefore?: boolean
+  eloAfter?: boolean
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
+  clubMember?: boolean | Prisma.MatchPlayer$clubMemberArgs<ExtArgs>
   turns?: boolean | Prisma.MatchPlayer$turnsArgs<ExtArgs>
   _count?: boolean | Prisma.MatchPlayerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["matchPlayer"]>
@@ -769,47 +1042,61 @@ export type MatchPlayerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   teamId?: boolean
   userId?: boolean
+  clubMemberId?: boolean
   name?: boolean
   image?: boolean
   order?: boolean
+  eloBefore?: boolean
+  eloAfter?: boolean
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
+  clubMember?: boolean | Prisma.MatchPlayer$clubMemberArgs<ExtArgs>
 }, ExtArgs["result"]["matchPlayer"]>
 
 export type MatchPlayerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   teamId?: boolean
   userId?: boolean
+  clubMemberId?: boolean
   name?: boolean
   image?: boolean
   order?: boolean
+  eloBefore?: boolean
+  eloAfter?: boolean
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
+  clubMember?: boolean | Prisma.MatchPlayer$clubMemberArgs<ExtArgs>
 }, ExtArgs["result"]["matchPlayer"]>
 
 export type MatchPlayerSelectScalar = {
   id?: boolean
   teamId?: boolean
   userId?: boolean
+  clubMemberId?: boolean
   name?: boolean
   image?: boolean
   order?: boolean
+  eloBefore?: boolean
+  eloAfter?: boolean
 }
 
-export type MatchPlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teamId" | "userId" | "name" | "image" | "order", ExtArgs["result"]["matchPlayer"]>
+export type MatchPlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teamId" | "userId" | "clubMemberId" | "name" | "image" | "order" | "eloBefore" | "eloAfter", ExtArgs["result"]["matchPlayer"]>
 export type MatchPlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
+  clubMember?: boolean | Prisma.MatchPlayer$clubMemberArgs<ExtArgs>
   turns?: boolean | Prisma.MatchPlayer$turnsArgs<ExtArgs>
   _count?: boolean | Prisma.MatchPlayerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MatchPlayerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
+  clubMember?: boolean | Prisma.MatchPlayer$clubMemberArgs<ExtArgs>
 }
 export type MatchPlayerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
+  clubMember?: boolean | Prisma.MatchPlayer$clubMemberArgs<ExtArgs>
 }
 
 export type $MatchPlayerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -817,15 +1104,19 @@ export type $MatchPlayerPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     team: Prisma.$MatchTeamPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs> | null
+    clubMember: Prisma.$ClubMemberPayload<ExtArgs> | null
     turns: Prisma.$TurnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     teamId: string
     userId: string | null
+    clubMemberId: string | null
     name: string
     image: string | null
     order: number
+    eloBefore: number | null
+    eloAfter: number | null
   }, ExtArgs["result"]["matchPlayer"]>
   composites: {}
 }
@@ -1222,6 +1513,7 @@ export interface Prisma__MatchPlayerClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   team<T extends Prisma.MatchTeamDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchTeamDefaultArgs<ExtArgs>>): Prisma.Prisma__MatchTeamClient<runtime.Types.Result.GetResult<Prisma.$MatchTeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.MatchPlayer$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchPlayer$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  clubMember<T extends Prisma.MatchPlayer$clubMemberArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchPlayer$clubMemberArgs<ExtArgs>>): Prisma.Prisma__ClubMemberClient<runtime.Types.Result.GetResult<Prisma.$ClubMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   turns<T extends Prisma.MatchPlayer$turnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchPlayer$turnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TurnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1255,9 +1547,12 @@ export interface MatchPlayerFieldRefs {
   readonly id: Prisma.FieldRef<"MatchPlayer", 'String'>
   readonly teamId: Prisma.FieldRef<"MatchPlayer", 'String'>
   readonly userId: Prisma.FieldRef<"MatchPlayer", 'String'>
+  readonly clubMemberId: Prisma.FieldRef<"MatchPlayer", 'String'>
   readonly name: Prisma.FieldRef<"MatchPlayer", 'String'>
   readonly image: Prisma.FieldRef<"MatchPlayer", 'String'>
   readonly order: Prisma.FieldRef<"MatchPlayer", 'Int'>
+  readonly eloBefore: Prisma.FieldRef<"MatchPlayer", 'Int'>
+  readonly eloAfter: Prisma.FieldRef<"MatchPlayer", 'Int'>
 }
     
 
@@ -1675,6 +1970,25 @@ export type MatchPlayer$userArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * MatchPlayer.clubMember
+ */
+export type MatchPlayer$clubMemberArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClubMember
+   */
+  select?: Prisma.ClubMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClubMember
+   */
+  omit?: Prisma.ClubMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubMemberInclude<ExtArgs> | null
+  where?: Prisma.ClubMemberWhereInput
 }
 
 /**

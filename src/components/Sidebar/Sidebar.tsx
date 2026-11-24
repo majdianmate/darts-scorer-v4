@@ -56,7 +56,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const menu: MenuEntry[] = [
     { to: '/', label: 'Dashboard', icon: <LayoutDashboard {...ICON} /> },
     { to: '/clubs', label: 'Clubs', icon: <Shield {...ICON} />, badge: { count: CLUB_INVITES } },
-    { to: '/match', label: 'Match', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
+    { to: '/matches', label: 'Matches', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
     { to: '/friends', label: 'Friends', icon: <Users {...ICON} />, badge: { count: incoming?.length ?? 0 } },
   ]
   const more: MenuEntry[] = [

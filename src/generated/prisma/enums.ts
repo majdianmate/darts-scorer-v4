@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const ScoreEntry = {
+  TOTAL: 'TOTAL',
+  DARTS: 'DARTS',
+  DARTS_TARGETS: 'DARTS_TARGETS'
+} as const
+
+export type ScoreEntry = (typeof ScoreEntry)[keyof typeof ScoreEntry]
+
+
 export const MatchStatus = {
   ONGOING: 'ONGOING',
   ENDED: 'ENDED',
@@ -32,6 +41,15 @@ export const GameMode = {
 } as const
 
 export type GameMode = (typeof GameMode)[keyof typeof GameMode]
+
+
+export const StarterMode = {
+  RANDOM: 'RANDOM',
+  BULL_OFF: 'BULL_OFF',
+  PICK: 'PICK'
+} as const
+
+export type StarterMode = (typeof StarterMode)[keyof typeof StarterMode]
 
 
 export const ClubRole = {

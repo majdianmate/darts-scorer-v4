@@ -1,12 +1,12 @@
 import { CLUB_ERROR_MESSAGES, isClubErrorCode, type ClubErrorCode } from './club-error-codes'
 
+/** A klub-/meccs-műveletek hibája: kóddal és olvasható üzenettel (alapból a kód üzenete). */
 export class ClubError extends Error {
   override readonly name = 'ClubError'
   readonly code: ClubErrorCode
 
-  // Szerveren az üzenet = a kód (ez jut át a hálózaton). A kliens olvasható üzenetet ad meg.
-  constructor(code: ClubErrorCode, message: string = code) {
-    super(message)
+  constructor(code: ClubErrorCode, message: string = CLUB_ERROR_MESSAGES[code], options: { cause?: unknown } = {}) {
+    super(message, { cause: options.cause })
     Object.setPrototypeOf(this, new.target.prototype)
     this.code = code
   }
@@ -15,11 +15,20 @@ export class ClubError extends Error {
     return error instanceof ClubError
   }
 
-  /** Kliens oldalon bármilyen hibából ClubError-t csinál (olvasható üzenettel). Ez váltja ki a map függvényt. */
+  /**
+   * Bármilyen elkapott hibából ClubError. A szerver csak a kód-üzenetet küldi át, ezt építi vissza;
+   * minden mást UNKNOWN-ra fordít. Fejlesztés közben (dev) az eredeti üzenet is látszik, hogy ne kelljen találgatni.
+   */
   static from(error: unknown): ClubError {
-    if (ClubError.is(error)) return error
-    const message = error instanceof Error ? error.message : ''
-    const code: ClubErrorCode = isClubErrorCode(message) ? message : 'UNKNOWN'
-    return new ClubError(code, CLUB_ERROR_MESSAGES[code])
+    if (error instanceof ClubError) return error
+
+    const raw = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
+    if (isClubErrorCode(raw)) return new ClubError(raw, undefined, { cause: error })
+
+    if (import.meta.env.DEV) {
+      console.error('[ClubError.from] váratlan hiba:', error)
+      return new ClubError('UNKNOWN', `UNKNOWN (dev): ${raw.slice(-600) || 'nincs üzenet'}`, { cause: error })
+    }
+    return new ClubError('UNKNOWN', undefined, { cause: error })
   }
 }

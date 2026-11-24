@@ -1,7 +1,7 @@
 import type { Prisma, ClubRole } from "#/generated/prisma/client"
 
 // ── User (csak nyilvános mezők, e-mail soha) ─────────────────────────
-export const userPublicSelect = { id: true, name: true, displayName: true, username: true, image: true } satisfies Prisma.UserSelect
+export const userPublicSelect = { id: true, name: true, displayName: true, username: true, image: true, elo: true } satisfies Prisma.UserSelect
 export type User = Prisma.UserGetPayload<{ select: typeof userPublicSelect }>
 
 // ── Prisma lekérdezés-alakok (egyszer definiálva, a típusok ezekből jönnek) ─
@@ -172,3 +172,16 @@ export const sentInviteSelect = {
   user: { select: userPublicSelect },
 } satisfies Prisma.ClubMemberSelect
 export type SentInvite = Prisma.ClubMemberGetPayload<{ select: typeof sentInviteSelect }>
+
+export const SQUAD_ICONS = ['dart', 'bullseye', 'crown', 'flame', 'bolt', 'skull', 'star', 'shield', 'trophy', 'target', 'rocket', 'ghost'] as const
+export type SquadIcon = (typeof SQUAD_ICONS)[number]
+
+export interface ClubSquad {
+  id: string
+  clubId: string
+  name: string
+  icon: SquadIcon | null
+  color: string
+  /** ClubMember.memberId értékek */
+  memberIds: string[]
+}

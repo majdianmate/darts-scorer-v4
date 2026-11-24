@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.ts'
-export type * from './models/Match.ts'
 export type * from './models/MatchTeam.ts'
+export type * from './models/Match.ts'
 export type * from './models/MatchPlayer.ts'
 export type * from './models/Leg.ts'
 export type * from './models/Turn.ts'

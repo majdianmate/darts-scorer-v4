@@ -27,7 +27,7 @@ export const clubCardSelect = {
       id: true,
       role: true,
       guestName: true,
-      user: { select: { displayName: true, name: true, image: true } },
+      user: { select: { displayName: true, name: true, image: true, elo: true } },
     },
   },
   _count: { select: { members: { where: { status: 'ACCEPTED' } }, squads: true } },

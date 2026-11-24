@@ -235,6 +235,7 @@ export type ClubMemberWhereInput = {
   invitedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   squads?: Prisma.ClubSquadMemberListRelationFilter
+  matchPlayers?: Prisma.MatchPlayerListRelationFilter
 }
 
 export type ClubMemberOrderByWithRelationInput = {
@@ -254,6 +255,7 @@ export type ClubMemberOrderByWithRelationInput = {
   invitedBy?: Prisma.UserOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   squads?: Prisma.ClubSquadMemberOrderByRelationAggregateInput
+  matchPlayers?: Prisma.MatchPlayerOrderByRelationAggregateInput
 }
 
 export type ClubMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -278,6 +280,7 @@ export type ClubMemberWhereUniqueInput = Prisma.AtLeast<{
   invitedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   squads?: Prisma.ClubSquadMemberListRelationFilter
+  matchPlayers?: Prisma.MatchPlayerListRelationFilter
 }, "id" | "joinCode" | "clubId_userId" | "id_clubId">
 
 export type ClubMemberOrderByWithAggregationInput = {
@@ -327,6 +330,7 @@ export type ClubMemberCreateInput = {
   invitedBy?: Prisma.UserCreateNestedOneWithoutClubInvitesSentInput
   createdBy?: Prisma.UserCreateNestedOneWithoutGuestsCreatedInput
   squads?: Prisma.ClubSquadMemberCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberUncheckedCreateInput = {
@@ -342,6 +346,7 @@ export type ClubMemberUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   squads?: Prisma.ClubSquadMemberUncheckedCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberUpdateInput = {
@@ -357,6 +362,7 @@ export type ClubMemberUpdateInput = {
   invitedBy?: Prisma.UserUpdateOneWithoutClubInvitesSentNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutGuestsCreatedNestedInput
   squads?: Prisma.ClubSquadMemberUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateInput = {
@@ -372,6 +378,7 @@ export type ClubMemberUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   squads?: Prisma.ClubSquadMemberUncheckedUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberCreateManyInput = {
@@ -420,6 +427,11 @@ export type ClubMemberListRelationFilter = {
 
 export type ClubMemberOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ClubMemberNullableScalarRelationFilter = {
+  is?: Prisma.ClubMemberWhereInput | null
+  isNot?: Prisma.ClubMemberWhereInput | null
 }
 
 export type ClubMemberClubIdUserIdCompoundUniqueInput = {
@@ -605,6 +617,22 @@ export type ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput = {
   deleteMany?: Prisma.ClubMemberScalarWhereInput | Prisma.ClubMemberScalarWhereInput[]
 }
 
+export type ClubMemberCreateNestedOneWithoutMatchPlayersInput = {
+  create?: Prisma.XOR<Prisma.ClubMemberCreateWithoutMatchPlayersInput, Prisma.ClubMemberUncheckedCreateWithoutMatchPlayersInput>
+  connectOrCreate?: Prisma.ClubMemberCreateOrConnectWithoutMatchPlayersInput
+  connect?: Prisma.ClubMemberWhereUniqueInput
+}
+
+export type ClubMemberUpdateOneWithoutMatchPlayersNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubMemberCreateWithoutMatchPlayersInput, Prisma.ClubMemberUncheckedCreateWithoutMatchPlayersInput>
+  connectOrCreate?: Prisma.ClubMemberCreateOrConnectWithoutMatchPlayersInput
+  upsert?: Prisma.ClubMemberUpsertWithoutMatchPlayersInput
+  disconnect?: Prisma.ClubMemberWhereInput | boolean
+  delete?: Prisma.ClubMemberWhereInput | boolean
+  connect?: Prisma.ClubMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubMemberUpdateToOneWithWhereWithoutMatchPlayersInput, Prisma.ClubMemberUpdateWithoutMatchPlayersInput>, Prisma.ClubMemberUncheckedUpdateWithoutMatchPlayersInput>
+}
+
 export type ClubMemberCreateNestedManyWithoutClubInput = {
   create?: Prisma.XOR<Prisma.ClubMemberCreateWithoutClubInput, Prisma.ClubMemberUncheckedCreateWithoutClubInput> | Prisma.ClubMemberCreateWithoutClubInput[] | Prisma.ClubMemberUncheckedCreateWithoutClubInput[]
   connectOrCreate?: Prisma.ClubMemberCreateOrConnectWithoutClubInput | Prisma.ClubMemberCreateOrConnectWithoutClubInput[]
@@ -681,6 +709,7 @@ export type ClubMemberCreateWithoutUserInput = {
   invitedBy?: Prisma.UserCreateNestedOneWithoutClubInvitesSentInput
   createdBy?: Prisma.UserCreateNestedOneWithoutGuestsCreatedInput
   squads?: Prisma.ClubSquadMemberCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberUncheckedCreateWithoutUserInput = {
@@ -695,6 +724,7 @@ export type ClubMemberUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   squads?: Prisma.ClubSquadMemberUncheckedCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberCreateOrConnectWithoutUserInput = {
@@ -719,6 +749,7 @@ export type ClubMemberCreateWithoutInvitedByInput = {
   user?: Prisma.UserCreateNestedOneWithoutClubMembershipsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutGuestsCreatedInput
   squads?: Prisma.ClubSquadMemberCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberUncheckedCreateWithoutInvitedByInput = {
@@ -733,6 +764,7 @@ export type ClubMemberUncheckedCreateWithoutInvitedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   squads?: Prisma.ClubSquadMemberUncheckedCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberCreateOrConnectWithoutInvitedByInput = {
@@ -757,6 +789,7 @@ export type ClubMemberCreateWithoutCreatedByInput = {
   user?: Prisma.UserCreateNestedOneWithoutClubMembershipsInput
   invitedBy?: Prisma.UserCreateNestedOneWithoutClubInvitesSentInput
   squads?: Prisma.ClubSquadMemberCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberUncheckedCreateWithoutCreatedByInput = {
@@ -771,6 +804,7 @@ export type ClubMemberUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   squads?: Prisma.ClubSquadMemberUncheckedCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberCreateOrConnectWithoutCreatedByInput = {
@@ -848,6 +882,82 @@ export type ClubMemberUpdateManyWithWhereWithoutCreatedByInput = {
   data: Prisma.XOR<Prisma.ClubMemberUpdateManyMutationInput, Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByInput>
 }
 
+export type ClubMemberCreateWithoutMatchPlayersInput = {
+  id?: string
+  guestName?: string | null
+  joinCode?: string | null
+  role?: $Enums.ClubRole
+  status?: $Enums.ClubMemberStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  club: Prisma.ClubCreateNestedOneWithoutMembersInput
+  user?: Prisma.UserCreateNestedOneWithoutClubMembershipsInput
+  invitedBy?: Prisma.UserCreateNestedOneWithoutClubInvitesSentInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutGuestsCreatedInput
+  squads?: Prisma.ClubSquadMemberCreateNestedManyWithoutMemberInput
+}
+
+export type ClubMemberUncheckedCreateWithoutMatchPlayersInput = {
+  id?: string
+  clubId: string
+  userId?: string | null
+  guestName?: string | null
+  joinCode?: string | null
+  role?: $Enums.ClubRole
+  status?: $Enums.ClubMemberStatus
+  invitedById?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  squads?: Prisma.ClubSquadMemberUncheckedCreateNestedManyWithoutMemberInput
+}
+
+export type ClubMemberCreateOrConnectWithoutMatchPlayersInput = {
+  where: Prisma.ClubMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubMemberCreateWithoutMatchPlayersInput, Prisma.ClubMemberUncheckedCreateWithoutMatchPlayersInput>
+}
+
+export type ClubMemberUpsertWithoutMatchPlayersInput = {
+  update: Prisma.XOR<Prisma.ClubMemberUpdateWithoutMatchPlayersInput, Prisma.ClubMemberUncheckedUpdateWithoutMatchPlayersInput>
+  create: Prisma.XOR<Prisma.ClubMemberCreateWithoutMatchPlayersInput, Prisma.ClubMemberUncheckedCreateWithoutMatchPlayersInput>
+  where?: Prisma.ClubMemberWhereInput
+}
+
+export type ClubMemberUpdateToOneWithWhereWithoutMatchPlayersInput = {
+  where?: Prisma.ClubMemberWhereInput
+  data: Prisma.XOR<Prisma.ClubMemberUpdateWithoutMatchPlayersInput, Prisma.ClubMemberUncheckedUpdateWithoutMatchPlayersInput>
+}
+
+export type ClubMemberUpdateWithoutMatchPlayersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumClubRoleFieldUpdateOperationsInput | $Enums.ClubRole
+  status?: Prisma.EnumClubMemberStatusFieldUpdateOperationsInput | $Enums.ClubMemberStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  club?: Prisma.ClubUpdateOneRequiredWithoutMembersNestedInput
+  user?: Prisma.UserUpdateOneWithoutClubMembershipsNestedInput
+  invitedBy?: Prisma.UserUpdateOneWithoutClubInvitesSentNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutGuestsCreatedNestedInput
+  squads?: Prisma.ClubSquadMemberUpdateManyWithoutMemberNestedInput
+}
+
+export type ClubMemberUncheckedUpdateWithoutMatchPlayersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumClubRoleFieldUpdateOperationsInput | $Enums.ClubRole
+  status?: Prisma.EnumClubMemberStatusFieldUpdateOperationsInput | $Enums.ClubMemberStatus
+  invitedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  squads?: Prisma.ClubSquadMemberUncheckedUpdateManyWithoutMemberNestedInput
+}
+
 export type ClubMemberCreateWithoutClubInput = {
   id?: string
   guestName?: string | null
@@ -860,6 +970,7 @@ export type ClubMemberCreateWithoutClubInput = {
   invitedBy?: Prisma.UserCreateNestedOneWithoutClubInvitesSentInput
   createdBy?: Prisma.UserCreateNestedOneWithoutGuestsCreatedInput
   squads?: Prisma.ClubSquadMemberCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberUncheckedCreateWithoutClubInput = {
@@ -874,6 +985,7 @@ export type ClubMemberUncheckedCreateWithoutClubInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   squads?: Prisma.ClubSquadMemberUncheckedCreateNestedManyWithoutMemberInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberCreateOrConnectWithoutClubInput = {
@@ -914,6 +1026,7 @@ export type ClubMemberCreateWithoutSquadsInput = {
   user?: Prisma.UserCreateNestedOneWithoutClubMembershipsInput
   invitedBy?: Prisma.UserCreateNestedOneWithoutClubInvitesSentInput
   createdBy?: Prisma.UserCreateNestedOneWithoutGuestsCreatedInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberUncheckedCreateWithoutSquadsInput = {
@@ -928,6 +1041,7 @@ export type ClubMemberUncheckedCreateWithoutSquadsInput = {
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutClubMemberInput
 }
 
 export type ClubMemberCreateOrConnectWithoutSquadsInput = {
@@ -958,6 +1072,7 @@ export type ClubMemberUpdateWithoutSquadsInput = {
   user?: Prisma.UserUpdateOneWithoutClubMembershipsNestedInput
   invitedBy?: Prisma.UserUpdateOneWithoutClubInvitesSentNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutGuestsCreatedNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateWithoutSquadsInput = {
@@ -972,6 +1087,7 @@ export type ClubMemberUncheckedUpdateWithoutSquadsInput = {
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberCreateManyUserInput = {
@@ -1025,6 +1141,7 @@ export type ClubMemberUpdateWithoutUserInput = {
   invitedBy?: Prisma.UserUpdateOneWithoutClubInvitesSentNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutGuestsCreatedNestedInput
   squads?: Prisma.ClubSquadMemberUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateWithoutUserInput = {
@@ -1039,6 +1156,7 @@ export type ClubMemberUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   squads?: Prisma.ClubSquadMemberUncheckedUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateManyWithoutUserInput = {
@@ -1066,6 +1184,7 @@ export type ClubMemberUpdateWithoutInvitedByInput = {
   user?: Prisma.UserUpdateOneWithoutClubMembershipsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutGuestsCreatedNestedInput
   squads?: Prisma.ClubSquadMemberUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateWithoutInvitedByInput = {
@@ -1080,6 +1199,7 @@ export type ClubMemberUncheckedUpdateWithoutInvitedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   squads?: Prisma.ClubSquadMemberUncheckedUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateManyWithoutInvitedByInput = {
@@ -1107,6 +1227,7 @@ export type ClubMemberUpdateWithoutCreatedByInput = {
   user?: Prisma.UserUpdateOneWithoutClubMembershipsNestedInput
   invitedBy?: Prisma.UserUpdateOneWithoutClubInvitesSentNestedInput
   squads?: Prisma.ClubSquadMemberUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateWithoutCreatedByInput = {
@@ -1121,6 +1242,7 @@ export type ClubMemberUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   squads?: Prisma.ClubSquadMemberUncheckedUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1161,6 +1283,7 @@ export type ClubMemberUpdateWithoutClubInput = {
   invitedBy?: Prisma.UserUpdateOneWithoutClubInvitesSentNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutGuestsCreatedNestedInput
   squads?: Prisma.ClubSquadMemberUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateWithoutClubInput = {
@@ -1175,6 +1298,7 @@ export type ClubMemberUncheckedUpdateWithoutClubInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   squads?: Prisma.ClubSquadMemberUncheckedUpdateManyWithoutMemberNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutClubMemberNestedInput
 }
 
 export type ClubMemberUncheckedUpdateManyWithoutClubInput = {
@@ -1197,10 +1321,12 @@ export type ClubMemberUncheckedUpdateManyWithoutClubInput = {
 
 export type ClubMemberCountOutputType = {
   squads: number
+  matchPlayers: number
 }
 
 export type ClubMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   squads?: boolean | ClubMemberCountOutputTypeCountSquadsArgs
+  matchPlayers?: boolean | ClubMemberCountOutputTypeCountMatchPlayersArgs
 }
 
 /**
@@ -1218,6 +1344,13 @@ export type ClubMemberCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  */
 export type ClubMemberCountOutputTypeCountSquadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ClubSquadMemberWhereInput
+}
+
+/**
+ * ClubMemberCountOutputType without action
+ */
+export type ClubMemberCountOutputTypeCountMatchPlayersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchPlayerWhereInput
 }
 
 
@@ -1238,6 +1371,7 @@ export type ClubMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   invitedBy?: boolean | Prisma.ClubMember$invitedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.ClubMember$createdByArgs<ExtArgs>
   squads?: boolean | Prisma.ClubMember$squadsArgs<ExtArgs>
+  matchPlayers?: boolean | Prisma.ClubMember$matchPlayersArgs<ExtArgs>
   _count?: boolean | Prisma.ClubMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clubMember"]>
 
@@ -1298,6 +1432,7 @@ export type ClubMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   invitedBy?: boolean | Prisma.ClubMember$invitedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.ClubMember$createdByArgs<ExtArgs>
   squads?: boolean | Prisma.ClubMember$squadsArgs<ExtArgs>
+  matchPlayers?: boolean | Prisma.ClubMember$matchPlayersArgs<ExtArgs>
   _count?: boolean | Prisma.ClubMemberCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClubMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1321,6 +1456,7 @@ export type $ClubMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
     invitedBy: Prisma.$UserPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     squads: Prisma.$ClubSquadMemberPayload<ExtArgs>[]
+    matchPlayers: Prisma.$MatchPlayerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1742,6 +1878,7 @@ export interface Prisma__ClubMemberClient<T, Null = never, ExtArgs extends runti
   invitedBy<T extends Prisma.ClubMember$invitedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClubMember$invitedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.ClubMember$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClubMember$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   squads<T extends Prisma.ClubMember$squadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClubMember$squadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubSquadMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchPlayers<T extends Prisma.ClubMember$matchPlayersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClubMember$matchPlayersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2261,6 +2398,30 @@ export type ClubMember$squadsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.ClubSquadMemberScalarFieldEnum | Prisma.ClubSquadMemberScalarFieldEnum[]
+}
+
+/**
+ * ClubMember.matchPlayers
+ */
+export type ClubMember$matchPlayersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MatchPlayer
+   */
+  select?: Prisma.MatchPlayerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MatchPlayer
+   */
+  omit?: Prisma.MatchPlayerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchPlayerInclude<ExtArgs> | null
+  where?: Prisma.MatchPlayerWhereInput
+  orderBy?: Prisma.MatchPlayerOrderByWithRelationInput | Prisma.MatchPlayerOrderByWithRelationInput[]
+  cursor?: Prisma.MatchPlayerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchPlayerScalarFieldEnum | Prisma.MatchPlayerScalarFieldEnum[]
 }
 
 /**

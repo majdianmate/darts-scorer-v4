@@ -52,8 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Match: 'Match',
   MatchTeam: 'MatchTeam',
+  Match: 'Match',
   MatchPlayer: 'MatchPlayer',
   Leg: 'Leg',
   Turn: 'Turn',
@@ -91,27 +91,13 @@ export const UserScalarFieldEnum = {
   isVerified: 'isVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  isOnboarded: 'isOnboarded'
+  isOnboarded: 'isOnboarded',
+  scoreEntry: 'scoreEntry',
+  elo: 'elo',
+  eloMatches: 'eloMatches'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const MatchScalarFieldEnum = {
-  id: 'id',
-  status: 'status',
-  startedAt: 'startedAt',
-  endedAt: 'endedAt',
-  createdById: 'createdById',
-  gameMode: 'gameMode',
-  matchFormat: 'matchFormat',
-  numberOfLegs: 'numberOfLegs',
-  startingTeamId: 'startingTeamId',
-  gameConfig: 'gameConfig',
-  winnerTeamId: 'winnerTeamId'
-} as const
-
-export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
 
 
 export const MatchTeamScalarFieldEnum = {
@@ -120,19 +106,46 @@ export const MatchTeamScalarFieldEnum = {
   name: 'name',
   color: 'color',
   icon: 'icon',
-  order: 'order'
+  order: 'order',
+  currentPlayerId: 'currentPlayerId'
 } as const
 
 export type MatchTeamScalarFieldEnum = (typeof MatchTeamScalarFieldEnum)[keyof typeof MatchTeamScalarFieldEnum]
+
+
+export const MatchScalarFieldEnum = {
+  id: 'id',
+  clubId: 'clubId',
+  status: 'status',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  createdById: 'createdById',
+  eloApplied: 'eloApplied',
+  gameMode: 'gameMode',
+  matchFormat: 'matchFormat',
+  numberOfLegs: 'numberOfLegs',
+  setsToWin: 'setsToWin',
+  startingTeamId: 'startingTeamId',
+  starterMode: 'starterMode',
+  gameConfig: 'gameConfig',
+  winnerTeamId: 'winnerTeamId',
+  currentTeamId: 'currentTeamId',
+  stats: 'stats'
+} as const
+
+export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
 
 
 export const MatchPlayerScalarFieldEnum = {
   id: 'id',
   teamId: 'teamId',
   userId: 'userId',
+  clubMemberId: 'clubMemberId',
   name: 'name',
   image: 'image',
-  order: 'order'
+  order: 'order',
+  eloBefore: 'eloBefore',
+  eloAfter: 'eloAfter'
 } as const
 
 export type MatchPlayerScalarFieldEnum = (typeof MatchPlayerScalarFieldEnum)[keyof typeof MatchPlayerScalarFieldEnum]
@@ -157,6 +170,7 @@ export const TurnScalarFieldEnum = {
   legId: 'legId',
   teamId: 'teamId',
   playerId: 'playerId',
+  darts: 'darts',
   score: 'score',
   dartsThrown: 'dartsThrown',
   checkoutAttempts: 'checkoutAttempts',
@@ -251,6 +265,14 @@ export const JsonNullValueInput = {
 } as const
 
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {

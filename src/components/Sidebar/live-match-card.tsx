@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Play, Radio, Target } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import type { LiveMatch } from './live-match'
+import { useMyMatches } from '#/features/matches/hooks/use-my-matches'
 
 const live = 'sb-label inline-flex items-center gap-2 text-[11px] tracking-[0.2em]'
 
@@ -21,6 +22,9 @@ interface LiveMatchCardProps {
 }
 
 export function LiveMatchCard({ match, collapsed, onNavigate }: LiveMatchCardProps) {
+  const { data: matches, isPending, error, refetch } = useMyMatches()
+  const live = matches?.filter((m) => m.status === 'ONGOING') ?? []
+
   if (collapsed) {
     return (
       <Link
@@ -45,7 +49,7 @@ export function LiveMatchCard({ match, collapsed, onNavigate }: LiveMatchCardPro
         <p className="sb-display mt-2 text-[13px]">No live match</p>
         <p className="sb-label mt-1 text-[9px] tracking-[0.18em] text-muted-foreground">Throw the first dart</p>
         <Link
-          to={'/match' as never}
+          to={'/matches' as never}
           onClick={onNavigate}
           className="sb-focus sb-press-sm sb-display mt-3 flex items-center justify-center gap-2 border-[3px] border-[var(--sb-ink)] bg-primary py-2 text-[12px] text-primary-foreground"
         >

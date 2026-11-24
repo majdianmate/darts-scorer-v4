@@ -7,13 +7,14 @@ import '../clubs.css'
 import { ClubSheet } from '../components/club-sheet'
 import { MemberCard } from '../components/member-card'
 import { MemberManager } from '../components/member-manager'
-import { SquadIcon } from '../components/squad-icon'
 import { SquadModal } from '../components/squad-modal'
 import { useClub } from '../hooks/use-club'
 import { acceptedMembers, memberName } from '../lib/club-view'
 import { avatarTone, initials, onColor } from '../lib/colors'
 import { canEditClub } from '../lib/permissions'
 import type { MyClub } from '../types/club.types'
+import { SquadGlyph } from '../components/squad-glyph'
+import { ClubLeaderboard } from '../components/club-leaderboard'
 
 export function ClubPage({ clubId, onMatch }: { clubId: string; onMatch?: (club: MyClub) => void }) {
   const navigate = useNavigate()
@@ -76,7 +77,7 @@ export function ClubPage({ clubId, onMatch }: { clubId: string; onMatch?: (club:
           </div>
         </div>
       </header>
-
+      <ClubLeaderboard clubId={club.id} myMemberId={club.myMemberId} />
       <div className="mx-auto w-full max-w-5xl space-y-12">
         <section>
           <h2 className="cl-display mb-6 text-3xl">Squads <span className="font-mono text-base font-bold text-muted-foreground">({club._squadCount})</span></h2>
@@ -87,7 +88,7 @@ export function ClubPage({ clubId, onMatch }: { clubId: string; onMatch?: (club:
                 <li key={s.id} className="cl-rise" style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
                   <button type="button" onClick={() => openSquad(s.id)} aria-label={`Open squad ${s.name}`}
                     className="cl-jersey cl-press flex w-36 flex-col items-center gap-2 px-3 pb-3 pt-7 text-center" style={{ background: s.color, color: onColor(s.color) }}>
-                    <SquadIcon icon={s.icon} className="size-7" />
+                    <SquadGlyph icon={s.icon} className="size-7" />
                     <span className="cl-display text-sm leading-tight">{s.name}</span>
                     <span className="flex">
                       {people.slice(0, 4).map((m) => {

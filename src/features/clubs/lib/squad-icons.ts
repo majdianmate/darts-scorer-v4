@@ -1,0 +1,1 @@
+export const SQUAD_ICONS = ['dart', 'bullseye', 'crown', 'flame', 'bolt', 'skull', 'star', 'shield', 'trophy', 'target', 'rocket', 'ghost'] as const

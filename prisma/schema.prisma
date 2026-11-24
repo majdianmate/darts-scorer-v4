@@ -8,6 +8,15 @@ datasource db {
   schemas  = ["public", "auth"]
 }
 
+enum ScoreEntry {
+  TOTAL
+  DARTS
+  DARTS_TARGETS
+
+  @@map("score_entry")
+  @@schema("public")
+}
+
 model User {
   id          String   @id @db.Uuid // = auth.users.id
   name        String
@@ -20,6 +29,10 @@ model User {
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
   isOnboarded Boolean  @default(false) @map("is_onboarded")
+  scoreEntry  ScoreEntry @default(TOTAL) @map("score_entry")
+  elo Int @default(1000)
+  eloMatches Int @default(0) @map("elo_matches")
+
 
   matchesCreated      Match[]
   matchPlayers        MatchPlayer[]
@@ -62,33 +75,6 @@ enum GameMode {
 }
 
 // ── Meccs ───────────────────────────────────────────────
-model Match {
-  id          String      @id @default(uuid()) @db.Uuid
-  // clubId   String?     @db.Uuid          // később: ha klub meccs
-  status      MatchStatus @default(ONGOING)
-  startedAt   DateTime    @default(now())
-  endedAt     DateTime?
-  createdById String      @db.Uuid
-  createdBy   User        @relation(fields: [createdById], references: [id])
-
-  // Beállítások
-  gameMode       GameMode
-  matchFormat    MatchFormat
-  numberOfLegs   Int
-  startingTeamId String?     @db.Uuid // MatchTeam.id (nincs FK, így nincs körkörös kapcsolat)
-  gameConfig     Json // módonként más: x01 -> { startingScore, checkoutMode }, bulls -> { targetScore }
-
-  winnerTeamId String? @db.Uuid // MatchTeam.id, a meccs végén töltődik ki
-
-  teams MatchTeam[]
-  legs  Leg[]
-  turns Turn[]
-
-  @@index([createdById])
-  @@map("matches")
-  @@schema("public")
-}
-
 // A meccs indulásakor másolt pillanatkép: a későbbi átnevezés nem írja át a régi meccseket.
 model MatchTeam {
   id      String  @id @default(uuid()) @db.Uuid
@@ -98,6 +84,7 @@ model MatchTeam {
   color   String
   icon    String?
   order   Int // a meccsen belüli sorrend
+  currentPlayerId String? @db.Uuid
 
   // squadId String? @db.Uuid               // később: ha mentett klub csapat
   players MatchPlayer[]
@@ -108,18 +95,65 @@ model MatchTeam {
   @@schema("public")
 }
 
+enum StarterMode {
+  RANDOM
+  BULL_OFF
+  PICK
+
+  @@map("starter_mode")
+  @@schema("public")
+}
+
+model Match {
+  id          String      @id @default(uuid()) @db.Uuid
+  clubId      String?     @db.Uuid
+  club        Club?       @relation(fields: [clubId], references: [id], onDelete: SetNull)
+  status      MatchStatus @default(ONGOING)
+  startedAt   DateTime    @default(now())
+  endedAt     DateTime?
+  createdById String      @db.Uuid
+  createdBy   User        @relation(fields: [createdById], references: [id])
+  eloApplied Boolean @default(false)
+
+  // Beállítások
+  gameMode     GameMode
+  matchFormat  MatchFormat
+  numberOfLegs Int
+  /// null = nincs szett; különben "first to N szett" (ilyenkor a numberOfLegs a szetten belüli leg-szám)
+  setsToWin      Int?
+  startingTeamId String?     @db.Uuid // MatchTeam.id (nincs FK, így nincs körkörös kapcsolat)
+  starterMode    StarterMode @default(RANDOM)
+  gameConfig     Json // x01 -> { startingScore, inMode, outMode, checkoutHints }, bulls -> { targetScore }
+
+  winnerTeamId String? @db.Uuid // MatchTeam.id, a meccs végén töltődik ki
+  currentTeamId String? @db.Uuid
+  stats Json? // a statisztika-motor állapota (MatchStatsEngine.snapshot)
+
+  teams MatchTeam[]
+  legs  Leg[]
+  turns Turn[]
+
+  @@index([createdById])
+  @@index([clubId])
+  @@map("matches")
+  @@schema("public")
+}
+
 // Játékos: regisztrált user VAGY vendég (userId nélkül).
 model MatchPlayer {
-  id     String    @id @default(uuid()) @db.Uuid
-  teamId String    @db.Uuid
-  team   MatchTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  userId String?   @db.Uuid
-  user   User?     @relation(fields: [userId], references: [id])
-  name   String
-  image  String?
-  order  Int // dobási sorrend a csapaton belül
+  id           String      @id @default(uuid()) @db.Uuid
+  teamId       String      @db.Uuid
+  team         MatchTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId       String?     @db.Uuid
+  user         User?       @relation(fields: [userId], references: [id])
+  clubMemberId String?     @db.Uuid
+  clubMember   ClubMember? @relation(fields: [clubMemberId], references: [id], onDelete: SetNull)
+  name         String
+  image        String?
+  order        Int // dobási sorrend a csapaton belül
+  eloBefore Int?
+  eloAfter Int?
 
-  // clubMemberId String? @db.Uuid          // később: ha klub meccs
   turns Turn[]
 
   @@unique([teamId, order])
@@ -156,6 +190,7 @@ model Turn {
   team     MatchTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
   playerId String      @db.Uuid
   player   MatchPlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  darts            Json?
 
   score            Int // a körben dobott pont
   dartsThrown      Int      @default(3) // 0-3
@@ -227,6 +262,8 @@ model Club {
   updatedBy User?        @relation("ClubUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
   members   ClubMember[]
   squads    ClubSquad[]
+  matches   Match[]
+
 
   @@map("clubs")
   @@schema("public")
@@ -254,6 +291,7 @@ model ClubMember {
   invitedBy User?             @relation("ClubMemberInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
   createdBy User?             @relation("ClubMemberCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   squads    ClubSquadMember[]
+  matchPlayers MatchPlayer[]
 
   @@unique([clubId, userId])
   @@unique([id, clubId])
@@ -330,3 +368,4 @@ model Friendship {
   @@map("friendships")
   @@schema("public")
 }
+

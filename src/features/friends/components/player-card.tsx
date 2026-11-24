@@ -22,6 +22,7 @@ export function PlayerCard({ entry, index, busy, onRemove, onBlock }: PlayerCard
   const [asking, setAsking] = useState<'remove' | 'block' | null>(null)
   const band = BANDS[index % BANDS.length]
   const close = () => { setOpen(false); setAsking(null) }
+  const elo = (user as { elo?: number }).elo
 
   return (
     <li className="mb-8 break-inside-avoid r-rise" style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}>
@@ -45,15 +46,10 @@ export function PlayerCard({ entry, index, busy, onRemove, onBlock }: PlayerCard
           <h3 className="display mt-3 truncate text-3xl">{user.displayName}</h3>
           <p className="mt-1 inline-block bg-foreground px-2 py-0.5 font-mono text-sm font-bold text-background">@{user.username}</p>
 
-          {/* A statisztikák a meccs-rendszerből jönnek majd; addig üres jelölők. */}
-          <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-            {[['AVG', '—'], ['180s', '—'], ['WIN', '—']].map(([k, v]) => (
-              <div key={k} className="border-[3px] border-foreground bg-secondary py-1.5">
-                <dt className="text-[10px] font-black tracking-widest text-muted-foreground">{k}</dt>
-                <dd className="display text-xl">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-4 flex items-center justify-between border-[3px] border-foreground bg-secondary px-4 py-2">
+            <span className="text-xs font-black tracking-widest text-muted-foreground">ELO</span>
+            <span className="display text-3xl tabular-nums">{elo ?? '—'}</span>
+          </div>
         </div>
 
         {/* Átfordulós műveletpanel */}

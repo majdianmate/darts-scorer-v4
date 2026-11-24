@@ -11,8 +11,8 @@ import { ClubsHero, ClubTag } from '../components/clubs-hero'
 import { ClubsMarquee } from '../components/clubs-marquee'
 import { MemberManager } from '../components/member-manager'
 import { useClubs } from '../hooks/use-clubs'
-import { useGetIncomingClubInvites } from '../hooks/use-get-incoming-club-invites'
 import type { MyClub } from '../types/club.types'
+import { useGetIncomingClubInvites } from '../hooks/use-get-incoming-club-invites'
 
 export function ClubsPage() {
   const navigate = useNavigate()
@@ -32,6 +32,7 @@ export function ClubsPage() {
   const closeInvites = useCallback(() => setInvitesOpen(false), [])
   const closeManager = useCallback(() => setManagerOpen(false), [])
   const open = (c: MyClub) => navigate({ to: '/clubs/$clubId', params: { clubId: c.id } })
+  const match = (c: MyClub) => navigate({ to: '/match/new', search: { clubId: c.id } })
 
   // mindig a friss adatból: a meghívás / kirúgás után a panel azonnal frissül
   const managerClub = clubs?.find((c) => c.id === managerClubId)
@@ -41,7 +42,7 @@ export function ClubsPage() {
       <ClubsHero clubCount={clubs?.length ?? 0} onNew={openNew} invites={invites.length} onInvites={() => setInvitesOpen(true)} />
       <ClubsMarquee />
 
-      <section>
+      <section className='px-5'>
         <div className="mb-10 flex flex-wrap items-end gap-4">
           <h2 className="cl-display text-6xl md:text-8xl">Your clubs</h2>
           {clubs && <ClubTag className="-rotate-3 bg-warning text-primary-foreground">{clubs.length} on the board</ClubTag>}
@@ -59,7 +60,7 @@ export function ClubsPage() {
             </div>
           ) : (
             <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
-              {clubs.map((c, i) => <ClubCard key={c.id} club={c} index={i} onEdit={openEdit} onMembers={openMembers} onOpen={open} />)}
+              {clubs.map((c, i) => <ClubCard key={c.id} club={c} index={i} onEdit={openEdit} onMembers={openMembers} onOpen={open} onMatch={match} />)}
             </ul>
           )}
       </section>

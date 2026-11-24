@@ -41,6 +41,7 @@ export type MatchTeamMinAggregateOutputType = {
   color: string | null
   icon: string | null
   order: number | null
+  currentPlayerId: string | null
 }
 
 export type MatchTeamMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type MatchTeamMaxAggregateOutputType = {
   color: string | null
   icon: string | null
   order: number | null
+  currentPlayerId: string | null
 }
 
 export type MatchTeamCountAggregateOutputType = {
@@ -59,6 +61,7 @@ export type MatchTeamCountAggregateOutputType = {
   color: number
   icon: number
   order: number
+  currentPlayerId: number
   _all: number
 }
 
@@ -78,6 +81,7 @@ export type MatchTeamMinAggregateInputType = {
   color?: true
   icon?: true
   order?: true
+  currentPlayerId?: true
 }
 
 export type MatchTeamMaxAggregateInputType = {
@@ -87,6 +91,7 @@ export type MatchTeamMaxAggregateInputType = {
   color?: true
   icon?: true
   order?: true
+  currentPlayerId?: true
 }
 
 export type MatchTeamCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type MatchTeamCountAggregateInputType = {
   color?: true
   icon?: true
   order?: true
+  currentPlayerId?: true
   _all?: true
 }
 
@@ -192,6 +198,7 @@ export type MatchTeamGroupByOutputType = {
   color: string
   icon: string | null
   order: number
+  currentPlayerId: string | null
   _count: MatchTeamCountAggregateOutputType | null
   _avg: MatchTeamAvgAggregateOutputType | null
   _sum: MatchTeamSumAggregateOutputType | null
@@ -224,6 +231,7 @@ export type MatchTeamWhereInput = {
   color?: Prisma.StringFilter<"MatchTeam"> | string
   icon?: Prisma.StringNullableFilter<"MatchTeam"> | string | null
   order?: Prisma.IntFilter<"MatchTeam"> | number
+  currentPlayerId?: Prisma.UuidNullableFilter<"MatchTeam"> | string | null
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   players?: Prisma.MatchPlayerListRelationFilter
   turns?: Prisma.TurnListRelationFilter
@@ -236,6 +244,7 @@ export type MatchTeamOrderByWithRelationInput = {
   color?: Prisma.SortOrder
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
   order?: Prisma.SortOrder
+  currentPlayerId?: Prisma.SortOrderInput | Prisma.SortOrder
   match?: Prisma.MatchOrderByWithRelationInput
   players?: Prisma.MatchPlayerOrderByRelationAggregateInput
   turns?: Prisma.TurnOrderByRelationAggregateInput
@@ -252,6 +261,7 @@ export type MatchTeamWhereUniqueInput = Prisma.AtLeast<{
   color?: Prisma.StringFilter<"MatchTeam"> | string
   icon?: Prisma.StringNullableFilter<"MatchTeam"> | string | null
   order?: Prisma.IntFilter<"MatchTeam"> | number
+  currentPlayerId?: Prisma.UuidNullableFilter<"MatchTeam"> | string | null
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   players?: Prisma.MatchPlayerListRelationFilter
   turns?: Prisma.TurnListRelationFilter
@@ -264,6 +274,7 @@ export type MatchTeamOrderByWithAggregationInput = {
   color?: Prisma.SortOrder
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
   order?: Prisma.SortOrder
+  currentPlayerId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MatchTeamCountOrderByAggregateInput
   _avg?: Prisma.MatchTeamAvgOrderByAggregateInput
   _max?: Prisma.MatchTeamMaxOrderByAggregateInput
@@ -281,6 +292,7 @@ export type MatchTeamScalarWhereWithAggregatesInput = {
   color?: Prisma.StringWithAggregatesFilter<"MatchTeam"> | string
   icon?: Prisma.StringNullableWithAggregatesFilter<"MatchTeam"> | string | null
   order?: Prisma.IntWithAggregatesFilter<"MatchTeam"> | number
+  currentPlayerId?: Prisma.UuidNullableWithAggregatesFilter<"MatchTeam"> | string | null
 }
 
 export type MatchTeamCreateInput = {
@@ -289,6 +301,7 @@ export type MatchTeamCreateInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   match: Prisma.MatchCreateNestedOneWithoutTeamsInput
   players?: Prisma.MatchPlayerCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnCreateNestedManyWithoutTeamInput
@@ -301,6 +314,7 @@ export type MatchTeamUncheckedCreateInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   players?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutTeamInput
 }
@@ -311,6 +325,7 @@ export type MatchTeamUpdateInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   match?: Prisma.MatchUpdateOneRequiredWithoutTeamsNestedInput
   players?: Prisma.MatchPlayerUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUpdateManyWithoutTeamNestedInput
@@ -323,6 +338,7 @@ export type MatchTeamUncheckedUpdateInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   players?: Prisma.MatchPlayerUncheckedUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutTeamNestedInput
 }
@@ -334,6 +350,7 @@ export type MatchTeamCreateManyInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
 }
 
 export type MatchTeamUpdateManyMutationInput = {
@@ -342,6 +359,7 @@ export type MatchTeamUpdateManyMutationInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MatchTeamUncheckedUpdateManyInput = {
@@ -351,16 +369,7 @@ export type MatchTeamUncheckedUpdateManyInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type MatchTeamListRelationFilter = {
-  every?: Prisma.MatchTeamWhereInput
-  some?: Prisma.MatchTeamWhereInput
-  none?: Prisma.MatchTeamWhereInput
-}
-
-export type MatchTeamOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MatchTeamMatchIdOrderCompoundUniqueInput = {
@@ -375,6 +384,7 @@ export type MatchTeamCountOrderByAggregateInput = {
   color?: Prisma.SortOrder
   icon?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  currentPlayerId?: Prisma.SortOrder
 }
 
 export type MatchTeamAvgOrderByAggregateInput = {
@@ -388,6 +398,7 @@ export type MatchTeamMaxOrderByAggregateInput = {
   color?: Prisma.SortOrder
   icon?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  currentPlayerId?: Prisma.SortOrder
 }
 
 export type MatchTeamMinOrderByAggregateInput = {
@@ -397,10 +408,21 @@ export type MatchTeamMinOrderByAggregateInput = {
   color?: Prisma.SortOrder
   icon?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  currentPlayerId?: Prisma.SortOrder
 }
 
 export type MatchTeamSumOrderByAggregateInput = {
   order?: Prisma.SortOrder
+}
+
+export type MatchTeamListRelationFilter = {
+  every?: Prisma.MatchTeamWhereInput
+  some?: Prisma.MatchTeamWhereInput
+  none?: Prisma.MatchTeamWhereInput
+}
+
+export type MatchTeamOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type MatchTeamScalarRelationFilter = {
@@ -484,6 +506,7 @@ export type MatchTeamCreateWithoutMatchInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   players?: Prisma.MatchPlayerCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnCreateNestedManyWithoutTeamInput
 }
@@ -494,6 +517,7 @@ export type MatchTeamUncheckedCreateWithoutMatchInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   players?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutTeamInput
 }
@@ -534,6 +558,7 @@ export type MatchTeamScalarWhereInput = {
   color?: Prisma.StringFilter<"MatchTeam"> | string
   icon?: Prisma.StringNullableFilter<"MatchTeam"> | string | null
   order?: Prisma.IntFilter<"MatchTeam"> | number
+  currentPlayerId?: Prisma.UuidNullableFilter<"MatchTeam"> | string | null
 }
 
 export type MatchTeamCreateWithoutPlayersInput = {
@@ -542,6 +567,7 @@ export type MatchTeamCreateWithoutPlayersInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   match: Prisma.MatchCreateNestedOneWithoutTeamsInput
   turns?: Prisma.TurnCreateNestedManyWithoutTeamInput
 }
@@ -553,6 +579,7 @@ export type MatchTeamUncheckedCreateWithoutPlayersInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutTeamInput
 }
 
@@ -578,6 +605,7 @@ export type MatchTeamUpdateWithoutPlayersInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   match?: Prisma.MatchUpdateOneRequiredWithoutTeamsNestedInput
   turns?: Prisma.TurnUpdateManyWithoutTeamNestedInput
 }
@@ -589,6 +617,7 @@ export type MatchTeamUncheckedUpdateWithoutPlayersInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   turns?: Prisma.TurnUncheckedUpdateManyWithoutTeamNestedInput
 }
 
@@ -598,6 +627,7 @@ export type MatchTeamCreateWithoutTurnsInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   match: Prisma.MatchCreateNestedOneWithoutTeamsInput
   players?: Prisma.MatchPlayerCreateNestedManyWithoutTeamInput
 }
@@ -609,6 +639,7 @@ export type MatchTeamUncheckedCreateWithoutTurnsInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
   players?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutTeamInput
 }
 
@@ -634,6 +665,7 @@ export type MatchTeamUpdateWithoutTurnsInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   match?: Prisma.MatchUpdateOneRequiredWithoutTeamsNestedInput
   players?: Prisma.MatchPlayerUpdateManyWithoutTeamNestedInput
 }
@@ -645,6 +677,7 @@ export type MatchTeamUncheckedUpdateWithoutTurnsInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   players?: Prisma.MatchPlayerUncheckedUpdateManyWithoutTeamNestedInput
 }
 
@@ -654,6 +687,7 @@ export type MatchTeamCreateManyMatchInput = {
   color: string
   icon?: string | null
   order: number
+  currentPlayerId?: string | null
 }
 
 export type MatchTeamUpdateWithoutMatchInput = {
@@ -662,6 +696,7 @@ export type MatchTeamUpdateWithoutMatchInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   players?: Prisma.MatchPlayerUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUpdateManyWithoutTeamNestedInput
 }
@@ -672,6 +707,7 @@ export type MatchTeamUncheckedUpdateWithoutMatchInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   players?: Prisma.MatchPlayerUncheckedUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutTeamNestedInput
 }
@@ -682,6 +718,7 @@ export type MatchTeamUncheckedUpdateManyWithoutMatchInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  currentPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -731,6 +768,7 @@ export type MatchTeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   color?: boolean
   icon?: boolean
   order?: boolean
+  currentPlayerId?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   players?: boolean | Prisma.MatchTeam$playersArgs<ExtArgs>
   turns?: boolean | Prisma.MatchTeam$turnsArgs<ExtArgs>
@@ -744,6 +782,7 @@ export type MatchTeamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   color?: boolean
   icon?: boolean
   order?: boolean
+  currentPlayerId?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["matchTeam"]>
 
@@ -754,6 +793,7 @@ export type MatchTeamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   color?: boolean
   icon?: boolean
   order?: boolean
+  currentPlayerId?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["matchTeam"]>
 
@@ -764,9 +804,10 @@ export type MatchTeamSelectScalar = {
   color?: boolean
   icon?: boolean
   order?: boolean
+  currentPlayerId?: boolean
 }
 
-export type MatchTeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "name" | "color" | "icon" | "order", ExtArgs["result"]["matchTeam"]>
+export type MatchTeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "name" | "color" | "icon" | "order" | "currentPlayerId", ExtArgs["result"]["matchTeam"]>
 export type MatchTeamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   players?: boolean | Prisma.MatchTeam$playersArgs<ExtArgs>
@@ -794,6 +835,7 @@ export type $MatchTeamPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     color: string
     icon: string | null
     order: number
+    currentPlayerId: string | null
   }, ExtArgs["result"]["matchTeam"]>
   composites: {}
 }
@@ -1226,6 +1268,7 @@ export interface MatchTeamFieldRefs {
   readonly color: Prisma.FieldRef<"MatchTeam", 'String'>
   readonly icon: Prisma.FieldRef<"MatchTeam", 'String'>
   readonly order: Prisma.FieldRef<"MatchTeam", 'Int'>
+  readonly currentPlayerId: Prisma.FieldRef<"MatchTeam", 'String'>
 }
     
 
