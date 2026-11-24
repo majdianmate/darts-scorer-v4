@@ -57,3 +57,8 @@
 @keyframes cl-modal-in { from { transform: translateY(24px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 .cl-modal-in { animation: cl-modal-in .3s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .cl-modal-in { animation: none !important; } }
+
+/* Sötét módban a kártya-hátterű gombokon / bélyegeken a szöveg ne legyen fix sötét. */
+:is(.dark, [data-theme='dark']) .clubs .bg-card.text-\[\#1F2937\] {
+  color: var(--foreground);
+}

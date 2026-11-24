@@ -2,8 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { ChevronsLeft, ChevronsRight, CircleHelp, LayoutDashboard, Megaphone, Menu, Settings, Shield, Swords, Target, Users, X } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
+import { useActiveMatches } from '#/features/matches/hooks/use-active-matches'
 import { cn } from '#/lib/utils'
 import { applyStoredReduceMotion } from '#/features/auth/components/settings/use-reduce-motion'
+import { ActiveMatches } from './active-matches'
 import { useLiveMatch } from './live-match'
 import { LiveMatchCard } from './live-match-card'
 import { MenuList, type MenuEntry } from './menu-list'
@@ -34,6 +36,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const { data: incoming } = useIncomingRequests()
   const liveMatch = useLiveMatch()
+  const { data: active = [] } = useActiveMatches()
 
   const collapsed = isDesktop && collapsedPref
 
@@ -56,7 +59,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const menu: MenuEntry[] = [
     { to: '/', label: 'Dashboard', icon: <LayoutDashboard {...ICON} /> },
     { to: '/clubs', label: 'Clubs', icon: <Shield {...ICON} />, badge: { count: CLUB_INVITES } },
-    { to: '/matches', label: 'Matches', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
+    { to: '/matches', label: 'Matches', icon: <Swords {...ICON} />, badge: { dot: active.length > 0 || !!liveMatch } },
     { to: '/friends', label: 'Friends', icon: <Users {...ICON} />, badge: { count: incoming?.length ?? 0 } },
   ]
   const more: MenuEntry[] = [
@@ -111,9 +114,13 @@ export function Sidebar({ children }: { children: ReactNode }) {
           <MenuList items={menu} activeTo={activeTo} collapsed={collapsed} onNavigate={close} />
         </nav>
 
-        <section aria-label="Live match" className="flex flex-col gap-2">
-          <SectionLabel collapsed={collapsed}>Quick</SectionLabel>
-          <LiveMatchCard match={liveMatch} collapsed={collapsed} onNavigate={close} />
+        <section aria-label="Live matches" className="flex flex-col gap-2">
+          <SectionLabel collapsed={collapsed}>{active.length > 0 ? `Live · ${active.length}` : 'Quick'}</SectionLabel>
+          {active.length > 0 ? (
+            <ActiveMatches collapsed={collapsed} onNavigate={close} />
+          ) : (
+            <LiveMatchCard match={liveMatch} collapsed={collapsed} onNavigate={close} />
+          )}
         </section>
 
         <nav aria-label="More" className="mt-auto flex flex-col gap-2">
