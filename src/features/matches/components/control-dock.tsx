@@ -13,26 +13,20 @@ interface Props {
   player: MatchPlayerItem | null
   remaining: number | null
   legNumber: number
-  since: Date
-  until: Date | null
+  /** Nem használt: a timer a meccs kezdetétől számol. Kivehető a hívó helyről. */
+  since?: Date
+  /** Nem használt: a timer a meccs végéig számol. Kivehető a hívó helyről. */
+  until?: Date | null
   canControl: boolean
   onOpenSettings: () => void
 }
 
-export function ControlDock({ match, team, player, remaining, legNumber, since, until, canControl, onOpenSettings }: Props) {
+export function ControlDock({ match, team, player, remaining, legNumber, canControl, onOpenSettings }: Props) {
   const live = match.status === 'ONGOING'
   const title = [match.club?.name ?? 'Friends match', matchLine(match)].join(' · ').toUpperCase()
 
   return (
     <div className="fixed bottom-4 right-4 z-40 w-[min(26rem,calc(100vw-2rem))] space-y-3">
-      <div className="mt-box-sm flex items-center gap-2 bg-card p-2 text-foreground">
-        <span className="-rotate-2 border-2 border-[var(--mt-ink)] bg-warning px-2.5 py-1 text-sm font-black uppercase text-[#1F2937]">Leg {legNumber}</span>
-        <MatchTimer since={since} until={until} />
-        <span className="ml-auto flex items-center gap-2">
-          {canControl && <DockButton label="Match settings" onClick={onOpenSettings}><Settings className="size-5" strokeWidth={3} /></DockButton>}
-          <MatchMenu title={title} back={match.club ? { kind: 'club', clubId: match.club.id } : { kind: 'matches' }} />
-        </span>
-      </div>
 
       {!live ? (
         <p className="mt-box-sm bg-card px-4 py-3 text-sm font-black uppercase text-foreground">Match {STATUS[match.status].label.toLowerCase()}</p>

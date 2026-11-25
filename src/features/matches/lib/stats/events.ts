@@ -19,6 +19,7 @@ export interface VisitEvent {
   remainingBefore: number
   remainingAfter: number
   checkout: boolean
+  doubleDarts: number | null
 }
 
 export interface LegEndEvent {

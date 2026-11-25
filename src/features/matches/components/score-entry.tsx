@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { SCORE_ENTRIES, SCORE_ENTRY_SHORT, type ScoreEntryMode } from '#/features/auth/lib/score-entry'
 import { cn } from '#/lib/utils'
-import type { Finish, OutMode, Visit } from '../lib/visit-input'
-import { CheckoutDialog } from './checkout-dialog'
+import { maxDoubleDarts } from '../lib/checkout'
+import { MULT_VALUE, type DartEntry, type Finish, type OutMode, type Visit } from '../lib/visit-input'
+import { CheckoutDialog, DoublesDialog } from './checkout-dialog'
 import { DartsEntry, DartsTargetEntry } from './darts-entry'
 import { TotalEntry } from './total-entry'
 import { VisitCelebration } from './visit-celebration'
+import { maxFinishDarts } from '../lib/checkout'
 
 interface Props {
   /** A user saját módja (a beállításaiból). */
@@ -15,7 +17,7 @@ interface Props {
   lastVisit: number | null
   /** Hamis, ha pl. egy ablak van nyitva: ilyenkor a billentyűk nem nyitják meg a panelt. */
   enabled: boolean
-  /** Kiszállónál (total módban) megkérdezi, hány nyilat dobtál és hányat a kiszállóra. Alapból be. */
+  /** Megkérdezi, hány nyilat dobtál a duplára (master outnál triplára), kiszállónál a nyilak számát is. Alapból be. */
   askCheckout?: boolean
   /** Mentés után teljes képernyős pontszám + konfetti. Alapból be. */
   celebrate?: boolean
@@ -23,19 +25,38 @@ interface Props {
   onSubmit: (v: Visit) => void | Promise<void>
 }
 
+/** A függő kérdés: kiszállónál (checkout), vagy nem kiszálló körnél, ha lehetett a kiszálló nyílra dobni (doubles). */
+type Pending =
+  | { kind: 'checkout'; visit: Visit; knownDarts: number | null }
+  | { kind: 'doubles'; visit: Visit; max: number }
+
 const DIGIT_CODES = ['Digit1', 'Digit2', 'Digit3']
+
+/** Hányadik nyílnál lett nulla a maradék (ismert nyilaknál), különben null. */
+function dartsToFinish(darts: DartEntry[], remaining: number): number | null {
+  let left = remaining
+  for (const [i, d] of darts.entries()) {
+    left -= d.value * MULT_VALUE[d.mult]
+    if (left === 0) return i + 1
+  }
+  return null
+}
 
 /**
  * A pontbeviteli felület. Alapból rejtett: egy szám vagy parancs-billentyű (total: r / f, nyilankénti: s / d / t)
  * leütésére jelenik meg, az első leütés már bekerül a mezőbe. Sikeres mentés után eltűnik, Esc-re is bezárul.
  * Nyitva lehet ideiglenesen módot váltani (Alt+1 / 2 / 3), ez a user beállítását nem módosítja.
- * Total módban kiszállónál (ha be van kapcsolva) felugrik a kiszálló-ablak; mentés után pedig a pontszám-animáció.
+ *
+ * Checkout-kérdések (ha be van kapcsolva; straight outnál sosem kérdez duplát):
+ *  - kiszállónál: hány nyíl ment el (total módban) és ebből hány a duplára / triplára
+ *  - nem kiszálló körnél: ha lehetett a kiszálló nyílra dobni, hány nyilat dobtál duplára / triplára
+ *  - "dart + target" módban a célzásból számolódik, ott nem kérdez
  */
 export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCheckout = true, celebrate = true, onSubmit }: Props) {
   const [open, setOpen] = useState(false)
   const [seed, setSeed] = useState<string | undefined>()
   const [view, setView] = useState<ScoreEntryMode | null>(null)
-  const [pending, setPending] = useState<Visit | null>(null)
+  const [pending, setPending] = useState<Pending | null>(null)
   const [burst, setBurst] = useState<{ id: number; score: number } | null>(null)
   const busy = useRef(false)
   const shown = view ?? mode
@@ -45,7 +66,7 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
   useEffect(() => {
     if (!enabled) { close(); return }
     const onKey = (e: KeyboardEvent) => {
-      if (pending) return // a kiszálló-ablak kezeli a billentyűket
+      if (pending) return // a kérdés-ablak kezeli a billentyűket
       if (open) {
         if (e.key === 'Escape') close()
         else if (e.altKey && !e.ctrlKey && !e.metaKey && DIGIT_CODES.includes(e.code)) {
@@ -86,10 +107,27 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
   }
 
   const submit = async (v: Visit) => {
-    // Kiszálló ismert nyilak nélkül (total mód): előbb megkérdezzük a nyilakat
-    if (askCheckout && v.score === remaining && remaining > 0 && !v.force && !v.darts) {
-      setPending(v)
-      return
+    if (askCheckout && !v.force) {
+      const aimed = v.darts?.some((d) => d.aimMult) ?? false
+      if (v.score === remaining && remaining > 0) {
+        // Kiszálló: straight outnál csak a nyilak száma kell (és csak ha nem ismerjük), egyébként a duplára / triplára dobottak is
+        if (outMode === 'STRAIGHT') {
+          if (!v.darts) {
+            setPending({ kind: 'checkout', visit: v, knownDarts: null })
+            return
+          }
+        } else if (!aimed) {
+          setPending({ kind: 'checkout', visit: v, knownDarts: v.darts ? dartsToFinish(v.darts, remaining) : null })
+          return
+        }
+      } else if (outMode !== 'STRAIGHT' && !aimed) {
+        // Nem kiszálló kör: csak akkor kérdezünk, ha lehetett a kiszálló nyílra dobni
+        const max = maxFinishDarts(remaining, v.score, outMode)
+        if (max > 0) {
+          setPending({ kind: 'doubles', visit: v, max })
+          return
+        }
+      }
     }
     await send(v)
   }
@@ -135,15 +173,31 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
         </div>
       )}
 
-      {pending && (
+      {pending?.kind === 'checkout' && (
         <CheckoutDialog
           total={remaining}
           outMode={outMode}
+          knownDarts={pending.knownDarts}
+          askDoubles={outMode !== 'STRAIGHT'}
           onCancel={() => setPending(null)}
           onConfirm={(finish) => {
-            const v = pending
+            const v = pending.visit
             setPending(null)
             void send(v, finish)
+          }}
+        />
+      )}
+
+      {pending?.kind === 'doubles' && (
+        <DoublesDialog
+          remaining={remaining}
+          outMode={outMode}
+          max={pending.max}
+          onCancel={() => setPending(null)}
+          onConfirm={(doubleAttempts) => {
+            const v = pending.visit
+            setPending(null)
+            void send(v, { doubleAttempts })
           }}
         />
       )}

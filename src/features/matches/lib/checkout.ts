@@ -1,3 +1,4 @@
+import { canCheckOutInVisit, canFinishWithDart } from './stats/finish'
 import type { OutMode } from './visit-input'
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i)
@@ -36,7 +37,7 @@ function restSums(n: number, a: number) {
   return s
 }
 
-/** Kijöhet-e `total` pontból kiszálló `n` nyíllal úgy, hogy ebből `a` ment a kiszállóra? */
+/** Kijöhet-e `total` pontból kiszálló `n` nyíllal úgy, hogy ebből `a` ment a kiszállóra? (double out) */
 function fits(total: number, n: number, a: number, out: OutMode) {
   if (a < 1 || a > n || total < 1 || total > 180) return false
   const rest = restSums(n, a)
@@ -46,12 +47,62 @@ function fits(total: number, n: number, a: number, out: OutMode) {
 /** Hány nyílból (1–3) lehetséges a kiszálló. */
 export const possibleDarts = (total: number, out: OutMode) => [1, 2, 3].filter((n) => range(1, n).some((a) => fits(total, n, a, out)))
 
-/** `n` nyíl esetén hány nyíl mehetett a kiszállóra. */
+/** Double outnál: `n` nyíl esetén hány nyíl mehetett a kiszállóra (duplára). */
 export const possibleDoubles = (total: number, n: number, out: OutMode) => range(1, n).filter((a) => fits(total, n, a, out))
 
-/** Hibaüzenet, ha a megadott adatok nem lehetségesek (null = rendben). A szerver is ezt használja. */
+/**
+ * Hibaüzenet, ha a megadott adatok nem lehetségesek (null = rendben). A szerver is ezt használja.
+ * Csak double outnál ellenőrzi a duplára dobott nyilak számát; straight és master outnál csak a nyilak számát
+ * (master outnál a lábat dupla is zárhatja, ezért a tripla-nyilak száma 0 is lehet).
+ */
 export function checkoutIssue(total: number, n: number, a: number, out: OutMode): string | null {
   if (!possibleDarts(total, out).includes(n)) return `${total} can't be checked out with ${n} dart${n === 1 ? '' : 's'}.`
+  if (out !== 'DOUBLE') return null
   if (!possibleDoubles(total, n, out).includes(a)) return `With ${n} dart${n === 1 ? '' : 's'}, ${a} at the finish isn't possible for ${total}.`
   return null
+}
+
+/** Olyan maradék, amire a célzott nyíl (double outnál dupla, master outnál tripla) a lábat befejezné. */
+const canAim = (rem: number, out: OutMode) => (out === 'MASTER' ? rem > 0 && rem <= 60 && rem % 3 === 0 : canFinishWithDart(rem, out))
+
+/**
+ * Egy NEM kiszálló körnél legfeljebb hány nyilat dobhatott a játékos a kiszálló nyílra célozva
+ * (double outnál duplára, master outnál triplára). Csak az a nyíl jöhet szóba, amit olyan maradékra dobtak, amit az adott
+ * nyíl be tudott volna fejezni: a 3 nyíl minden lehetséges kimenetelét végignézi, amely a megadott pontot adja.
+ * 0 = nem lehetett (vagy a pont ilyen maradékból nem dobható), ilyenkor nincs mit kérdezni.
+ */
+export function maxDoubleDarts(remaining: number, score: number, out: OutMode): number {
+  if (out === 'STRAIGHT') return 0
+  const target = remaining - score
+  const minLeft = 2 // double / master outnál 1 nem maradhat, 0 pedig kiszálló kör
+  if (target < minLeft) return 0
+
+  const memo = new Map<string, number>()
+  const go = (rem: number, k: number): number => {
+    if (k === 0) return rem === target ? 0 : -Infinity
+    const key = `${rem}-${k}`
+    const hit = memo.get(key)
+    if (hit !== undefined) return hit
+    const here = canAim(rem, out) ? 1 : 0
+    let best = -Infinity
+    for (const v of ANY) {
+      const next = rem - v
+      if (next < target || next < minLeft) continue
+      const r = go(next, k - 1)
+      if (r > -Infinity) best = Math.max(best, r + here)
+    }
+    memo.set(key, best)
+    return best
+  }
+  const res = go(remaining, 3)
+  return res === -Infinity ? 0 : res
+}
+
+/**
+ * Nem kiszálló körnél legfeljebb hány nyilat jelölhet a játékos a kiszálló nyílra (duplára / master outnál triplára).
+ * Ha a maradékból már ki lehetett szállni, legalább 1 jelölhető (0 az alapérték). Straight outnál mindig 0.
+ */
+export function maxFinishDarts(remaining: number, score: number, out: OutMode): number {
+  if (out === 'STRAIGHT' || !canCheckOutInVisit(remaining, out)) return 0
+  return Math.max(1, maxDoubleDarts(remaining, score, out))
 }

@@ -4,6 +4,24 @@ import { Stat, type AnyStat, type LegCtx, type VisitCtx } from './stat'
 
 const three = (points: number, darts: number) => (darts ? (points / darts) * 3 : 0)
 
+/**
+ * Hány nyilat dobott a kör a kiszálló nyílra (double outnál duplára, master outnál triplára).
+ * A felhasználó által megadott érték az elsődleges; ha nincs (régi meccs, straight out), a régi heurisztika marad.
+ * Egy checkout legalább 1 nyíl (a záró nyíl akkor is, ha master outnál duplával zártak és 0 triplát jelöltek meg).
+ */
+function finishDarts(e: VisitEvent): number {
+  const given = e.doubleDarts
+  const n = given !== null && given !== undefined ? given : e.darts ? finishAttempts(e.darts, e.remainingBefore, e.outMode) : 0
+  return e.checkout ? Math.max(n, 1) : n
+}
+
+/** True, ha a kört checkout-próbálkozásnak kell venni. */
+function isChance(e: VisitEvent): boolean {
+  const given = e.doubleDarts
+  if (given !== null && given !== undefined) return e.checkout || given > 0
+  return canCheckOutInVisit(e.remainingBefore, e.outMode) || e.checkout
+}
+
 /** 3 nyilas átlag (az egész meccsen). */
 export class Average extends Stat<{ points: number; darts: number }, number> {
   readonly key = 'average'
@@ -78,12 +96,18 @@ export class Buckets extends Stat<BucketCounts, BucketCounts> {
   }
 }
 
-/** Checkout %: lehetőségek (befejezhető maradékú körök) és találatok, a legnagyobb checkout. */
+/**
+ * Checkout %: a kiszálló nyílra (duplára, master outnál triplára) dobott nyilak száma a próbálkozás, a találat a kiszálló kör.
+ * Ha a felhasználó megadta (pl. 3 nyílból 2-t duplára), a próbálkozás annyival nő. Ahol nincs megadott adat
+ * (régi meccsek, straight out), a régi számolás marad: körönként 1.
+ */
 export class Checkout extends Stat<{ chances: number; hits: number; best: number }, { chances: number; hits: number; percent: number | null; best: number }> {
   readonly key = 'checkout'
   protected state = { chances: 0, hits: 0, best: 0 }
   override onVisit(e: VisitEvent) {
-    if (canCheckOutInVisit(e.remainingBefore, e.outMode) || e.checkout) this.state.chances++
+    const given = e.doubleDarts
+    if (given !== null && given !== undefined) this.state.chances += finishDarts(e)
+    else if (isChance(e)) this.state.chances++
     if (e.checkout) {
       this.state.hits++
       this.state.best = Math.max(this.state.best, e.score)
@@ -95,13 +119,15 @@ export class Checkout extends Stat<{ chances: number; hits: number; best: number
   }
 }
 
-/** Double %: nyíl-szintű (csak nyilankénti módban): hány befejezhető nyíl volt, és abból hány talált. */
+/**
+ * Double %: nyíl-szintű. Próbálkozás = a kiszálló nyílra (duplára, master outnál triplára) dobott nyilak száma,
+ * találat = a kiszálló kör. A felhasználó által megadott szám az elsődleges, nyilankénti módban a régi számolás a tartalék.
+ */
 export class Doubles extends Stat<{ attempts: number; hits: number }, { attempts: number; hits: number; percent: number | null }> {
   readonly key = 'doubles'
   protected state = { attempts: 0, hits: 0 }
   override onVisit(e: VisitEvent) {
-    if (!e.darts) return
-    this.state.attempts += finishAttempts(e.darts, e.remainingBefore, e.outMode)
+    this.state.attempts += finishDarts(e)
     if (e.checkout) this.state.hits++
   }
   view() {

@@ -17,7 +17,8 @@ import { TeamStatsFace } from './team-stats-face'
 interface Props {
   index: number
   team: MatchTeamItem
-  start: number
+  /** Nem használt: a pontszám-oldalon már nincs haladás-sáv. Kivehető a hívó helyről. */
+  start?: number
   legsToWin: number
   /** Hány szett kell a nyeréshez (null = nincs szett). */
   setsToWin: number | null
@@ -63,14 +64,12 @@ function LegDots({ won, total, color }: { won: number; total: number; color: str
 }
 
 export function TeamPanel({
-  index, team, start, legsToWin, setsToWin, standing, stats, view, rows, currentLegId, isLeader,
+  index, team, legsToWin, setsToWin, standing, stats, view, rows, currentLegId, isLeader,
   isCurrent, currentPlayerId, won, canControl, onSelectTeam, onSelectPlayer,
 }: Props) {
   const clickable = canControl && !isCurrent && view === 'score'
-  const pct = Math.min(100, Math.max(0, ((start - standing.remaining) / start) * 100))
   const teamView = stats.teams[team.id]
-  const last = rows[rows.length - 1]?.score
-  const recent = rows.slice(-8).map((r) => r.score)
+  const allScores = rows.map((r) => r.score)
 
   const score: CSSProperties = {
     fontSize: 'clamp(5rem, 32cqw, 17rem)',
@@ -94,9 +93,9 @@ export function TeamPanel({
       title={clickable ? 'Set as the throwing team' : undefined}
       onClick={clickable ? onSelectTeam : undefined}
       onKeyDown={clickable ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelectTeam() } } : undefined}
-      className={cn('mt-box flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-card', clickable && 'cursor-pointer')}
+      className={cn('mt-box relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-card', clickable && 'cursor-pointer')}
     >
-      <header className="flex items-center gap-4 border-b-[3px] border-black bg-black px-5 py-4">
+      <header className="flex shrink-0 items-center gap-4 border-b-[3px] border-black bg-black px-5 py-4">
         <div className="min-w-0 flex-1">
           <h2 className="cl-display flex items-center gap-3 text-4xl sm:text-5xl" style={{ color: team.color, lineHeight: 1.05 }}>
             <span className="truncate">{team.name}</span>
@@ -108,10 +107,20 @@ export function TeamPanel({
       </header>
 
       <div key={view} className="mt-flip flex min-h-0 flex-1 flex-col overflow-hidden">
-      {view === 'stats' && <div className="min-h-0 flex-1 overflow-y-auto"><TeamStatsFace team={team} stats={stats} isLeader={isLeader} rows={rows} currentLegId={currentLegId} /></div>}        {view === 'history' && <div className="min-h-0 flex-1 overflow-y-auto"><TeamHistory rows={rows} color={team.color} /></div>}
+        {view === 'stats' && (
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <TeamStatsFace team={team} stats={stats} isLeader={isLeader} rows={rows} currentLegId={currentLegId} />
+          </div>
+        )}
+        {view === 'history' && (
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <TeamHistory rows={rows} color={team.color} />
+          </div>
+        )}
         {view === 'score' && (
           <>
-            <div className="relative isolate overflow-hidden" style={{ background: team.color, containerType: 'inline-size' }}>
+            {/* A színes rész a pontszámé: tölti ki a szabad helyet, a szám függőlegesen középen van */}
+            <div className="relative isolate flex min-h-0 flex-1 flex-col justify-center overflow-hidden" style={{ background: team.color, containerType: 'inline-size' }}>
               <DartboardBg className="pointer-events-none absolute -right-[22%] top-1/2 -z-10 w-[115%] -translate-y-1/2 text-black" />
               {!isCurrent && <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--mt-ink)]/60" />}
 
@@ -121,23 +130,12 @@ export function TeamPanel({
                 </span>
               )}
 
-              <div className="space-y-6 px-5 pb-6 pt-10">
-                <p className="cl-display tabular-nums" style={score}>{standing.remaining}</p>
-                <div className="flex flex-wrap items-center gap-4">
-                  <div className="h-4 min-w-24 flex-1 overflow-hidden rounded-sm border-[3px] border-black bg-black/70">
-                    <div className="h-full bg-white" style={{ width: `${pct}%` }} />
-                  </div>
-                  <span className="text-lg font-black text-black/80">OF {start}</span>
-                  <span className="flex items-center gap-2 rounded-md border-[3px] border-black bg-black px-3 py-1.5 text-white">
-                    <span className="font-mono text-[10px] font-black uppercase tracking-wider text-white/70">Last</span>
-                    <span className="text-lg font-black tabular-nums">{last ?? '–'}</span>
-                    <Sparkline values={recent} />
-                  </span>
-                </div>
+              <div className="px-5 py-8">
+                <p className="cl-display tabular-nums pb-1" style={score}>{standing.remaining}</p>
               </div>
             </div>
 
-            <div className={cn('grid gap-4 border-t-[3px] border-black p-4 pt-5', team.players.length > 1 && 'sm:grid-cols-2', !isCurrent && 'bg-card')} style={isCurrent ? { background: team.color } : undefined}>
+            <div className={cn('grid shrink-0 gap-4 border-t-[3px] border-black p-4 pt-5', team.players.length > 1 && 'sm:grid-cols-2', !isCurrent && 'bg-card')} style={isCurrent ? { background: team.color } : undefined}>
               {team.players.map((pl) => {
                 const here = pl.id === currentPlayerId
                 return (
@@ -146,8 +144,13 @@ export function TeamPanel({
               })}
             </div>
 
+            {/* Az összes dobás minigráfja a játékosok alatt */}
+            <div className="shrink-0 border-t-[3px] border-black bg-black/70">
+              <Sparkline values={allScores} fluid area height={56} className="block w-full" color={team.color} />
+            </div>
+
             {teamView && (
-              <div className="grid grid-cols-3 border-t-[3px] border-black bg-card text-foreground sm:grid-cols-6">
+              <div className="grid shrink-0 grid-cols-3 border-t-[3px] border-black bg-card text-foreground sm:grid-cols-6">
                 {STRIP.map((key) => {
                   const tile = STAT_TILES.find((t) => t.key === key)
                   if (!tile) return null
@@ -166,6 +169,15 @@ export function TeamPanel({
           </>
         )}
       </div>
+
+      {/* Nem aktív csapat: halvány, vastag ferde csíkok az egész kártyán */}
+      {!isCurrent && view === 'score' && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-20"
+          style={{ background: 'repeating-linear-gradient(-45deg, rgba(0,0,0,0.05) 0 40px, transparent 40px 80px)' }}
+        />
+      )}
     </section>
   )
 }

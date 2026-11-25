@@ -13,7 +13,7 @@ export interface DartEntry {
 
 /** Kiszállónál (total módban) megadott adatok: hány nyíl ment el, és ebből hány a kiszállóra. */
 export interface Finish {
-  dartsThrown: number
+  dartsThrown?: number
   doubleAttempts: number
 }
 

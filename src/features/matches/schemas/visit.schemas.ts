@@ -13,10 +13,10 @@ const dart = z.object({
 /** Kiszállónál: hány nyíl ment el a körben, és ebből hány a kiszállóra. */
 const finish = z
   .object({
-    dartsThrown: z.number().int().min(1).max(3),
-    doubleAttempts: z.number().int().min(1).max(3),
+    dartsThrown: z.number().int().min(1).max(3).optional(),
+    doubleAttempts: z.number().int().min(0).max(3),
   })
-  .refine((f) => f.doubleAttempts <= f.dartsThrown, { message: 'More finish darts than darts thrown.' })
+  .refine((f) => f.dartsThrown === undefined || f.doubleAttempts <= f.dartsThrown, 'More finish darts than darts thrown')
 
 export const submitVisitSchema = z.object({
   matchId: id,

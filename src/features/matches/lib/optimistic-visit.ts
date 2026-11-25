@@ -1,8 +1,10 @@
 import type { SubmitVisitInput } from '../schemas/visit.schemas'
 import type { MatchDetail } from '../types/match.types'
+import { maxFinishDarts } from './checkout'
 import { x01Config } from './match-view'
 import { MatchStatsEngine } from './stats/engine'
 import type { VisitEvent } from './stats/events'
+import { finishAttempts } from './stats/finish'
 import { replayStats } from './stats/replay'
 import { MULT_VALUE, scoreProblem } from './visit-input'
 
@@ -32,6 +34,17 @@ export function applyVisit(m: MatchDetail, input: SubmitVisitInput): MatchDetail
   if (score < 0 || remaining - score <= 0) return null
   if (input.mode === 'NORMAL' && scoreProblem(score, remaining, cfg.outMode)) return null
 
+  // Checkout próbálkozások (a kiszálló nyílra dobott nyilak): ugyanaz a logika, mint a szerveren
+  const aimMult = cfg.outMode === 'MASTER' ? 'T' : 'D'
+  let attempts: number | null = null
+  if (input.finish && input.mode !== 'FORCE') {
+    attempts = cfg.outMode === 'STRAIGHT' ? null : input.finish.doubleAttempts
+  } else if (darts?.some((d) => d.aimMult)) {
+    attempts = cfg.outMode === 'STRAIGHT' ? null : darts.slice(0, 3).filter((d) => d.aimMult === aimMult).length
+  } else if (cfg.askCheckout && cfg.outMode !== 'STRAIGHT' && input.mode !== 'FORCE' && maxFinishDarts(remaining, score, cfg.outMode) === 0) {
+    attempts = 0
+  }
+
   const engine = MatchStatsEngine.restore(m, m.stats)
   const event: VisitEvent = {
     matchId: m.id,
@@ -48,6 +61,7 @@ export function applyVisit(m: MatchDetail, input: SubmitVisitInput): MatchDetail
     remainingBefore: remaining,
     remainingAfter: remaining - score,
     checkout: false,
+    doubleDarts: attempts,
   }
   engine.visit(event)
 
@@ -64,7 +78,7 @@ export function applyVisit(m: MatchDetail, input: SubmitVisitInput): MatchDetail
     darts: darts ? (darts as unknown as TurnItem['darts']) : null,
     dartsThrown: 3,
     forced: input.mode === 'FORCE',
-    checkoutAttempts: 0,
+    checkoutAttempts: attempts ?? (darts ? finishAttempts(darts, remaining, cfg.outMode) : 0),
     createdAt: new Date(),
   }
 

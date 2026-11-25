@@ -3,7 +3,6 @@ import { prisma } from '#/db'
 import type { Prisma } from '#/generated/prisma/client'
 import { ClubError } from '#/features/clubs/errors/club-error'
 import { authed } from '#/features/clubs/server/authed'
-import { checkoutIssue } from '../lib/checkout'
 import { progress } from '../lib/match-progress'
 import { legsToWin } from '../lib/match-state'
 import { x01Config } from '../lib/match-view'
@@ -15,12 +14,15 @@ import { submitVisitSchema } from '../schemas/visit.schemas'
 import { applyMatchElo } from '../server/apply-elo'
 import { requireMatchPlayer } from '../server/match-checks'
 import { matchDetailSelect } from '../server/match-selects'
+import { checkoutIssue, maxFinishDarts } from '../lib/checkout'
 
 /**
  * SUBMIT VISIT: egy kör mentése a dobó csapat / játékos nevében.
  *  - a szerver dönti el, ki dob (currentTeamId ?? startingTeamId, a csapat soron következő játékosa)
  *  - NORMAL: bust / max 180 / double-out ellenőrzéssel · REMAINING: a maradékból számolt pont · FORCE: ellenőrzés nélkül
- *  - total módban kiszállónál a kliens megadhatja (`finish`), hány nyíl ment el és ebből hány a kiszállóra: ezt ellenőrizzük
+ *  - checkout próbálkozások (duplára, master outnál triplára dobott nyilak): a felhasználó megadja (`finish`), "dart + target"
+ *    módban a célzásból számolódik; ha a maradékból és a pontból következően nem lehetett ilyen nyílra dobni, akkor 0.
+ *    Straight outnál és ismeretlen adatnál a régi heurisztika marad.
  *  - a statisztika-motor megkapja a kört (és a leg / meccs végét), az állapota a meccsen tárolódik
  *  - checkoutnál lezárja a leget (szett / meccs végét is), új legnél a kezdő csapat forog
  *  - a meccs végén az ELO is frissül (ugyanabban a tranzakcióban)
@@ -108,13 +110,34 @@ export const submitVisit = createServerFn({ method: 'POST' })
 
       const finished = remaining - score <= 0
 
-      // Total módú kiszálló: a megadott nyilak száma és a kiszállóra dobottak (ellenőrizve)
+      // Checkout próbálkozások: a kiszálló nyílra (double outnál dupla, master outnál tripla) dobott nyilak száma
+      const aimMult = cfg.outMode === 'MASTER' ? 'T' : 'D'
       let attempts: number | null = null
-      if (finished && data.finish && !darts && data.mode !== 'FORCE') {
-        const issue = checkoutIssue(remaining, data.finish.dartsThrown, data.finish.doubleAttempts, cfg.outMode)
-        if (issue) throw new ClubError('INVALID_MATCH', issue)
-        dartsThrown = data.finish.dartsThrown
-        attempts = data.finish.doubleAttempts
+      const fin = data.finish
+      if (fin && data.mode !== 'FORCE') {
+        if (finished) {
+          // double outnál a záró nyíl dupla, így legalább egy nyíl ment duplára; master outnál a lábat dupla is zárhatja (0 tripla)
+          if (cfg.outMode === 'DOUBLE' && fin.doubleAttempts < 1) throw new ClubError('INVALID_MATCH', 'A checkout needs at least one dart at the double.')
+          if (!darts) {
+            // total mód: a nyilak száma is kell, és a kombinációnak lehetségesnek kell lennie
+            if (fin.dartsThrown === undefined) throw new ClubError('INVALID_MATCH', 'How many darts did you throw?')
+            const issue = checkoutIssue(remaining, fin.dartsThrown, fin.doubleAttempts, cfg.outMode)
+            if (issue) throw new ClubError('INVALID_MATCH', issue)
+            dartsThrown = fin.dartsThrown
+          } else if (fin.doubleAttempts > dartsThrown) {
+            throw new ClubError('INVALID_MATCH', 'More finish darts than darts thrown.')
+          }
+        } else {
+          const max = maxFinishDarts(remaining, score, cfg.outMode)
+          if (fin.doubleAttempts > max) throw new ClubError('INVALID_MATCH', `That many darts at the ${cfg.outMode === 'MASTER' ? 'treble' : 'double'} weren't possible.`)
+        }
+        attempts = cfg.outMode === 'STRAIGHT' ? null : fin.doubleAttempts
+      } else if (darts?.some((d) => d.aimMult)) {
+        // "dart + target": a célzott nyilak közül a kiszálló nyílra (D / T) célzottak
+        attempts = cfg.outMode === 'STRAIGHT' ? null : darts.slice(0, dartsThrown).filter((d) => d.aimMult === aimMult).length
+      } else if (cfg.askCheckout && cfg.outMode !== 'STRAIGHT' && !finished && data.mode !== 'FORCE' && maxFinishDarts(remaining, score, cfg.outMode) === 0) {
+        // nem lehetett a kiszálló nyílra dobni: nincs mit kérdezni, a próbálkozás 0
+        attempts = 0
       }
 
       // ACTION
@@ -126,7 +149,7 @@ export const submitVisit = createServerFn({ method: 'POST' })
           playerId: player.id,
           score,
           dartsThrown,
-          checkoutAttempts: darts ? finishAttempts(darts, remaining, cfg.outMode) : (attempts ?? 0),
+          checkoutAttempts: attempts ?? (darts ? finishAttempts(darts, remaining, cfg.outMode) : 0),
           forced: data.mode === 'FORCE',
           darts: darts ?? undefined,
         },
@@ -149,6 +172,7 @@ export const submitVisit = createServerFn({ method: 'POST' })
         remainingBefore: remaining,
         remainingAfter: Math.max(0, remaining - score),
         checkout: finished,
+        doubleDarts: attempts,
       }
       engine.visit(event)
       const stats = () => engine.snapshot() as unknown as Prisma.InputJsonObject
