@@ -87,7 +87,7 @@ interface FinishProps {
 }
 
 /**
- * Kiszállónál: hány nyíl ment el, és ebből hány a kiszálló nyílra (double outnál duplára, master outnál triplára).
+ * Kiszállónál két lépés: 1. hány nyíl ment el, 2. ebből hány a kiszálló nyílra (double outnál duplára, master outnál triplára).
  * Master outnál a lábat dupla is zárhatja, ezért ott a 0 is elfogadott.
  */
 export function CheckoutDialog({ total, outMode, knownDarts = null, askDoubles = true, onConfirm, onCancel }: FinishProps) {
@@ -181,44 +181,27 @@ interface DoublesProps {
 }
 
 /**
- * Nem kiszálló körnél, ha ki lehetett szállni: 1. hány nyilat dobtál a kiszállóra (0–3), 2. ebből hányat duplára
- * (master outnál triplára). Az Enter az alapértéket (0) menti, 0-nál a második kérdés kimarad.
+ * Nem kiszálló körnél, ha ki lehetett szállni: egyetlen kérdés, hány nyilat dobtál duplára (master outnál triplára), 0–max.
+ * Az Enter az alapértéket (0) menti.
  */
 export function DoublesDialog({ remaining, outMode, max, onConfirm, onCancel }: DoublesProps) {
-  const [n, setN] = useState<number | null>(null)
   const [sel, setSel] = useState<number | null>(0)
-  const limit = n === null ? 3 : Math.min(n, max)
-  const values = Array.from({ length: limit + 1 }, (_, i) => i)
+  const values = [0, 1, 2, 3].filter((v) => v <= max)
 
-  const pick = (v: number) => {
-    if (n === null) {
-      if (v === 0) return onConfirm(0)
-      setN(v)
-      setSel(0)
-    } else onConfirm(v)
-  }
-
-  useChoiceKeys(values, sel, setSel, pick, () => {
-    if (n !== null) {
-      setN(null)
-      setSel(0)
-    } else onCancel()
-  })
+  useChoiceKeys(values, sel, setSel, onConfirm, onCancel)
 
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-black/50 p-4" onClick={onCancel}>
       <div role="dialog" aria-label="Darts at the finish" onClick={(e) => e.stopPropagation()} className="mt-box w-full max-w-md bg-card p-5 text-foreground">
         <p className="font-mono text-[11px] font-black uppercase tracking-widest text-muted-foreground">{remaining} left</p>
-        <h2 className="mt-1 text-2xl font-black">
-          {n === null ? 'How many darts did you throw at the checkout?' : `How many of the ${n} were ${WORD[outMode]}?`}
-        </h2>
+        <h2 className="mt-1 text-2xl font-black">How many darts did you throw {WORD[outMode]}?</h2>
         <div className="mt-4 flex gap-3">
           {[0, 1, 2, 3].map((v) => (
-            <Choice key={v} value={v} disabled={v > limit} selected={sel === v} onPick={pick} onSelect={setSel} />
+            <Choice key={v} value={v} disabled={v > max} selected={sel === v} onPick={onConfirm} onSelect={setSel} />
           ))}
         </div>
         <p className="mt-4 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-          Press 0–{limit} · ←/→ select, Enter confirm (default 0) · Esc {n === null ? 'cancel' : 'back'}
+          Press 0–{max} · ←/→ select, Enter confirm (default 0) · Esc cancel
         </p>
       </div>
     </div>
