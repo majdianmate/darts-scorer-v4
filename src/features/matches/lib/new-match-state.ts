@@ -1,3 +1,4 @@
+import { SQUAD_ICONS } from '#/features/clubs/lib/squad-icons'
 import type { CreateMatchInput } from '../schemas/match.schemas'
 
 export const TEAM_LETTERS = ['A', 'B', 'C', 'D'] as const
@@ -7,6 +8,9 @@ export const MAX_PLAYERS = 4
 /** A csapatszín-választó 10 színe. */
 export const TEAM_COLORS = ['#F59E0B', '#2DD4BF', '#0D9488', '#FACC15', '#38BDF8', '#F87171', '#84CC16', '#F472B6', '#D6B98C', '#64748B'] as const
 const TEAM_ICONS = ['dart', 'shield', 'bolt', 'crown'] as const
+
+/** A csapatnév maximális hossza a generált neveknél. */
+const MAX_NAME = 24
 
 export type Source = { kind: 'CLUB'; clubId: string | null } | { kind: 'FRIENDS' }
 
@@ -85,10 +89,24 @@ function eloOf(players: Candidate[]): (p: Candidate) => number {
   return (p) => (typeof p.elo === 'number' ? p.elo : fallback)
 }
 
+const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n
+
+/** "A", "A & B", "A, B & C": a játékosok nevéből; ha hosszú, a keresztnevekből, végül levágva. */
+function teamName(players: Candidate[], fallback: string): string {
+  const names = players.map((p) => p.name.trim()).filter(Boolean)
+  if (names.length === 0) return fallback
+  const join = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} & ${xs[xs.length - 1]}` : (xs[0] ?? ''))
+  let name = join(names)
+  if (name.length > MAX_NAME) name = join(names.map(firstName))
+  if (name.length > MAX_NAME) name = name.slice(0, MAX_NAME).trimEnd()
+  return name || fallback
+}
+
 /**
  * Random csapatok ELO szerint kiegyensúlyozva: a kiválasztott játékosokat többször véletlenszerűen körbeosztja
  * a csapatok között (a létszámok legfeljebb eggyel térnek el), és azt a felosztást választja, ahol a csapatok
- * átlag-ELO-ja a legközelebb van egymáshoz; az egyformán jók közül véletlenszerűen. A csapatok neve, színe és ikonja megmarad.
+ * átlag-ELO-ja a legközelebb van egymáshoz; az egyformán jók közül véletlenszerűen.
+ * A csapatok színe és ikonja véletlen (egymástól különböző), a nevük a játékosaik nevéből áll össze.
  */
 export function randomTeams(existing: TeamDraft[], count: number, players: Candidate[]): TeamDraft[] {
   const base = count > existing.length ? addTeams(existing, count) : existing.slice(0, count)
@@ -117,7 +135,21 @@ export function randomTeams(existing: TeamDraft[], count: number, players: Candi
     const target = order[i]
     if (target !== undefined) placed[target] = bucket
   })
-  return base.map((t, i) => ({ ...t, players: placed[i] ?? [] }))
+
+  // Véletlen, egymástól különböző színek és ikonok
+  const colors = shuffle([...TEAM_COLORS])
+  const icons = shuffle([...SQUAD_ICONS] as string[])
+
+  return base.map((t, i) => {
+    const members = placed[i] ?? []
+    return {
+      ...t,
+      name: teamName(members, `Team ${i + 1}`),
+      color: colors[i % colors.length] ?? t.color,
+      icon: icons[i % icons.length] ?? t.icon,
+      players: members,
+    }
+  })
 }
 
 /** Minden ok, ami miatt még nem indítható a meccs (üres = indulhat). */
