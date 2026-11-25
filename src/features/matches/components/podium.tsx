@@ -22,7 +22,7 @@ interface Props {
 }
 
 /** A sávok magassága helyezésenként (rem). */
-const HEIGHTS = [10, 7.5, 5.5]
+const HEIGHTS = [12, 10, 8.5]
 
 /** A helyezés alapszíne, ha nincs megadva szín. */
 const BASE = [
