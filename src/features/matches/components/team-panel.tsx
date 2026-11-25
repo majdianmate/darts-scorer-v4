@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { Crown, Trophy } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import type { BoardView } from '../lib/board-view'
@@ -7,7 +7,7 @@ import type { TeamStanding } from '../lib/match-state'
 import { TEAM_LETTERS } from '../lib/new-match-state'
 import type { MatchStatsView } from '../lib/stats/engine'
 import { STAT_TILES } from '../lib/stats-tiles'
-import type { MatchTeamItem } from '../types/match.types'
+import type { MatchPlayerItem, MatchTeamItem } from '../types/match.types'
 import { DartboardBg } from './dartboard-bg'
 import { PlayerCard } from './player-card'
 import { Sparkline } from './sparkline'
@@ -46,6 +46,9 @@ const SUBTITLE: Record<BoardView, string> = {
 /** A pontszám-oldal alján látszó csapat-statisztikák. */
 const STRIP = ['leg', 'prevLeg', 'game', 'first9', 'checkoutRate', '180']
 
+const initials = (name: string) =>
+  name.trim().split(/\s+/).slice(0, 2).map((w) => w[0] ?? '').join('').toUpperCase() || '?'
+
 function LegDots({ won, total, color }: { won: number; total: number; color: string }) {
   if (total > 7) return <span className="shrink-0 font-mono text-lg font-black text-white">{won}/{total}</span>
   return (
@@ -63,6 +66,56 @@ function LegDots({ won, total, color }: { won: number; total: number; color: str
   )
 }
 
+/**
+ * A most dobó játékos a pontszám mellett: profilkép keretben, alatta a neve. Játékosváltáskor (és amikor a csapat
+ * dobása elkezdődik) a kép ugrálva becsúszik, a névcímke felcsúszik. Mozgáscsökkentésnél nincs animáció.
+ */
+function Thrower({ player, color }: { player: MatchPlayerItem; color: string }) {
+  const frame = useRef<HTMLDivElement>(null)
+  const tag = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    frame.current?.animate(
+      [
+        { transform: 'translateX(70%) rotate(18deg) scale(0.55)', opacity: 0 },
+        { transform: 'translateX(-6%) rotate(-2deg) scale(1.08)', opacity: 1, offset: 0.7 },
+        { transform: 'translateX(0) rotate(3deg) scale(1)', opacity: 1 },
+      ],
+      { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+    )
+    tag.current?.animate(
+      [
+        { transform: 'translate(-50%, 140%) rotate(-2deg)', opacity: 0 },
+        { transform: 'translate(-50%, 0) rotate(-2deg)', opacity: 1 },
+      ],
+      { duration: 360, delay: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+    )
+  }, [player.id])
+
+  return (
+    <div className="relative hidden shrink-0 pb-3 @md:block" style={{ width: 'clamp(5.5rem, 15cqw, 9.5rem)' }}>
+      <div ref={frame} className="rotate-3" style={{ transformOrigin: '50% 70%' }}>
+        <div className="aspect-square w-full overflow-hidden border-[3px] border-black bg-white shadow-[5px_5px_0_#000]">
+          {player.image ? (
+            <img src={player.image} alt={player.name} className="size-full object-cover" draggable={false} />
+          ) : (
+            <span className="cl-display grid size-full place-items-center text-4xl text-black" style={{ background: color }}>
+              {initials(player.name)}
+            </span>
+          )}
+        </div>
+      </div>
+      <span
+        ref={tag}
+        className="absolute bottom-0 left-1/2 max-w-[115%] -translate-x-1/2 -rotate-2 truncate whitespace-nowrap bg-black px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-white"
+      >
+        {player.name}
+      </span>
+    </div>
+  )
+}
+
 export function TeamPanel({
   index, team, legsToWin, setsToWin, standing, stats, view, rows, currentLegId, isLeader,
   isCurrent, currentPlayerId, won, canControl, onSelectTeam, onSelectPlayer,
@@ -70,6 +123,7 @@ export function TeamPanel({
   const clickable = canControl && !isCurrent && view === 'score'
   const teamView = stats.teams[team.id]
   const allScores = rows.map((r) => r.score)
+  const thrower = isCurrent ? (team.players.find((p) => p.id === currentPlayerId) ?? team.players[0]) : undefined
 
   const score: CSSProperties = {
     fontSize: 'clamp(5rem, 32cqw, 17rem)',
@@ -130,8 +184,9 @@ export function TeamPanel({
                 </span>
               )}
 
-              <div className="px-5 py-8">
-                <p className="cl-display tabular-nums pb-1" style={score}>{standing.remaining}</p>
+              <div className="flex items-center justify-between gap-4 px-5 py-8">
+                <p className="cl-display min-w-0 tabular-nums pb-1" style={score}>{standing.remaining}</p>
+                {thrower && <Thrower player={thrower} color={team.color} />}
               </div>
             </div>
 
@@ -175,7 +230,7 @@ export function TeamPanel({
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 z-20"
-          style={{ background: 'repeating-linear-gradient(-45deg, rgba(0,0,0,0.05) 0 40px, transparent 40px 80px)' }}
+          style={{ background: 'repeating-linear-gradient(-45deg, rgba(0,0,0,0.14) 0 40px, transparent 40px 80px)' }}
         />
       )}
     </section>
