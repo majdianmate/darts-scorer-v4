@@ -11,6 +11,7 @@ import { x01Config } from '../lib/match-view'
 import type { MatchStatsView } from '../lib/stats/engine'
 import type { MatchDetail } from '../types/match.types'
 import { PlayerAvatar } from './player-avatar'
+import { Podium } from './podium'
 
 interface Props {
   match: MatchDetail
@@ -66,6 +67,11 @@ export function MatchResult({ match: m, stats, onClose }: Props) {
     maxes && { key: '180', Icon: Flame, label: 'Most 180s', value: `×${maxes.v}`, who: maxes.item },
     co && bestCheckout && { key: 'co', Icon: Crosshair, label: 'Best checkout', value: String(bestCheckout.score), who: co },
   ].filter((a): a is NonNullable<typeof a> => !!a)
+
+  // Pódium: a meccs játékosai a meccsen mért átlag szerint
+  const ranking = people
+    .flatMap((x) => (x.s && x.s.darts.darts > 0 ? [{ ...x, avg: x.s.average }] : []))
+    .sort((a, b) => b.avg - a.avg)
 
   const eloRows = people
     .flatMap(({ p, team }) => (p.eloBefore != null && p.eloAfter != null ? [{ p, team, before: p.eloBefore, after: p.eloAfter, delta: p.eloAfter - p.eloBefore }] : []))
@@ -139,6 +145,23 @@ export function MatchResult({ match: m, stats, onClose }: Props) {
                   </div>
                 ))}
               </div>
+            </section>
+          )}
+
+          {/* Pódium */}
+          {ranking.length >= 2 && (
+            <section>
+              <h3 className="cl-display mb-4 text-2xl">Leaderboard</h3>
+              <Podium
+                label="avg"
+                entries={ranking.map((r) => ({
+                  id: r.p.id,
+                  name: r.p.name,
+                  value: r.avg.toFixed(1),
+                  color: r.team.color,
+                  avatar: <PlayerAvatar name={r.p.name} image={r.p.image} guest={!r.p.userId} size={48} />,
+                }))}
+              />
             </section>
           )}
 
