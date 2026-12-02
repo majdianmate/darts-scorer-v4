@@ -1287,6 +1287,7 @@ export const UserScalarFieldEnum = {
   username: 'username',
   email: 'email',
   image: 'image',
+  color: 'color',
   isAdmin: 'isAdmin',
   isVerified: 'isVerified',
   createdAt: 'createdAt',

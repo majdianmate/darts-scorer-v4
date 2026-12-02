@@ -11,14 +11,17 @@ const TEAM_ICONS = ['dart', 'shield', 'bolt', 'crown'] as const
 
 /** A csapatnév maximális hossza a generált neveknél. */
 const MAX_NAME = 24
+/** A csapatnév maximális hossza a beviteli mezőben. */
+export const MAX_TEAM_NAME = 30
 
 export type Source = { kind: 'CLUB'; clubId: string | null } | { kind: 'FRIENDS' }
 
 /**
  * Egy választható játékos: klub-meccsnél klubtag (memberId), barát-meccsnél user (userId).
  * `elo`: a játékos ELO-ja (vendégnek / ismeretlennek nincs), a random csapatgenerálás ez alapján egyensúlyoz.
+ * `color`: a játékos saját színe (a beállításaiból); a csapat ezt kapja (egyedül ez, többen az első szabad).
  */
-export interface Candidate { key: string; memberId?: string; userId?: string; name: string; image: string | null; isGuest: boolean; elo?: number | null }
+export interface Candidate { key: string; memberId?: string; userId?: string; name: string; image: string | null; isGuest: boolean; elo?: number | null; color?: string | null }
 export interface TeamDraft { id: string; name: string; color: string; icon: string | null; players: Candidate[] }
 
 export interface MatchSettings {
@@ -91,8 +94,23 @@ function eloOf(players: Candidate[]): (p: Candidate) => number {
 
 const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n
 
+/** Az egyedül lévő játékos neve, a beviteli mező hosszára vágva. */
+export const soloName = (p: Candidate) => p.name.trim().slice(0, MAX_TEAM_NAME)
+
+/**
+ * A csapat színe a játékosok saját színéből: az első olyan, amit másik csapat nem használ (különben null).
+ * Egyedül lévő játékosnál ez a saját színe.
+ */
+export function playersColor(players: Candidate[], taken: string[]): string | null {
+  for (const p of players) {
+    const c = p.color
+    if (c && !taken.some((t) => same(t, c))) return c
+  }
+  return null
+}
+
 /** "A", "A & B", "A, B & C": a játékosok nevéből; ha hosszú, a keresztnevekből, végül levágva. */
-function teamName(players: Candidate[], fallback: string): string {
+export function teamName(players: Candidate[], fallback: string): string {
   const names = players.map((p) => p.name.trim()).filter(Boolean)
   if (names.length === 0) return fallback
   const join = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} & ${xs[xs.length - 1]}` : (xs[0] ?? ''))
@@ -106,7 +124,8 @@ function teamName(players: Candidate[], fallback: string): string {
  * Random csapatok ELO szerint kiegyensúlyozva: a kiválasztott játékosokat többször véletlenszerűen körbeosztja
  * a csapatok között (a létszámok legfeljebb eggyel térnek el), és azt a felosztást választja, ahol a csapatok
  * átlag-ELO-ja a legközelebb van egymáshoz; az egyformán jók közül véletlenszerűen.
- * A csapatok színe és ikonja véletlen (egymástól különböző), a nevük a játékosaik nevéből áll össze.
+ * A csapat színe a játékosai saját színe (ha van, és nincs ütközés), különben véletlen; az ikon véletlen,
+ * a név a játékosaik nevéből áll össze.
  */
 export function randomTeams(existing: TeamDraft[], count: number, players: Candidate[]): TeamDraft[] {
   const base = count > existing.length ? addTeams(existing, count) : existing.slice(0, count)
@@ -136,16 +155,24 @@ export function randomTeams(existing: TeamDraft[], count: number, players: Candi
     if (target !== undefined) placed[target] = bucket
   })
 
-  // Véletlen, egymástól különböző színek és ikonok
-  const colors = shuffle([...TEAM_COLORS])
+  // A játékosok saját színe (ütközés nélkül), a többi csapat véletlen, egymástól különböző színt kap
+  const used: string[] = []
+  const fixed: (string | null)[] = placed.map((members) => {
+    const c = playersColor(members, used)
+    if (c) used.push(c)
+    return c
+  })
+  const pool = shuffle([...TEAM_COLORS]).filter((c) => !used.some((u) => same(u, c)))
   const icons = shuffle([...SQUAD_ICONS] as string[])
+  let next = 0
 
   return base.map((t, i) => {
     const members = placed[i] ?? []
+    const color = fixed[i] ?? pool[next++ % Math.max(pool.length, 1)] ?? t.color
     return {
       ...t,
       name: teamName(members, `Team ${i + 1}`),
-      color: colors[i % colors.length] ?? t.color,
+      color,
       icon: icons[i % icons.length] ?? t.icon,
       players: members,
     }

@@ -3,18 +3,19 @@ import type { Scope } from './stat'
 import { createStats } from './stats'
 
 /** Egy játékos vagy csapat megjelenített statisztikái. */
-/** Egy játékos vagy csapat megjelenített statisztikái. */
 export interface StatsView {
-    average: number
-    legAverage: { leg: number; prev: number | null }
-    firstNine: number
-    highest: number
-    buckets: { n60: number; n100: number; n120: number; n140: number; n180: number }
-    checkout: { chances: number; hits: number; percent: number | null; best: number }
-    doubles: { attempts: number; hits: number; percent: number | null }
-    darts: { darts: number; visits: number }
-    legs: { played: number; won: number; best: number | null }
-  }
+  average: number
+  legAverage: { leg: number; prev: number | null }
+  firstNine: number
+  highest: number
+  buckets: { n60: number; n100: number; n120: number; n140: number; n180: number }
+  checkout: { chances: number; hits: number; percent: number | null; best: number }
+  doubles: { attempts: number; hits: number; percent: number | null }
+  darts: { darts: number; visits: number }
+  legs: { played: number; won: number; best: number | null }
+  /** Legnagyobb pontelőny a meccsen (csak csapatnál van értéke, a motor tölti ki). */
+  largestLead: number
+}
 
 /**
  * Egy játékos VAGY egy csapat statisztikái. Megfigyelő: minden eseményt megkap, de csak a rá vonatkozót dolgozza fel
@@ -45,7 +46,7 @@ export class StatSet implements StatsObserver {
   }
 
   view(): StatsView {
-    return Object.fromEntries(this.stats.map((s) => [s.key, s.view()])) as unknown as StatsView
+    return { ...Object.fromEntries(this.stats.map((s) => [s.key, s.view()])), largestLead: 0 } as unknown as StatsView
   }
 
   toJSON() {

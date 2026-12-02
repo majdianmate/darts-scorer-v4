@@ -27,9 +27,11 @@ export const STAT_TILES: StatTile[] = [
     text: (s) => (s.checkout.chances ? `${(s.checkout.percent ?? 0).toFixed(0)}% (${s.checkout.hits}/${s.checkout.chances})` : '–'),
   },
   { key: '60', label: '60+', crown: true, compare: (s) => pos(s.buckets.n60), text: (s) => `×${s.buckets.n60}` },
-  { key: '120', label: '120+', crown: true, compare: (s) => pos(s.buckets.n120), text: (s) => `×${s.buckets.n120}` },
+  { key: '100', label: '100+', crown: true, compare: (s) => pos(s.buckets.n100), text: (s) => `×${s.buckets.n100}` },
+  { key: '140', label: '140+', crown: true, compare: (s) => pos(s.buckets.n140), text: (s) => `×${s.buckets.n140}` },
   { key: '180', label: '180', crown: true, compare: (s) => pos(s.buckets.n180), text: (s) => `×${s.buckets.n180}` },
   { key: 'highest', label: 'Highest visit', crown: true, compare: (s) => pos(s.highest), text: (s) => String(s.highest) },
+  { key: 'lead', label: 'Largest lead', crown: true, compare: (s) => pos(s.largestLead), text: (s) => (s.largestLead > 0 ? `+${s.largestLead}` : '–') },
   { key: 'darts', label: 'Darts thrown', crown: false, compare: (s) => pos(s.darts.darts), text: (s) => String(s.darts.darts) },
   { key: 'doubles', label: 'Doubles hit', crown: false, compare: (s) => (s.doubles.percent !== null ? s.doubles.percent : null), text: (s) => (s.doubles.attempts ? `${(s.doubles.percent ?? 0).toFixed(0)}%` : '–') },
 ]

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { Keyboard, X } from 'lucide-react'
 import { SCORE_ENTRIES, SCORE_ENTRY_SHORT, type ScoreEntryMode } from '#/features/auth/lib/score-entry'
 import { cn } from '#/lib/utils'
-import { maxDoubleDarts } from '../lib/checkout'
+import { maxFinishDarts } from '../lib/checkout'
 import { MULT_VALUE, type DartEntry, type Finish, type OutMode, type Visit } from '../lib/visit-input'
 import { CheckoutDialog, DoublesDialog } from './checkout-dialog'
 import { DartsEntry, DartsTargetEntry } from './darts-entry'
 import { TotalEntry } from './total-entry'
 import { VisitCelebration } from './visit-celebration'
-import { maxFinishDarts } from '../lib/checkout'
 
 interface Props {
   /** A user saját módja (a beállításaiból). */
@@ -42,10 +42,29 @@ function dartsToFinish(darts: DartEntry[], remaining: number): number | null {
   return null
 }
 
+/** A képernyő-billentyűzet magassága (px): ennyivel kell feljebb tenni a rögzített elemeket, hogy ne takarja el. */
+function useKeyboardInset() {
+  const [inset, setInset] = useState(0)
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const update = () => setInset(Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)))
+    update()
+    vv.addEventListener('resize', update)
+    vv.addEventListener('scroll', update)
+    return () => {
+      vv.removeEventListener('resize', update)
+      vv.removeEventListener('scroll', update)
+    }
+  }, [])
+  return inset
+}
+
 /**
- * A pontbeviteli felület. Alapból rejtett: egy szám vagy parancs-billentyű (total: r / f, nyilankénti: s / d / t)
- * leütésére jelenik meg, az első leütés már bekerül a mezőbe. Sikeres mentés után eltűnik, Esc-re is bezárul.
- * Nyitva lehet ideiglenesen módot váltani (Alt+1 / 2 / 3), ez a user beállítását nem módosítja.
+ * A pontbeviteli felület. Asztali gépen alapból rejtett: egy szám vagy parancs-billentyű (total: r / f, nyilankénti: s / d / t)
+ * leütésére jelenik meg, az első leütés már bekerül a mezőbe. Telefonon (1024 px alatt) egy nagy "Enter score" gomb nyitja.
+ * Sikeres mentés után eltűnik, Esc-re vagy az X gombra is bezárul.
+ * Nyitva lehet ideiglenesen módot váltani (Alt+1 / 2 / 3 vagy a gombok), ez a user beállítását nem módosítja.
  *
  * Checkout-kérdések (ha be van kapcsolva; straight outnál sosem kérdez duplát):
  *  - kiszállónál: hány nyíl ment el (total módban) és ebből hány a duplára / triplára
@@ -60,6 +79,7 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
   const [burst, setBurst] = useState<{ id: number; score: number } | null>(null)
   const busy = useRef(false)
   const shown = view ?? mode
+  const keyboard = useKeyboardInset()
 
   const close = () => { setOpen(false); setSeed(undefined); setView(null); setPending(null) }
 
@@ -121,7 +141,7 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
           return
         }
       } else if (outMode !== 'STRAIGHT' && !aimed) {
-        // Nem kiszálló kör: csak akkor kérdezünk, ha lehetett a kiszálló nyílra dobni
+        // Nem kiszálló kör: csak akkor kérdezünk, ha ki lehetett szállni, és lehetett a kiszálló nyílra dobni
         const max = maxFinishDarts(remaining, v.score, outMode)
         if (max > 0) {
           setPending({ kind: 'doubles', visit: v, max })
@@ -137,29 +157,54 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
     <>
       {burst && <VisitCelebration key={burst.id} score={burst.score} onDone={() => setBurst(null)} />}
 
+      {/* Telefonon / tableten nincs billentyű: ez a gomb nyitja a panelt */}
+      {!open && !pending && enabled && (
+        <button
+          type="button"
+          onClick={() => { setSeed(undefined); setOpen(true) }}
+          className="mt-box mt-press fixed left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 bg-warning px-7 py-4 text-lg font-black uppercase text-[#1F2937] lg:hidden"
+          style={{ bottom: `calc(1rem + ${keyboard}px)` }}
+        >
+          <Keyboard className="size-5" strokeWidth={3} /> Enter score
+        </button>
+      )}
+
       {open && (
-        <div className="fixed bottom-4 left-1/2 z-50 w-[min(48rem,calc(100vw-2rem))] -translate-x-1/2 space-y-2">
-          <div className="flex items-center justify-end gap-2">
-            <span className="font-mono text-[10px] font-black uppercase tracking-wider text-foreground/70">This visit</span>
-            <div role="radiogroup" aria-label="Entry mode for this visit" className="mt-box-sm flex bg-card">
-              {SCORE_ENTRIES.map((m, i) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="radio"
-                  aria-checked={shown === m}
-                  tabIndex={-1}
-                  title={`Alt+${i + 1}`}
-                  onClick={() => { setSeed(undefined); setView(m) }}
-                  className={cn(
-                    'px-3 py-1.5 font-mono text-[11px] font-black uppercase',
-                    i > 0 && 'border-l-2 border-[var(--mt-ink)]',
-                    shown === m ? 'bg-warning text-[#1F2937]' : 'bg-card text-foreground hover:bg-muted',
-                  )}
-                >
-                  {SCORE_ENTRY_SHORT[m]}
-                </button>
-              ))}
+        <div
+          className="fixed left-1/2 z-50 w-[min(48rem,calc(100vw-1rem))] -translate-x-1/2 space-y-2 sm:w-[min(48rem,calc(100vw-2rem))]"
+          style={{ bottom: `calc(1rem + ${keyboard}px)` }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close"
+              className="mt-box-sm mt-press grid size-10 place-items-center bg-card text-foreground"
+            >
+              <X className="size-5" strokeWidth={3} />
+            </button>
+            <div className="flex items-center gap-2">
+              <span className="hidden font-mono text-[10px] font-black uppercase tracking-wider text-foreground/70 sm:inline">This visit</span>
+              <div role="radiogroup" aria-label="Entry mode for this visit" className="mt-box-sm flex bg-card">
+                {SCORE_ENTRIES.map((m, i) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="radio"
+                    aria-checked={shown === m}
+                    tabIndex={-1}
+                    title={`Alt+${i + 1}`}
+                    onClick={() => { setSeed(undefined); setView(m) }}
+                    className={cn(
+                      'px-3 py-2 font-mono text-[11px] font-black uppercase',
+                      i > 0 && 'border-l-2 border-[var(--mt-ink)]',
+                      shown === m ? 'bg-warning text-[#1F2937]' : 'bg-card text-foreground hover:bg-muted',
+                    )}
+                  >
+                    {SCORE_ENTRY_SHORT[m]}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

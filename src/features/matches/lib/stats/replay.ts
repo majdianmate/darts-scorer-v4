@@ -10,6 +10,8 @@ export interface ReplayTurn {
   darts: unknown
   dartsThrown: number
   forced: boolean
+  /** A kiszálló nyílra (duplára, master outnál triplára) dobott nyilak száma, ahogy a kör mentésekor tárolódott. */
+  checkoutAttempts?: number
 }
 
 export interface ReplayInput {
@@ -49,6 +51,8 @@ export function replayStats(i: ReplayInput): MatchStatsEngine {
       remainingBefore: before,
       remainingAfter: Math.max(0, before - t.score),
       checkout,
+      // Double / master outnál a tárolt érték a kiszálló nyílra dobott nyilak száma; straight outnál nincs duplázás.
+      doubleDarts: i.outMode === 'STRAIGHT' ? null : (t.checkoutAttempts ?? null),
     }
     engine.visit(event)
     if (checkout) {

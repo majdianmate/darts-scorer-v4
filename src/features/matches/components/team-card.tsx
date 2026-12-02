@@ -39,10 +39,13 @@ export function TeamCard({ index, team, taken, onChange, onAdd, onImport }: Prop
     ;[next[from], next[to]] = [next[to], next[from]]
     setPlayers(next)
   }
+  // Több színes tag: a fejléc a tagok színeiből gradiens (a csapat tényleges színe egyetlen szín marad)
+  const memberColors = team.players.map((p) => p.color).filter((c): c is string => !!c)
+  const headerBg = memberColors.length > 1 ? `linear-gradient(90deg, ${memberColors.join(', ')})` : team.color
 
   return (
     <article className="mt-box overflow-hidden bg-card">
-      <header className="mt-dots flex items-center gap-3 border-b-[3px] border-[var(--mt-ink)] p-4" style={{ backgroundColor: team.color }}>
+      <header className="mt-dots flex items-center gap-3 border-b-[3px] border-[var(--mt-ink)] p-4" style={{ background: headerBg }}>
         <span className="grid size-11 shrink-0 -rotate-3 place-items-center rounded-md border-[3px] border-[var(--mt-ink)] bg-[var(--mt-ink)] text-lg font-black text-white">{letter}</span>
         <input
           value={team.name}

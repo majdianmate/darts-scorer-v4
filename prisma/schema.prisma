@@ -18,21 +18,21 @@ enum ScoreEntry {
 }
 
 model User {
-  id          String   @id @db.Uuid // = auth.users.id
+  id          String     @id @db.Uuid // = auth.users.id
   name        String
-  displayName String   @map("display_name")
-  username    String   @unique
-  email       String   @unique
+  displayName String     @map("display_name")
+  username    String     @unique
+  email       String     @unique
   image       String?
-  isAdmin     Boolean  @default(false) @map("is_admin")
-  isVerified  Boolean  @default(false) @map("is_verified")
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
-  isOnboarded Boolean  @default(false) @map("is_onboarded")
+  color       String?
+  isAdmin     Boolean    @default(false) @map("is_admin")
+  isVerified  Boolean    @default(false) @map("is_verified")
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  isOnboarded Boolean    @default(false) @map("is_onboarded")
   scoreEntry  ScoreEntry @default(TOTAL) @map("score_entry")
-  elo Int @default(1000)
-  eloMatches Int @default(0) @map("elo_matches")
-
+  elo         Int        @default(1000)
+  eloMatches  Int        @default(0) @map("elo_matches")
 
   matchesCreated      Match[]
   matchPlayers        MatchPlayer[]
@@ -77,13 +77,13 @@ enum GameMode {
 // ── Meccs ───────────────────────────────────────────────
 // A meccs indulásakor másolt pillanatkép: a későbbi átnevezés nem írja át a régi meccseket.
 model MatchTeam {
-  id      String  @id @default(uuid()) @db.Uuid
-  matchId String  @db.Uuid
-  match   Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  name    String
-  color   String
-  icon    String?
-  order   Int // a meccsen belüli sorrend
+  id              String  @id @default(uuid()) @db.Uuid
+  matchId         String  @db.Uuid
+  match           Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  name            String
+  color           String
+  icon            String?
+  order           Int // a meccsen belüli sorrend
   currentPlayerId String? @db.Uuid
 
   // squadId String? @db.Uuid               // később: ha mentett klub csapat
@@ -113,21 +113,21 @@ model Match {
   endedAt     DateTime?
   createdById String      @db.Uuid
   createdBy   User        @relation(fields: [createdById], references: [id])
-  eloApplied Boolean @default(false)
+  eloApplied  Boolean     @default(false)
 
   // Beállítások
-  gameMode     GameMode
-  matchFormat  MatchFormat
-  numberOfLegs Int
+  gameMode       GameMode
+  matchFormat    MatchFormat
+  numberOfLegs   Int
   /// null = nincs szett; különben "first to N szett" (ilyenkor a numberOfLegs a szetten belüli leg-szám)
   setsToWin      Int?
   startingTeamId String?     @db.Uuid // MatchTeam.id (nincs FK, így nincs körkörös kapcsolat)
   starterMode    StarterMode @default(RANDOM)
   gameConfig     Json // x01 -> { startingScore, inMode, outMode, checkoutHints }, bulls -> { targetScore }
 
-  winnerTeamId String? @db.Uuid // MatchTeam.id, a meccs végén töltődik ki
+  winnerTeamId  String? @db.Uuid // MatchTeam.id, a meccs végén töltődik ki
   currentTeamId String? @db.Uuid
-  stats Json? // a statisztika-motor állapota (MatchStatsEngine.snapshot)
+  stats         Json? // a statisztika-motor állapota (MatchStatsEngine.snapshot)
 
   teams MatchTeam[]
   legs  Leg[]
@@ -151,8 +151,8 @@ model MatchPlayer {
   name         String
   image        String?
   order        Int // dobási sorrend a csapaton belül
-  eloBefore Int?
-  eloAfter Int?
+  eloBefore    Int?
+  eloAfter     Int?
 
   turns Turn[]
 
@@ -190,7 +190,7 @@ model Turn {
   team     MatchTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
   playerId String      @db.Uuid
   player   MatchPlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
-  darts            Json?
+  darts    Json?
 
   score            Int // a körben dobott pont
   dartsThrown      Int      @default(3) // 0-3
@@ -264,7 +264,6 @@ model Club {
   squads    ClubSquad[]
   matches   Match[]
 
-
   @@map("clubs")
   @@schema("public")
 }
@@ -286,11 +285,11 @@ model ClubMember {
   createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz
   updatedAt   DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  club      Club              @relation(fields: [clubId], references: [id], onDelete: Cascade)
-  user      User?             @relation("ClubMemberUser", fields: [userId], references: [id], onDelete: Cascade)
-  invitedBy User?             @relation("ClubMemberInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
-  createdBy User?             @relation("ClubMemberCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
-  squads    ClubSquadMember[]
+  club         Club              @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  user         User?             @relation("ClubMemberUser", fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy    User?             @relation("ClubMemberInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
+  createdBy    User?             @relation("ClubMemberCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  squads       ClubSquadMember[]
   matchPlayers MatchPlayer[]
 
   @@unique([clubId, userId])
@@ -368,4 +367,3 @@ model Friendship {
   @@map("friendships")
   @@schema("public")
 }
-

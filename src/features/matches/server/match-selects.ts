@@ -39,7 +39,7 @@ export const matchListSelect = {
           eloBefore: true,
           eloAfter: true,
           /** A játékos saját pontbeviteli módja és ELO-ja: a meccsoldalon a dobónak ez jelenik meg. */
-          user: { select: { scoreEntry: true, elo: true } },
+          user: { select: { scoreEntry: true, elo: true, color: true } },
         },
       },
     },

@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Crosshair, Flame, TrendingUp, Trophy, X, Zap } from 'lucide-react'
+import { ChevronDown, ChevronsUp, Crosshair, Flame, TrendingUp, Trophy, X, Zap } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import { useClubLeaderboard } from '#/features/clubs/hooks/use-club-leaderboard'
 import { onColor } from '#/features/clubs/lib/colors'
 import '../matches.css'
+import { ELO, explainElo, type EloExplanation, type EloPart } from '../lib/elo'
 import { progress } from '../lib/match-progress'
 import { legsToWin } from '../lib/match-state'
 import { x01Config } from '../lib/match-view'
@@ -21,8 +22,20 @@ interface Props {
 
 const OUT: Record<string, string> = { DOUBLE: 'Double out', STRAIGHT: 'Straight out', MASTER: 'Master out' }
 
+/** Előjeles szám egy tizedessel: +3.2 / −1.5. */
+const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`
+
 export function MatchResult({ match: m, stats, onClose }: Props) {
   const board = useClubLeaderboard(m.club?.id ?? null)
+  const [eloOpen, setEloOpen] = useState(true)
+  const [openRows, setOpenRows] = useState<Set<string>>(new Set())
+  const toggleRow = (id: string) =>
+    setOpenRows((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -60,13 +73,29 @@ export function MatchResult({ match: m, stats, onClose }: Props) {
   const high = top(people, (x) => (x.s && x.s.highest > 0 ? x.s.highest : null))
   const maxes = top(people, (x) => (x.s && x.s.buckets.n180 > 0 ? x.s.buckets.n180 : null))
   const co = bestCheckout ? people.find((x) => x.p.id === bestCheckout!.playerId) : undefined
+  const lead = top(m.teams, (t) => {
+    const v = stats.teams[t.id]?.largestLead ?? 0
+    return v > 0 ? v : null
+  })
 
-  const awards = [
-    avg && { key: 'avg', Icon: TrendingUp, label: 'Best average', value: avg.v.toFixed(1), who: avg.item },
-    high && { key: 'high', Icon: Zap, label: 'Highest visit', value: String(high.v), who: high.item },
-    maxes && { key: '180', Icon: Flame, label: 'Most 180s', value: `×${maxes.v}`, who: maxes.item },
-    co && bestCheckout && { key: 'co', Icon: Crosshair, label: 'Best checkout', value: String(bestCheckout.score), who: co },
-  ].filter((a): a is NonNullable<typeof a> => !!a)
+  type Person = (typeof people)[number]
+  interface Award {
+    key: string
+    Icon: typeof Zap
+    label: string
+    value: string
+    color: string
+    name: string
+    /** Játékos-díjnál a játékos (avatarral), csapat-díjnál nincs. */
+    who?: Person
+  }
+  const awards: Award[] = [
+    avg && { key: 'avg', Icon: TrendingUp, label: 'Best average', value: avg.v.toFixed(1), color: avg.item.team.color, name: avg.item.p.name, who: avg.item },
+    high && { key: 'high', Icon: Zap, label: 'Highest visit', value: String(high.v), color: high.item.team.color, name: high.item.p.name, who: high.item },
+    maxes && { key: '180', Icon: Flame, label: 'Most 180s', value: `×${maxes.v}`, color: maxes.item.team.color, name: maxes.item.p.name, who: maxes.item },
+    co && bestCheckout && { key: 'co', Icon: Crosshair, label: 'Best checkout', value: String(bestCheckout.score), color: co.team.color, name: co.p.name, who: co },
+    lead && { key: 'lead', Icon: ChevronsUp, label: 'Largest lead', value: `+${lead.v}`, color: lead.item.color, name: lead.item.name },
+  ].filter((a): a is Award => !!a)
 
   // Pódium: a meccs játékosai a meccsen mért átlag szerint
   const ranking = people
@@ -76,6 +105,67 @@ export function MatchResult({ match: m, stats, onClose }: Props) {
   const eloRows = people
     .flatMap(({ p, team }) => (p.eloBefore != null && p.eloAfter != null ? [{ p, team, before: p.eloBefore, after: p.eloAfter, delta: p.eloAfter - p.eloBefore }] : []))
     .sort((a, b) => b.delta - a.delta)
+
+  // ELO-részletezés: ugyanaz a számítás, mint a szerveren, a meccs adataiból újraépítve (a vendégek nincsenek benne)
+  const zero = { points: 0, darts: 0, checkouts: 0 }
+  const statsOf = new Map<string, { points: number; darts: number; checkouts: number }>()
+  const bump = (id: string) => {
+    const s = statsOf.get(id) ?? { ...zero }
+    statsOf.set(id, s)
+    return s
+  }
+  for (const t of m.turns) {
+    if (t.forced) continue
+    const s = bump(t.playerId)
+    s.points += t.score
+    s.darts += t.dartsThrown
+  }
+  for (const l of m.legs) {
+    if (!l.winnerTeamId) continue
+    const last = [...m.turns].reverse().find((t) => t.legId === l.id && t.teamId === l.winnerTeamId)
+    if (last && !last.forced) bump(last.playerId).checkouts += 1
+  }
+  const explained =
+    eloRows.length > 0
+      ? explainElo({
+          teams: m.teams.map((t) => ({
+            id: t.id,
+            legsWon: legsOf(t.id),
+            players: t.players.flatMap((p) =>
+              p.eloBefore != null && p.eloAfter != null
+                ? [{ id: p.id, userId: p.userId ?? p.id, elo: p.eloBefore, after: p.eloAfter, ...(statsOf.get(p.id) ?? zero) }]
+                : [],
+            ),
+          })),
+          legWinners: m.legs.map((l) => l.winnerTeamId).filter((w): w is string => !!w),
+          winnerTeamId: winner.id,
+        })
+      : new Map<string, EloExplanation>()
+
+  /** A részletezés egy sorának felirata. */
+  const partLabel = (part: EloPart, ex: EloExplanation, teamId: string): string => {
+    const i = ex.info
+    switch (part.key) {
+      case 'match': {
+        const other = m.teams.length === 2 ? m.teams.find((t) => t.id !== teamId) : undefined
+        return `${ex.won ? 'Won' : 'Lost'} the match${other ? ` vs ${other.name}` : ''}`
+      }
+      case 'legs':
+        return `Legs: ${i.legsWon} of ${i.legsPlayed} won`
+      case 'average':
+        return `Average ${i.avg.toFixed(1)} · team ${i.teamAvg.toFixed(1)}`
+      case 'checkouts':
+        return `Checkouts: ${i.checkouts} of ${i.teamCheckouts}`
+      case 'newbie':
+        return `New player bonus ×${ELO.NEWBIE_FACTOR}`
+      case 'floor':
+        return `Minimum rating (${ELO.FLOOR})`
+      default:
+        return 'Rounding'
+    }
+  }
+  /** A kis tételeket (átlag, kiszállás, leg) elrejtjük, ha nem hoztak semmit. */
+  const visibleParts = (ex: EloExplanation) => ex.parts.filter((p) => p.key === 'match' || Math.abs(p.value) >= 0.05)
 
   const inMatch = new Set(m.teams.flatMap((t) => t.players.map((p) => p.userId)).filter((u): u is string => !!u))
   const clubTop = (board.data ?? []).filter((r) => r.rated > 0).slice(0, 5)
@@ -133,14 +223,18 @@ export function MatchResult({ match: m, stats, onClose }: Props) {
           {awards.length > 0 && (
             <section>
               <h3 className="cl-display mb-3 text-2xl">Highlights</h3>
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                {awards.map(({ key, Icon, label, value, who }) => (
-                  <div key={key} className="rounded-md border-[3px] border-black bg-secondary p-3" style={{ boxShadow: `4px 4px 0 ${who.team.color}` }}>
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]">
+                {awards.map(({ key, Icon, label, value, color, name, who }) => (
+                  <div key={key} className="rounded-md border-[3px] border-black bg-secondary p-3" style={{ boxShadow: `4px 4px 0 ${color}` }}>
                     <p className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground"><Icon className="size-3.5" strokeWidth={3} /> {label}</p>
                     <p className="cl-display mt-1 text-4xl tabular-nums" style={{ lineHeight: 1 }}>{value}</p>
                     <p className="mt-2 flex items-center gap-2 text-sm font-black">
-                      <PlayerAvatar name={who.p.name} image={who.p.image} guest={!who.p.userId} size={24} />
-                      <span className="truncate">{who.p.name}</span>
+                      {who ? (
+                        <PlayerAvatar name={who.p.name} image={who.p.image} guest={!who.p.userId} size={24} />
+                      ) : (
+                        <span className="size-6 shrink-0 rounded-sm border-2 border-black" style={{ background: color }} />
+                      )}
+                      <span className="truncate">{name}</span>
                     </p>
                   </div>
                 ))}
@@ -167,27 +261,66 @@ export function MatchResult({ match: m, stats, onClose }: Props) {
 
           {/* ELO */}
           <section>
-            <h3 className="cl-display mb-3 text-2xl">ELO changes</h3>
-            {eloRows.length === 0 ? (
-              <p className="rounded-md border-[3px] border-dashed border-foreground/40 p-4 text-sm font-bold text-muted-foreground">
-                This match was not ranked — it needs two teams with registered players (guests don't get an ELO).
-              </p>
-            ) : (
-              <ol className="space-y-2">
-                {eloRows.map((r, i) => (
-                  <li key={r.p.id} className="flex items-center gap-3 rounded-md border-[3px] border-black bg-card px-3 py-2">
-                    <span className="cl-display w-6 text-center text-lg text-muted-foreground">{i + 1}</span>
-                    <PlayerAvatar name={r.p.name} image={r.p.image} guest={false} size={36} />
-                    <span className="size-3 shrink-0 rounded-sm border-2 border-black" style={{ background: r.team.color }} />
-                    <span className="min-w-0 flex-1 truncate font-black">{r.p.name}</span>
-                    <span className="font-mono text-sm font-bold tabular-nums text-muted-foreground">{r.before} → <span className="text-foreground">{r.after}</span></span>
-                    <span className={cn('w-14 rounded-sm border-2 border-black px-1.5 py-0.5 text-center font-mono text-sm font-black', r.delta > 0 ? 'bg-emerald-400 text-black' : r.delta < 0 ? 'bg-red-400 text-black' : 'bg-muted')}>
-                      {r.delta > 0 ? '+' : ''}{r.delta}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            )}
+            <button
+              type="button"
+              onClick={() => setEloOpen((o) => !o)}
+              aria-expanded={eloOpen}
+              className="mb-3 flex w-full items-center justify-between gap-3 text-left"
+            >
+              <h3 className="cl-display text-2xl">ELO changes</h3>
+              <ChevronDown className={cn('size-6 shrink-0 transition-transform', eloOpen && 'rotate-180')} strokeWidth={3} />
+            </button>
+            {eloOpen &&
+              (eloRows.length === 0 ? (
+                <p className="rounded-md border-[3px] border-dashed border-foreground/40 p-4 text-sm font-bold text-muted-foreground">
+                  This match was not ranked — it needs two teams with registered players (guests don't get an ELO).
+                </p>
+              ) : (
+                <ol className="space-y-2">
+                  {eloRows.map((r, i) => {
+                    const ex = explained.get(r.p.id)
+                    const open = !!ex && openRows.has(r.p.id)
+                    return (
+                      <li key={r.p.id} className="rounded-md border-[3px] border-black bg-card">
+                        <button
+                          type="button"
+                          disabled={!ex}
+                          aria-expanded={open}
+                          onClick={() => toggleRow(r.p.id)}
+                          className="flex w-full items-center gap-3 px-3 py-2 text-left"
+                        >
+                          <span className="cl-display w-6 text-center text-lg text-muted-foreground">{i + 1}</span>
+                          <PlayerAvatar name={r.p.name} image={r.p.image} guest={false} size={36} />
+                          <span className="size-3 shrink-0 rounded-sm border-2 border-black" style={{ background: r.team.color }} />
+                          <span className="min-w-0 flex-1 truncate font-black">{r.p.name}</span>
+                          <span className="font-mono text-sm font-bold tabular-nums text-muted-foreground">{r.before} → <span className="text-foreground">{r.after}</span></span>
+                          <span className={cn('w-14 rounded-sm border-2 border-black px-1.5 py-0.5 text-center font-mono text-sm font-black', r.delta > 0 ? 'bg-emerald-400 text-black' : r.delta < 0 ? 'bg-red-400 text-black' : 'bg-muted')}>
+                            {r.delta > 0 ? '+' : ''}{r.delta}
+                          </span>
+                          {ex && <ChevronDown className={cn('size-5 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={3} />}
+                        </button>
+
+                        {open && ex && (
+                          <ul className="space-y-1.5 border-t-2 border-dashed border-black/40 px-3 py-3">
+                            {visibleParts(ex).map((part) => (
+                              <li key={part.key} className="flex items-center justify-between gap-3 text-sm font-bold">
+                                <span className="min-w-0 truncate">{partLabel(part, ex, r.team.id)}</span>
+                                <span className={cn('shrink-0 rounded-sm border-2 border-black px-1.5 py-0.5 font-mono text-xs font-black tabular-nums', part.value > 0.05 ? 'bg-emerald-400 text-black' : part.value < -0.05 ? 'bg-red-400 text-black' : 'bg-muted')}>
+                                  {fmt(part.value)}
+                                </span>
+                              </li>
+                            ))}
+                            <li className="flex items-center justify-between gap-3 border-t-2 border-black pt-2 font-black">
+                              <span>Total</span>
+                              <span className="font-mono tabular-nums">{r.before} → {r.after} ({r.delta > 0 ? '+' : ''}{r.delta})</span>
+                            </li>
+                          </ul>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+              ))}
           </section>
 
           {/* Klub top 5 */}
