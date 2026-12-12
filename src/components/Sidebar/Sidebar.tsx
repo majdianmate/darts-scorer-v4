@@ -16,6 +16,7 @@ import { ThemeSwitch } from './theme-switch'
 import { UserCard } from './user-card'
 import { useMedia } from './use-media'
 import { useThemeMode } from './use-theme-mode'
+import '#/features/match/match.css'
 import './sidebar.css'
 
 const COLLAPSE_KEY = 'sidebar-collapsed'
