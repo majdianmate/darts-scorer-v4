@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { prisma } from '#/db'
 import type { Prisma } from '#/generated/prisma/client'
 import { authed } from '#/features/clubs/server/authed'
+import { revertMatchRewards } from '#/features/wallet/server/match-rewards'
 import { ENGINES } from '../engine/engines'
 import type { X01State } from '../engine/x01'
 import { MatchError } from '../errors/match-error'
@@ -15,7 +16,7 @@ import { parseSettings } from '../settings/stored'
 /**
  * UNDO VISIT: az utolsó kör visszavonása. A meccs állapota az előző kör `state_after`-je (ha nincs előző, a kezdőállapot),
  * így nincs újraszámolás. A leg-sorok az állapothoz igazodnak: a későbbi legek törlődnek, az aktuális leg újra nyitott.
- * A lezárt meccs is visszavonható (újra folyamatban lesz): ilyenkor a jóváírt ELO visszakerül.
+ * A lezárt meccs is visszavonható (újra folyamatban lesz): ilyenkor a jóváírt ELO és a kifizetett Wolfram jutalom visszakerül.
  */
 export const undoVisit = createServerFn({ method: 'POST' })
   .middleware([authed])
@@ -45,9 +46,12 @@ export const undoVisit = createServerFn({ method: 'POST' })
 
       const last = await tx.turn.findFirst({ where: { matchId: data.matchId }, orderBy: { seq: 'desc' }, select: { id: true } })
       if (!last) throw new MatchError('NOTHING_TO_UNDO')
-      // Lezárt meccs újranyitása: a már jóváírt ELO-t visszaadjuk (a meccs a következő lezáráskor újra számolódik)
+      // Lezárt meccs újranyitása: a már jóváírt ELO-t és a kifizetett Wolfram jutalmat visszaadjuk (a meccs a következő lezáráskor újra számolódik)
       const wasEnded = m.status === 'ENDED'
-      if (wasEnded) await revertMatchElo(tx, data.matchId)
+      if (wasEnded) {
+        await revertMatchElo(tx, data.matchId)
+        await revertMatchRewards(tx, data.matchId)
+      }
       await tx.turn.delete({ where: { id: last.id } })
 
       const settings = parseSettings(m.gameMode, m.settings)

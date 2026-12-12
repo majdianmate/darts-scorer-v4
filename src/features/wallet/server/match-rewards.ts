@@ -12,7 +12,8 @@ const PLACE = ['1st', '2nd', '3rd', '4th']
 
 /**
  * A meccs végén (az ELO után, ugyanabban a tranzakcióban): helyezés szerinti jutalom a regisztrált játékosoknak.
- * Csak rangsorolt meccs (eloApplied) számít. Egyszer fut le: a `match:<id>` kulcs miatt a második hívás nem fizet újra.
+ * Csak rangsorolt meccs (eloApplied) számít. Egyszer fut le: a `match:<id>` kulcs miatt a második hívás nem fizet újra
+ * (kivéve, ha közben a meccset újranyitották: `revertMatchRewards` felszabadítja a kulcsot).
  */
 export async function applyMatchRewards(tx: Tx, matchId: string) {
   const m = await tx.match.findUnique({
@@ -41,4 +42,13 @@ export async function applyMatchRewards(tx: Tx, matchId: string) {
       await tx.$queryRaw`SELECT public.wallet_apply(${userId}::uuid, ${amount}::int, 'MATCH_REWARD'::public.currency_kind, ${`Match result: ${PLACE[i]} place`}, ${matchId}::uuid, NULL::uuid, ${`match:${matchId}`}) AS balance`
     }
   }
+}
+
+/**
+ * Újranyitott (visszavont) meccs: a kifizetett jutalom visszavonása, hogy az újabb befejezés újra fizethessen.
+ * Az SQL-függvény (`revert_match_rewards`) negatív sort ír a főkönyvbe, és felszabadítja az eredeti kifizetés kulcsát;
+ * ha a játékos már elköltötte a jutalmat, csak az egyenlegén lévő részt vonja le (nem megy 0 alá).
+ */
+export async function revertMatchRewards(tx: Tx, matchId: string) {
+  await tx.$executeRaw`SELECT public.revert_match_rewards(${matchId}::uuid)`
 }

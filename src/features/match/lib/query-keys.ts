@@ -10,4 +10,6 @@ export const matchKeys = {
     /** A user élő meccsei (sidebar, dashboard). */
     active: ['match', 'list', 'active'] as const,
     candidateProfiles: (ids: { userIds: string[]; memberIds: string[] }) => ['match', 'candidate-profiles', ids] as const,
+    /** A meccsért kifizetett Wolfram játékosonként. */
+    rewards: (id: string) => ['match', 'rewards', id] as const,
   }

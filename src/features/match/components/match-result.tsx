@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ChevronDown, ChevronsUp, Crosshair, Flame, TrendingUp, Trophy, X, Zap } from 'lucide-react'
+import { ChevronDown, ChevronsUp, Crosshair, Flame, Hexagon, TrendingUp, Trophy, X, Zap } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import { useClubLeaderboard } from '#/features/clubs/hooks/use-club-leaderboard'
 import { onColor } from '#/features/clubs/lib/colors'
 import '../match.css'
+import { useMatchRewards } from '../hooks/use-match-rewards'
 import { ELO, type EloExplanation, type EloPart } from '../lib/elo'
 import { matchLine } from '../lib/match-labels'
 import { buildResult, type Person } from '../lib/match-result'
@@ -24,9 +25,10 @@ interface Props {
 /** Előjeles szám egy tizedessel: +3.2 / −1.5. */
 const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`
 
-/** A meccs összegzése, amikor véget ér (és a "Result" gombra): győztes, kiemelések, ranglista, ELO-változások részletezéssel. */
+/** A meccs összegzése, amikor véget ér (és a "Result" gombra): győztes, kiemelések, ranglista, ELO-változások részletezéssel és a kifizetett Wolfram. */
 export function MatchResult({ match: m, rows, stats, onClose }: Props) {
   const board = useClubLeaderboard(m.club?.id ?? null)
+  const rewards = useMatchRewards(m.id, m.status === 'ENDED')
   const [eloOpen, setEloOpen] = useState(true)
   const [openRows, setOpenRows] = useState<Set<string>>(new Set())
   const toggleRow = (id: string) =>
@@ -124,25 +126,40 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
         </header>
 
         <div className="space-y-8 p-6 sm:p-8">
-          {/* Csapatok */}
+          {/* Csapatok (a kifizetett Wolfram a csapat fejlécében és a játékosoknál) */}
           <div className="grid gap-4 sm:grid-cols-2">
-            {m.teams.map((t) => (
-              <div key={t.id} className="rounded-md border-[3px] border-black p-3" style={{ background: `color-mix(in srgb, ${t.color} 22%, transparent)` }}>
-                <p className="cl-display flex items-center gap-2 text-2xl" style={{ lineHeight: 1.1 }}>
-                  <span className="size-4 rounded-sm border-2 border-black" style={{ background: t.color }} />
-                  <span className="truncate">{t.name}</span>
-                  {t.id === winner.id && <Trophy className="size-5 shrink-0" strokeWidth={3} />}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {t.players.map((p) => (
-                    <span key={p.id} className="inline-flex items-center gap-2 rounded-md border-2 border-black bg-card py-1 pl-1 pr-2.5 text-sm font-black">
-                      <PlayerAvatar name={p.name} image={p.image} userId={p.userId} guest={!p.userId} size={26} /> {p.name}
-                    </span>
-                  ))}
+            {m.teams.map((t) => {
+              const paid = rewards.data ?? {}
+              const teamReward = Math.max(0, ...t.players.map((p) => paid[p.id] ?? 0))
+              return (
+                <div key={t.id} className="rounded-md border-[3px] border-black p-3" style={{ background: `color-mix(in srgb, ${t.color} 22%, transparent)` }}>
+                  <p className="cl-display flex items-center gap-2 text-2xl" style={{ lineHeight: 1.1 }}>
+                    <span className="size-4 rounded-sm border-2 border-black" style={{ background: t.color }} />
+                    <span className="truncate">{t.name}</span>
+                    {t.id === winner.id && <Trophy className="size-5 shrink-0" strokeWidth={3} />}
+                    {teamReward > 0 && (
+                      <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-sm border-2 border-black bg-warning px-2 py-0.5 font-mono text-sm font-black text-[#1F2937]">
+                        <Hexagon className="size-3.5" strokeWidth={3} /> +{teamReward} W
+                      </span>
+                    )}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {t.players.map((p) => (
+                      <span key={p.id} className="inline-flex items-center gap-2 rounded-md border-2 border-black bg-card py-1 pl-1 pr-2.5 text-sm font-black">
+                        <PlayerAvatar name={p.name} image={p.image} userId={p.userId} guest={!p.userId} size={26} /> {p.name}
+                        {paid[p.id] ? <span className="font-mono text-xs font-black text-amber-600">+{paid[p.id]} W</span> : null}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
+          {rewards.data && Object.keys(rewards.data).length === 0 && (
+            <p className="-mt-4 rounded-md border-[3px] border-dashed border-foreground/40 p-3 text-sm font-bold text-muted-foreground">
+              No Wolfram was paid for this match: only ranked matches pay (two teams with registered players).
+            </p>
+          )}
 
           {/* Díjak */}
           {awards.length > 0 && (
