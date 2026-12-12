@@ -151,7 +151,8 @@ export const MatchPlayerScalarFieldEnum = {
   image: 'image',
   position: 'position',
   eloBefore: 'eloBefore',
-  eloAfter: 'eloAfter'
+  eloAfter: 'eloAfter',
+  eloShield: 'eloShield'
 } as const
 
 export type MatchPlayerScalarFieldEnum = (typeof MatchPlayerScalarFieldEnum)[keyof typeof MatchPlayerScalarFieldEnum]

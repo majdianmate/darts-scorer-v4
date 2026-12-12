@@ -19,7 +19,6 @@ import { storeSettings } from '../settings/stored'
  *    BULL_OFF esetén a kezdő csapatot az első kör előtt döntik el (addig `starting_team_id` és `state` üres)
  *  - a beállítások (`settings`) a regiszterekből érkeznek, így új beállításhoz itt nem kell hozzányúlni
  */
-
 /** A csapatok közös része a két forrásnál (a játékosok alakja eltér, azokat a `roster` adja). */
 interface TeamInput {
   name: string

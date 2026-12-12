@@ -7,10 +7,11 @@ export const TYPE_META: Record<ItemType, { label: string }> = {
   flight: { label: 'Dart flights' },
   scoreFx: { label: 'Score effects' },
   victoryFx: { label: 'Victory effects' },
+  throwSound: { label: 'Throw sounds' },
   theme: { label: 'Themes' },
   shield: { label: 'Shields' },
 }
-export const TYPE_ORDER: ItemType[] = ['frame', 'tag', 'flight', 'scoreFx', 'victoryFx', 'theme', 'shield']
+export const TYPE_ORDER: ItemType[] = ['frame', 'tag', 'flight', 'scoreFx', 'victoryFx', 'throwSound', 'theme', 'shield']
 
 /** Egy slot felirata (inventory, settings). */
 export const SLOT_LABEL = {
@@ -19,6 +20,7 @@ export const SLOT_LABEL = {
   flight: 'Flight',
   scoreFx: 'Score effect',
   victoryFx: 'Victory effect',
+  throwSound: 'Throw sound',
   theme: 'Theme',
 } as const
 

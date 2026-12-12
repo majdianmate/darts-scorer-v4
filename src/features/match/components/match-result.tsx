@@ -90,6 +90,8 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
         return `New player bonus ×${ELO.NEWBIE_FACTOR}`
       case 'floor':
         return `Minimum rating (${ELO.FLOOR})`
+      case 'shield':
+        return 'ELO Shield: loss cancelled'
       default:
         return 'Rounding'
     }

@@ -49,6 +49,7 @@ export type MatchPlayerMinAggregateOutputType = {
   position: number | null
   eloBefore: number | null
   eloAfter: number | null
+  eloShield: boolean | null
 }
 
 export type MatchPlayerMaxAggregateOutputType = {
@@ -62,6 +63,7 @@ export type MatchPlayerMaxAggregateOutputType = {
   position: number | null
   eloBefore: number | null
   eloAfter: number | null
+  eloShield: boolean | null
 }
 
 export type MatchPlayerCountAggregateOutputType = {
@@ -75,6 +77,7 @@ export type MatchPlayerCountAggregateOutputType = {
   position: number
   eloBefore: number
   eloAfter: number
+  eloShield: number
   _all: number
 }
 
@@ -102,6 +105,7 @@ export type MatchPlayerMinAggregateInputType = {
   position?: true
   eloBefore?: true
   eloAfter?: true
+  eloShield?: true
 }
 
 export type MatchPlayerMaxAggregateInputType = {
@@ -115,6 +119,7 @@ export type MatchPlayerMaxAggregateInputType = {
   position?: true
   eloBefore?: true
   eloAfter?: true
+  eloShield?: true
 }
 
 export type MatchPlayerCountAggregateInputType = {
@@ -128,6 +133,7 @@ export type MatchPlayerCountAggregateInputType = {
   position?: true
   eloBefore?: true
   eloAfter?: true
+  eloShield?: true
   _all?: true
 }
 
@@ -228,6 +234,7 @@ export type MatchPlayerGroupByOutputType = {
   position: number
   eloBefore: number | null
   eloAfter: number | null
+  eloShield: boolean
   _count: MatchPlayerCountAggregateOutputType | null
   _avg: MatchPlayerAvgAggregateOutputType | null
   _sum: MatchPlayerSumAggregateOutputType | null
@@ -264,6 +271,7 @@ export type MatchPlayerWhereInput = {
   position?: Prisma.IntFilter<"MatchPlayer"> | number
   eloBefore?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
   eloAfter?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
+  eloShield?: Prisma.BoolFilter<"MatchPlayer"> | boolean
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   team?: Prisma.XOR<Prisma.MatchTeamScalarRelationFilter, Prisma.MatchTeamWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -282,6 +290,7 @@ export type MatchPlayerOrderByWithRelationInput = {
   position?: Prisma.SortOrder
   eloBefore?: Prisma.SortOrderInput | Prisma.SortOrder
   eloAfter?: Prisma.SortOrderInput | Prisma.SortOrder
+  eloShield?: Prisma.SortOrder
   match?: Prisma.MatchOrderByWithRelationInput
   team?: Prisma.MatchTeamOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
@@ -304,6 +313,7 @@ export type MatchPlayerWhereUniqueInput = Prisma.AtLeast<{
   position?: Prisma.IntFilter<"MatchPlayer"> | number
   eloBefore?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
   eloAfter?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
+  eloShield?: Prisma.BoolFilter<"MatchPlayer"> | boolean
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   team?: Prisma.XOR<Prisma.MatchTeamScalarRelationFilter, Prisma.MatchTeamWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -322,6 +332,7 @@ export type MatchPlayerOrderByWithAggregationInput = {
   position?: Prisma.SortOrder
   eloBefore?: Prisma.SortOrderInput | Prisma.SortOrder
   eloAfter?: Prisma.SortOrderInput | Prisma.SortOrder
+  eloShield?: Prisma.SortOrder
   _count?: Prisma.MatchPlayerCountOrderByAggregateInput
   _avg?: Prisma.MatchPlayerAvgOrderByAggregateInput
   _max?: Prisma.MatchPlayerMaxOrderByAggregateInput
@@ -343,6 +354,7 @@ export type MatchPlayerScalarWhereWithAggregatesInput = {
   position?: Prisma.IntWithAggregatesFilter<"MatchPlayer"> | number
   eloBefore?: Prisma.IntNullableWithAggregatesFilter<"MatchPlayer"> | number | null
   eloAfter?: Prisma.IntNullableWithAggregatesFilter<"MatchPlayer"> | number | null
+  eloShield?: Prisma.BoolWithAggregatesFilter<"MatchPlayer"> | boolean
 }
 
 export type MatchPlayerCreateInput = {
@@ -352,6 +364,7 @@ export type MatchPlayerCreateInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   match: Prisma.MatchCreateNestedOneWithoutPlayersInput
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
@@ -370,6 +383,7 @@ export type MatchPlayerUncheckedCreateInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -380,6 +394,7 @@ export type MatchPlayerUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   match?: Prisma.MatchUpdateOneRequiredWithoutPlayersNestedInput
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
@@ -398,6 +413,7 @@ export type MatchPlayerUncheckedUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
@@ -412,6 +428,7 @@ export type MatchPlayerCreateManyInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
 }
 
 export type MatchPlayerUpdateManyMutationInput = {
@@ -421,6 +438,7 @@ export type MatchPlayerUpdateManyMutationInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type MatchPlayerUncheckedUpdateManyInput = {
@@ -434,6 +452,7 @@ export type MatchPlayerUncheckedUpdateManyInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type MatchPlayerListRelationFilter = {
@@ -462,6 +481,7 @@ export type MatchPlayerCountOrderByAggregateInput = {
   position?: Prisma.SortOrder
   eloBefore?: Prisma.SortOrder
   eloAfter?: Prisma.SortOrder
+  eloShield?: Prisma.SortOrder
 }
 
 export type MatchPlayerAvgOrderByAggregateInput = {
@@ -481,6 +501,7 @@ export type MatchPlayerMaxOrderByAggregateInput = {
   position?: Prisma.SortOrder
   eloBefore?: Prisma.SortOrder
   eloAfter?: Prisma.SortOrder
+  eloShield?: Prisma.SortOrder
 }
 
 export type MatchPlayerMinOrderByAggregateInput = {
@@ -494,6 +515,7 @@ export type MatchPlayerMinOrderByAggregateInput = {
   position?: Prisma.SortOrder
   eloBefore?: Prisma.SortOrder
   eloAfter?: Prisma.SortOrder
+  eloShield?: Prisma.SortOrder
 }
 
 export type MatchPlayerSumOrderByAggregateInput = {
@@ -704,6 +726,7 @@ export type MatchPlayerCreateWithoutUserInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   match: Prisma.MatchCreateNestedOneWithoutPlayersInput
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
   clubMember?: Prisma.ClubMemberCreateNestedOneWithoutMatchPlayersInput
@@ -720,6 +743,7 @@ export type MatchPlayerUncheckedCreateWithoutUserInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -763,6 +787,7 @@ export type MatchPlayerScalarWhereInput = {
   position?: Prisma.IntFilter<"MatchPlayer"> | number
   eloBefore?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
   eloAfter?: Prisma.IntNullableFilter<"MatchPlayer"> | number | null
+  eloShield?: Prisma.BoolFilter<"MatchPlayer"> | boolean
 }
 
 export type MatchPlayerCreateWithoutMatchInput = {
@@ -772,6 +797,7 @@ export type MatchPlayerCreateWithoutMatchInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
   clubMember?: Prisma.ClubMemberCreateNestedOneWithoutMatchPlayersInput
@@ -788,6 +814,7 @@ export type MatchPlayerUncheckedCreateWithoutMatchInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -824,6 +851,7 @@ export type MatchPlayerCreateWithoutTeamInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   match: Prisma.MatchCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
   clubMember?: Prisma.ClubMemberCreateNestedOneWithoutMatchPlayersInput
@@ -840,6 +868,7 @@ export type MatchPlayerUncheckedCreateWithoutTeamInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -876,6 +905,7 @@ export type MatchPlayerCreateWithoutTurnsInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   match: Prisma.MatchCreateNestedOneWithoutPlayersInput
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
@@ -893,6 +923,7 @@ export type MatchPlayerUncheckedCreateWithoutTurnsInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
 }
 
 export type MatchPlayerCreateOrConnectWithoutTurnsInput = {
@@ -918,6 +949,7 @@ export type MatchPlayerUpdateWithoutTurnsInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   match?: Prisma.MatchUpdateOneRequiredWithoutPlayersNestedInput
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
@@ -935,6 +967,7 @@ export type MatchPlayerUncheckedUpdateWithoutTurnsInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type MatchPlayerCreateWithoutClubMemberInput = {
@@ -944,6 +977,7 @@ export type MatchPlayerCreateWithoutClubMemberInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   match: Prisma.MatchCreateNestedOneWithoutPlayersInput
   team: Prisma.MatchTeamCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutMatchPlayersInput
@@ -960,6 +994,7 @@ export type MatchPlayerUncheckedCreateWithoutClubMemberInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -999,6 +1034,7 @@ export type MatchPlayerCreateManyUserInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
 }
 
 export type MatchPlayerUpdateWithoutUserInput = {
@@ -1008,6 +1044,7 @@ export type MatchPlayerUpdateWithoutUserInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   match?: Prisma.MatchUpdateOneRequiredWithoutPlayersNestedInput
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
   clubMember?: Prisma.ClubMemberUpdateOneWithoutMatchPlayersNestedInput
@@ -1024,6 +1061,7 @@ export type MatchPlayerUncheckedUpdateWithoutUserInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
@@ -1037,6 +1075,7 @@ export type MatchPlayerUncheckedUpdateManyWithoutUserInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type MatchPlayerCreateManyMatchInput = {
@@ -1049,6 +1088,7 @@ export type MatchPlayerCreateManyMatchInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
 }
 
 export type MatchPlayerUpdateWithoutMatchInput = {
@@ -1058,6 +1098,7 @@ export type MatchPlayerUpdateWithoutMatchInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
   clubMember?: Prisma.ClubMemberUpdateOneWithoutMatchPlayersNestedInput
@@ -1074,6 +1115,7 @@ export type MatchPlayerUncheckedUpdateWithoutMatchInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
@@ -1087,6 +1129,7 @@ export type MatchPlayerUncheckedUpdateManyWithoutMatchInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type MatchPlayerCreateManyTeamInput = {
@@ -1099,6 +1142,7 @@ export type MatchPlayerCreateManyTeamInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
 }
 
 export type MatchPlayerUpdateWithoutTeamInput = {
@@ -1108,6 +1152,7 @@ export type MatchPlayerUpdateWithoutTeamInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   match?: Prisma.MatchUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
   clubMember?: Prisma.ClubMemberUpdateOneWithoutMatchPlayersNestedInput
@@ -1124,6 +1169,7 @@ export type MatchPlayerUncheckedUpdateWithoutTeamInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
@@ -1137,6 +1183,7 @@ export type MatchPlayerUncheckedUpdateManyWithoutTeamInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type MatchPlayerCreateManyClubMemberInput = {
@@ -1149,6 +1196,7 @@ export type MatchPlayerCreateManyClubMemberInput = {
   position: number
   eloBefore?: number | null
   eloAfter?: number | null
+  eloShield?: boolean
 }
 
 export type MatchPlayerUpdateWithoutClubMemberInput = {
@@ -1158,6 +1206,7 @@ export type MatchPlayerUpdateWithoutClubMemberInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   match?: Prisma.MatchUpdateOneRequiredWithoutPlayersNestedInput
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutMatchPlayersNestedInput
@@ -1174,6 +1223,7 @@ export type MatchPlayerUncheckedUpdateWithoutClubMemberInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
   turns?: Prisma.TurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
@@ -1187,6 +1237,7 @@ export type MatchPlayerUncheckedUpdateManyWithoutClubMemberInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   eloBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eloAfter?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  eloShield?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -1231,6 +1282,7 @@ export type MatchPlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   position?: boolean
   eloBefore?: boolean
   eloAfter?: boolean
+  eloShield?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
@@ -1250,6 +1302,7 @@ export type MatchPlayerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   position?: boolean
   eloBefore?: boolean
   eloAfter?: boolean
+  eloShield?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
@@ -1267,6 +1320,7 @@ export type MatchPlayerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   position?: boolean
   eloBefore?: boolean
   eloAfter?: boolean
+  eloShield?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
   user?: boolean | Prisma.MatchPlayer$userArgs<ExtArgs>
@@ -1284,9 +1338,10 @@ export type MatchPlayerSelectScalar = {
   position?: boolean
   eloBefore?: boolean
   eloAfter?: boolean
+  eloShield?: boolean
 }
 
-export type MatchPlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "teamId" | "userId" | "clubMemberId" | "name" | "image" | "position" | "eloBefore" | "eloAfter", ExtArgs["result"]["matchPlayer"]>
+export type MatchPlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "teamId" | "userId" | "clubMemberId" | "name" | "image" | "position" | "eloBefore" | "eloAfter" | "eloShield", ExtArgs["result"]["matchPlayer"]>
 export type MatchPlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   team?: boolean | Prisma.MatchTeamDefaultArgs<ExtArgs>
@@ -1331,6 +1386,10 @@ export type $MatchPlayerPayload<ExtArgs extends runtime.Types.Extensions.Interna
     position: number
     eloBefore: number | null
     eloAfter: number | null
+    /**
+     * ELO Shield: ha a játékos veszít, az ELO-ja nem csökken (a pajzs a meccs létrehozásakor elfogy)
+     */
+    eloShield: boolean
   }, ExtArgs["result"]["matchPlayer"]>
   composites: {}
 }
@@ -1769,6 +1828,7 @@ export interface MatchPlayerFieldRefs {
   readonly position: Prisma.FieldRef<"MatchPlayer", 'Int'>
   readonly eloBefore: Prisma.FieldRef<"MatchPlayer", 'Int'>
   readonly eloAfter: Prisma.FieldRef<"MatchPlayer", 'Int'>
+  readonly eloShield: Prisma.FieldRef<"MatchPlayer", 'Boolean'>
 }
     
 

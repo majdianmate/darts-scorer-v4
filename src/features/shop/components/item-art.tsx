@@ -1,4 +1,4 @@
-import { Shield } from 'lucide-react'
+import { Shield, Volume2 } from 'lucide-react'
 import { onColor, initials } from '#/features/clubs/lib/colors'
 import { THEMES } from '../lib/themes'
 import { useDisplayName } from '../hooks/use-display-name'
@@ -15,6 +15,29 @@ function Dart({ color, accent }: { color: string; accent?: string }) {
       <path d="M62 20 L108 4 L96 20 L108 36 Z" fill={color} stroke="#0B1220" strokeWidth="2.5" strokeLinejoin="round" />
       {accent && <path d="M62 20 L96 8 L90 20 L96 32 Z" fill={accent} />}
     </svg>
+  )
+}
+
+/** A hang "hullámformája": a tétel azonosítójából számolt oszlopok (minden hangnak más az ábrája), mellette hangszóró-ikon. */
+function SoundWave({ item }: { item: ShopItem }) {
+  let h = 0
+  for (const ch of item.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  const bars = Array.from({ length: 11 }, (_, i) => {
+    h = (h * 1103515245 + 12345) >>> 0
+    const env = Math.sin(((i + 0.5) / 11) * Math.PI) // a közepén magasabb
+    return 8 + Math.round((0.35 + 0.65 * (((h >>> 8) % 100) / 100)) * env * 40)
+  })
+  return (
+    <span className="flex items-center gap-3">
+      <span className="grid size-12 place-items-center rounded-full border-[3px] border-[#0B1220]" style={{ background: item.art.color, color: onColor(item.art.color) }}>
+        <Volume2 className="size-6" strokeWidth={3} />
+      </span>
+      <span className="flex h-12 items-center gap-[3px]" aria-hidden>
+        {bars.map((b, i) => (
+          <span key={i} className="w-[5px] border-[1.5px] border-[#0B1220]" style={{ height: b, background: item.art.color }} />
+        ))}
+      </span>
+    </span>
   )
 }
 
@@ -57,6 +80,8 @@ export function ItemPreview({ item, name }: { item: ShopItem; name?: string }) {
           {item.art.label ?? 'WINNER'}
         </span>
       )
+    case 'throwSound':
+      return <SoundWave item={item} />
     case 'theme':
       return (
         <span className="flex h-12 w-32 overflow-hidden rounded-md border-[3px] border-[#0B1220]">
@@ -75,7 +100,7 @@ export function ItemPreview({ item, name }: { item: ShopItem; name?: string }) {
 }
 
 /** Az előnézet természetes szélessége típusonként (px): ehhez méretezzük a miniatűrt, hogy beleférjen a négyzetbe. */
-const THUMB_WIDTH: Partial<Record<ShopItem['type'], number>> = { frame: 72, tag: 170, flight: 112, scoreFx: 110, victoryFx: 150, theme: 128, shield: 64 }
+const THUMB_WIDTH: Partial<Record<ShopItem['type'], number>> = { frame: 72, tag: 170, flight: 112, scoreFx: 110, victoryFx: 150, throwSound: 150, theme: 128, shield: 64 }
 
 /** Kis négyzetes miniatűr (bundle-ök, "recently bought", equipped lista): az előnézet kicsinyítve, sötét háttéren. */
 export function MiniThumb({ item, size = 44, owned = false }: { item?: ShopItem; size?: number; owned?: boolean }) {

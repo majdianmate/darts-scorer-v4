@@ -5,6 +5,7 @@ import '../shop.css'
 import { BundleCard } from '../components/bundle-card'
 import { BuyDialog } from '../components/buy-dialog'
 import { FilterBar } from '../components/filter-bar'
+import { ItemSections } from '../components/item-sections'
 import { ShopHeader } from '../components/shop-header'
 import { ShopItemCard } from '../components/shop-item-card'
 import { useBuyFlow } from '../hooks/use-buy-flow'
@@ -45,18 +46,17 @@ export function ShopPage() {
         </section>
       )}
 
-      <section className="space-y-4">
-        <h2 className="cl-display text-3xl uppercase">Items <span className="font-mono text-base text-muted-foreground">({items.length})</span></h2>
-        {items.length === 0 ? (
-          <p className="font-bold text-muted-foreground">Nothing matches these filters.</p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {items.map((i, k) => (
-              <ShopItemCard key={i.id} index={k} item={i} qty={qty.get(i.id) ?? 0} balance={data.balance} onBuy={() => flow.open({ kind: 'item', item: i })} />
-            ))}
-          </div>
-        )}
-      </section>
+      {items.length === 0 ? (
+        <p className="font-bold text-muted-foreground">Nothing matches these filters.</p>
+      ) : (
+        <ItemSections
+          items={items}
+          gridClass="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          renderItem={(i, k) => (
+            <ShopItemCard key={i.id} index={k} item={i} qty={qty.get(i.id) ?? 0} balance={data.balance} onBuy={() => flow.open({ kind: 'item', item: i })} />
+          )}
+        />
+      )}
 
       {flow.target && (
         <BuyDialog

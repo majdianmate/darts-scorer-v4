@@ -53,15 +53,22 @@ export const ITEMS: ShopItem[] = [
 
   // Dart flightok (a végleges modell / kép az art.src-be jön)
 
-
   // Score effektek (a körbeküldés utáni felvillanás)
-
 
   // Victory effektek (a meccs megnyerésekor)
   { id: 'confetti-pop', type: 'victoryFx', name: 'Confetti Pop', rarity: 'COMMON', price: 150, description: 'A confetti shower in your team colours when you finish the match.', art: { color: '#FACC15', label: 'WINNER' } },
   { id: 'champion-stand', type: 'victoryFx', name: 'Champion Stand', rarity: 'RARE', price: 400, description: 'Spotlights and a podium, with you on top.', art: { color: '#14B8A6', label: 'WINNER' } },
   { id: 'dart-storm', type: 'victoryFx', name: 'Dart Storm', rarity: 'EPIC', price: 1200, description: 'Six darts hit the board, the screen shakes, the winner slams in.', art: { color: '#EF4444', label: 'WINNER' } },
   { id: 'golden-hour', type: 'victoryFx', name: 'Golden Hour', rarity: 'LEGENDARY', price: 2700, description: 'Golden rays, drifting gold dust and a crown dropping onto your win.', art: { color: '#FBBF24', label: 'WINNER' } },
+
+
+  // Dobás-hangok (a sima dobás után szólnak; a fájlok a public/sounds/throw alatt, kódból szintetizált saját hangok)
+  { id: 'soft-tick', type: 'throwSound', name: 'Soft Tick', rarity: 'COMMON', price: 100, description: 'A tiny, clean tick on every throw.', art: { color: '#9CA3AF', audio: '/sounds/throw/soft-tick.mp3' } },
+  { id: 'blip-up', type: 'throwSound', name: 'Blip Up', rarity: 'COMMON', price: 130, description: 'A quick rising blip.', art: { color: '#38BDF8', audio: '/sounds/throw/blip-up.mp3' } },
+  { id: 'dart-thud', type: 'throwSound', name: 'Dart Thud', rarity: 'COMMON', price: 160, description: 'The satisfying thud of a dart hitting the board.', art: { color: '#A16207', audio: '/sounds/throw/dart-thud.mp3' } },
+  { id: 'coin-ping', type: 'throwSound', name: 'Coin Ping', rarity: 'RARE', price: 360, description: 'Every throw pays off.', art: { color: '#FACC15', audio: '/sounds/throw/coin-ping.mp3' } },
+  { id: 'laser-zap', type: 'throwSound', name: 'Laser Zap', rarity: 'RARE', price: 400, description: 'Pew. Straight at the board.', art: { color: '#F472B6', audio: '/sounds/throw/laser-zap.mp3' } },
+  { id: 'crystal-chime', type: 'throwSound', name: 'Crystal Chime', rarity: 'EPIC', price: 900, description: 'A glassy, ringing chime.', art: { color: '#2DD4BF', audio: '/sounds/throw/crystal-chime.mp3' } },
 
   // Témák
   { id: 'garden-party', type: 'theme', name: 'Garden Party', rarity: 'RARE', price: 450, description: 'Mint green with a pumpkin spice accent.', art: { color: '#10B981', accent: '#F97316' } },

@@ -7,6 +7,7 @@ import '#/features/clubs/clubs.css'
 import '../shop.css'
 import { VictoryOverlay } from '../components/victory/victory-overlay'
 import { isVictoryFx } from '../lib/victory-fx'
+import { playSound } from '../lib/sound'
 import { BuyDialog } from '../components/buy-dialog'
 import { ItemPreview } from '../components/item-art'
 import { RarityTag } from '../components/item-card'
@@ -75,6 +76,11 @@ export function ItemPage({ itemId }: { itemId: string }) {
           {isVictoryFx(item.id) && (
             <div className="border-t-[3px] border-[var(--mt-ink)] p-3">
               <button type="button" onClick={() => setFxPlaying(true)} className="mt-box-sm mt-press w-full bg-warning px-5 py-3 font-black uppercase text-[#1F2937]">Play preview</button>
+            </div>
+          )}
+          {item.type === 'throwSound' && item.art.audio && (
+            <div className="border-t-[3px] border-[var(--mt-ink)] p-3">
+              <button type="button" onClick={() => playSound(item.art.audio as string, { force: true })} className="mt-box-sm mt-press w-full bg-warning px-5 py-3 font-black uppercase text-[#1F2937]">Listen</button>
             </div>
           )}
           {TRY_ON.has(item.type) && <p className="border-t-[3px] border-[var(--mt-ink)] px-4 py-2 font-mono text-[11px] font-black uppercase text-muted-foreground">Try-on preview with your profile</p>}

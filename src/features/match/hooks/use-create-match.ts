@@ -3,6 +3,7 @@ import { MatchError } from '../errors/match-error'
 import { matchKeys } from '../lib/query-keys'
 import type { CreateMatchInput } from '../schemas/create-match.schema'
 import { createMatch } from '../services/create-match.service'
+import { shopKeys } from '#/features/shop/lib/query-keys'
 
 /** Új meccs létrehozása. A hiba mindig `MatchError` (kóddal és olvasható üzenettel). */
 export function useCreateMatch() {
@@ -15,6 +16,9 @@ export function useCreateMatch() {
         throw MatchError.from(e)
       }
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: matchKeys.all }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: shopKeys.inventory }) // az ELO Shield elfogyhatott
+      return qc.invalidateQueries({ queryKey: matchKeys.all })
+    },
   })
 }

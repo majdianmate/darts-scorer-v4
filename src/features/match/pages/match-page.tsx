@@ -18,6 +18,12 @@ import { legsToWin } from '../engine/structure'
 import { MatchError } from '../errors/match-error'
 import { VictoryOverlay } from '#/features/shop/components/victory/victory-overlay'
 import { useVictory } from '#/features/shop/hooks/use-victory'
+import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
+import { useInventory } from '#/features/shop/hooks/use-inventory'
+import { shieldCount } from '#/features/shop/lib/shield'
+import { SoundToggle } from '#/features/shop/components/sound-toggle'
+import { useThrowSound } from '#/features/shop/hooks/use-throw-sound'
+import { useActivateShield } from '../hooks/use-activate-shield'
 import { useMatch } from '../hooks/use-match'
 import { withLiveColors } from '../lib/live-colors'
 import { useMatchChannel } from '../hooks/use-match-channel'
@@ -34,6 +40,7 @@ import { leaderOf, STAT_TILES } from '../lib/stats-tiles'
 import { toVisitPayload } from '../lib/to-visit-input'
 import type { Visit } from '../lib/visit-input'
 
+
 /** /match/$matchId: az élő meccs. Az állást a szerver-visszaigazolt állapot adja, a pontbevitel a felhasználó saját módjában. */
 export function MatchPage({ matchId }: { matchId: string }) {
   const { data: raw, isPending, error, refetch } = useMatch(matchId)
@@ -44,6 +51,9 @@ export function MatchPage({ matchId }: { matchId: string }) {
   const undo = useUndoVisit(matchId)
   const starter = useSetStarter(matchId)
   const turnSwitch = useSetTurn(matchId)
+  const activateShield = useActivateShield(matchId)
+  const { authUser } = useCurrentUser()
+  const inventory = useInventory()
   const [view, setView] = useState<BoardView>('score')
   const [chart, setChart] = useState(false)
   const [resultOpen, setResultOpen] = useState(false)
@@ -59,6 +69,22 @@ export function MatchPage({ matchId }: { matchId: string }) {
   useEffect(() => {
     lastSeq.current = m?.version ?? 0
   }, [m?.version])
+
+  // Sima dobás hangja: új kör érkezésekor (nálam és realtime-ban a nézőknél is) szól a dobó felvett hangja.
+  // Nem szól az első betöltéskor, visszavonáskor, 180-nál, kiszállásnál és bustnál (ezek külön eseményt kapnak majd).
+  const playThrow = useThrowSound()
+  const seenVisits = useRef<number | null>(null)
+  useEffect(() => {
+    if (!m) return
+    const n = rows.length
+    const prev = seenVisits.current
+    seenVisits.current = n
+    if (prev === null || n <= prev) return
+    const last = rows[n - 1]
+    if (!last || last.checkout || last.score === 180 || last.score === 0) return
+    playThrow(m.teams.flatMap((t) => t.players).find((p) => p.id === last.playerId)?.userId)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows.length])
 
   // A meccs vége (amit ebben az oldalban látunk lezárulni) megnyitja az összegzést; visszavonásnál becsukódik
   // Előtte a záró dobást dobó játékos victory effektje játszódik le (ha van), utána nyílik az összegzés
@@ -190,6 +216,8 @@ export function MatchPage({ matchId }: { matchId: string }) {
           <Dices className="size-4" strokeWidth={3} /> Bets
         </button>
 
+        <SoundToggle />
+
         {m.status === 'ENDED' && m.winnerTeamId && (
           <button type="button" onClick={() => setResultOpen(true)} className="mt-box-sm mt-press inline-flex items-center gap-2 bg-warning px-3 py-2 text-sm font-black uppercase text-[#1F2937]">
             <Trophy className="size-4" strokeWidth={3} /> Result
@@ -237,6 +265,8 @@ export function MatchPage({ matchId }: { matchId: string }) {
                   onPickStarter={() => starter.mutate(t.id, { onError })}
                   canSwitch={canControl && !!state && !busy}
                   onSwitch={(playerId) => turnSwitch.mutate({ teamId: t.id, playerId }, { onError })}
+                  outMode={m.game.outMode}
+                  shield={live && authUser ? { viewerId: authUser.id, count: shieldCount(inventory.data), pending: activateShield.isPending, onUse: (playerId) => activateShield.mutate(playerId, { onError }) } : undefined}
                 />
               </div>
             )

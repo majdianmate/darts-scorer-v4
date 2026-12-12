@@ -26,7 +26,7 @@ const teams = <P extends z.ZodType>(player: P) =>
     .max(4)
 
 /** A meccs szerkezete (format, legs, setsToWin, starter, startingTeam): a `settings/match.ts` regiszterből, hiányzó érték = alapérték. */
-const common = { game: gameSchema, ...MATCH.createShape }
+const common = { game: gameSchema, ...MATCH.createShape, /** A létrehozó ELO Shieldet használ ebben a meccsen (a saját játékosára). */ useShield: z.boolean().optional() }
 
 /**
  * A meccs forrása szabja meg az alakot (ugyanez a `server/match-source.ts` middleware bemenete is):

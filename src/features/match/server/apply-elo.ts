@@ -11,7 +11,7 @@ export async function applyMatchElo(tx: Tx, matchId: string) {
       status: true,
       winnerTeamId: true,
       eloApplied: true,
-      teams: { select: { id: true, players: { select: { id: true, userId: true, clubMember: { select: { userId: true } } } } } },
+      teams: { select: { id: true, players: { select: { id: true, userId: true, eloShield: true, clubMember: { select: { userId: true } } } } } },
       legs: { orderBy: { number: 'asc' }, select: { id: true, winnerTeamId: true } },
       turns: { orderBy: { seq: 'asc' }, select: { legId: true, teamId: true, playerId: true, score: true, dartsThrown: true, forced: true } },
     },
@@ -47,7 +47,7 @@ export async function applyMatchElo(tx: Tx, matchId: string) {
       const u = uid ? byUser.get(uid) : undefined
       if (!uid || !u) return []
       const s = stats.get(p.id) ?? { points: 0, darts: 0, checkouts: 0 }
-      return [{ id: p.id, userId: uid, elo: u.elo ?? ELO.START, games: u.eloMatches, ...s }]
+      return [{ id: p.id, userId: uid, elo: u.elo ?? ELO.START, games: u.eloMatches, shield: p.eloShield, ...s }]
     }),
   }))
 

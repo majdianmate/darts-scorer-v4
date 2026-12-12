@@ -1,4 +1,6 @@
 /* Match oldal stílusai (mt- előtag). A téma: light = sötét keret, dark = majdnem fekete keret. */
+@import '@fontsource-variable/archivo/wdth-italic.css';
+
 :root { --mt-ink: var(--jet, #1F2937); }
 .dark { --mt-ink: #070A10; }
 
@@ -31,3 +33,49 @@
 }
 .mt-flip { animation: mt-flip-in 280ms cubic-bezier(0.3, 1.2, 0.5, 1) both; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .mt-flip { animation: none; } }
+
+/* ───────── Csapat-panel (tp- előtag) ───────── */
+/* A panel a saját szélességére reagál (container query): a számok és a portré a panelhez méreteződnek. */
+.tp { container-type: inline-size; }
+
+/* Széles, dőlt, nagyon vastag felirat (nevek, pontszám). Az Archivo változó betűtípus 125%-os szélességgel. */
+.tp-display {
+  font-family: 'Archivo Variable', 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* A pontszám: várakozónak kontúros ("ghost"), a dobónak tömör, eltolt árnyékkal */
+/* A számterület a saját magasságára is reagál (cqh): a szám sosem lóg ki, ha a játékosok és a statok sok helyet visznek */
+.tp-numbox { container-type: size; }
+.tp-num { letter-spacing: -0.035em; white-space: nowrap; }
+.tp-num--ghost {
+  color: transparent;
+  -webkit-text-stroke: 0.014em var(--tp-accent);
+  transition: -webkit-text-stroke-width 0.15s ease;
+}
+.tp--click:hover .tp-num--ghost { -webkit-text-stroke-width: 0.024em; }
+.tp-num--solid { color: var(--tp-ink); text-shadow: 0.04em 0.04em 0 var(--tp-shadow); }
+
+/* Halvány rács a pontszám mögött */
+.tp-grid {
+  background-image:
+    linear-gradient(var(--tp-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tp-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Megnyert leg: rombusz. A szín a --pip változóból jön. */
+.tp-pip {
+  width: clamp(14px, 2.2cqw, 22px);
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: 3px solid color-mix(in srgb, var(--pip) 45%, transparent);
+}
+.tp-pip--on { background: var(--pip); border-color: var(--pip); }
+
+/* Statisztika / történet oldal: mindig a sötét, sima felületen */
+.tp-surface { min-height: 100%; background-color: var(--tp-surface, #06080C); color: #fff; }

@@ -3,7 +3,7 @@ export const RARITIES = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY'] as const
 export type Rarity = (typeof RARITIES)[number]
 
 /** A felvehető slotok (a `users.equipped` kulcsai; az SQL `shop_equip` ugyanezt a listát ismeri). */
-export const SLOTS = ['frame', 'tag', 'flight', 'scoreFx', 'victoryFx', 'theme'] as const
+export const SLOTS = ['frame', 'tag', 'flight', 'scoreFx', 'victoryFx', 'throwSound', 'theme'] as const
 export type Slot = (typeof SLOTS)[number]
 
 /** A tétel típusa. A `shield` fogyóeszköz, nincs slotja. */
@@ -34,6 +34,8 @@ export interface ItemArt {
   variant?: FrameVariant | TagVariant
   /** Címkénél: a felirat előtti ikon. */
   glyph?: GlyphKey
+  /** Dobás-hangnál: a hangfájl útvonala a `public/` alatt (pl. '/sounds/throw/ding-pop.mp3'). */
+  audio?: string
 }
 
 export interface ShopItem {

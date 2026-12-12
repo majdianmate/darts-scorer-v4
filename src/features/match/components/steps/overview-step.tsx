@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react'
+import { ShieldCheck } from 'lucide-react'
+import { cn } from '#/lib/utils'
 import { SquadIcon } from '#/features/clubs/components/squad-icon'
 import { useClubs } from '#/features/clubs/hooks/use-clubs'
+import { useInventory } from '#/features/shop/hooks/use-inventory'
+import { shieldCount } from '#/features/shop/lib/shield'
 import { readableOn, teamNamesOf, throwingOrder, type Draft } from '../../lib/new-match-draft'
 import { settingsSources } from '../../lib/new-match-state'
 import { membersOf, TEAM_LETTERS, teamBackground, teamElo, type Lookup } from '../../lib/teams'
@@ -30,9 +34,13 @@ const Card = ({ title, children }: { title: string; children: ReactNode }) => (
   </section>
 )
 
-/** 4. lépés: összefoglaló – forrás, beállítások, csapatok, dobási sorrend. Minden sor a regiszterekből jön. */
-export function OverviewStep({ draft, byKey }: { draft: Draft; byKey: Lookup }) {
+/** 4. lépés: összefoglaló – forrás, beállítások, csapatok, ELO Shield, dobási sorrend. Minden sor a regiszterekből jön. */
+export function OverviewStep({ draft, onChange, byKey }: { draft: Draft; onChange: (d: Draft) => void; byKey: Lookup }) {
   const clubs = useClubs()
+  const inventory = useInventory()
+  const shields = shieldCount(inventory.data)
+  // A pajzs csak a létrehozó saját játékosára kerülhet (más készletéhez nem nyúlunk)
+  const iPlay = draft.teams.some((t) => t.players.some((k) => byKey.get(k)?.isMe))
   const clubName = draft.kind === 'CLUB' ? (clubs.data?.find((c) => c.id === draft.clubId)?.name ?? 'Club') : null
   const teamNames = teamNamesOf(draft)
   const sources = settingsSources(draft.settings)
@@ -97,6 +105,26 @@ export function OverviewStep({ draft, byKey }: { draft: Draft; byKey: Lookup }) 
           ))}
         </div>
       </Card>
+
+      {iPlay && (
+        <Card title="ELO Shield">
+          <button
+            type="button"
+            aria-pressed={draft.useShield}
+            disabled={shields === 0 && !draft.useShield}
+            onClick={() => onChange({ ...draft, useShield: !draft.useShield })}
+            className={cn('mt-box-sm mt-press flex w-full items-center gap-3 px-4 py-3 text-left disabled:opacity-60', draft.useShield ? 'bg-[#0F9488] text-white' : 'bg-card text-foreground')}
+          >
+            <ShieldCheck className="size-7 shrink-0" strokeWidth={3} />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-black uppercase">{draft.useShield ? 'Shield on: your ELO loss is cancelled' : 'Use an ELO Shield'}</span>
+              <span className="block text-xs font-bold opacity-80">
+                {shields > 0 ? `You own ${shields}. It is used up when the match is created, win or lose.` : 'You have no ELO Shield. Buy one in the shop.'}
+              </span>
+            </span>
+          </button>
+        </Card>
+      )}
 
       <Card title="Throwing order">
         <p className="mb-3 text-sm font-medium text-muted-foreground">

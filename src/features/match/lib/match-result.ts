@@ -111,7 +111,7 @@ export function buildResult(m: MatchView, rows: TurnRow[], stats: MatchStatsView
             id: t.id,
             legsWon: legsOf(t.id),
             players: t.players.flatMap((p) =>
-              p.eloBefore != null && p.eloAfter != null ? [{ id: p.id, userId: p.userId ?? p.id, elo: p.eloBefore, after: p.eloAfter, ...(per.get(p.id) ?? zero) }] : [],
+              p.eloBefore != null && p.eloAfter != null ? [{ id: p.id, userId: p.userId ?? p.id, elo: p.eloBefore, after: p.eloAfter, shield: p.eloShield, ...(per.get(p.id) ?? zero) }] : [],
             ),
           })),
           legWinners,

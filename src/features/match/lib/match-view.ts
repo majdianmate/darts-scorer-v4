@@ -57,6 +57,8 @@ export interface PlayerView {
   /** A meccs ELO-változása (csak lezárt, rangsorolt meccsnél kitöltött). */
   eloBefore: number | null
   eloAfter: number | null
+  /** ELO Shield: ha a játékos veszít, az ELO-ja nem csökken. */
+  eloShield?: boolean
 }
 
 export interface TeamView {

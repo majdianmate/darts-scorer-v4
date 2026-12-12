@@ -15,10 +15,12 @@ export interface Draft {
   clubId: string | null
   settings: NewMatchSettings
   teams: TeamDraft[]
+  /** ELO Shield használata ebben a meccsen (a létrehozó saját játékosára). */
+  useShield: boolean
 }
 
 export function initialDraft(clubId?: string): Draft {
-  return { kind: clubId ? 'CLUB' : 'FRIENDS', clubId: clubId ?? null, settings: DEFAULT_SETTINGS, teams: addTeams([], 2) }
+  return { kind: clubId ? 'CLUB' : 'FRIENDS', clubId: clubId ?? null, settings: DEFAULT_SETTINGS, teams: addTeams([], 2), useShield: false }
 }
 
 /** A forrás (barátok / klub) váltása: más a jelöltek köre, ezért a már beosztott játékosok kiürülnek. */
@@ -58,7 +60,7 @@ export function firstError(d: Draft): { step: Step; message: string } | null {
  * (ugyanaz az alak, mint a `createMatchSchema`). A létrehozás előtt a `firstError` ellenőrzi a vázlatot.
  */
 export function buildCreateInput(d: Draft, byKey: Lookup): CreateMatchInput {
-  const settings = buildSettingsInput(d.settings, d.teams.length)
+  const settings = { ...buildSettingsInput(d.settings, d.teams.length), useShield: d.useShield || undefined }
   const team = (t: TeamDraft) => ({ name: t.name.trim(), color: t.color, icon: t.icon })
 
   if (d.kind === 'CLUB') {

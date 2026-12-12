@@ -1,10 +1,12 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from '@tanstack/react-router'
 import { Play } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import { useDisplayName } from '../hooks/use-display-name'
 import { useTilt } from '../hooks/use-tilt'
 import { isVictoryFx } from '../lib/victory-fx'
+import { playSound } from '../lib/sound'
 import { RARITY_META, TYPE_META } from '../lib/meta'
 import type { ShopItem } from '../lib/types'
 import { ItemPreview } from './item-art'
@@ -29,8 +31,25 @@ function FxPreviewButton({ item }: { item: ShopItem }) {
       >
         <Play className="size-3" strokeWidth={3} fill="currentColor" /> Preview
       </button>
-      {on && <VictoryOverlay fxId={item.id} title={name} subtitle="Preview: click anywhere to skip" color={item.art.color} skippable onDone={() => setOn(false)} />}
+      {on && createPortal(
+        <VictoryOverlay fxId={item.id} title={name} subtitle="Preview: click anywhere to skip" color={item.art.color} skippable onDone={() => setOn(false)} />,
+        document.body,
+      )}
     </>
+  )
+}
+
+/** Dobás-hang kártyáján a "Listen" gomb: egy kattintásra lejátssza a hangot (a némítástól függetlenül, mert a felhasználó kérte). */
+function SoundPreviewButton({ item }: { item: ShopItem }) {
+  if (item.type !== 'throwSound' || !item.art.audio) return null
+  return (
+    <button
+      type="button"
+      onClick={() => playSound(item.art.audio as string, { force: true })}
+      className="mt-box-sm mt-press absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 bg-warning px-2 py-1 text-[11px] font-black uppercase text-[#1F2937]"
+    >
+      <Play className="size-3" strokeWidth={3} fill="currentColor" /> Listen
+    </button>
   )
 }
 
@@ -47,6 +66,7 @@ export function ItemCard({ item, highlight = false, index = 0, children }: { ite
           <span className="shop-parallax"><ItemPreview item={item} /></span>
         </Link>
         <FxPreviewButton item={item} />
+        <SoundPreviewButton item={item} />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">

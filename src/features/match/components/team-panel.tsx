@@ -1,21 +1,23 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
-import { Crown, Trophy } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { Trophy } from 'lucide-react'
 import { cn } from '#/lib/utils'
+import { onColor } from '#/features/clubs/lib/colors'
+import type { OutMode } from '../engine/checkout'
 import type { BoardView } from '../lib/board-view'
+import { checkoutRoute, dartLabel } from '../lib/checkout-route'
 import type { TurnRow } from '../lib/history'
 import type { TeamStanding } from '../lib/match-state'
 import { TEAM_LETTERS } from '../lib/teams'
 import type { MatchStatsView } from '../lib/stats/engine'
-import { STAT_TILES } from '../lib/stats-tiles'
 import type { PlayerView, TeamView } from '../lib/match-view'
-import { PlayerTag } from '#/components/player-tag'
-import { useEquippedFrame, useEquippedTag } from '#/features/shop/hooks/use-cosmetics'
-import { DartboardBg } from './dartboard-bg'
-import { PlayerAvatar } from './player-avatar'
+import { DartBg } from './dart-bg'
+import { LegPips } from './leg-pips'
 import { PlayerCard } from './player-card'
-import { Sparkline } from './sparkline'
 import { TeamHistory } from './team-history'
 import { TeamStatsFace } from './team-stats-face'
+import { TeamStrip } from './team-strip'
+import { Thrower } from './thrower'
+import { VisitsStrip } from './visits-strip'
 
 interface Props {
   index: number
@@ -40,6 +42,10 @@ interface Props {
   canSwitch: boolean
   /** `playerId` nélkül a csapat soron lévő játékosa dob. */
   onSwitch: (playerId?: string) => void
+  /** A meccs kiszálló szabálya: ha megvan, a kiszállón lévő csapat panelén megjelenik a javasolt kiszálló. */
+  outMode?: OutMode
+  /** ELO Shield: a megnéző azonosítója és készlete; a saját játékosa kártyáján megjelenik a bekapcsoló gomb. */
+  shield?: { viewerId: string; count: number; pending: boolean; onUse: (playerId: string) => void }
 }
 
 const SUBTITLE: Record<BoardView, string> = {
@@ -48,14 +54,22 @@ const SUBTITLE: Record<BoardView, string> = {
   history: 'Score history',
 }
 
-/** A pontszám-oldal alján látszó csapat-statisztikák. */
-const STRIP = ['leg', 'prevLeg', 'game', 'first9', 'checkoutRate', '180']
-
-const initials = (name: string) =>
-  name.trim().split(/\s+/).slice(0, 2).map((w) => w[0] ?? '').join('').toUpperCase() || '?'
+/** A sötét ("ghost") panel háttere: a várakozó csapaté. */
+const GHOST_BG = '#06080C'
 
 /** A játékos saját színe (a user beállításából), ha a lekérdezés hozza. */
 const colorOf = (p: PlayerView): string | null => p.user?.color ?? null
+
+/** Egy szín világossága (0–1). */
+function luminance(hex: string): number {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex)
+  if (!m) return 0.5
+  const n = parseInt(m[1], 16)
+  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
+}
+
+/** Sötét háttéren is látszó változat: a nagyon sötét csapatszínt (pl. #1F2937) felvilágosítja. */
+const liftOnDark = (hex: string) => (luminance(hex) < 0.28 ? `color-mix(in srgb, ${hex} 40%, #fff)` : hex)
 
 /**
  * A csapat háttere: egy szín, vagy ha legalább két különböző színű tag van, a tagok színeiből linear-gradient.
@@ -65,106 +79,62 @@ function teamFill(team: TeamView): string {
   return colors.length > 1 ? `linear-gradient(115deg, ${colors.join(', ')})` : team.color // team.color = élő szín (lib/live-colors)
 }
 
-function LegDots({ won, total, color }: { won: number; total: number; color: string }) {
-  if (total > 7) return <span className="shrink-0 font-mono text-lg font-black text-white">{won}/{total}</span>
-  return (
-    <span className="flex shrink-0 items-center gap-2" aria-label={`${won} of ${total} legs`}>
-      {Array.from({ length: total }, (_, i) =>
-        i < won ? (
-          <span key={i} className="grid size-9 place-items-center rounded-full border-[3px]" style={{ background: color, borderColor: color }}>
-            <span className="size-3.5 rounded-full bg-black" />
-          </span>
-        ) : (
-          <span key={i} className="size-9 rounded-full border-[3px] border-dashed border-white/50" />
-        ),
-      )}
-    </span>
-  )
+/** A csapat átlag ELO-ja a regisztrált tagokból (null, ha nincs ilyen). */
+function teamElo(team: TeamView): number | null {
+  const v = team.players.map((p) => p.eloAfter ?? p.user?.elo).filter((e): e is number => typeof e === 'number')
+  return v.length ? Math.round(v.reduce((s, e) => s + e, 0) / v.length) : null
 }
 
 /**
- * A most dobó játékos a pontszám mellett: profilkép keretben, alatta a neve. Játékosváltáskor (és amikor a csapat
- * dobása elkezdődik) a kép ugrálva becsúszik, a névcímke felcsúszik. Mozgáscsökkentésnél nincs animáció.
+ * Egy csapat panelje. Két megjelenés:
+ *  - aktív (dob): a csapat színére kitöltött panel, tömör szám fehér/sötét eltolt árnyékkal
+ *  - várakozó: sötét panel, kontúros ("ghost") szám a csapat színével – kattintásra ő dob (hibajavítás)
+ * Fent a csapat neve + átlag ELO + megnyert legek, középen a hátralévő pont (rács és nyíl-vízjel előtt),
+ * alul a dobott pontok vonaldiagramja, a játékosok (alap statisztikákkal) és a csapat statisztika-sávja.
  */
-function Thrower({ player, color }: { player: PlayerView; color: string }) {
-  const frame = useRef<HTMLDivElement>(null)
-  const tag = useRef<HTMLSpanElement>(null)
-  const hasFrame = !!useEquippedFrame(player.userId)
-  const hasTag = !!useEquippedTag(player.userId)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    frame.current?.animate(
-      [
-        { transform: 'translateX(70%) rotate(18deg) scale(0.55)', opacity: 0 },
-        { transform: 'translateX(-6%) rotate(-2deg) scale(1.08)', opacity: 1, offset: 0.7 },
-        { transform: 'translateX(0) rotate(3deg) scale(1)', opacity: 1 },
-      ],
-      { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
-    )
-    tag.current?.animate(
-      [
-        { transform: 'translate(-50%, 140%) rotate(-2deg)', opacity: 0 },
-        { transform: 'translate(-50%, 0) rotate(-2deg)', opacity: 1 },
-      ],
-      { duration: 360, delay: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
-    )
-  }, [player.id])
-
-  return (
-    <div className={cn('relative hidden shrink-0 @md:block', hasTag ? 'pb-6' : 'pb-2')} style={{ width: 'clamp(5.5rem, 15cqw, 9.5rem)' }}>
-      <div ref={frame} className="rotate-3" style={{ transformOrigin: '50% 70%' }}>
-        {hasFrame ? (
-          <PlayerAvatar name={player.name} image={player.image} userId={player.userId} size="fill" className="drop-shadow-[5px_5px_0_#000]" />
-        ) : (
-          <div className="aspect-square w-full overflow-hidden border-[3px] border-black bg-white shadow-[5px_5px_0_#000]">
-            {player.image ? (
-              <img src={player.image} alt={player.name} className="size-full object-cover" draggable={false} />
-            ) : (
-              <span className="cl-display grid size-full place-items-center text-4xl text-black" style={{ background: color }}>
-                {initials(player.name)}
-              </span>
-            )}
-          </div>
-        )}
-      </div>
-      <span
-        ref={tag}
-        className="absolute bottom-0 left-1/2 max-w-[115%] -translate-x-1/2 -rotate-2 truncate whitespace-nowrap bg-black px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-white"
-      >
-        {player.name}
-      </span>
-      <div className="mt-2 flex justify-center"><PlayerTag userId={player.userId} /></div>
-    </div>
-  )
-}
-
 export function TeamPanel({
   index, team, legsToWin, setsToWin, standing, stats, view, rows, currentLegId, isLeader,
-  isCurrent, currentPlayerId, won, canPickStarter, onPickStarter, canSwitch, onSwitch,
+  isCurrent, currentPlayerId, won, canPickStarter, onPickStarter, canSwitch, onSwitch, outMode, shield,
 }: Props) {
   // Kezdő kiválasztása (még nincs állapot) vagy hibajavítás (a nem dobó csapat kártyájára kattintva ő dob most)
   const pick = view !== 'score' ? undefined : canPickStarter ? onPickStarter : canSwitch && !isCurrent ? () => onSwitch() : undefined
   const clickable = !!pick
+  const scores = rows.map((r) => r.score)
   const teamView = stats.teams[team.id]
-  const allScores = rows.map((r) => r.score)
   const thrower = isCurrent ? (team.players.find((p) => p.id === currentPlayerId) ?? team.players[0]) : undefined
-  const fill = teamFill(team)
 
-  const score: CSSProperties = {
-    fontSize: 'clamp(5rem, 32cqw, 17rem)',
-    lineHeight: 0.8,
-    color: '#fff',
-    textShadow: isCurrent ? '0.05em 0.05em 0 #000' : `0.05em 0.05em 0 ${team.color}`,
-    WebkitTextStroke: isCurrent ? '0.03em #000' : undefined,
-    paintOrder: 'stroke fill',
+  const ghost = !isCurrent
+  const route = outMode && !won ? checkoutRoute(standing.remaining, outMode) : null
+  const accent = liftOnDark(team.color)
+  const on = onColor(team.color)
+  const ink = ghost ? '#fff' : on // a panelen olvasható szövegszín
+  const bg = ghost ? GHOST_BG : teamFill(team)
+  const line = ghost ? 'rgba(255,255,255,0.14)' : on === '#fff' ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.28)'
+
+  const style = {
+    background: bg,
+    color: ink,
+    '--tp-accent': accent,
+    '--tp-ink': ink,
+    '--tp-bg': ghost ? GHOST_BG : team.color,
+    '--tp-surface': GHOST_BG,
+    '--tp-spark': ghost ? accent : ink,
+    '--tp-line': ghost ? `color-mix(in srgb, ${accent} 13%, transparent)` : on === '#fff' ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)',
+    '--tp-shadow': on === '#fff' ? 'rgba(0,0,0,0.55)' : '#fff',
+  } as CSSProperties
+
+  const meta = [
+    teamElo(team) !== null ? `ELO ${teamElo(team)}` : null,
+    view === 'score' ? `Team ${TEAM_LETTERS[index] ?? ''}` : null,
+    view === 'score' && team.players.length > 1 ? `${team.players.length} players` : null,
+    view === 'score' && setsToWin !== null ? `Sets ${standing.setsWon}/${setsToWin}` : null,
+    view !== 'score' ? SUBTITLE[view] : null,
+  ].filter(Boolean).join(' · ')
+
+  const numberStyle: CSSProperties = {
+    fontSize: 'clamp(3rem, min(28cqw, 112cqh), 15rem)',
+    lineHeight: 0.85,
   }
-
-  const players = `${team.players.length} player${team.players.length === 1 ? '' : 's'}`
-  const subtitle =
-    view === 'score'
-      ? `Team ${TEAM_LETTERS[index] ?? ''} · ${players}${setsToWin !== null ? ` · Sets ${standing.setsWon}/${setsToWin}` : ''}`
-      : SUBTITLE[view]
 
   return (
     <section
@@ -173,92 +143,101 @@ export function TeamPanel({
       title={clickable ? (canPickStarter ? 'This team throws first' : 'Make this team throw now') : undefined}
       onClick={pick}
       onKeyDown={pick ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick() } } : undefined}
-      className={cn('mt-box relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-card', clickable && 'cursor-pointer')}
+      style={style}
+      className={cn('tp mt-box group relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden', clickable && 'tp--click cursor-pointer', won && 'outline outline-[5px] -outline-offset-[5px] outline-warning')}
     >
-      <header className="flex shrink-0 items-center gap-4 border-b-[3px] border-black bg-black px-5 py-4">
+      <header className="flex shrink-0 items-start gap-4 border-b-2 px-5 py-4" style={{ borderColor: line }}>
         <div className="min-w-0 flex-1">
-          <h2 className="cl-display flex items-center gap-3 text-4xl sm:text-5xl" style={{ color: team.color, lineHeight: 1.05 }}>
-            <span className="truncate">{team.name}</span>
-            {won && <Trophy className="size-8 shrink-0" strokeWidth={3} aria-label="Winner" />}
+          <h2 className="tp-display flex items-center gap-3 text-[clamp(1.5rem,5cqw,2.75rem)] leading-[1.1]">
+            <span className="truncate pr-2">{team.name}</span>
+            {won && <Trophy className="size-8 shrink-0 text-warning" strokeWidth={3} aria-label="Winner" />}
           </h2>
-          <p className="mt-1 truncate font-mono text-[11px] font-black uppercase tracking-wider text-white/60">{subtitle}</p>
+          <p className="mt-1.5 truncate font-mono text-[11px] font-black uppercase tracking-[0.14em] opacity-70">{meta}</p>
         </div>
-        <LegDots won={standing.legsWon} total={legsToWin} color={team.color} />
+        <LegPips won={standing.legsWon} total={legsToWin} color={ghost ? accent : ink} />
       </header>
 
-      <div key={view} className="mt-flip flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div key={view} className="mt-flip relative flex min-h-0 flex-1 flex-col overflow-hidden">
         {view === 'stats' && (
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="tp-surface min-h-0 flex-1 overflow-y-auto">
             <TeamStatsFace team={team} stats={stats} isLeader={isLeader} rows={rows} currentLegId={currentLegId} />
           </div>
         )}
         {view === 'history' && (
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <TeamHistory rows={rows} color={team.color} />
+          <div className="tp-surface min-h-0 flex-1 overflow-y-auto">
+            <TeamHistory rows={rows} />
           </div>
         )}
         {view === 'score' && (
-          <>
-            {/* A színes rész a pontszámé: tölti ki a szabad helyet, a szám függőlegesen középen van */}
-            <div className="relative isolate flex min-h-0 flex-1 flex-col justify-center overflow-hidden" style={{ background: fill, containerType: 'inline-size' }}>
-              <DartboardBg className="pointer-events-none absolute -right-[22%] top-1/2 -z-10 w-[115%] -translate-y-1/2 text-black" />
-              {!isCurrent && <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--mt-ink)]/60" />}
+          <div className="relative isolate flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
+            {/* háttér: rács + átlós nyíl */}
+            <div aria-hidden className="tp-grid pointer-events-none absolute inset-0 -z-10" />
+            <DartBg className="pointer-events-none absolute -right-[12%] -top-[6%] -z-10 w-[82%] opacity-[0.16]" />
 
-              {isCurrent && (
-                <span className="absolute right-4 top-4 flex -rotate-2 items-center gap-2 bg-black px-3 py-1.5 text-sm font-black uppercase text-white">
-                  <span className="size-2.5 rounded-full bg-warning" /> Throwing now
+            <div className="tp-numbox relative flex min-h-[7rem] flex-1 items-center justify-center px-4 py-3">
+              {isCurrent && !won && (
+                <span className="absolute left-4 top-4 flex -rotate-2 items-center gap-2 bg-black px-3 py-1.5 text-xs font-black uppercase text-white">
+                  <span className="size-2.5 animate-pulse rounded-full bg-warning" /> Throwing now
                 </span>
               )}
-
-              <div className="flex items-center justify-between gap-4 px-20 py-8">
-                <p className="cl-display min-w-0 tabular-nums pb-1" style={score}>{standing.remaining}</p>
-                {thrower && <Thrower player={thrower} color={colorOf(thrower) ?? team.color} />}
-              </div>
+              {clickable && (
+                <span
+                  className={cn(
+                    'absolute left-4 top-4 -rotate-2 border-2 px-3 py-1.5 font-mono text-[11px] font-black uppercase tracking-wider transition-opacity',
+                    ghost ? 'border-white/40 bg-black text-white' : 'border-black bg-white text-[#1F2937]',
+                    canPickStarter ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
+                  )}
+                >
+                  {canPickStarter ? 'Tap if this team throws first' : 'Tap to throw now'}
+                </span>
+              )}
+              <p className={cn('tp-display tp-num tabular-nums', ghost ? 'tp-num--ghost' : 'tp-num--solid')} style={numberStyle}>
+                {standing.remaining}
+              </p>
+              {thrower && <Thrower player={thrower} color={colorOf(thrower) ?? team.color} />}
             </div>
 
-            <div className={cn('grid shrink-0 gap-4 border-t-[3px] border-black p-4 pt-5', team.players.length > 1 && 'sm:grid-cols-2', !isCurrent && 'bg-card')} style={isCurrent ? { background: fill } : undefined}>
+            {route && (
+              <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t-2 px-5 py-2.5" style={{ borderColor: line }} title="Suggested checkout">
+                <span className="font-mono text-[11px] font-black uppercase tracking-[0.16em] opacity-70">Checkout</span>
+                <span className="flex flex-wrap items-center gap-x-3 font-mono text-lg font-black tabular-nums @md:text-xl">
+                  {route.map((d, i) => (
+                    <span key={i} className="flex items-center gap-3">
+                      {i > 0 && <span aria-hidden className="opacity-40">›</span>}
+                      <span className={cn(i === route.length - 1 && 'underline decoration-[3px] underline-offset-4')} style={{ color: ghost && i === route.length - 1 ? accent : undefined }}>{dartLabel(d)}</span>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            )}
+
+            <VisitsStrip scores={scores} className="shrink-0 border-t-2 px-5 pb-3 pt-3" />
+
+            <div className={cn('grid shrink-0 gap-3 border-t-2 p-4 pt-5', team.players.length > 1 && '@3xl:grid-cols-2')} style={{ borderColor: line }}>
               {team.players.map((pl) => {
                 const here = pl.id === currentPlayerId
                 return (
-                  <PlayerCard key={pl.id} player={pl} stats={stats.players[pl.id]} up={isCurrent && here} next={!isCurrent && here} interactive={canSwitch && !(isCurrent && here)} onSelect={() => onSwitch(pl.id)} />
+                  <PlayerCard
+                    key={pl.id}
+                    player={pl}
+                    stats={stats.players[pl.id]}
+                    up={isCurrent && here}
+                    next={!isCurrent && here}
+                    interactive={canSwitch && !(isCurrent && here)}
+                    onSelect={() => onSwitch(pl.id)}
+                    accent={accent}
+                    onAccent={luminance(team.color) < 0.28 ? '#1F2937' : on}
+                    ghost={ghost}
+                    shieldOffer={shield && shield.count > 0 && pl.userId === shield.viewerId ? { count: shield.count, pending: shield.pending, onUse: () => shield.onUse(pl.id) } : undefined}
+                  />
                 )
               })}
             </div>
 
-            {/* Az összes dobás minigráfja a játékosok alatt */}
-            <div className="shrink-0 border-t-[3px] border-black bg-black/70">
-              <Sparkline values={allScores} fluid area height={56} className="block w-full" color={team.color} />
-            </div>
-
-            {teamView && (
-              <div className="grid shrink-0 grid-cols-3 border-t-[3px] border-black bg-card text-foreground sm:grid-cols-6">
-                {STRIP.map((key) => {
-                  const tile = STAT_TILES.find((t) => t.key === key)
-                  if (!tile) return null
-                  return (
-                    <div key={key} className="min-w-0 border-b-2 border-r-2 border-black/30 px-3 py-2.5 last:border-r-0 sm:border-b-0">
-                      <p className="truncate font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground">{tile.label}</p>
-                      <p className="flex items-center gap-1.5 truncate text-lg font-black tabular-nums">
-                        {tile.text(teamView)}
-                        {isLeader(key) && <Crown className="size-4 shrink-0 text-warning" strokeWidth={3} aria-label="Leader" />}
-                      </p>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-          </>
+            <TeamStrip stats={teamView} isLeader={isLeader} line={line} />
+          </div>
         )}
       </div>
-
-      {/* Nem aktív csapat: halvány, vastag ferde csíkok az egész kártyán */}
-      {!isCurrent && view === 'score' && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-20"
-          style={{ background: 'repeating-linear-gradient(-45deg, rgba(0,0,0,0.14) 0 40px, transparent 40px 80px)' }}
-        />
-      )}
     </section>
   )
 }

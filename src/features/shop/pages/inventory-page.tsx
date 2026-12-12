@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Shield } from 'lucide-react'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
 import '#/features/clubs/clubs.css'
+import '../shop.css'
 import { FilterBar } from '../components/filter-bar'
+import { ItemSections } from '../components/item-sections'
 import { InventoryItemCard } from '../components/inventory-item-card'
+import { MiniThumb } from '../components/item-art'
 import { PlayerPreview } from '../components/player-preview'
 import { ShopHeader } from '../components/shop-header'
 import { useEquip } from '../hooks/use-shop-actions'
@@ -14,7 +17,6 @@ import { getItem, slotOf } from '../lib/catalog'
 import { applyFilter, EMPTY_FILTER, itemsOf, type ItemFilter } from '../lib/filters'
 import { SLOT_LABEL, TYPE_ORDER } from '../lib/meta'
 import { SLOTS } from '../lib/types'
-import { MiniThumb } from '../components/item-art'
 
 const OWNABLE = TYPE_ORDER.filter((t) => t !== 'shield')
 
@@ -57,8 +59,8 @@ export function InventoryPage() {
             {SLOTS.map((slot) => {
               const item = data.equipped[slot] ? getItem(data.equipped[slot]) : undefined
               return (
-                <li key={slot} className="flex items-center gap-3 px-3 py-2.5">
-                    <MiniThumb item={item} size={40} />
+                <li key={slot} className="shop-slide flex items-center gap-3 px-3 py-2.5" style={{ '--i': SLOTS.indexOf(slot) } as CSSProperties}>
+                  <MiniThumb item={item} size={40} />
                   <span className="min-w-0 flex-1">
                     <span className="block font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground">{SLOT_LABEL[slot]}</span>
                     <span className="block truncate font-black">{item?.name ?? 'Empty'}</span>
@@ -73,7 +75,7 @@ export function InventoryPage() {
             })}
           </ul>
 
-          <section className="mt-box bg-[#0F9488] p-4 text-white">
+          <section className="mt-box bg-[#0B3B3A] p-4 text-white">
             <h3 className="cl-display flex items-center gap-2 text-xl uppercase"><Shield className="size-5" strokeWidth={3} /> ELO shields: {shields}</h3>
             <p className="mt-2 text-sm font-semibold">{getItem('elo-shield')?.description}</p>
             <Link to={'/shop' as never} className="mt-3 inline-block font-mono text-xs font-black uppercase underline">Get more</Link>
@@ -88,12 +90,15 @@ export function InventoryPage() {
               <Link to={'/shop' as never} className="mt-box-sm mt-press mt-4 inline-block bg-warning px-5 py-3 font-black uppercase text-[#1F2937] no-underline">Visit the shop</Link>
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {shown.map((i) => {
+            <ItemSections
+              items={shown}
+              gridClass="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+              renderItem={(i, k) => {
                 const slot = slotOf(i.type)!
                 return (
                   <InventoryItemCard
                     key={i.id}
+                    index={k}
                     item={i}
                     equipped={data.equipped[slot] === i.id}
                     pending={equip.isPending}
@@ -101,8 +106,8 @@ export function InventoryPage() {
                     onUnequip={() => equip.mutate({ slot, itemId: null })}
                   />
                 )
-              })}
-            </div>
+              }}
+            />
           )}
         </div>
       </div>
