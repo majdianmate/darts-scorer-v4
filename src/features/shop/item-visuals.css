@@ -13,12 +13,30 @@
 .af[data-v='gradient'] .af-ring { background: conic-gradient(from 45deg, var(--c) 0 25%, var(--a) 0 50%, var(--c) 0 75%, var(--a) 0); } /* dartstábla-szeletek: két szín váltakozik */
 .af[data-v='spin'] .af-ring::before { content: ''; position: absolute; inset: -60%; background: conic-gradient(var(--c), var(--a), var(--c), var(--a), var(--c)); animation: af-spin 3.2s linear infinite; }
 .af[data-v='glow']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 18px 3px var(--c); pointer-events: none; z-index: -2; animation: af-glow 1.8s ease-in-out infinite alternate; }
+
+/* Legendary (korona): a keret mögül kifelé táguló gyűrűk, a keret szélén végigfutó csillanás, ugráló korona és csillagok */
 .af[data-v='crown'] .af-ring { background: linear-gradient(135deg, var(--a), var(--c) 45%, var(--a) 90%); }
-.af[data-v='crown']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 14px 2px var(--c); pointer-events: none; z-index: -2; opacity: 0.6; animation: af-glow 2.4s ease-in-out infinite alternate; }
-.af-crown { position: absolute; left: 50%; top: 0; transform: translate(-50%, -62%); color: var(--a); filter: drop-shadow(0 2px 0 #0B1220); z-index: 3; pointer-events: none; }
+.af[data-v='crown'] .af-ring::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent); animation: af-sheen 3.4s ease-in-out infinite; }
+.af[data-v='crown']::before, .af[data-v='crown']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--a); pointer-events: none; z-index: -2; opacity: 0; animation: af-ripple 2.4s ease-out infinite; }
+.af[data-v='crown']::after { animation-delay: 1.2s; }
+.af-crown { position: absolute; left: 50%; top: 0; transform: translate(-50%, -62%); transform-origin: 50% 100%; color: var(--a); filter: drop-shadow(0 2px 0 #0B1220); z-index: 3; pointer-events: none; animation: af-crown-hop 3.6s ease-in-out infinite; }
+.af-spark { position: absolute; width: 15%; aspect-ratio: 1; background: #fff; z-index: 4; pointer-events: none; opacity: 0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); animation: af-twinkle 3.6s ease-in-out infinite; }
+.af-spark.s1 { left: 22%; top: -26%; animation-delay: 0.5s; }
+.af-spark.s2 { left: 64%; top: -30%; width: 11%; animation-delay: 1.4s; }
+.af-spark.s3 { left: 82%; top: -8%; width: 9%; animation-delay: 2.3s; }
 
 @keyframes af-spin { to { transform: rotate(360deg); } }
 @keyframes af-glow { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes af-sheen { from { transform: translateX(-130%) skewX(-20deg); } 55%, to { transform: translateX(330%) skewX(-20deg); } }
+@keyframes af-ripple { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
+@keyframes af-crown-hop {
+  0%, 62%, 100% { transform: translate(-50%, -62%) rotate(0deg); }
+  68% { transform: translate(-50%, -82%) rotate(-9deg); }
+  74% { transform: translate(-50%, -62%) rotate(7deg); }
+  80% { transform: translate(-50%, -66%) rotate(-4deg); }
+  86% { transform: translate(-50%, -62%) rotate(0deg); }
+}
+@keyframes af-twinkle { 0%, 55%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); } 66% { opacity: 1; transform: scale(1) rotate(45deg); } 78% { opacity: 0; transform: scale(0.3) rotate(90deg); } }
 
 /* ── Címke ──────────────────────────────────────────────────────────────── */
 .ut { position: relative; display: inline-flex; align-items: center; gap: 4px; overflow: hidden; border: 2px solid #0B1220; padding: 2px 8px; transform: rotate(-2deg);
@@ -27,8 +45,11 @@
 @keyframes ut-shine { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(330%) skewX(-20deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .af-ring::before, .af::after, .ut-shine::after { animation: none; }
+  .af-ring::before, .af::before, .af::after, .ut-shine::after, .af-crown, .af-spark { animation: none; }
 }
 html[data-reduce-motion='true'] .af-ring::before,
+html[data-reduce-motion='true'] .af::before,
 html[data-reduce-motion='true'] .af::after,
-html[data-reduce-motion='true'] .ut-shine::after { animation: none; }
+html[data-reduce-motion='true'] .ut-shine::after,
+html[data-reduce-motion='true'] .af-crown,
+html[data-reduce-motion='true'] .af-spark { animation: none; }

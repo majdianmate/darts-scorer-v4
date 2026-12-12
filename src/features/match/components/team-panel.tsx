@@ -210,7 +210,7 @@ export function TeamPanel({
                 </span>
               )}
 
-              <div className="flex items-center justify-between gap-4 px-5 py-8">
+              <div className="flex items-center justify-between gap-4 px-20 py-8">
                 <p className="cl-display min-w-0 tabular-nums pb-1" style={score}>{standing.remaining}</p>
                 {thrower && <Thrower player={thrower} color={colorOf(thrower) ?? team.color} />}
               </div>

@@ -18,6 +18,7 @@ interface Props {
 /**
  * Az avatar kerete. A megjelenést az item `art.variant` adja (solid, double, dashed, checker, gradient, spin, glow, crown);
  * új változat = egy `case` a CSS-ben (`item-visuals.css`). A játékos avatarját minden helyen ezzel vesszük körbe.
+ * A `crown` (Legendary) kereten a korona és a csillagok is animálnak (a kis méreteknél a korona és a csillagok elmaradnak).
  */
 export function AvatarFrame({ frame, size = 48, shape = 'square', children, className }: Props) {
   const fill = size === 'fill'
@@ -26,11 +27,19 @@ export function AvatarFrame({ frame, size = 48, shape = 'square', children, clas
   const variant = (frame?.art.variant as FrameVariant | undefined) ?? 'solid'
   const c = frame?.art.color ?? '#0B1220'
   const style = { width: fill ? '100%' : px, height: fill ? 'auto' : px, aspectRatio: fill ? '1' : undefined, '--c': c, '--a': frame?.art.accent ?? c, '--b': `${b}px`, '--r': `${!fill && px < 40 ? 6 : 8}px` } as CSSProperties
+  const crown = variant === 'crown' && (fill || px >= 28)
   return (
     <span className={`af ${className ?? ''}`} data-v={variant} data-shape={shape} style={style}>
       <span className="af-ring" aria-hidden />
       <span className="af-inner">{children}</span>
-      {variant === 'crown' && (fill || px >= 28) && <Crown aria-hidden className="af-crown" style={fill ? { width: '45%', height: 'auto', aspectRatio: '1' } : { width: px * 0.5, height: px * 0.5 }} strokeWidth={2.5} fill="currentColor" />}
+      {crown && <Crown aria-hidden className="af-crown" style={fill ? { width: '45%', height: 'auto', aspectRatio: '1' } : { width: px * 0.5, height: px * 0.5 }} strokeWidth={2.5} fill="currentColor" />}
+      {crown && (
+        <>
+          <span aria-hidden className="af-spark s1" />
+          <span aria-hidden className="af-spark s2" />
+          <span aria-hidden className="af-spark s3" />
+        </>
+      )}
     </span>
   )
 }
