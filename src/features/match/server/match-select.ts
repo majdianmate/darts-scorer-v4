@@ -42,8 +42,7 @@ export const matchViewSelect = {
       color: true,
       icon: true,
       position: true,
-      players: { orderBy: { position: 'asc' }, select: { id: true, name: true, image: true, userId: true, position: true, eloBefore: true, eloAfter: true, user: { select: { scoreEntry: true, color: true, elo: true } } } },
-    },
+      players: { orderBy: { position: 'asc' }, select: { id: true, name: true, image: true, userId: true, position: true, eloBefore: true, eloAfter: true, eloShield: true, user: { select: { scoreEntry: true, color: true, elo: true } } } },    },
   },
   turns: { orderBy: { seq: 'asc' }, select: turnSelect },
 } satisfies Prisma.MatchSelect
