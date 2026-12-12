@@ -36,6 +36,10 @@ interface Props {
   /** Kezdő csapat még nincs (bull-off): a kártyára koppintva ez dob először. */
   canPickStarter: boolean
   onPickStarter: () => void
+  /** A meccs folyamatban van és a felhasználó pontot vihet be: a nem dobó csapat kártyájára, vagy egy játékoskártyára kattintva ő dob most (hibajavítás). */
+  canSwitch: boolean
+  /** `playerId` nélkül a csapat soron lévő játékosa dob. */
+  onSwitch: (playerId?: string) => void
 }
 
 const SUBTITLE: Record<BoardView, string> = {
@@ -137,9 +141,11 @@ function Thrower({ player, color }: { player: PlayerView; color: string }) {
 
 export function TeamPanel({
   index, team, legsToWin, setsToWin, standing, stats, view, rows, currentLegId, isLeader,
-  isCurrent, currentPlayerId, won, canPickStarter, onPickStarter,
+  isCurrent, currentPlayerId, won, canPickStarter, onPickStarter, canSwitch, onSwitch,
 }: Props) {
-  const clickable = canPickStarter && view === 'score'
+  // Kezdő kiválasztása (még nincs állapot) vagy hibajavítás (a nem dobó csapat kártyájára kattintva ő dob most)
+  const pick = view !== 'score' ? undefined : canPickStarter ? onPickStarter : canSwitch && !isCurrent ? () => onSwitch() : undefined
+  const clickable = !!pick
   const teamView = stats.teams[team.id]
   const allScores = rows.map((r) => r.score)
   const thrower = isCurrent ? (team.players.find((p) => p.id === currentPlayerId) ?? team.players[0]) : undefined
@@ -164,9 +170,9 @@ export function TeamPanel({
     <section
       role={clickable ? 'button' : undefined}
       tabIndex={clickable ? 0 : undefined}
-      title={clickable ? 'This team throws first' : undefined}
-      onClick={clickable ? onPickStarter : undefined}
-      onKeyDown={clickable ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onPickStarter() } } : undefined}
+      title={clickable ? (canPickStarter ? 'This team throws first' : 'Make this team throw now') : undefined}
+      onClick={pick}
+      onKeyDown={pick ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick() } } : undefined}
       className={cn('mt-box relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-card', clickable && 'cursor-pointer')}
     >
       <header className="flex shrink-0 items-center gap-4 border-b-[3px] border-black bg-black px-5 py-4">
@@ -214,7 +220,7 @@ export function TeamPanel({
               {team.players.map((pl) => {
                 const here = pl.id === currentPlayerId
                 return (
-                  <PlayerCard key={pl.id} player={pl} stats={stats.players[pl.id]} up={isCurrent && here} next={!isCurrent && here} interactive={false} onSelect={() => undefined} />
+                  <PlayerCard key={pl.id} player={pl} stats={stats.players[pl.id]} up={isCurrent && here} next={!isCurrent && here} interactive={canSwitch && !(isCurrent && here)} onSelect={() => onSwitch(pl.id)} />
                 )
               })}
             </div>

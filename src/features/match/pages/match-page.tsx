@@ -22,6 +22,7 @@ import { useMatch } from '../hooks/use-match'
 import { withLiveColors } from '../lib/live-colors'
 import { useMatchChannel } from '../hooks/use-match-channel'
 import { useSetStarter } from '../hooks/use-set-starter'
+import { useSetTurn } from '../hooks/use-set-turn'
 import { useSubmitVisit } from '../hooks/use-submit-visit'
 import { useUndoVisit } from '../hooks/use-undo-visit'
 import type { BoardView } from '../lib/board-view'
@@ -42,6 +43,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
   const submit = useSubmitVisit(matchId)
   const undo = useUndoVisit(matchId)
   const starter = useSetStarter(matchId)
+  const turnSwitch = useSetTurn(matchId)
   const [view, setView] = useState<BoardView>('score')
   const [chart, setChart] = useState(false)
   const [resultOpen, setResultOpen] = useState(false)
@@ -120,7 +122,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
   const toWin = legsToWin(m.structure)
   const live = m.status === 'ONGOING'
   const canControl = m.canScore && live
-  const busy = submit.isPending || undo.isPending || starter.isPending
+  const busy = submit.isPending || undo.isPending || starter.isPending || turnSwitch.isPending
   const throwingRemaining = throwing ? (table.get(throwing.id)?.remaining ?? null) : null
   const lastVisit = throwing ? ([...m.turns].reverse().find((x) => x.teamId === throwing.id)?.score ?? null) : null
   const canUndo = m.canScore && m.turns.length > 0 && !busy
@@ -233,6 +235,8 @@ export function MatchPage({ matchId }: { matchId: string }) {
                   won={m.winnerTeamId === t.id}
                   canPickStarter={canControl && !state}
                   onPickStarter={() => starter.mutate(t.id, { onError })}
+                  canSwitch={canControl && !!state && !busy}
+                  onSwitch={(playerId) => turnSwitch.mutate({ teamId: t.id, playerId }, { onError })}
                 />
               </div>
             )
