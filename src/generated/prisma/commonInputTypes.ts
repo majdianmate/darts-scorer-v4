@@ -443,6 +443,118 @@ export type EnumFriendshipStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumFriendshipStatusFilter<$PrismaModel>
 }
 
+export type EnumCurrencyKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.CurrencyKind | Prisma.EnumCurrencyKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCurrencyKindFilter<$PrismaModel> | $Enums.CurrencyKind
+}
+
+export type EnumCurrencyKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CurrencyKind | Prisma.EnumCurrencyKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCurrencyKindWithAggregatesFilter<$PrismaModel> | $Enums.CurrencyKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCurrencyKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCurrencyKindFilter<$PrismaModel>
+}
+
+export type EnumBetStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetStatus | Prisma.EnumBetStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetStatusFilter<$PrismaModel> | $Enums.BetStatus
+}
+
+export type EnumBetSideNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBetSideNullableFilter<$PrismaModel> | $Enums.BetSide | null
+}
+
+export type FloatNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type EnumBetStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetStatus | Prisma.EnumBetStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetStatusWithAggregatesFilter<$PrismaModel> | $Enums.BetStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetStatusFilter<$PrismaModel>
+}
+
+export type EnumBetSideNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBetSideNullableWithAggregatesFilter<$PrismaModel> | $Enums.BetSide | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetSideNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetSideNullableFilter<$PrismaModel>
+}
+
+export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type EnumBetSideFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel>
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetSideFilter<$PrismaModel> | $Enums.BetSide
+}
+
+export type EnumBetEntryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetEntryStatus | Prisma.EnumBetEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetEntryStatusFilter<$PrismaModel> | $Enums.BetEntryStatus
+}
+
+export type EnumBetSideWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel>
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetSideWithAggregatesFilter<$PrismaModel> | $Enums.BetSide
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetSideFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetSideFilter<$PrismaModel>
+}
+
+export type EnumBetEntryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetEntryStatus | Prisma.EnumBetEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetEntryStatusWithAggregatesFilter<$PrismaModel> | $Enums.BetEntryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetEntryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetEntryStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -825,6 +937,107 @@ export type NestedEnumFriendshipStatusWithAggregatesFilter<$PrismaModel = never>
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumFriendshipStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumFriendshipStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCurrencyKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.CurrencyKind | Prisma.EnumCurrencyKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCurrencyKindFilter<$PrismaModel> | $Enums.CurrencyKind
+}
+
+export type NestedEnumCurrencyKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CurrencyKind | Prisma.EnumCurrencyKindFieldRefInput<$PrismaModel>
+  in?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CurrencyKind[] | Prisma.ListEnumCurrencyKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCurrencyKindWithAggregatesFilter<$PrismaModel> | $Enums.CurrencyKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCurrencyKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCurrencyKindFilter<$PrismaModel>
+}
+
+export type NestedEnumBetStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetStatus | Prisma.EnumBetStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetStatusFilter<$PrismaModel> | $Enums.BetStatus
+}
+
+export type NestedEnumBetSideNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBetSideNullableFilter<$PrismaModel> | $Enums.BetSide | null
+}
+
+export type NestedEnumBetStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetStatus | Prisma.EnumBetStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetStatus[] | Prisma.ListEnumBetStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetStatusWithAggregatesFilter<$PrismaModel> | $Enums.BetStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumBetSideNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBetSideNullableWithAggregatesFilter<$PrismaModel> | $Enums.BetSide | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetSideNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetSideNullableFilter<$PrismaModel>
+}
+
+export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumBetSideFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel>
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetSideFilter<$PrismaModel> | $Enums.BetSide
+}
+
+export type NestedEnumBetEntryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetEntryStatus | Prisma.EnumBetEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetEntryStatusFilter<$PrismaModel> | $Enums.BetEntryStatus
+}
+
+export type NestedEnumBetSideWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetSide | Prisma.EnumBetSideFieldRefInput<$PrismaModel>
+  in?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetSide[] | Prisma.ListEnumBetSideFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetSideWithAggregatesFilter<$PrismaModel> | $Enums.BetSide
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetSideFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetSideFilter<$PrismaModel>
+}
+
+export type NestedEnumBetEntryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BetEntryStatus | Prisma.EnumBetEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BetEntryStatus[] | Prisma.ListEnumBetEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBetEntryStatusWithAggregatesFilter<$PrismaModel> | $Enums.BetEntryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBetEntryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBetEntryStatusFilter<$PrismaModel>
 }
 
 

@@ -1,6 +1,7 @@
 import {
   CircleHelp,
   ClipboardList,
+  Coins,
   LayoutDashboard,
   ScrollText,
   Settings,
@@ -38,6 +39,11 @@ export const mainSidebarMenus: Array<SidebarMenuItem> = [
     icon: Users,
     title: 'Friends',
     href: '/friends',
+  },
+  {
+    icon: Coins,
+    title: 'Wallet',
+    href: '/wallet',
   },
 ]
 

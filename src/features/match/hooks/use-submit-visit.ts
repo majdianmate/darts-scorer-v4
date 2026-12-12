@@ -4,6 +4,8 @@ import { addTurn, applyHead } from '../lib/match-cache'
 import type { MatchView } from '../lib/match-view'
 import { matchKeys } from '../lib/query-keys'
 import { submitVisit, type submitVisitSchema } from '../services/submit-visit.service'
+import { betKeys } from '#/features/bets/lib/query-keys'
+import { walletKeys } from '#/features/wallet/lib/query-keys'
 import type { z } from 'zod'
 
 type Input = Omit<z.input<typeof submitVisitSchema>, 'matchId' | 'expectedVersion'>
@@ -34,6 +36,9 @@ export function useSubmitVisit(matchId: string) {
         // A listák, a dashboard és a klub ranglistája is változik
         void qc.invalidateQueries({ queryKey: matchKeys.lists })
         void qc.invalidateQueries({ queryKey: ['clubs', 'leaderboard'] })
+        // A jutalom és a fogadások elszámolása is ebben a tranzakcióban történt
+        void qc.invalidateQueries({ queryKey: walletKeys.all })
+        void qc.invalidateQueries({ queryKey: betKeys.all })
       }
     },
     onError: (e) => {

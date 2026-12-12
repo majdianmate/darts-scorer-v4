@@ -72,3 +72,18 @@ export type ClubSquadMember = Prisma.ClubSquadMemberModel
  * 
  */
 export type Friendship = Prisma.FriendshipModel
+/**
+ * Model CurrencyTransaction
+ * Főkönyv: egy sor = egy mozgás (előjeles összeg). Sosem módosítjuk.
+ */
+export type CurrencyTransaction = Prisma.CurrencyTransactionModel
+/**
+ * Model Bet
+ * Nyílt fogadás egy meccsről: "<csapat> nyer". AGREE = nyer, AGAINST = nem nyer.
+ */
+export type Bet = Prisma.BetModel
+/**
+ * Model BetEntry
+ * 
+ */
+export type BetEntry = Prisma.BetEntryModel

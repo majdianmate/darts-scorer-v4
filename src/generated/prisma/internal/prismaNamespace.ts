@@ -407,7 +407,10 @@ export const ModelName = {
   ClubMember: 'ClubMember',
   ClubSquad: 'ClubSquad',
   ClubSquadMember: 'ClubSquadMember',
-  Friendship: 'Friendship'
+  Friendship: 'Friendship',
+  CurrencyTransaction: 'CurrencyTransaction',
+  Bet: 'Bet',
+  BetEntry: 'BetEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship"
+    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship" | "currencyTransaction" | "bet" | "betEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1241,6 +1244,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CurrencyTransaction: {
+      payload: Prisma.$CurrencyTransactionPayload<ExtArgs>
+      fields: Prisma.CurrencyTransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CurrencyTransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CurrencyTransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.CurrencyTransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CurrencyTransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+        }
+        findMany: {
+          args: Prisma.CurrencyTransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>[]
+        }
+        create: {
+          args: Prisma.CurrencyTransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+        }
+        createMany: {
+          args: Prisma.CurrencyTransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CurrencyTransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.CurrencyTransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+        }
+        update: {
+          args: Prisma.CurrencyTransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CurrencyTransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CurrencyTransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CurrencyTransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CurrencyTransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.CurrencyTransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCurrencyTransaction>
+        }
+        groupBy: {
+          args: Prisma.CurrencyTransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CurrencyTransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CurrencyTransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CurrencyTransactionCountAggregateOutputType> | number
+        }
+      }
+    }
+    Bet: {
+      payload: Prisma.$BetPayload<ExtArgs>
+      fields: Prisma.BetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>
+        }
+        findFirst: {
+          args: Prisma.BetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>
+        }
+        findMany: {
+          args: Prisma.BetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>[]
+        }
+        create: {
+          args: Prisma.BetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>
+        }
+        createMany: {
+          args: Prisma.BetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>[]
+        }
+        delete: {
+          args: Prisma.BetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>
+        }
+        update: {
+          args: Prisma.BetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>
+        }
+        deleteMany: {
+          args: Prisma.BetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>[]
+        }
+        upsert: {
+          args: Prisma.BetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetPayload>
+        }
+        aggregate: {
+          args: Prisma.BetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBet>
+        }
+        groupBy: {
+          args: Prisma.BetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BetCountAggregateOutputType> | number
+        }
+      }
+    }
+    BetEntry: {
+      payload: Prisma.$BetEntryPayload<ExtArgs>
+      fields: Prisma.BetEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BetEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BetEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.BetEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BetEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>
+        }
+        findMany: {
+          args: Prisma.BetEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>[]
+        }
+        create: {
+          args: Prisma.BetEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>
+        }
+        createMany: {
+          args: Prisma.BetEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BetEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.BetEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>
+        }
+        update: {
+          args: Prisma.BetEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.BetEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BetEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BetEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.BetEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BetEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.BetEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBetEntry>
+        }
+        groupBy: {
+          args: Prisma.BetEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BetEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BetEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BetEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1295,7 +1520,8 @@ export const UserScalarFieldEnum = {
   isOnboarded: 'isOnboarded',
   scoreEntry: 'scoreEntry',
   elo: 'elo',
-  eloMatches: 'eloMatches'
+  eloMatches: 'eloMatches',
+  balance: 'balance'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -1452,6 +1678,60 @@ export const FriendshipScalarFieldEnum = {
 } as const
 
 export type FriendshipScalarFieldEnum = (typeof FriendshipScalarFieldEnum)[keyof typeof FriendshipScalarFieldEnum]
+
+
+export const CurrencyTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amount: 'amount',
+  balanceAfter: 'balanceAfter',
+  kind: 'kind',
+  reason: 'reason',
+  matchId: 'matchId',
+  betId: 'betId',
+  ref: 'ref',
+  createdAt: 'createdAt'
+} as const
+
+export type CurrencyTransactionScalarFieldEnum = (typeof CurrencyTransactionScalarFieldEnum)[keyof typeof CurrencyTransactionScalarFieldEnum]
+
+
+export const BetScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  clubId: 'clubId',
+  createdById: 'createdById',
+  teamId: 'teamId',
+  status: 'status',
+  winningSide: 'winningSide',
+  clubName: 'clubName',
+  subjectKind: 'subjectKind',
+  playerId: 'playerId',
+  metric: 'metric',
+  op: 'op',
+  line: 'line',
+  claim: 'claim',
+  teamName: 'teamName',
+  matchLabel: 'matchLabel',
+  createdAt: 'createdAt',
+  settledAt: 'settledAt'
+} as const
+
+export type BetScalarFieldEnum = (typeof BetScalarFieldEnum)[keyof typeof BetScalarFieldEnum]
+
+
+export const BetEntryScalarFieldEnum = {
+  id: 'id',
+  betId: 'betId',
+  userId: 'userId',
+  side: 'side',
+  stake: 'stake',
+  status: 'status',
+  payout: 'payout',
+  createdAt: 'createdAt'
+} as const
+
+export type BetEntryScalarFieldEnum = (typeof BetEntryScalarFieldEnum)[keyof typeof BetEntryScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1642,6 +1922,48 @@ export type ListEnumFriendshipStatusFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'CurrencyKind'
+ */
+export type EnumCurrencyKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CurrencyKind'>
+    
+
+
+/**
+ * Reference to a field of type 'CurrencyKind[]'
+ */
+export type ListEnumCurrencyKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CurrencyKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BetStatus'
+ */
+export type EnumBetStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BetStatus[]'
+ */
+export type ListEnumBetStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BetSide'
+ */
+export type EnumBetSideFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetSide'>
+    
+
+
+/**
+ * Reference to a field of type 'BetSide[]'
+ */
+export type ListEnumBetSideFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetSide[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1652,6 +1974,20 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BetEntryStatus'
+ */
+export type EnumBetEntryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetEntryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BetEntryStatus[]'
+ */
+export type ListEnumBetEntryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetEntryStatus[]'>
     
 
 /**
@@ -1816,6 +2152,9 @@ export type GlobalOmitConfig = {
   clubSquad?: Prisma.ClubSquadOmit
   clubSquadMember?: Prisma.ClubSquadMemberOmit
   friendship?: Prisma.FriendshipOmit
+  currencyTransaction?: Prisma.CurrencyTransactionOmit
+  bet?: Prisma.BetOmit
+  betEntry?: Prisma.BetEntryOmit
 }
 
 /* Types for Logging */

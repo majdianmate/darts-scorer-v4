@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ChevronsLeft, ChevronsRight, CircleHelp, LayoutDashboard, Megaphone, Menu, Settings, Shield, Swords, Target, Users, X } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, LayoutDashboard, Megaphone, Menu, Settings, Shield, Swords, Target, Users, X, Dices } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
 import { cn } from '#/lib/utils'
 import { applyStoredReduceMotion } from '#/features/auth/components/settings/use-reduce-motion'
@@ -12,6 +12,8 @@ import { ThemeSwitch } from './theme-switch'
 import { UserCard } from './user-card'
 import { useMedia } from './use-media'
 import { useThemeMode } from './use-theme-mode'
+import { useWallet } from '#/features/wallet/hooks/use-wallet'
+import { useOpenBets } from '#/features/bets/hooks/use-bets'
 import './sidebar.css'
 
 const COLLAPSE_KEY = 'sidebar-collapsed'
@@ -34,6 +36,8 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const { data: incoming } = useIncomingRequests()
   const liveMatch = useLiveMatch()
+  const { data: wallet } = useWallet()
+  const { data: openBets } = useOpenBets()
 
   const collapsed = isDesktop && collapsedPref
 
@@ -56,8 +60,10 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const menu: MenuEntry[] = [
     { to: '/', label: 'Dashboard', icon: <LayoutDashboard {...ICON} /> },
     { to: '/clubs', label: 'Clubs', icon: <Shield {...ICON} />, badge: { count: CLUB_INVITES } },
-    { to: '/match', label: 'Match', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
     { to: '/friends', label: 'Friends', icon: <Users {...ICON} />, badge: { count: incoming?.length ?? 0 } },
+    { to: '/match', label: 'Match', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
+    { to: '/bets', label: 'Bets', icon: <Dices {...ICON} />, badge: { count: openBets?.length ?? 0 } },
+    { to: '/wallet', label: 'Wallet', icon: <Coins {...ICON} />, badge: { dot: !!wallet && !wallet.claimedToday } },
   ]
   const more: MenuEntry[] = [
     { to: '/settings', label: 'Settings', icon: <Settings {...ICON} /> },

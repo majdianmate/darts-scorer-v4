@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowLeft, BarChart3, Eye, Trophy } from 'lucide-react'
+import { ArrowLeft, BarChart3, Dices, Eye, Trophy } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '#/lib/utils'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
+import { MatchBetsDialog } from '#/features/bets/components/match-bets-dialog'
 import { onColor } from '#/features/clubs/lib/colors'
 import '#/features/clubs/clubs.css'
 import '../match.css'
@@ -40,6 +41,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
   const [chart, setChart] = useState(false)
   const [resultOpen, setResultOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [betsOpen, setBetsOpen] = useState(false)
 
   // Memo: a körök és a statisztika csak új körnél számolódnak újra
   const rows = useMemo(() => (m ? turnRows(m) : []), [m])
@@ -160,7 +162,9 @@ export function MatchPage({ matchId }: { matchId: string }) {
         >
           <BarChart3 className="size-4" strokeWidth={3} /> Visits
         </button>
-
+        <button type="button" onClick={() => setBetsOpen(true)} className="mt-box-sm mt-press inline-flex items-center gap-2 bg-card px-3 py-2 text-sm font-black uppercase text-foreground">
+          <Dices className="size-4" strokeWidth={3} /> Bets
+        </button>
         {m.status === 'ENDED' && m.winnerTeamId && (
           <button type="button" onClick={() => setResultOpen(true)} className="mt-box-sm mt-press inline-flex items-center gap-2 bg-warning px-3 py-2 text-sm font-black uppercase text-[#1F2937]">
             <Trophy className="size-4" strokeWidth={3} /> Result
@@ -227,6 +231,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
       )}
 
       {settingsOpen && live && <MatchSettingsDialog match={m} onClose={() => setSettingsOpen(false)} />}
+      {betsOpen && <MatchBetsDialog matchId={matchId} teams={m.teams.map((t) => ({ id: t.id, name: t.name, color: t.color, players: t.players.map((p) => ({ id: p.id, name: p.name })) }))} onClose={() => setBetsOpen(false)} />}
 
       {m.status === 'ENDED' && resultOpen && <MatchResult match={m} rows={rows} stats={stats} onClose={() => setResultOpen(false)} />}
     </div>

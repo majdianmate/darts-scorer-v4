@@ -9,8 +9,15 @@ import { MatchError } from '../errors/match-error'
 import { id } from '../schemas/primitives'
 import { applyMatchElo } from '../server/apply-elo'
 import { requireMatchAccess } from '../server/match-access'
-import { headSelect, toHead, toTurnRow, turnSelect } from '../server/match-select'
+import {
+  headSelect,
+  toHead,
+  toTurnRow,
+  turnSelect,
+} from '../server/match-select'
 import { parseSettings } from '../settings/stored'
+import { settleMatchBets } from '#/features/bets/server/settle-bets'
+import { applyMatchRewards } from '#/features/wallet/server/match-rewards'
 
 const mult = z.enum(['S', 'D', 'T'])
 const dart = z.object({
@@ -50,22 +57,45 @@ export const submitVisit = createServerFn({ method: 'POST' })
     return prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT id FROM public.matches WHERE id = ${data.matchId}::uuid FOR UPDATE`
 
-      const m = await tx.match.findUnique({ where: { id: data.matchId }, select: { gameMode: true, settings: true, status: true, state: true, version: true } })
+      const m = await tx.match.findUnique({
+        where: { id: data.matchId },
+        select: {
+          gameMode: true,
+          settings: true,
+          status: true,
+          state: true,
+          version: true,
+        },
+      })
       if (!m) throw new MatchError('NOT_FOUND')
       if (m.status !== 'ONGOING') throw new MatchError('MATCH_LOCKED')
       if (!m.state) throw new MatchError('NO_STARTER')
-      if (m.version !== data.expectedVersion) throw new MatchError('OUT_OF_SYNC')
+      if (m.version !== data.expectedVersion)
+        throw new MatchError('OUT_OF_SYNC')
 
       const settings = parseSettings(m.gameMode, m.settings)
-      const result = ENGINES[settings.mode].applyVisit(m.state as unknown as X01State, settings.game, settings.structure, {
-        score: data.score,
-        darts: data.darts,
-        dartsThrown: data.dartsThrown,
-      })
+      const result = ENGINES[settings.mode].applyVisit(
+        m.state as unknown as X01State,
+        settings.game,
+        settings.structure,
+        {
+          score: data.score,
+          darts: data.darts,
+          dartsThrown: data.dartsThrown,
+        },
+      )
       if (!result.ok) return { ok: false as const, problem: result.problem }
       const { state: next, visit } = result
 
-      const leg = await tx.leg.findUnique({ where: { matchId_number: { matchId: data.matchId, number: (m.state as unknown as X01State).legNumber } }, select: { id: true } })
+      const leg = await tx.leg.findUnique({
+        where: {
+          matchId_number: {
+            matchId: data.matchId,
+            number: (m.state as unknown as X01State).legNumber,
+          },
+        },
+        select: { id: true },
+      })
       if (!leg) throw new MatchError('INVALID_MATCH')
 
       const turn = await tx.turn.create({
@@ -77,7 +107,9 @@ export const submitVisit = createServerFn({ method: 'POST' })
           seq: next.version,
           score: visit.scored,
           dartsThrown: visit.dartsThrown,
-          darts: data.darts ? (data.darts as unknown as Prisma.InputJsonArray) : undefined,
+          darts: data.darts
+            ? (data.darts as unknown as Prisma.InputJsonArray)
+            : undefined,
           checkoutAttempts: data.checkoutAttempts,
           stateAfter: next as unknown as Prisma.InputJsonObject,
         },
@@ -85,9 +117,18 @@ export const submitVisit = createServerFn({ method: 'POST' })
       })
 
       if (visit.legWon) {
-        await tx.leg.update({ where: { id: leg.id }, data: { endedAt: new Date(), winnerTeamId: visit.teamId } })
+        await tx.leg.update({
+          where: { id: leg.id },
+          data: { endedAt: new Date(), winnerTeamId: visit.teamId },
+        })
         if (!visit.matchWon) {
-          await tx.leg.create({ data: { matchId: data.matchId, number: next.legNumber, startingTeamId: next.legStarterId } })
+          await tx.leg.create({
+            data: {
+              matchId: data.matchId,
+              number: next.legNumber,
+              startingTeamId: next.legStarterId,
+            },
+          })
         }
       }
 
@@ -97,14 +138,30 @@ export const submitVisit = createServerFn({ method: 'POST' })
           state: next as unknown as Prisma.InputJsonObject,
           version: next.version,
           currentTeamId: next.currentTeamId,
-          ...(visit.matchWon ? { status: 'ENDED', winnerTeamId: visit.teamId, endedAt: new Date() } : {}),
+          ...(visit.matchWon
+            ? {
+                status: 'ENDED',
+                winnerTeamId: visit.teamId,
+                endedAt: new Date(),
+              }
+            : {}),
         },
         select: headSelect,
       })
 
       // Meccs vége: az ELO ugyanebben a tranzakcióban íródik (egyszer: eloApplied)
-      if (visit.matchWon) await applyMatchElo(tx, data.matchId)
+      // és a Wolfram: helyezés szerinti jutalom + a fogadások elszámolása (végleges, ugyanebben a tranzakcióban)
+      if (visit.matchWon) {
+        await applyMatchElo(tx, data.matchId)
+        await applyMatchRewards(tx, data.matchId)
+        await settleMatchBets(tx, data.matchId)
+      }
 
-      return { ok: true as const, head: toHead(head), turn: toTurnRow(turn), ended: visit.matchWon }
+      return {
+        ok: true as const,
+        head: toHead(head),
+        turn: toTurnRow(turn),
+        ended: visit.matchWon,
+      }
     })
   })

@@ -61,7 +61,10 @@ export const ModelName = {
   ClubMember: 'ClubMember',
   ClubSquad: 'ClubSquad',
   ClubSquadMember: 'ClubSquadMember',
-  Friendship: 'Friendship'
+  Friendship: 'Friendship',
+  CurrencyTransaction: 'CurrencyTransaction',
+  Bet: 'Bet',
+  BetEntry: 'BetEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -95,7 +98,8 @@ export const UserScalarFieldEnum = {
   isOnboarded: 'isOnboarded',
   scoreEntry: 'scoreEntry',
   elo: 'elo',
-  eloMatches: 'eloMatches'
+  eloMatches: 'eloMatches',
+  balance: 'balance'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -252,6 +256,60 @@ export const FriendshipScalarFieldEnum = {
 } as const
 
 export type FriendshipScalarFieldEnum = (typeof FriendshipScalarFieldEnum)[keyof typeof FriendshipScalarFieldEnum]
+
+
+export const CurrencyTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amount: 'amount',
+  balanceAfter: 'balanceAfter',
+  kind: 'kind',
+  reason: 'reason',
+  matchId: 'matchId',
+  betId: 'betId',
+  ref: 'ref',
+  createdAt: 'createdAt'
+} as const
+
+export type CurrencyTransactionScalarFieldEnum = (typeof CurrencyTransactionScalarFieldEnum)[keyof typeof CurrencyTransactionScalarFieldEnum]
+
+
+export const BetScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  clubId: 'clubId',
+  createdById: 'createdById',
+  teamId: 'teamId',
+  status: 'status',
+  winningSide: 'winningSide',
+  clubName: 'clubName',
+  subjectKind: 'subjectKind',
+  playerId: 'playerId',
+  metric: 'metric',
+  op: 'op',
+  line: 'line',
+  claim: 'claim',
+  teamName: 'teamName',
+  matchLabel: 'matchLabel',
+  createdAt: 'createdAt',
+  settledAt: 'settledAt'
+} as const
+
+export type BetScalarFieldEnum = (typeof BetScalarFieldEnum)[keyof typeof BetScalarFieldEnum]
+
+
+export const BetEntryScalarFieldEnum = {
+  id: 'id',
+  betId: 'betId',
+  userId: 'userId',
+  side: 'side',
+  stake: 'stake',
+  status: 'status',
+  payout: 'payout',
+  createdAt: 'createdAt'
+} as const
+
+export type BetEntryScalarFieldEnum = (typeof BetEntryScalarFieldEnum)[keyof typeof BetEntryScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -33,6 +33,12 @@ model User {
   scoreEntry  ScoreEntry @default(TOTAL) @map("score_entry")
   elo         Int        @default(1000)
   eloMatches  Int        @default(0) @map("elo_matches")
+    /// Wolfram egyenleg: csak a wallet_apply() SQL-függvény változtatja (soha nem megy 0 alá)
+  balance     Int      @default(0)
+
+  transactions        CurrencyTransaction[]
+  betsCreated         Bet[]         @relation("BetCreatedBy")
+  betEntries          BetEntry[]
 
   matchesCreated      Match[]       @relation("MatchCreatedBy")
   matchPlayers        MatchPlayer[]
@@ -92,6 +98,7 @@ model Match {
   players   MatchPlayer[]
   legs      Leg[]
   turns     Turn[]
+  bets      Bet[]
 
   @@index([clubId])
   @@index([createdById])
@@ -113,6 +120,7 @@ model MatchTeam {
   match   Match         @relation(fields: [matchId], references: [id], onDelete: Cascade)
   players MatchPlayer[]
   turns   Turn[]
+  bets      Bet[]
 
   @@unique([matchId, position])
   @@map("match_teams")
@@ -343,5 +351,129 @@ model Friendship {
   @@index([addresseeId, status])
   @@index([requesterId, status])
   @@map("friendships")
+  @@schema("public")
+}
+
+// ── Wolfram és fogadások ────────────────────────────────
+// A mozgásokat a wallet_apply() SQL-függvény végzi (bets-currency.sql); a kód ezen keresztül ír.
+
+enum CurrencyKind {
+  SIGNUP
+  DAILY
+  MATCH_REWARD
+  BET_STAKE
+  BET_PAYOUT
+  BET_REFUND
+  SPEND
+  ADJUST
+
+  @@map("currency_kind")
+  @@schema("public")
+}
+
+enum BetStatus {
+  OPEN
+  SETTLED
+  REFUNDED
+
+  @@map("bet_status")
+  @@schema("public")
+}
+
+enum BetSide {
+  AGREE
+  AGAINST
+
+  @@map("bet_side")
+  @@schema("public")
+}
+
+enum BetEntryStatus {
+  ACTIVE
+  WON
+  LOST
+  REFUNDED
+
+  @@map("bet_entry_status")
+  @@schema("public")
+}
+
+/// Főkönyv: egy sor = egy mozgás (előjeles összeg). Sosem módosítjuk.
+model CurrencyTransaction {
+  id           String       @id @default(uuid()) @db.Uuid
+  userId       String       @map("user_id") @db.Uuid
+  amount       Int
+  balanceAfter Int          @map("balance_after")
+  kind         CurrencyKind
+  reason       String
+  /// Szándékosan nincs FK: a meccs / fogadás törlése után is megmarad
+  matchId      String?      @map("match_id") @db.Uuid
+  betId        String?      @map("bet_id") @db.Uuid
+  ref          String?
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("currency_transactions")
+  @@schema("public")
+}
+
+/// Nyílt fogadás egy meccsről: "<csapat> nyer". AGREE = nyer, AGAINST = nem nyer.
+model Bet {
+  id          String    @id @default(uuid()) @db.Uuid
+  matchId     String?   @map("match_id") @db.Uuid
+  clubId      String?   @map("club_id") @db.Uuid
+  createdById String    @map("created_by_id") @db.Uuid
+  teamId      String?   @map("team_id") @db.Uuid
+  status      BetStatus @default(OPEN)
+  winningSide BetSide?  @map("winning_side")
+  /// Pillanatkép a történethez (a törlés után is látszik)
+  clubName    String?   @map("club_name")
+    /// Az állítás alanya: MATCH, TEAM (teamId) vagy PLAYER (playerId = MatchPlayer.id, szándékosan nincs FK)
+  subjectKind String    @default("TEAM") @map("subject_kind")
+  playerId    String?   @map("player_id") @db.Uuid
+  /// WINNER, FINAL_LEGS, HIGHEST_CHECKOUT, AVERAGE, CHECKOUT_PCT, DARTS_THROWN, SCORES_100, HAS_180
+  metric      String    @default("WINNER")
+  /// Összehasonlítás (>, >=, =, <=, <) és a határ; a WINNER / HAS_180 metrikánál nincs
+  op          String?
+  line        Float?
+  /// Az állítás szövege pillanatképként (a történethez)
+  claim       String    @default("")
+  /// Az alany neve (pillanatkép)
+  teamName    String    @map("team_name")
+  matchLabel  String    @map("match_label")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  settledAt   DateTime? @map("settled_at") @db.Timestamptz
+
+  match     Match?     @relation(fields: [matchId], references: [id], onDelete: SetNull)
+  team      MatchTeam? @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  createdBy User       @relation("BetCreatedBy", fields: [createdById], references: [id], onDelete: Cascade)
+  entries   BetEntry[]
+
+  @@index([matchId])
+  @@index([status])
+  @@index([createdById])
+  @@map("bets")
+  @@schema("public")
+}
+
+model BetEntry {
+  id        String         @id @default(uuid()) @db.Uuid
+  betId     String         @map("bet_id") @db.Uuid
+  userId    String         @map("user_id") @db.Uuid
+  side      BetSide
+  stake     Int
+  status    BetEntryStatus @default(ACTIVE)
+  /// Elszámoláskor visszakerült összeg (nyertesnél a pot-rész, visszatérítésnél a tét, vesztesnél 0)
+  payout    Int?
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  bet  Bet  @relation(fields: [betId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([betId, userId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("bet_entries")
   @@schema("public")
 }

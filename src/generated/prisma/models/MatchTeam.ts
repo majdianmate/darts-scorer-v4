@@ -227,6 +227,7 @@ export type MatchTeamWhereInput = {
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   players?: Prisma.MatchPlayerListRelationFilter
   turns?: Prisma.TurnListRelationFilter
+  bets?: Prisma.BetListRelationFilter
 }
 
 export type MatchTeamOrderByWithRelationInput = {
@@ -239,6 +240,7 @@ export type MatchTeamOrderByWithRelationInput = {
   match?: Prisma.MatchOrderByWithRelationInput
   players?: Prisma.MatchPlayerOrderByRelationAggregateInput
   turns?: Prisma.TurnOrderByRelationAggregateInput
+  bets?: Prisma.BetOrderByRelationAggregateInput
 }
 
 export type MatchTeamWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +257,7 @@ export type MatchTeamWhereUniqueInput = Prisma.AtLeast<{
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   players?: Prisma.MatchPlayerListRelationFilter
   turns?: Prisma.TurnListRelationFilter
+  bets?: Prisma.BetListRelationFilter
 }, "id" | "matchId_position">
 
 export type MatchTeamOrderByWithAggregationInput = {
@@ -292,6 +295,7 @@ export type MatchTeamCreateInput = {
   match: Prisma.MatchCreateNestedOneWithoutTeamsInput
   players?: Prisma.MatchPlayerCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamUncheckedCreateInput = {
@@ -303,6 +307,7 @@ export type MatchTeamUncheckedCreateInput = {
   position: number
   players?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetUncheckedCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamUpdateInput = {
@@ -314,6 +319,7 @@ export type MatchTeamUpdateInput = {
   match?: Prisma.MatchUpdateOneRequiredWithoutTeamsNestedInput
   players?: Prisma.MatchPlayerUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamUncheckedUpdateInput = {
@@ -325,6 +331,7 @@ export type MatchTeamUncheckedUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   players?: Prisma.MatchPlayerUncheckedUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUncheckedUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamCreateManyInput = {
@@ -408,6 +415,11 @@ export type MatchTeamScalarRelationFilter = {
   isNot?: Prisma.MatchTeamWhereInput
 }
 
+export type MatchTeamNullableScalarRelationFilter = {
+  is?: Prisma.MatchTeamWhereInput | null
+  isNot?: Prisma.MatchTeamWhereInput | null
+}
+
 export type MatchTeamCreateNestedManyWithoutMatchInput = {
   create?: Prisma.XOR<Prisma.MatchTeamCreateWithoutMatchInput, Prisma.MatchTeamUncheckedCreateWithoutMatchInput> | Prisma.MatchTeamCreateWithoutMatchInput[] | Prisma.MatchTeamUncheckedCreateWithoutMatchInput[]
   connectOrCreate?: Prisma.MatchTeamCreateOrConnectWithoutMatchInput | Prisma.MatchTeamCreateOrConnectWithoutMatchInput[]
@@ -478,6 +490,22 @@ export type MatchTeamUpdateOneRequiredWithoutTurnsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MatchTeamUpdateToOneWithWhereWithoutTurnsInput, Prisma.MatchTeamUpdateWithoutTurnsInput>, Prisma.MatchTeamUncheckedUpdateWithoutTurnsInput>
 }
 
+export type MatchTeamCreateNestedOneWithoutBetsInput = {
+  create?: Prisma.XOR<Prisma.MatchTeamCreateWithoutBetsInput, Prisma.MatchTeamUncheckedCreateWithoutBetsInput>
+  connectOrCreate?: Prisma.MatchTeamCreateOrConnectWithoutBetsInput
+  connect?: Prisma.MatchTeamWhereUniqueInput
+}
+
+export type MatchTeamUpdateOneWithoutBetsNestedInput = {
+  create?: Prisma.XOR<Prisma.MatchTeamCreateWithoutBetsInput, Prisma.MatchTeamUncheckedCreateWithoutBetsInput>
+  connectOrCreate?: Prisma.MatchTeamCreateOrConnectWithoutBetsInput
+  upsert?: Prisma.MatchTeamUpsertWithoutBetsInput
+  disconnect?: Prisma.MatchTeamWhereInput | boolean
+  delete?: Prisma.MatchTeamWhereInput | boolean
+  connect?: Prisma.MatchTeamWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MatchTeamUpdateToOneWithWhereWithoutBetsInput, Prisma.MatchTeamUpdateWithoutBetsInput>, Prisma.MatchTeamUncheckedUpdateWithoutBetsInput>
+}
+
 export type MatchTeamCreateWithoutMatchInput = {
   id?: string
   name: string
@@ -486,6 +514,7 @@ export type MatchTeamCreateWithoutMatchInput = {
   position: number
   players?: Prisma.MatchPlayerCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamUncheckedCreateWithoutMatchInput = {
@@ -496,6 +525,7 @@ export type MatchTeamUncheckedCreateWithoutMatchInput = {
   position: number
   players?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutTeamInput
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetUncheckedCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamCreateOrConnectWithoutMatchInput = {
@@ -544,6 +574,7 @@ export type MatchTeamCreateWithoutPlayersInput = {
   position: number
   match: Prisma.MatchCreateNestedOneWithoutTeamsInput
   turns?: Prisma.TurnCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamUncheckedCreateWithoutPlayersInput = {
@@ -554,6 +585,7 @@ export type MatchTeamUncheckedCreateWithoutPlayersInput = {
   icon?: string | null
   position: number
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetUncheckedCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamCreateOrConnectWithoutPlayersInput = {
@@ -580,6 +612,7 @@ export type MatchTeamUpdateWithoutPlayersInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   match?: Prisma.MatchUpdateOneRequiredWithoutTeamsNestedInput
   turns?: Prisma.TurnUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamUncheckedUpdateWithoutPlayersInput = {
@@ -590,6 +623,7 @@ export type MatchTeamUncheckedUpdateWithoutPlayersInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   turns?: Prisma.TurnUncheckedUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUncheckedUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamCreateWithoutTurnsInput = {
@@ -600,6 +634,7 @@ export type MatchTeamCreateWithoutTurnsInput = {
   position: number
   match: Prisma.MatchCreateNestedOneWithoutTeamsInput
   players?: Prisma.MatchPlayerCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamUncheckedCreateWithoutTurnsInput = {
@@ -610,6 +645,7 @@ export type MatchTeamUncheckedCreateWithoutTurnsInput = {
   icon?: string | null
   position: number
   players?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutTeamInput
+  bets?: Prisma.BetUncheckedCreateNestedManyWithoutTeamInput
 }
 
 export type MatchTeamCreateOrConnectWithoutTurnsInput = {
@@ -636,6 +672,7 @@ export type MatchTeamUpdateWithoutTurnsInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   match?: Prisma.MatchUpdateOneRequiredWithoutTeamsNestedInput
   players?: Prisma.MatchPlayerUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamUncheckedUpdateWithoutTurnsInput = {
@@ -646,6 +683,67 @@ export type MatchTeamUncheckedUpdateWithoutTurnsInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   players?: Prisma.MatchPlayerUncheckedUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUncheckedUpdateManyWithoutTeamNestedInput
+}
+
+export type MatchTeamCreateWithoutBetsInput = {
+  id?: string
+  name: string
+  color: string
+  icon?: string | null
+  position: number
+  match: Prisma.MatchCreateNestedOneWithoutTeamsInput
+  players?: Prisma.MatchPlayerCreateNestedManyWithoutTeamInput
+  turns?: Prisma.TurnCreateNestedManyWithoutTeamInput
+}
+
+export type MatchTeamUncheckedCreateWithoutBetsInput = {
+  id?: string
+  matchId: string
+  name: string
+  color: string
+  icon?: string | null
+  position: number
+  players?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutTeamInput
+  turns?: Prisma.TurnUncheckedCreateNestedManyWithoutTeamInput
+}
+
+export type MatchTeamCreateOrConnectWithoutBetsInput = {
+  where: Prisma.MatchTeamWhereUniqueInput
+  create: Prisma.XOR<Prisma.MatchTeamCreateWithoutBetsInput, Prisma.MatchTeamUncheckedCreateWithoutBetsInput>
+}
+
+export type MatchTeamUpsertWithoutBetsInput = {
+  update: Prisma.XOR<Prisma.MatchTeamUpdateWithoutBetsInput, Prisma.MatchTeamUncheckedUpdateWithoutBetsInput>
+  create: Prisma.XOR<Prisma.MatchTeamCreateWithoutBetsInput, Prisma.MatchTeamUncheckedCreateWithoutBetsInput>
+  where?: Prisma.MatchTeamWhereInput
+}
+
+export type MatchTeamUpdateToOneWithWhereWithoutBetsInput = {
+  where?: Prisma.MatchTeamWhereInput
+  data: Prisma.XOR<Prisma.MatchTeamUpdateWithoutBetsInput, Prisma.MatchTeamUncheckedUpdateWithoutBetsInput>
+}
+
+export type MatchTeamUpdateWithoutBetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  match?: Prisma.MatchUpdateOneRequiredWithoutTeamsNestedInput
+  players?: Prisma.MatchPlayerUpdateManyWithoutTeamNestedInput
+  turns?: Prisma.TurnUpdateManyWithoutTeamNestedInput
+}
+
+export type MatchTeamUncheckedUpdateWithoutBetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  players?: Prisma.MatchPlayerUncheckedUpdateManyWithoutTeamNestedInput
+  turns?: Prisma.TurnUncheckedUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamCreateManyMatchInput = {
@@ -664,6 +762,7 @@ export type MatchTeamUpdateWithoutMatchInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   players?: Prisma.MatchPlayerUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamUncheckedUpdateWithoutMatchInput = {
@@ -674,6 +773,7 @@ export type MatchTeamUncheckedUpdateWithoutMatchInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   players?: Prisma.MatchPlayerUncheckedUpdateManyWithoutTeamNestedInput
   turns?: Prisma.TurnUncheckedUpdateManyWithoutTeamNestedInput
+  bets?: Prisma.BetUncheckedUpdateManyWithoutTeamNestedInput
 }
 
 export type MatchTeamUncheckedUpdateManyWithoutMatchInput = {
@@ -692,11 +792,13 @@ export type MatchTeamUncheckedUpdateManyWithoutMatchInput = {
 export type MatchTeamCountOutputType = {
   players: number
   turns: number
+  bets: number
 }
 
 export type MatchTeamCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   players?: boolean | MatchTeamCountOutputTypeCountPlayersArgs
   turns?: boolean | MatchTeamCountOutputTypeCountTurnsArgs
+  bets?: boolean | MatchTeamCountOutputTypeCountBetsArgs
 }
 
 /**
@@ -723,6 +825,13 @@ export type MatchTeamCountOutputTypeCountTurnsArgs<ExtArgs extends runtime.Types
   where?: Prisma.TurnWhereInput
 }
 
+/**
+ * MatchTeamCountOutputType without action
+ */
+export type MatchTeamCountOutputTypeCountBetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BetWhereInput
+}
+
 
 export type MatchTeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -734,6 +843,7 @@ export type MatchTeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   players?: boolean | Prisma.MatchTeam$playersArgs<ExtArgs>
   turns?: boolean | Prisma.MatchTeam$turnsArgs<ExtArgs>
+  bets?: boolean | Prisma.MatchTeam$betsArgs<ExtArgs>
   _count?: boolean | Prisma.MatchTeamCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["matchTeam"]>
 
@@ -771,6 +881,7 @@ export type MatchTeamInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   players?: boolean | Prisma.MatchTeam$playersArgs<ExtArgs>
   turns?: boolean | Prisma.MatchTeam$turnsArgs<ExtArgs>
+  bets?: boolean | Prisma.MatchTeam$betsArgs<ExtArgs>
   _count?: boolean | Prisma.MatchTeamCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MatchTeamIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -786,6 +897,7 @@ export type $MatchTeamPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     match: Prisma.$MatchPayload<ExtArgs>
     players: Prisma.$MatchPlayerPayload<ExtArgs>[]
     turns: Prisma.$TurnPayload<ExtArgs>[]
+    bets: Prisma.$BetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1194,6 +1306,7 @@ export interface Prisma__MatchTeamClient<T, Null = never, ExtArgs extends runtim
   match<T extends Prisma.MatchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchDefaultArgs<ExtArgs>>): Prisma.Prisma__MatchClient<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   players<T extends Prisma.MatchTeam$playersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchTeam$playersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   turns<T extends Prisma.MatchTeam$turnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchTeam$turnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TurnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bets<T extends Prisma.MatchTeam$betsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MatchTeam$betsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1675,6 +1788,30 @@ export type MatchTeam$turnsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.TurnScalarFieldEnum | Prisma.TurnScalarFieldEnum[]
+}
+
+/**
+ * MatchTeam.bets
+ */
+export type MatchTeam$betsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Bet
+   */
+  select?: Prisma.BetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Bet
+   */
+  omit?: Prisma.BetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BetInclude<ExtArgs> | null
+  where?: Prisma.BetWhereInput
+  orderBy?: Prisma.BetOrderByWithRelationInput | Prisma.BetOrderByWithRelationInput[]
+  cursor?: Prisma.BetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BetScalarFieldEnum | Prisma.BetScalarFieldEnum[]
 }
 
 /**

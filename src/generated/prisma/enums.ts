@@ -52,3 +52,44 @@ export const FriendshipStatus = {
 } as const
 
 export type FriendshipStatus = (typeof FriendshipStatus)[keyof typeof FriendshipStatus]
+
+
+export const CurrencyKind = {
+  SIGNUP: 'SIGNUP',
+  DAILY: 'DAILY',
+  MATCH_REWARD: 'MATCH_REWARD',
+  BET_STAKE: 'BET_STAKE',
+  BET_PAYOUT: 'BET_PAYOUT',
+  BET_REFUND: 'BET_REFUND',
+  SPEND: 'SPEND',
+  ADJUST: 'ADJUST'
+} as const
+
+export type CurrencyKind = (typeof CurrencyKind)[keyof typeof CurrencyKind]
+
+
+export const BetStatus = {
+  OPEN: 'OPEN',
+  SETTLED: 'SETTLED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type BetStatus = (typeof BetStatus)[keyof typeof BetStatus]
+
+
+export const BetSide = {
+  AGREE: 'AGREE',
+  AGAINST: 'AGAINST'
+} as const
+
+export type BetSide = (typeof BetSide)[keyof typeof BetSide]
+
+
+export const BetEntryStatus = {
+  ACTIVE: 'ACTIVE',
+  WON: 'WON',
+  LOST: 'LOST',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type BetEntryStatus = (typeof BetEntryStatus)[keyof typeof BetEntryStatus]

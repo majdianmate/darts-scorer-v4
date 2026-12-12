@@ -8,6 +8,7 @@ import '#/features/match/match.css'
 import { Sparkline } from '#/features/match/components/sparkline'
 import { useActiveMatches } from '#/features/match/hooks/use-match-lists'
 import { useDashboard } from '../hooks/use-dashboard'
+import { WalletChip } from '#/features/wallet/components/wallet-chip'
 
 const delta = (d: number) => `${d > 0 ? '+' : ''}${d}`
 const deltaCls = (d: number) => (d > 0 ? 'bg-emerald-400 text-black' : d < 0 ? 'bg-red-400 text-black' : 'bg-muted text-foreground')
@@ -33,9 +34,12 @@ export function DashboardPage() {
           <p className="font-mono text-xs font-black uppercase tracking-widest text-muted-foreground">Dashboard</p>
           <h1 className="cl-display text-5xl md:text-6xl" style={{ lineHeight: 1 }}>Hey, {data.name}</h1>
         </div>
-        <Link to="/match" className="mt-box-sm mt-press inline-flex items-center gap-2 bg-warning px-5 py-3 text-lg font-black uppercase text-[#1F2937] no-underline">
-          <Swords className="size-5" strokeWidth={3} /> Matches
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <WalletChip />
+          <Link to="/match" className="mt-box-sm mt-press inline-flex items-center gap-2 bg-warning px-5 py-3 text-lg font-black uppercase text-[#1F2937] no-underline">
+            <Swords className="size-5" strokeWidth={3} /> Matches
+          </Link>
+        </div>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-3">
