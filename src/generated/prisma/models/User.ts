@@ -20,8 +20,20 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  elo: number | null
+  eloMatches: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  elo: number | null
+  eloMatches: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -31,11 +43,15 @@ export type UserMinAggregateOutputType = {
   username: string | null
   email: string | null
   image: string | null
+  color: string | null
   isAdmin: boolean | null
   isVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
   isOnboarded: boolean | null
+  scoreEntry: $Enums.ScoreEntry | null
+  elo: number | null
+  eloMatches: number | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -45,11 +61,15 @@ export type UserMaxAggregateOutputType = {
   username: string | null
   email: string | null
   image: string | null
+  color: string | null
   isAdmin: boolean | null
   isVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
   isOnboarded: boolean | null
+  scoreEntry: $Enums.ScoreEntry | null
+  elo: number | null
+  eloMatches: number | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -59,14 +79,28 @@ export type UserCountAggregateOutputType = {
   username: number
   email: number
   image: number
+  color: number
   isAdmin: number
   isVerified: number
   createdAt: number
   updatedAt: number
   isOnboarded: number
+  scoreEntry: number
+  elo: number
+  eloMatches: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  elo?: true
+  eloMatches?: true
+}
+
+export type UserSumAggregateInputType = {
+  elo?: true
+  eloMatches?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -75,11 +109,15 @@ export type UserMinAggregateInputType = {
   username?: true
   email?: true
   image?: true
+  color?: true
   isAdmin?: true
   isVerified?: true
   createdAt?: true
   updatedAt?: true
   isOnboarded?: true
+  scoreEntry?: true
+  elo?: true
+  eloMatches?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -89,11 +127,15 @@ export type UserMaxAggregateInputType = {
   username?: true
   email?: true
   image?: true
+  color?: true
   isAdmin?: true
   isVerified?: true
   createdAt?: true
   updatedAt?: true
   isOnboarded?: true
+  scoreEntry?: true
+  elo?: true
+  eloMatches?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -103,11 +145,15 @@ export type UserCountAggregateInputType = {
   username?: true
   email?: true
   image?: true
+  color?: true
   isAdmin?: true
   isVerified?: true
   createdAt?: true
   updatedAt?: true
   isOnboarded?: true
+  scoreEntry?: true
+  elo?: true
+  eloMatches?: true
   _all?: true
 }
 
@@ -149,6 +195,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -179,6 +237,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -190,12 +250,18 @@ export type UserGroupByOutputType = {
   username: string
   email: string
   image: string | null
+  color: string | null
   isAdmin: boolean
   isVerified: boolean
   createdAt: Date
   updatedAt: Date
   isOnboarded: boolean
+  scoreEntry: $Enums.ScoreEntry
+  elo: number
+  eloMatches: number
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -225,11 +291,15 @@ export type UserWhereInput = {
   username?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   image?: Prisma.StringNullableFilter<"User"> | string | null
+  color?: Prisma.StringNullableFilter<"User"> | string | null
   isAdmin?: Prisma.BoolFilter<"User"> | boolean
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isOnboarded?: Prisma.BoolFilter<"User"> | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFilter<"User"> | $Enums.ScoreEntry
+  elo?: Prisma.IntFilter<"User"> | number
+  eloMatches?: Prisma.IntFilter<"User"> | number
   matchesCreated?: Prisma.MatchListRelationFilter
   matchPlayers?: Prisma.MatchPlayerListRelationFilter
   clubMemberships?: Prisma.ClubMemberListRelationFilter
@@ -251,11 +321,15 @@ export type UserOrderByWithRelationInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
+  color?: Prisma.SortOrderInput | Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isOnboarded?: Prisma.SortOrder
+  scoreEntry?: Prisma.SortOrder
+  elo?: Prisma.SortOrder
+  eloMatches?: Prisma.SortOrder
   matchesCreated?: Prisma.MatchOrderByRelationAggregateInput
   matchPlayers?: Prisma.MatchPlayerOrderByRelationAggregateInput
   clubMemberships?: Prisma.ClubMemberOrderByRelationAggregateInput
@@ -280,11 +354,15 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"User"> | string
   displayName?: Prisma.StringFilter<"User"> | string
   image?: Prisma.StringNullableFilter<"User"> | string | null
+  color?: Prisma.StringNullableFilter<"User"> | string | null
   isAdmin?: Prisma.BoolFilter<"User"> | boolean
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isOnboarded?: Prisma.BoolFilter<"User"> | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFilter<"User"> | $Enums.ScoreEntry
+  elo?: Prisma.IntFilter<"User"> | number
+  eloMatches?: Prisma.IntFilter<"User"> | number
   matchesCreated?: Prisma.MatchListRelationFilter
   matchPlayers?: Prisma.MatchPlayerListRelationFilter
   clubMemberships?: Prisma.ClubMemberListRelationFilter
@@ -306,14 +384,20 @@ export type UserOrderByWithAggregationInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
+  color?: Prisma.SortOrderInput | Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isOnboarded?: Prisma.SortOrder
+  scoreEntry?: Prisma.SortOrder
+  elo?: Prisma.SortOrder
+  eloMatches?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -326,11 +410,15 @@ export type UserScalarWhereWithAggregatesInput = {
   username?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   image?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  color?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   isAdmin?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   isOnboarded?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  scoreEntry?: Prisma.EnumScoreEntryWithAggregatesFilter<"User"> | $Enums.ScoreEntry
+  elo?: Prisma.IntWithAggregatesFilter<"User"> | number
+  eloMatches?: Prisma.IntWithAggregatesFilter<"User"> | number
 }
 
 export type UserCreateInput = {
@@ -340,11 +428,15 @@ export type UserCreateInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -366,11 +458,15 @@ export type UserUncheckedCreateInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -392,11 +488,15 @@ export type UserUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -418,11 +518,15 @@ export type UserUncheckedUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -444,11 +548,15 @@ export type UserCreateManyInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
 }
 
 export type UserUpdateManyMutationInput = {
@@ -458,11 +566,15 @@ export type UserUpdateManyMutationInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -472,11 +584,15 @@ export type UserUncheckedUpdateManyInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -486,11 +602,20 @@ export type UserCountOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  color?: Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isOnboarded?: Prisma.SortOrder
+  scoreEntry?: Prisma.SortOrder
+  elo?: Prisma.SortOrder
+  eloMatches?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  elo?: Prisma.SortOrder
+  eloMatches?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -500,11 +625,15 @@ export type UserMaxOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  color?: Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isOnboarded?: Prisma.SortOrder
+  scoreEntry?: Prisma.SortOrder
+  elo?: Prisma.SortOrder
+  eloMatches?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -514,11 +643,20 @@ export type UserMinOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  color?: Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isOnboarded?: Prisma.SortOrder
+  scoreEntry?: Prisma.SortOrder
+  elo?: Prisma.SortOrder
+  eloMatches?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  elo?: Prisma.SortOrder
+  eloMatches?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -545,6 +683,18 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type EnumScoreEntryFieldUpdateOperationsInput = {
+  set?: $Enums.ScoreEntry
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type UserCreateNestedOneWithoutMatchesCreatedInput = {
@@ -740,11 +890,15 @@ export type UserCreateWithoutMatchesCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
   clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
@@ -765,11 +919,15 @@ export type UserUncheckedCreateWithoutMatchesCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
   clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
@@ -806,11 +964,15 @@ export type UserUpdateWithoutMatchesCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
   clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
@@ -831,11 +993,15 @@ export type UserUncheckedUpdateWithoutMatchesCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
   clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -856,11 +1022,15 @@ export type UserCreateWithoutMatchPlayersInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
   clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
@@ -881,11 +1051,15 @@ export type UserUncheckedCreateWithoutMatchPlayersInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
   clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
@@ -922,11 +1096,15 @@ export type UserUpdateWithoutMatchPlayersInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
   clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
@@ -947,11 +1125,15 @@ export type UserUncheckedUpdateWithoutMatchPlayersInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
   clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -972,11 +1154,15 @@ export type UserCreateWithoutClubsCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -997,11 +1183,15 @@ export type UserUncheckedCreateWithoutClubsCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1027,11 +1217,15 @@ export type UserCreateWithoutClubsUpdatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1052,11 +1246,15 @@ export type UserUncheckedCreateWithoutClubsUpdatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1093,11 +1291,15 @@ export type UserUpdateWithoutClubsCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -1118,11 +1320,15 @@ export type UserUncheckedUpdateWithoutClubsCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1154,11 +1360,15 @@ export type UserUpdateWithoutClubsUpdatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -1179,11 +1389,15 @@ export type UserUncheckedUpdateWithoutClubsUpdatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1204,11 +1418,15 @@ export type UserCreateWithoutClubMembershipsInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
@@ -1229,11 +1447,15 @@ export type UserUncheckedCreateWithoutClubMembershipsInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
@@ -1259,11 +1481,15 @@ export type UserCreateWithoutClubInvitesSentInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1284,11 +1510,15 @@ export type UserUncheckedCreateWithoutClubInvitesSentInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1314,11 +1544,15 @@ export type UserCreateWithoutGuestsCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1339,11 +1573,15 @@ export type UserUncheckedCreateWithoutGuestsCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1380,11 +1618,15 @@ export type UserUpdateWithoutClubMembershipsInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
@@ -1405,11 +1647,15 @@ export type UserUncheckedUpdateWithoutClubMembershipsInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -1441,11 +1687,15 @@ export type UserUpdateWithoutClubInvitesSentInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -1466,11 +1716,15 @@ export type UserUncheckedUpdateWithoutClubInvitesSentInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1502,11 +1756,15 @@ export type UserUpdateWithoutGuestsCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -1527,11 +1785,15 @@ export type UserUncheckedUpdateWithoutGuestsCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1552,11 +1814,15 @@ export type UserCreateWithoutSquadsCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1577,11 +1843,15 @@ export type UserUncheckedCreateWithoutSquadsCreatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1607,11 +1877,15 @@ export type UserCreateWithoutSquadsUpdatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1632,11 +1906,15 @@ export type UserUncheckedCreateWithoutSquadsUpdatedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1673,11 +1951,15 @@ export type UserUpdateWithoutSquadsCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -1698,11 +1980,15 @@ export type UserUncheckedUpdateWithoutSquadsCreatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1734,11 +2020,15 @@ export type UserUpdateWithoutSquadsUpdatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -1759,11 +2049,15 @@ export type UserUncheckedUpdateWithoutSquadsUpdatedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1784,11 +2078,15 @@ export type UserCreateWithoutFriendshipsSentInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1809,11 +2107,15 @@ export type UserUncheckedCreateWithoutFriendshipsSentInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1839,11 +2141,15 @@ export type UserCreateWithoutFriendshipsReceivedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1864,11 +2170,15 @@ export type UserUncheckedCreateWithoutFriendshipsReceivedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1894,11 +2204,15 @@ export type UserCreateWithoutFriendshipsBlockedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
@@ -1919,11 +2233,15 @@ export type UserUncheckedCreateWithoutFriendshipsBlockedInput = {
   username: string
   email: string
   image?: string | null
+  color?: string | null
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
   matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
   clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1960,11 +2278,15 @@ export type UserUpdateWithoutFriendshipsSentInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -1985,11 +2307,15 @@ export type UserUncheckedUpdateWithoutFriendshipsSentInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2021,11 +2347,15 @@ export type UserUpdateWithoutFriendshipsReceivedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -2046,11 +2376,15 @@ export type UserUncheckedUpdateWithoutFriendshipsReceivedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2082,11 +2416,15 @@ export type UserUpdateWithoutFriendshipsBlockedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
@@ -2107,11 +2445,15 @@ export type UserUncheckedUpdateWithoutFriendshipsBlockedInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
   matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
   clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2262,11 +2604,15 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   username?: boolean
   email?: boolean
   image?: boolean
+  color?: boolean
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isOnboarded?: boolean
+  scoreEntry?: boolean
+  elo?: boolean
+  eloMatches?: boolean
   matchesCreated?: boolean | Prisma.User$matchesCreatedArgs<ExtArgs>
   matchPlayers?: boolean | Prisma.User$matchPlayersArgs<ExtArgs>
   clubMemberships?: boolean | Prisma.User$clubMembershipsArgs<ExtArgs>
@@ -2289,11 +2635,15 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   username?: boolean
   email?: boolean
   image?: boolean
+  color?: boolean
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isOnboarded?: boolean
+  scoreEntry?: boolean
+  elo?: boolean
+  eloMatches?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2303,11 +2653,15 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   username?: boolean
   email?: boolean
   image?: boolean
+  color?: boolean
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isOnboarded?: boolean
+  scoreEntry?: boolean
+  elo?: boolean
+  eloMatches?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -2317,14 +2671,18 @@ export type UserSelectScalar = {
   username?: boolean
   email?: boolean
   image?: boolean
+  color?: boolean
   isAdmin?: boolean
   isVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isOnboarded?: boolean
+  scoreEntry?: boolean
+  elo?: boolean
+  eloMatches?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "displayName" | "username" | "email" | "image" | "isAdmin" | "isVerified" | "createdAt" | "updatedAt" | "isOnboarded", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "displayName" | "username" | "email" | "image" | "color" | "isAdmin" | "isVerified" | "createdAt" | "updatedAt" | "isOnboarded" | "scoreEntry" | "elo" | "eloMatches", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   matchesCreated?: boolean | Prisma.User$matchesCreatedArgs<ExtArgs>
   matchPlayers?: boolean | Prisma.User$matchPlayersArgs<ExtArgs>
@@ -2366,11 +2724,15 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     username: string
     email: string
     image: string | null
+    color: string | null
     isAdmin: boolean
     isVerified: boolean
     createdAt: Date
     updatedAt: Date
     isOnboarded: boolean
+    scoreEntry: $Enums.ScoreEntry
+    elo: number
+    eloMatches: number
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -2812,11 +3174,15 @@ export interface UserFieldRefs {
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly image: Prisma.FieldRef<"User", 'String'>
+  readonly color: Prisma.FieldRef<"User", 'String'>
   readonly isAdmin: Prisma.FieldRef<"User", 'Boolean'>
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly isOnboarded: Prisma.FieldRef<"User", 'Boolean'>
+  readonly scoreEntry: Prisma.FieldRef<"User", 'ScoreEntry'>
+  readonly elo: Prisma.FieldRef<"User", 'Int'>
+  readonly eloMatches: Prisma.FieldRef<"User", 'Int'>
 }
     
 

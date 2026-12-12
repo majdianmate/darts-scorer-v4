@@ -9,18 +9,23 @@ import { MemberCard } from '../components/member-card'
 import { MemberManager } from '../components/member-manager'
 import { SquadIcon } from '../components/squad-icon'
 import { SquadModal } from '../components/squad-modal'
+import { ClubLeaderboard } from '../components/club-leaderboard'
+import { ClubMatches } from '#/features/match/components/club-matches'
 import { useClub } from '../hooks/use-club'
 import { acceptedMembers, memberName } from '../lib/club-view'
 import { avatarTone, initials, onColor } from '../lib/colors'
 import { canEditClub } from '../lib/permissions'
-import type { MyClub } from '../types/club.types'
+import { NewMatchLauncher } from '#/features/match/components/new-match-launcher'
 
-export function ClubPage({ clubId, onMatch }: { clubId: string; onMatch?: (club: MyClub) => void }) {
+/** A klub oldala. A Match gomb az új meccs ablakát nyitja meg a klubbal előre kiválasztva. */
+export function ClubPage({ clubId }: { clubId: string }) {
   const navigate = useNavigate()
   const { data: club, isPending, error } = useClub(clubId)
   const [sheet, setSheet] = useState<'edit' | 'members' | null>(null)
   const [squadOpen, setSquadOpen] = useState(false)
   const [squadId, setSquadId] = useState<string | null>(null)
+  const [matchOpen, setMatchOpen] = useState(false)
+  const closeMatch = useCallback(() => setMatchOpen(false), [])
   const closeSheet = useCallback(() => setSheet(null), [])
   const closeSquad = useCallback(() => setSquadOpen(false), [])
   const back = () => navigate({ to: '/clubs' })
@@ -69,12 +74,12 @@ export function ClubPage({ clubId, onMatch }: { clubId: string; onMatch?: (club:
             <div className="flex flex-wrap items-center gap-4">
               <HeroBtn onClick={() => setSheet('edit')} locked={!editable} hint="Captains and leaders only" icon={<Pencil className="size-4" strokeWidth={3} />}>Edit club</HeroBtn>
               <HeroBtn onClick={() => setSheet('members')} icon={<Users className="size-4" strokeWidth={3} />}>Manage members</HeroBtn>
-              <button type="button" onClick={() => onMatch?.(club)} className="cl-brut cl-press cl-match-halo inline-flex h-16 items-center gap-2 bg-warning px-6 text-xl font-black uppercase text-[#1F2937]">
+              <button type="button" onClick={() => {matchOpen && <NewMatchLauncher clubId={club.id} onClose={closeMatch} />}} className="cl-brut cl-press cl-match-halo inline-flex h-16 items-center gap-2 bg-warning px-6 text-xl font-black uppercase text-[#1F2937]">
                 <Target className="size-6" strokeWidth={3} /> Match
               </button>
             </div>
           </div>
-        </div>
+        </div>  
       </header>
 
       <div className="mx-auto w-full max-w-5xl space-y-12">
@@ -111,6 +116,10 @@ export function ClubPage({ clubId, onMatch }: { clubId: string; onMatch?: (club:
             </li>
           </ul>
         </section>
+
+        <ClubLeaderboard clubId={club.id} myMemberId={club.myMemberId} />
+
+        <ClubMatches clubId={club.id} />
 
         <section>
           <div className="mb-6 flex items-center justify-between gap-4">

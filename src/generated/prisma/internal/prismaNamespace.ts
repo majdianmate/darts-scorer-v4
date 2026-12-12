@@ -1287,11 +1287,15 @@ export const UserScalarFieldEnum = {
   username: 'username',
   email: 'email',
   image: 'image',
+  color: 'color',
   isAdmin: 'isAdmin',
   isVerified: 'isVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  isOnboarded: 'isOnboarded'
+  isOnboarded: 'isOnboarded',
+  scoreEntry: 'scoreEntry',
+  elo: 'elo',
+  eloMatches: 'eloMatches'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -1299,16 +1303,21 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 export const MatchScalarFieldEnum = {
   id: 'id',
+  clubId: 'clubId',
+  createdById: 'createdById',
   status: 'status',
+  gameMode: 'gameMode',
+  settings: 'settings',
+  startingTeamId: 'startingTeamId',
+  currentTeamId: 'currentTeamId',
+  winnerTeamId: 'winnerTeamId',
+  state: 'state',
+  version: 'version',
+  eloApplied: 'eloApplied',
   startedAt: 'startedAt',
   endedAt: 'endedAt',
-  createdById: 'createdById',
-  gameMode: 'gameMode',
-  matchFormat: 'matchFormat',
-  numberOfLegs: 'numberOfLegs',
-  startingTeamId: 'startingTeamId',
-  gameConfig: 'gameConfig',
-  winnerTeamId: 'winnerTeamId'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
@@ -1320,7 +1329,7 @@ export const MatchTeamScalarFieldEnum = {
   name: 'name',
   color: 'color',
   icon: 'icon',
-  order: 'order'
+  position: 'position'
 } as const
 
 export type MatchTeamScalarFieldEnum = (typeof MatchTeamScalarFieldEnum)[keyof typeof MatchTeamScalarFieldEnum]
@@ -1328,11 +1337,15 @@ export type MatchTeamScalarFieldEnum = (typeof MatchTeamScalarFieldEnum)[keyof t
 
 export const MatchPlayerScalarFieldEnum = {
   id: 'id',
+  matchId: 'matchId',
   teamId: 'teamId',
   userId: 'userId',
+  clubMemberId: 'clubMemberId',
   name: 'name',
   image: 'image',
-  order: 'order'
+  position: 'position',
+  eloBefore: 'eloBefore',
+  eloAfter: 'eloAfter'
 } as const
 
 export type MatchPlayerScalarFieldEnum = (typeof MatchPlayerScalarFieldEnum)[keyof typeof MatchPlayerScalarFieldEnum]
@@ -1343,9 +1356,9 @@ export const LegScalarFieldEnum = {
   matchId: 'matchId',
   number: 'number',
   startingTeamId: 'startingTeamId',
+  winnerTeamId: 'winnerTeamId',
   startedAt: 'startedAt',
-  endedAt: 'endedAt',
-  winnerTeamId: 'winnerTeamId'
+  endedAt: 'endedAt'
 } as const
 
 export type LegScalarFieldEnum = (typeof LegScalarFieldEnum)[keyof typeof LegScalarFieldEnum]
@@ -1357,10 +1370,13 @@ export const TurnScalarFieldEnum = {
   legId: 'legId',
   teamId: 'teamId',
   playerId: 'playerId',
+  seq: 'seq',
   score: 'score',
   dartsThrown: 'dartsThrown',
   checkoutAttempts: 'checkoutAttempts',
   forced: 'forced',
+  darts: 'darts',
+  stateAfter: 'stateAfter',
   createdAt: 'createdAt'
 } as const
 
@@ -1453,6 +1469,14 @@ export const JsonNullValueInput = {
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1520,44 +1544,16 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'MatchStatus'
+ * Reference to a field of type 'ScoreEntry'
  */
-export type EnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus'>
+export type EnumScoreEntryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScoreEntry'>
     
 
 
 /**
- * Reference to a field of type 'MatchStatus[]'
+ * Reference to a field of type 'ScoreEntry[]'
  */
-export type ListEnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'GameMode'
- */
-export type EnumGameModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GameMode'>
-    
-
-
-/**
- * Reference to a field of type 'GameMode[]'
- */
-export type ListEnumGameModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GameMode[]'>
-    
-
-
-/**
- * Reference to a field of type 'MatchFormat'
- */
-export type EnumMatchFormatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchFormat'>
-    
-
-
-/**
- * Reference to a field of type 'MatchFormat[]'
- */
-export type ListEnumMatchFormatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchFormat[]'>
+export type ListEnumScoreEntryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScoreEntry[]'>
     
 
 
@@ -1572,6 +1568,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MatchStatus'
+ */
+export type EnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MatchStatus[]'
+ */
+export type ListEnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus[]'>
     
 
 

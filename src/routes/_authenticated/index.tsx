@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { HomePage } from '#/features/auth/pages/home-page'
+import { DashboardPage } from '#/features/dashboard/pages/dashboard-page'
 
-export const Route = createFileRoute('/_authenticated/')({ component: HomePage })
+export const Route = createFileRoute('/_authenticated/')({ component: DashboardPage })

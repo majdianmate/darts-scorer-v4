@@ -1,3 +1,6 @@
+import { useActiveMatches } from '#/features/match/hooks/use-match-lists'
+import { matchLine } from '#/features/match/lib/match-labels'
+
 export interface LivePlayer {
   name: string
   remaining: number
@@ -5,16 +8,23 @@ export interface LivePlayer {
 }
 
 export interface LiveMatch {
-  /** pl. "501 · FIRST TO 3" */
+  id: string
+  /** pl. "501 · Double out · First to 3 legs" */
   label: string
   players: [LivePlayer, LivePlayer]
   legs: [number, number]
 }
 
 /**
- * Az éppen futó meccs. A meccsrendszer még nincs kész, ezért most mindig null
- * (a sidebar az üres "NO LIVE MATCH" állapotot mutatja). Később ide kerül a valódi adat.
+ * A user legutóbb indított élő meccse a sidebarhoz (null = nincs). Az első két csapatot mutatja;
+ * a lista 15 másodpercenként frissül (`useActiveMatches`).
  */
 export function useLiveMatch(): LiveMatch | null {
-  return null
+  const { data } = useActiveMatches()
+  const m = data?.[0]
+  const [a, b] = m?.teams ?? []
+  if (!m || !a || !b) return null
+  const sets = m.structure.setsToWin !== null
+  const player = (t: typeof a): LivePlayer => ({ name: t.name, remaining: t.remaining ?? m.game.startingScore, throwing: m.currentTeamId === t.id })
+  return { id: m.id, label: matchLine(m), players: [player(a), player(b)], legs: sets ? [a.sets, b.sets] : [a.legs, b.legs] }
 }

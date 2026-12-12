@@ -9,6 +9,7 @@ import { ClubInvitesSheet } from '../components/club-invites-sheet'
 import { ClubSheet } from '../components/club-sheet'
 import { ClubsHero, ClubTag } from '../components/clubs-hero'
 import { ClubsMarquee } from '../components/clubs-marquee'
+import { NewMatchLauncher } from '#/features/match/components/new-match-launcher'
 import { MemberManager } from '../components/member-manager'
 import { useClubs } from '../hooks/use-clubs'
 import { useGetIncomingClubInvites } from '../hooks/use-get-incoming-club-invites'
@@ -24,6 +25,7 @@ export function ClubsPage() {
   const [invitesOpen, setInvitesOpen] = useState(false)
   const [managerOpen, setManagerOpen] = useState(false)
   const [managerClubId, setManagerClubId] = useState<string | null>(null)
+  const [matchClubId, setMatchClubId] = useState<string | null>(null)
 
   const openNew = () => { setEditing(null); setSheetOpen(true) }
   const openEdit = (c: MyClub) => { setEditing(c); setSheetOpen(true) }
@@ -31,6 +33,7 @@ export function ClubsPage() {
   const closeSheet = useCallback(() => setSheetOpen(false), [])
   const closeInvites = useCallback(() => setInvitesOpen(false), [])
   const closeManager = useCallback(() => setManagerOpen(false), [])
+  const closeMatch = useCallback(() => setMatchClubId(null), [])
   const open = (c: MyClub) => navigate({ to: '/clubs/$clubId', params: { clubId: c.id } })
 
   // mindig a friss adatból: a meghívás / kirúgás után a panel azonnal frissül
@@ -59,7 +62,7 @@ export function ClubsPage() {
             </div>
           ) : (
             <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
-              {clubs.map((c, i) => <ClubCard key={c.id} club={c} index={i} onEdit={openEdit} onMembers={openMembers} onOpen={open} />)}
+              {clubs.map((c, i) => <ClubCard key={c.id} club={c} index={i} onEdit={openEdit} onMembers={openMembers} onOpen={open} onMatch={(club) => setMatchClubId(club.id)} />)}
             </ul>
           )}
       </section>
@@ -67,6 +70,7 @@ export function ClubsPage() {
       <ClubSheet open={sheetOpen} club={editing} onClose={closeSheet} />
       <ClubInvitesSheet open={invitesOpen} onClose={closeInvites} />
       {managerClub && <MemberManager open={managerOpen} club={managerClub} onClose={closeManager} />}
+      {matchClubId && <NewMatchLauncher clubId={matchClubId} onClose={closeMatch} />}
     </div>
   )
 }

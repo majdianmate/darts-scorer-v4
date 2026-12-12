@@ -1,0 +1,33 @@
+/* Match oldal stílusai (mt- előtag). A téma: light = sötét keret, dark = majdnem fekete keret. */
+:root { --mt-ink: var(--jet, #1F2937); }
+.dark { --mt-ink: #070A10; }
+
+.mt-box { border: 3px solid var(--mt-ink); box-shadow: 6px 6px 0 var(--mt-ink); }
+.mt-box-lg { border: 3px solid var(--mt-ink); box-shadow: 10px 10px 0 var(--mt-ink); }
+.mt-box-sm { border: 3px solid var(--mt-ink); box-shadow: 3px 3px 0 var(--mt-ink); }
+
+.mt-press { transition: transform .1s ease, box-shadow .1s ease; }
+.mt-press:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--mt-ink) !important; }
+.mt-press:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--mt-ink) !important; }
+.mt-press:disabled { opacity: .45; cursor: not-allowed; }
+
+/* "No players yet" és letiltott elemek csíkozása (a szöveg színéből számolva, így mindkét témában látszik) */
+.mt-hatch { background-image: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in srgb, currentColor 16%, transparent) 7px 8px); }
+
+/* Modal (új meccs) */
+@keyframes mt-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mt-modal-in { from { transform: translateY(24px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.mt-fade-in { animation: mt-fade-in .2s ease both; }
+.mt-modal-in { animation: mt-modal-in .3s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .mt-fade-in, .mt-modal-in { animation: none !important; } }
+
+/* csapatfejléc pontozása */
+.mt-dots { background-image: radial-gradient(rgb(0 0 0 / .2) 1.2px, transparent 1.5px); background-size: 8px 8px; }
+
+/* nézetváltás (pontszám / statisztika / történet): a kártya "megfordul" */
+@keyframes mt-flip-in {
+  from { transform: perspective(1400px) rotateY(-88deg); opacity: 0; }
+  to { transform: perspective(1400px) rotateY(0); opacity: 1; }
+}
+.mt-flip { animation: mt-flip-in 280ms cubic-bezier(0.3, 1.2, 0.5, 1) both; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .mt-flip { animation: none; } }

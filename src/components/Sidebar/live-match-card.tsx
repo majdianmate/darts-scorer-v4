@@ -20,21 +20,28 @@ interface LiveMatchCardProps {
   onNavigate?: () => void
 }
 
+function CollapsedLink({ match, onNavigate }: { match: LiveMatch | null; onNavigate?: () => void }) {
+  const cls = cn(
+    'sb-focus sb-press mx-auto flex size-12 flex-col items-center justify-center gap-0.5 border-[3px] border-[var(--sb-ink)]',
+    match ? 'bg-warning text-primary-foreground' : 'bg-[var(--sb-paper)]',
+  )
+  const inner = (
+    <>
+      {match ? <Radio className="size-5" strokeWidth={2.5} /> : <Target className="size-5" strokeWidth={2.5} />}
+      <span className="sb-label text-[8px] tracking-widest">{match ? 'Live' : 'Start'}</span>
+    </>
+  )
+  return match ? (
+    <Link to="/match/$matchId" params={{ matchId: match.id }} onClick={onNavigate} aria-label="Resume live match" className={cls}>{inner}</Link>
+  ) : (
+    <Link to="/match/new" search={{}} onClick={onNavigate} aria-label="Start a match" className={cls}>{inner}</Link>
+  )
+}
+
 export function LiveMatchCard({ match, collapsed, onNavigate }: LiveMatchCardProps) {
   if (collapsed) {
     return (
-      <Link
-        to={'/match' as never}
-        onClick={onNavigate}
-        aria-label={match ? 'Resume live match' : 'Start a match'}
-        className={cn(
-          'sb-focus sb-press mx-auto flex size-12 flex-col items-center justify-center gap-0.5 border-[3px] border-[var(--sb-ink)]',
-          match ? 'bg-warning text-primary-foreground' : 'bg-[var(--sb-paper)]',
-        )}
-      >
-        {match ? <Radio className="size-5" strokeWidth={2.5} /> : <Target className="size-5" strokeWidth={2.5} />}
-        <span className="sb-label text-[8px] tracking-widest">{match ? 'Live' : 'Start'}</span>
-      </Link>
+      <CollapsedLink match={match} onNavigate={onNavigate} />
     )
   }
 
@@ -45,7 +52,8 @@ export function LiveMatchCard({ match, collapsed, onNavigate }: LiveMatchCardPro
         <p className="sb-display mt-2 text-[13px]">No live match</p>
         <p className="sb-label mt-1 text-[9px] tracking-[0.18em] text-muted-foreground">Throw the first dart</p>
         <Link
-          to={'/match' as never}
+          to="/match/new"
+          search={{}}
           onClick={onNavigate}
           className="sb-focus sb-press-sm sb-display mt-3 flex items-center justify-center gap-2 border-[3px] border-[var(--sb-ink)] bg-primary py-2 text-[12px] text-primary-foreground"
         >
@@ -85,7 +93,8 @@ export function LiveMatchCard({ match, collapsed, onNavigate }: LiveMatchCardPro
           Legs <span className="sb-mono ml-1 text-[13px] font-black tracking-normal text-foreground">{match.legs[0]}–{match.legs[1]}</span>
         </span>
         <Link
-          to={'/match' as never}
+          to="/match/$matchId"
+          params={{ matchId: match.id }}
           onClick={onNavigate}
           className="sb-focus sb-press-sm sb-display flex items-center gap-1.5 border-[3px] border-[var(--sb-ink)] bg-primary px-2.5 py-1 text-[11px] text-primary-foreground"
         >

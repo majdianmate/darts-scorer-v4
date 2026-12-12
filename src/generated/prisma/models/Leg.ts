@@ -39,9 +39,9 @@ export type LegMinAggregateOutputType = {
   matchId: string | null
   number: number | null
   startingTeamId: string | null
+  winnerTeamId: string | null
   startedAt: Date | null
   endedAt: Date | null
-  winnerTeamId: string | null
 }
 
 export type LegMaxAggregateOutputType = {
@@ -49,9 +49,9 @@ export type LegMaxAggregateOutputType = {
   matchId: string | null
   number: number | null
   startingTeamId: string | null
+  winnerTeamId: string | null
   startedAt: Date | null
   endedAt: Date | null
-  winnerTeamId: string | null
 }
 
 export type LegCountAggregateOutputType = {
@@ -59,9 +59,9 @@ export type LegCountAggregateOutputType = {
   matchId: number
   number: number
   startingTeamId: number
+  winnerTeamId: number
   startedAt: number
   endedAt: number
-  winnerTeamId: number
   _all: number
 }
 
@@ -79,9 +79,9 @@ export type LegMinAggregateInputType = {
   matchId?: true
   number?: true
   startingTeamId?: true
+  winnerTeamId?: true
   startedAt?: true
   endedAt?: true
-  winnerTeamId?: true
 }
 
 export type LegMaxAggregateInputType = {
@@ -89,9 +89,9 @@ export type LegMaxAggregateInputType = {
   matchId?: true
   number?: true
   startingTeamId?: true
+  winnerTeamId?: true
   startedAt?: true
   endedAt?: true
-  winnerTeamId?: true
 }
 
 export type LegCountAggregateInputType = {
@@ -99,9 +99,9 @@ export type LegCountAggregateInputType = {
   matchId?: true
   number?: true
   startingTeamId?: true
+  winnerTeamId?: true
   startedAt?: true
   endedAt?: true
-  winnerTeamId?: true
   _all?: true
 }
 
@@ -196,9 +196,9 @@ export type LegGroupByOutputType = {
   matchId: string
   number: number
   startingTeamId: string
+  winnerTeamId: string | null
   startedAt: Date
   endedAt: Date | null
-  winnerTeamId: string | null
   _count: LegCountAggregateOutputType | null
   _avg: LegAvgAggregateOutputType | null
   _sum: LegSumAggregateOutputType | null
@@ -229,9 +229,9 @@ export type LegWhereInput = {
   matchId?: Prisma.UuidFilter<"Leg"> | string
   number?: Prisma.IntFilter<"Leg"> | number
   startingTeamId?: Prisma.UuidFilter<"Leg"> | string
+  winnerTeamId?: Prisma.UuidNullableFilter<"Leg"> | string | null
   startedAt?: Prisma.DateTimeFilter<"Leg"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Leg"> | Date | string | null
-  winnerTeamId?: Prisma.UuidNullableFilter<"Leg"> | string | null
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   turns?: Prisma.TurnListRelationFilter
 }
@@ -241,9 +241,9 @@ export type LegOrderByWithRelationInput = {
   matchId?: Prisma.SortOrder
   number?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  winnerTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  winnerTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
   match?: Prisma.MatchOrderByWithRelationInput
   turns?: Prisma.TurnOrderByRelationAggregateInput
 }
@@ -257,9 +257,9 @@ export type LegWhereUniqueInput = Prisma.AtLeast<{
   matchId?: Prisma.UuidFilter<"Leg"> | string
   number?: Prisma.IntFilter<"Leg"> | number
   startingTeamId?: Prisma.UuidFilter<"Leg"> | string
+  winnerTeamId?: Prisma.UuidNullableFilter<"Leg"> | string | null
   startedAt?: Prisma.DateTimeFilter<"Leg"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Leg"> | Date | string | null
-  winnerTeamId?: Prisma.UuidNullableFilter<"Leg"> | string | null
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   turns?: Prisma.TurnListRelationFilter
 }, "id" | "matchId_number">
@@ -269,9 +269,9 @@ export type LegOrderByWithAggregationInput = {
   matchId?: Prisma.SortOrder
   number?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  winnerTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  winnerTeamId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LegCountOrderByAggregateInput
   _avg?: Prisma.LegAvgOrderByAggregateInput
   _max?: Prisma.LegMaxOrderByAggregateInput
@@ -287,18 +287,18 @@ export type LegScalarWhereWithAggregatesInput = {
   matchId?: Prisma.UuidWithAggregatesFilter<"Leg"> | string
   number?: Prisma.IntWithAggregatesFilter<"Leg"> | number
   startingTeamId?: Prisma.UuidWithAggregatesFilter<"Leg"> | string
+  winnerTeamId?: Prisma.UuidNullableWithAggregatesFilter<"Leg"> | string | null
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"Leg"> | Date | string
   endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Leg"> | Date | string | null
-  winnerTeamId?: Prisma.UuidNullableWithAggregatesFilter<"Leg"> | string | null
 }
 
 export type LegCreateInput = {
   id?: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
   match: Prisma.MatchCreateNestedOneWithoutLegsInput
   turns?: Prisma.TurnCreateNestedManyWithoutLegInput
 }
@@ -308,9 +308,9 @@ export type LegUncheckedCreateInput = {
   matchId: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutLegInput
 }
 
@@ -318,9 +318,9 @@ export type LegUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   match?: Prisma.MatchUpdateOneRequiredWithoutLegsNestedInput
   turns?: Prisma.TurnUpdateManyWithoutLegNestedInput
 }
@@ -330,9 +330,9 @@ export type LegUncheckedUpdateInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   turns?: Prisma.TurnUncheckedUpdateManyWithoutLegNestedInput
 }
 
@@ -341,18 +341,18 @@ export type LegCreateManyInput = {
   matchId: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
 }
 
 export type LegUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LegUncheckedUpdateManyInput = {
@@ -360,9 +360,9 @@ export type LegUncheckedUpdateManyInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LegListRelationFilter = {
@@ -385,9 +385,9 @@ export type LegCountOrderByAggregateInput = {
   matchId?: Prisma.SortOrder
   number?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  winnerTeamId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
-  winnerTeamId?: Prisma.SortOrder
 }
 
 export type LegAvgOrderByAggregateInput = {
@@ -399,9 +399,9 @@ export type LegMaxOrderByAggregateInput = {
   matchId?: Prisma.SortOrder
   number?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  winnerTeamId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
-  winnerTeamId?: Prisma.SortOrder
 }
 
 export type LegMinOrderByAggregateInput = {
@@ -409,9 +409,9 @@ export type LegMinOrderByAggregateInput = {
   matchId?: Prisma.SortOrder
   number?: Prisma.SortOrder
   startingTeamId?: Prisma.SortOrder
+  winnerTeamId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
-  winnerTeamId?: Prisma.SortOrder
 }
 
 export type LegSumOrderByAggregateInput = {
@@ -483,9 +483,9 @@ export type LegCreateWithoutMatchInput = {
   id?: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
   turns?: Prisma.TurnCreateNestedManyWithoutLegInput
 }
 
@@ -493,9 +493,9 @@ export type LegUncheckedCreateWithoutMatchInput = {
   id?: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
   turns?: Prisma.TurnUncheckedCreateNestedManyWithoutLegInput
 }
 
@@ -533,18 +533,18 @@ export type LegScalarWhereInput = {
   matchId?: Prisma.UuidFilter<"Leg"> | string
   number?: Prisma.IntFilter<"Leg"> | number
   startingTeamId?: Prisma.UuidFilter<"Leg"> | string
+  winnerTeamId?: Prisma.UuidNullableFilter<"Leg"> | string | null
   startedAt?: Prisma.DateTimeFilter<"Leg"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Leg"> | Date | string | null
-  winnerTeamId?: Prisma.UuidNullableFilter<"Leg"> | string | null
 }
 
 export type LegCreateWithoutTurnsInput = {
   id?: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
   match: Prisma.MatchCreateNestedOneWithoutLegsInput
 }
 
@@ -553,9 +553,9 @@ export type LegUncheckedCreateWithoutTurnsInput = {
   matchId: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
 }
 
 export type LegCreateOrConnectWithoutTurnsInput = {
@@ -578,9 +578,9 @@ export type LegUpdateWithoutTurnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   match?: Prisma.MatchUpdateOneRequiredWithoutLegsNestedInput
 }
 
@@ -589,27 +589,27 @@ export type LegUncheckedUpdateWithoutTurnsInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LegCreateManyMatchInput = {
   id?: string
   number: number
   startingTeamId: string
+  winnerTeamId?: string | null
   startedAt?: Date | string
   endedAt?: Date | string | null
-  winnerTeamId?: string | null
 }
 
 export type LegUpdateWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   turns?: Prisma.TurnUpdateManyWithoutLegNestedInput
 }
 
@@ -617,9 +617,9 @@ export type LegUncheckedUpdateWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   turns?: Prisma.TurnUncheckedUpdateManyWithoutLegNestedInput
 }
 
@@ -627,9 +627,9 @@ export type LegUncheckedUpdateManyWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
   startingTeamId?: Prisma.StringFieldUpdateOperationsInput | string
+  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  winnerTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -668,9 +668,9 @@ export type LegSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   matchId?: boolean
   number?: boolean
   startingTeamId?: boolean
+  winnerTeamId?: boolean
   startedAt?: boolean
   endedAt?: boolean
-  winnerTeamId?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   turns?: boolean | Prisma.Leg$turnsArgs<ExtArgs>
   _count?: boolean | Prisma.LegCountOutputTypeDefaultArgs<ExtArgs>
@@ -681,9 +681,9 @@ export type LegSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   matchId?: boolean
   number?: boolean
   startingTeamId?: boolean
+  winnerTeamId?: boolean
   startedAt?: boolean
   endedAt?: boolean
-  winnerTeamId?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["leg"]>
 
@@ -692,9 +692,9 @@ export type LegSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   matchId?: boolean
   number?: boolean
   startingTeamId?: boolean
+  winnerTeamId?: boolean
   startedAt?: boolean
   endedAt?: boolean
-  winnerTeamId?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["leg"]>
 
@@ -703,12 +703,12 @@ export type LegSelectScalar = {
   matchId?: boolean
   number?: boolean
   startingTeamId?: boolean
+  winnerTeamId?: boolean
   startedAt?: boolean
   endedAt?: boolean
-  winnerTeamId?: boolean
 }
 
-export type LegOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "number" | "startingTeamId" | "startedAt" | "endedAt" | "winnerTeamId", ExtArgs["result"]["leg"]>
+export type LegOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "number" | "startingTeamId" | "winnerTeamId" | "startedAt" | "endedAt", ExtArgs["result"]["leg"]>
 export type LegInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   turns?: boolean | Prisma.Leg$turnsArgs<ExtArgs>
@@ -730,11 +730,14 @@ export type $LegPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     matchId: string
+    /**
+     * Hányadik leg (1-től)
+     */
     number: number
     startingTeamId: string
+    winnerTeamId: string | null
     startedAt: Date
     endedAt: Date | null
-    winnerTeamId: string | null
   }, ExtArgs["result"]["leg"]>
   composites: {}
 }
@@ -1164,9 +1167,9 @@ export interface LegFieldRefs {
   readonly matchId: Prisma.FieldRef<"Leg", 'String'>
   readonly number: Prisma.FieldRef<"Leg", 'Int'>
   readonly startingTeamId: Prisma.FieldRef<"Leg", 'String'>
+  readonly winnerTeamId: Prisma.FieldRef<"Leg", 'String'>
   readonly startedAt: Prisma.FieldRef<"Leg", 'DateTime'>
   readonly endedAt: Prisma.FieldRef<"Leg", 'DateTime'>
-  readonly winnerTeamId: Prisma.FieldRef<"Leg", 'String'>
 }
     
 

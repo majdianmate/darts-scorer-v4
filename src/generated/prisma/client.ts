@@ -53,12 +53,12 @@ export type User = Prisma.UserModel
 export type Match = Prisma.MatchModel
 /**
  * Model MatchTeam
- * 
+ * A meccs indulásakor másolt pillanatkép: a későbbi átnevezés nem írja át a régi meccseket.
  */
 export type MatchTeam = Prisma.MatchTeamModel
 /**
  * Model MatchPlayer
- * 
+ * Játékos: regisztrált user, klubvendég vagy névvel felvett (userId és clubMemberId nélkül).
  */
 export type MatchPlayer = Prisma.MatchPlayerModel
 /**
@@ -68,7 +68,7 @@ export type MatchPlayer = Prisma.MatchPlayerModel
 export type Leg = Prisma.LegModel
 /**
  * Model Turn
- * 
+ * Egy kör (visit). A `seq` a meccsen belüli sorszám; a `stateAfter` a meccs állapota a kör UTÁN.
  */
 export type Turn = Prisma.TurnModel
 /**

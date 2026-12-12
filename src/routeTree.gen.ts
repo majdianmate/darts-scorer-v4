@@ -25,6 +25,9 @@ import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAdminAdminRouteImport } from './routes/_authenticated/_admin/admin'
 import { Route as AuthenticatedClubsIndexRouteImport } from './routes/_authenticated/clubs.index'
 import { Route as AuthenticatedClubsClubIdRouteImport } from './routes/_authenticated/clubs.$clubId'
+import { Route as AuthenticatedMatchIndexRouteImport } from './routes/_authenticated/match.index'
+import { Route as AuthenticatedMatchMatchIdRouteImport } from './routes/_authenticated/match.$matchId'
+import { Route as AuthenticatedMatchNewRouteImport } from './routes/_authenticated/match.new'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -104,6 +107,22 @@ const AuthenticatedClubsClubIdRoute =
     path: '/$clubId',
     getParentRoute: () => AuthenticatedClubsRoute,
   } as any)
+const AuthenticatedMatchIndexRoute = AuthenticatedMatchIndexRouteImport.update({
+  id: '/match/',
+  path: '/match/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMatchMatchIdRoute =
+  AuthenticatedMatchMatchIdRouteImport.update({
+    id: '/match/$matchId',
+    path: '/match/$matchId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMatchNewRoute = AuthenticatedMatchNewRouteImport.update({
+  id: '/match/new',
+  path: '/match/new',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -118,7 +137,10 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
+  '/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
+  '/match/new': typeof AuthenticatedMatchNewRoute
   '/clubs/': typeof AuthenticatedClubsIndexRoute
+  '/match/': typeof AuthenticatedMatchIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
@@ -132,7 +154,10 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
+  '/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
+  '/match/new': typeof AuthenticatedMatchNewRoute
   '/clubs': typeof AuthenticatedClubsIndexRoute
+  '/match': typeof AuthenticatedMatchIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -151,7 +176,10 @@ export interface FileRoutesById {
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/_admin/admin': typeof AuthenticatedAdminAdminRoute
   '/_authenticated/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
+  '/_authenticated/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
+  '/_authenticated/match/new': typeof AuthenticatedMatchNewRoute
   '/_authenticated/clubs/': typeof AuthenticatedClubsIndexRoute
+  '/_authenticated/match/': typeof AuthenticatedMatchIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -168,7 +196,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/admin'
     | '/clubs/$clubId'
+    | '/match/$matchId'
+    | '/match/new'
     | '/clubs/'
+    | '/match/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -182,7 +213,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/admin'
     | '/clubs/$clubId'
+    | '/match/$matchId'
+    | '/match/new'
     | '/clubs'
+    | '/match'
   id:
     | '__root__'
     | '/_auth'
@@ -200,7 +234,10 @@ export interface FileRouteTypes {
     | '/_authenticated/'
     | '/_authenticated/_admin/admin'
     | '/_authenticated/clubs/$clubId'
+    | '/_authenticated/match/$matchId'
+    | '/_authenticated/match/new'
     | '/_authenticated/clubs/'
+    | '/_authenticated/match/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -325,6 +362,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClubsClubIdRouteImport
       parentRoute: typeof AuthenticatedClubsRoute
     }
+    '/_authenticated/match/': {
+      id: '/_authenticated/match/'
+      path: '/match'
+      fullPath: '/match/'
+      preLoaderRoute: typeof AuthenticatedMatchIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/match/$matchId': {
+      id: '/_authenticated/match/$matchId'
+      path: '/match/$matchId'
+      fullPath: '/match/$matchId'
+      preLoaderRoute: typeof AuthenticatedMatchMatchIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/match/new': {
+      id: '/_authenticated/match/new'
+      path: '/match/new'
+      fullPath: '/match/new'
+      preLoaderRoute: typeof AuthenticatedMatchNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -372,6 +430,9 @@ interface AuthenticatedRouteChildren {
   AuthenticatedFriendsRoute: typeof AuthenticatedFriendsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedMatchMatchIdRoute: typeof AuthenticatedMatchMatchIdRoute
+  AuthenticatedMatchNewRoute: typeof AuthenticatedMatchNewRoute
+  AuthenticatedMatchIndexRoute: typeof AuthenticatedMatchIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -380,6 +441,9 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedFriendsRoute: AuthenticatedFriendsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedMatchMatchIdRoute: AuthenticatedMatchMatchIdRoute,
+  AuthenticatedMatchNewRoute: AuthenticatedMatchNewRoute,
+  AuthenticatedMatchIndexRoute: AuthenticatedMatchIndexRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

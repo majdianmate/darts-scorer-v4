@@ -4,7 +4,7 @@ import { clubKeys } from '../lib/query-keys'
 import { getIncomingClubInvites } from '../services/get-incoming-club-invites.service'
 import type { IncomingInvite } from '../types/club.types'
 
-/** A nekem küldött meghívók (a hero számlálója és az Invites panel). A realtime mellett 30 mp-es biztonsági frissítéssel. */
+/** A nekem küldött meghívók (a hero számlálója és az Invites panel). A realtime (user:<id> csatorna) frissíti, kérdezgetés nincs. */
 export function useGetIncomingClubInvites() {
   return useQuery<IncomingInvite[], ClubError>({
     queryKey: clubKeys.incoming,
@@ -15,6 +15,5 @@ export function useGetIncomingClubInvites() {
         throw ClubError.from(e)
       }
     },
-    refetchInterval: 30_000,
   })
 }

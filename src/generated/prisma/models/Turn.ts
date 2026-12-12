@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Turn
- * 
+ * Egy kör (visit). A `seq` a meccsen belüli sorszám; a `stateAfter` a meccs állapota a kör UTÁN.
  */
 export type TurnModel = runtime.Types.Result.DefaultSelection<Prisma.$TurnPayload>
 
@@ -27,12 +27,14 @@ export type AggregateTurn = {
 }
 
 export type TurnAvgAggregateOutputType = {
+  seq: number | null
   score: number | null
   dartsThrown: number | null
   checkoutAttempts: number | null
 }
 
 export type TurnSumAggregateOutputType = {
+  seq: number | null
   score: number | null
   dartsThrown: number | null
   checkoutAttempts: number | null
@@ -44,6 +46,7 @@ export type TurnMinAggregateOutputType = {
   legId: string | null
   teamId: string | null
   playerId: string | null
+  seq: number | null
   score: number | null
   dartsThrown: number | null
   checkoutAttempts: number | null
@@ -57,6 +60,7 @@ export type TurnMaxAggregateOutputType = {
   legId: string | null
   teamId: string | null
   playerId: string | null
+  seq: number | null
   score: number | null
   dartsThrown: number | null
   checkoutAttempts: number | null
@@ -70,22 +74,27 @@ export type TurnCountAggregateOutputType = {
   legId: number
   teamId: number
   playerId: number
+  seq: number
   score: number
   dartsThrown: number
   checkoutAttempts: number
   forced: number
+  darts: number
+  stateAfter: number
   createdAt: number
   _all: number
 }
 
 
 export type TurnAvgAggregateInputType = {
+  seq?: true
   score?: true
   dartsThrown?: true
   checkoutAttempts?: true
 }
 
 export type TurnSumAggregateInputType = {
+  seq?: true
   score?: true
   dartsThrown?: true
   checkoutAttempts?: true
@@ -97,6 +106,7 @@ export type TurnMinAggregateInputType = {
   legId?: true
   teamId?: true
   playerId?: true
+  seq?: true
   score?: true
   dartsThrown?: true
   checkoutAttempts?: true
@@ -110,6 +120,7 @@ export type TurnMaxAggregateInputType = {
   legId?: true
   teamId?: true
   playerId?: true
+  seq?: true
   score?: true
   dartsThrown?: true
   checkoutAttempts?: true
@@ -123,10 +134,13 @@ export type TurnCountAggregateInputType = {
   legId?: true
   teamId?: true
   playerId?: true
+  seq?: true
   score?: true
   dartsThrown?: true
   checkoutAttempts?: true
   forced?: true
+  darts?: true
+  stateAfter?: true
   createdAt?: true
   _all?: true
 }
@@ -223,10 +237,13 @@ export type TurnGroupByOutputType = {
   legId: string
   teamId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown: number
   checkoutAttempts: number
   forced: boolean
+  darts: runtime.JsonValue | null
+  stateAfter: runtime.JsonValue
   createdAt: Date
   _count: TurnCountAggregateOutputType | null
   _avg: TurnAvgAggregateOutputType | null
@@ -259,10 +276,13 @@ export type TurnWhereInput = {
   legId?: Prisma.UuidFilter<"Turn"> | string
   teamId?: Prisma.UuidFilter<"Turn"> | string
   playerId?: Prisma.UuidFilter<"Turn"> | string
+  seq?: Prisma.IntFilter<"Turn"> | number
   score?: Prisma.IntFilter<"Turn"> | number
   dartsThrown?: Prisma.IntFilter<"Turn"> | number
   checkoutAttempts?: Prisma.IntFilter<"Turn"> | number
   forced?: Prisma.BoolFilter<"Turn"> | boolean
+  darts?: Prisma.JsonNullableFilter<"Turn">
+  stateAfter?: Prisma.JsonFilter<"Turn">
   createdAt?: Prisma.DateTimeFilter<"Turn"> | Date | string
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   leg?: Prisma.XOR<Prisma.LegScalarRelationFilter, Prisma.LegWhereInput>
@@ -276,10 +296,13 @@ export type TurnOrderByWithRelationInput = {
   legId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   score?: Prisma.SortOrder
   dartsThrown?: Prisma.SortOrder
   checkoutAttempts?: Prisma.SortOrder
   forced?: Prisma.SortOrder
+  darts?: Prisma.SortOrderInput | Prisma.SortOrder
+  stateAfter?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   match?: Prisma.MatchOrderByWithRelationInput
   leg?: Prisma.LegOrderByWithRelationInput
@@ -289,6 +312,7 @@ export type TurnOrderByWithRelationInput = {
 
 export type TurnWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  matchId_seq?: Prisma.TurnMatchIdSeqCompoundUniqueInput
   AND?: Prisma.TurnWhereInput | Prisma.TurnWhereInput[]
   OR?: Prisma.TurnWhereInput[]
   NOT?: Prisma.TurnWhereInput | Prisma.TurnWhereInput[]
@@ -296,16 +320,19 @@ export type TurnWhereUniqueInput = Prisma.AtLeast<{
   legId?: Prisma.UuidFilter<"Turn"> | string
   teamId?: Prisma.UuidFilter<"Turn"> | string
   playerId?: Prisma.UuidFilter<"Turn"> | string
+  seq?: Prisma.IntFilter<"Turn"> | number
   score?: Prisma.IntFilter<"Turn"> | number
   dartsThrown?: Prisma.IntFilter<"Turn"> | number
   checkoutAttempts?: Prisma.IntFilter<"Turn"> | number
   forced?: Prisma.BoolFilter<"Turn"> | boolean
+  darts?: Prisma.JsonNullableFilter<"Turn">
+  stateAfter?: Prisma.JsonFilter<"Turn">
   createdAt?: Prisma.DateTimeFilter<"Turn"> | Date | string
   match?: Prisma.XOR<Prisma.MatchScalarRelationFilter, Prisma.MatchWhereInput>
   leg?: Prisma.XOR<Prisma.LegScalarRelationFilter, Prisma.LegWhereInput>
   team?: Prisma.XOR<Prisma.MatchTeamScalarRelationFilter, Prisma.MatchTeamWhereInput>
   player?: Prisma.XOR<Prisma.MatchPlayerScalarRelationFilter, Prisma.MatchPlayerWhereInput>
-}, "id">
+}, "id" | "matchId_seq">
 
 export type TurnOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -313,10 +340,13 @@ export type TurnOrderByWithAggregationInput = {
   legId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   score?: Prisma.SortOrder
   dartsThrown?: Prisma.SortOrder
   checkoutAttempts?: Prisma.SortOrder
   forced?: Prisma.SortOrder
+  darts?: Prisma.SortOrderInput | Prisma.SortOrder
+  stateAfter?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.TurnCountOrderByAggregateInput
   _avg?: Prisma.TurnAvgOrderByAggregateInput
@@ -334,19 +364,25 @@ export type TurnScalarWhereWithAggregatesInput = {
   legId?: Prisma.UuidWithAggregatesFilter<"Turn"> | string
   teamId?: Prisma.UuidWithAggregatesFilter<"Turn"> | string
   playerId?: Prisma.UuidWithAggregatesFilter<"Turn"> | string
+  seq?: Prisma.IntWithAggregatesFilter<"Turn"> | number
   score?: Prisma.IntWithAggregatesFilter<"Turn"> | number
   dartsThrown?: Prisma.IntWithAggregatesFilter<"Turn"> | number
   checkoutAttempts?: Prisma.IntWithAggregatesFilter<"Turn"> | number
   forced?: Prisma.BoolWithAggregatesFilter<"Turn"> | boolean
+  darts?: Prisma.JsonNullableWithAggregatesFilter<"Turn">
+  stateAfter?: Prisma.JsonWithAggregatesFilter<"Turn">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Turn"> | Date | string
 }
 
 export type TurnCreateInput = {
   id?: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   match: Prisma.MatchCreateNestedOneWithoutTurnsInput
   leg: Prisma.LegCreateNestedOneWithoutTurnsInput
@@ -360,19 +396,25 @@ export type TurnUncheckedCreateInput = {
   legId: string
   teamId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type TurnUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   match?: Prisma.MatchUpdateOneRequiredWithoutTurnsNestedInput
   leg?: Prisma.LegUpdateOneRequiredWithoutTurnsNestedInput
@@ -386,10 +428,13 @@ export type TurnUncheckedUpdateInput = {
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -399,19 +444,25 @@ export type TurnCreateManyInput = {
   legId: string
   teamId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type TurnUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -421,10 +472,13 @@ export type TurnUncheckedUpdateManyInput = {
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -438,20 +492,29 @@ export type TurnOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type TurnMatchIdSeqCompoundUniqueInput = {
+  matchId: string
+  seq: number
+}
+
 export type TurnCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
   legId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   score?: Prisma.SortOrder
   dartsThrown?: Prisma.SortOrder
   checkoutAttempts?: Prisma.SortOrder
   forced?: Prisma.SortOrder
+  darts?: Prisma.SortOrder
+  stateAfter?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type TurnAvgOrderByAggregateInput = {
+  seq?: Prisma.SortOrder
   score?: Prisma.SortOrder
   dartsThrown?: Prisma.SortOrder
   checkoutAttempts?: Prisma.SortOrder
@@ -463,6 +526,7 @@ export type TurnMaxOrderByAggregateInput = {
   legId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   score?: Prisma.SortOrder
   dartsThrown?: Prisma.SortOrder
   checkoutAttempts?: Prisma.SortOrder
@@ -476,6 +540,7 @@ export type TurnMinOrderByAggregateInput = {
   legId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   score?: Prisma.SortOrder
   dartsThrown?: Prisma.SortOrder
   checkoutAttempts?: Prisma.SortOrder
@@ -484,6 +549,7 @@ export type TurnMinOrderByAggregateInput = {
 }
 
 export type TurnSumOrderByAggregateInput = {
+  seq?: Prisma.SortOrder
   score?: Prisma.SortOrder
   dartsThrown?: Prisma.SortOrder
   checkoutAttempts?: Prisma.SortOrder
@@ -659,10 +725,13 @@ export type TurnUncheckedUpdateManyWithoutLegNestedInput = {
 
 export type TurnCreateWithoutMatchInput = {
   id?: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   leg: Prisma.LegCreateNestedOneWithoutTurnsInput
   team: Prisma.MatchTeamCreateNestedOneWithoutTurnsInput
@@ -674,10 +743,13 @@ export type TurnUncheckedCreateWithoutMatchInput = {
   legId: string
   teamId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -716,19 +788,25 @@ export type TurnScalarWhereInput = {
   legId?: Prisma.UuidFilter<"Turn"> | string
   teamId?: Prisma.UuidFilter<"Turn"> | string
   playerId?: Prisma.UuidFilter<"Turn"> | string
+  seq?: Prisma.IntFilter<"Turn"> | number
   score?: Prisma.IntFilter<"Turn"> | number
   dartsThrown?: Prisma.IntFilter<"Turn"> | number
   checkoutAttempts?: Prisma.IntFilter<"Turn"> | number
   forced?: Prisma.BoolFilter<"Turn"> | boolean
+  darts?: Prisma.JsonNullableFilter<"Turn">
+  stateAfter?: Prisma.JsonFilter<"Turn">
   createdAt?: Prisma.DateTimeFilter<"Turn"> | Date | string
 }
 
 export type TurnCreateWithoutTeamInput = {
   id?: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   match: Prisma.MatchCreateNestedOneWithoutTurnsInput
   leg: Prisma.LegCreateNestedOneWithoutTurnsInput
@@ -740,10 +818,13 @@ export type TurnUncheckedCreateWithoutTeamInput = {
   matchId: string
   legId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -775,10 +856,13 @@ export type TurnUpdateManyWithWhereWithoutTeamInput = {
 
 export type TurnCreateWithoutPlayerInput = {
   id?: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   match: Prisma.MatchCreateNestedOneWithoutTurnsInput
   leg: Prisma.LegCreateNestedOneWithoutTurnsInput
@@ -790,10 +874,13 @@ export type TurnUncheckedCreateWithoutPlayerInput = {
   matchId: string
   legId: string
   teamId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -825,10 +912,13 @@ export type TurnUpdateManyWithWhereWithoutPlayerInput = {
 
 export type TurnCreateWithoutLegInput = {
   id?: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   match: Prisma.MatchCreateNestedOneWithoutTurnsInput
   team: Prisma.MatchTeamCreateNestedOneWithoutTurnsInput
@@ -840,10 +930,13 @@ export type TurnUncheckedCreateWithoutLegInput = {
   matchId: string
   teamId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -878,19 +971,25 @@ export type TurnCreateManyMatchInput = {
   legId: string
   teamId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type TurnUpdateWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leg?: Prisma.LegUpdateOneRequiredWithoutTurnsNestedInput
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutTurnsNestedInput
@@ -902,10 +1001,13 @@ export type TurnUncheckedUpdateWithoutMatchInput = {
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -914,10 +1016,13 @@ export type TurnUncheckedUpdateManyWithoutMatchInput = {
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -926,19 +1031,25 @@ export type TurnCreateManyTeamInput = {
   matchId: string
   legId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type TurnUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   match?: Prisma.MatchUpdateOneRequiredWithoutTurnsNestedInput
   leg?: Prisma.LegUpdateOneRequiredWithoutTurnsNestedInput
@@ -950,10 +1061,13 @@ export type TurnUncheckedUpdateWithoutTeamInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -962,10 +1076,13 @@ export type TurnUncheckedUpdateManyWithoutTeamInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -974,19 +1091,25 @@ export type TurnCreateManyPlayerInput = {
   matchId: string
   legId: string
   teamId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type TurnUpdateWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   match?: Prisma.MatchUpdateOneRequiredWithoutTurnsNestedInput
   leg?: Prisma.LegUpdateOneRequiredWithoutTurnsNestedInput
@@ -998,10 +1121,13 @@ export type TurnUncheckedUpdateWithoutPlayerInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1010,10 +1136,13 @@ export type TurnUncheckedUpdateManyWithoutPlayerInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   legId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1022,19 +1151,25 @@ export type TurnCreateManyLegInput = {
   matchId: string
   teamId: string
   playerId: string
+  seq: number
   score: number
   dartsThrown?: number
   checkoutAttempts?: number
   forced?: boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type TurnUpdateWithoutLegInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   match?: Prisma.MatchUpdateOneRequiredWithoutTurnsNestedInput
   team?: Prisma.MatchTeamUpdateOneRequiredWithoutTurnsNestedInput
@@ -1046,10 +1181,13 @@ export type TurnUncheckedUpdateWithoutLegInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1058,10 +1196,13 @@ export type TurnUncheckedUpdateManyWithoutLegInput = {
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  seq?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   dartsThrown?: Prisma.IntFieldUpdateOperationsInput | number
   checkoutAttempts?: Prisma.IntFieldUpdateOperationsInput | number
   forced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  darts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stateAfter?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1073,10 +1214,13 @@ export type TurnSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   legId?: boolean
   teamId?: boolean
   playerId?: boolean
+  seq?: boolean
   score?: boolean
   dartsThrown?: boolean
   checkoutAttempts?: boolean
   forced?: boolean
+  darts?: boolean
+  stateAfter?: boolean
   createdAt?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   leg?: boolean | Prisma.LegDefaultArgs<ExtArgs>
@@ -1090,10 +1234,13 @@ export type TurnSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   legId?: boolean
   teamId?: boolean
   playerId?: boolean
+  seq?: boolean
   score?: boolean
   dartsThrown?: boolean
   checkoutAttempts?: boolean
   forced?: boolean
+  darts?: boolean
+  stateAfter?: boolean
   createdAt?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   leg?: boolean | Prisma.LegDefaultArgs<ExtArgs>
@@ -1107,10 +1254,13 @@ export type TurnSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   legId?: boolean
   teamId?: boolean
   playerId?: boolean
+  seq?: boolean
   score?: boolean
   dartsThrown?: boolean
   checkoutAttempts?: boolean
   forced?: boolean
+  darts?: boolean
+  stateAfter?: boolean
   createdAt?: boolean
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   leg?: boolean | Prisma.LegDefaultArgs<ExtArgs>
@@ -1124,14 +1274,17 @@ export type TurnSelectScalar = {
   legId?: boolean
   teamId?: boolean
   playerId?: boolean
+  seq?: boolean
   score?: boolean
   dartsThrown?: boolean
   checkoutAttempts?: boolean
   forced?: boolean
+  darts?: boolean
+  stateAfter?: boolean
   createdAt?: boolean
 }
 
-export type TurnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "legId" | "teamId" | "playerId" | "score" | "dartsThrown" | "checkoutAttempts" | "forced" | "createdAt", ExtArgs["result"]["turn"]>
+export type TurnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "legId" | "teamId" | "playerId" | "seq" | "score" | "dartsThrown" | "checkoutAttempts" | "forced" | "darts" | "stateAfter" | "createdAt", ExtArgs["result"]["turn"]>
 export type TurnInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.MatchDefaultArgs<ExtArgs>
   leg?: boolean | Prisma.LegDefaultArgs<ExtArgs>
@@ -1165,10 +1318,16 @@ export type $TurnPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     legId: string
     teamId: string
     playerId: string
+    seq: number
     score: number
     dartsThrown: number
     checkoutAttempts: number
+    /**
+     * Kierőszakolt kör: nem validálták
+     */
     forced: boolean
+    darts: runtime.JsonValue | null
+    stateAfter: runtime.JsonValue
     createdAt: Date
   }, ExtArgs["result"]["turn"]>
   composites: {}
@@ -1602,10 +1761,13 @@ export interface TurnFieldRefs {
   readonly legId: Prisma.FieldRef<"Turn", 'String'>
   readonly teamId: Prisma.FieldRef<"Turn", 'String'>
   readonly playerId: Prisma.FieldRef<"Turn", 'String'>
+  readonly seq: Prisma.FieldRef<"Turn", 'Int'>
   readonly score: Prisma.FieldRef<"Turn", 'Int'>
   readonly dartsThrown: Prisma.FieldRef<"Turn", 'Int'>
   readonly checkoutAttempts: Prisma.FieldRef<"Turn", 'Int'>
   readonly forced: Prisma.FieldRef<"Turn", 'Boolean'>
+  readonly darts: Prisma.FieldRef<"Turn", 'Json'>
+  readonly stateAfter: Prisma.FieldRef<"Turn", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Turn", 'DateTime'>
 }
     
