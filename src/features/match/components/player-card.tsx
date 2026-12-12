@@ -33,7 +33,7 @@ export function PlayerCard({ player, stats, up, next, interactive, onSelect }: P
         <span className="absolute -top-3 right-3 border-2 border-black bg-warning px-1.5 py-0.5 font-mono text-[10px] font-black text-black">{up ? 'UP' : 'NEXT'}</span>
       )}
       <span className="flex items-center gap-3">
-        <PlayerAvatar name={player.name} image={player.image} guest={!player.userId} size={40} />
+        <PlayerAvatar name={player.name} image={player.image} userId={player.userId} guest={!player.userId} size={40} />
         <span className="min-w-0 flex-1 truncate text-lg font-black">{player.name}</span>
       </span>
       <span className="mt-3 grid grid-cols-3 gap-3">

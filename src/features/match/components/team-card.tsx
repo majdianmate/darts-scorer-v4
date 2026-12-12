@@ -130,7 +130,7 @@ export function TeamCard({ index, team, byKey, taken, onChange, onPlayers, onAut
               {members.map((p: Candidate, n) => (
                 <li key={p.key} className="flex items-center gap-2.5 rounded-md border-2 border-[var(--mt-ink)] bg-background/50 px-3 py-2">
                   <span className="w-8 shrink-0 text-base font-black">{letter}{n + 1}</span>
-                  <PlayerAvatar name={p.name} image={p.image} guest={p.isGuest} size={36} />
+                  <PlayerAvatar name={p.name} image={p.image} userId={p.userId} guest={p.isGuest} size={36} />
                   <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
                     <span className="flex w-full items-center gap-2">
                       <span className="truncate text-base font-bold leading-tight">{p.name}</span>
@@ -151,7 +151,7 @@ export function TeamCard({ index, team, byKey, taken, onChange, onPlayers, onAut
                 <Download className="size-4" strokeWidth={3} /> Import squad
               </button>
             )}
-            <button type="button" onClick={onAdd} disabled={full} className={cn(action, 'bg-[#2DD4BF] text-[#1F2937]')}>
+            <button type="button" onClick={onAdd} disabled={full} className={cn(action, 'bg-primary text-primary-foreground')}>
               <UserPlus className="size-4" strokeWidth={3} /> Add player
             </button>
           </div>

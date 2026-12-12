@@ -1,9 +1,9 @@
+import { PlayerAvatar } from '#/components/player-avatar'
 import { useEffect, useState } from 'react'
 import { Check, Loader2, Search, X } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import { useFriends } from '#/features/friends/hooks/use-friends'
 import { useClubUserSearch } from '../hooks/use-club-user-search'
-import { avatarTone, initials } from '../lib/colors'
 
 export interface PickedUser { id: string; name: string; displayName: string; username: string; image: string | null }
 type Mode = 'friends' | 'find'
@@ -57,7 +57,7 @@ export function UserPicker({ clubId, selected, onChange, excludeIds }: Props) {
         <ul className="flex flex-wrap gap-2" aria-label="Selected players">
           {[...selected.values()].map((u) => (
             <li key={u.id} className="cl-brut-sm flex items-center gap-2 bg-primary/25 py-1 pl-1 pr-1 text-sm font-bold">
-              <Avatar u={u} size="size-6" />{u.displayName}
+              <Avatar u={u} size={24} />{u.displayName}
               <button type="button" onClick={() => toggle(u)} aria-label={`Remove ${u.displayName}`} className="grid size-6 place-items-center hover:bg-muted"><X className="size-3.5" strokeWidth={3} /></button>
             </li>
           ))}
@@ -80,7 +80,7 @@ export function UserPicker({ clubId, selected, onChange, excludeIds }: Props) {
               <li key={u.id}>
                 <button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(u)}
                   className={cn('flex w-full items-center gap-3 border-b-2 border-foreground/20 px-3 py-2 text-left last:border-0', on && 'bg-primary/25')}>
-                  <Avatar u={u} size="size-9" />
+                  <Avatar u={u} size={36} />
                   <span className="min-w-0 flex-1">
                     <b className="block truncate">{u.displayName}</b>
                     <span className="block truncate font-mono text-xs text-muted-foreground">@{u.username}</span>
@@ -106,10 +106,6 @@ export function UserPicker({ clubId, selected, onChange, excludeIds }: Props) {
   )
 }
 
-function Avatar({ u, size }: { u: PickedUser; size: string }) {
-  return (
-    <span className={cn('grid shrink-0 place-items-center overflow-hidden rounded-full border-2 border-foreground text-[10px] font-black text-[#1F2937]', size)} style={{ background: avatarTone(u.name) }}>
-      {u.image ? <img src={u.image} alt="" className="size-full object-cover" /> : initials(u.name)}
-    </span>
-  )
+function Avatar({ u, size }: { u: PickedUser; size: number }) {
+  return <PlayerAvatar name={u.name} image={u.image} userId={u.id} shape="circle" size={size} border={2} />
 }

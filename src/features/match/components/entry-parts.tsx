@@ -15,7 +15,7 @@ export function EntryPanel({ title, hints, children }: { title: string; hints: R
       <div className="space-y-5 p-5">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-2xl font-black uppercase tracking-tight">{title}</h3>
-          <span className="-rotate-2 border-2 border-[var(--mt-ink)] bg-[#2DD4BF] px-2 py-0.5 font-mono text-[11px] font-black uppercase text-[#1F2937]">Your turn</span>
+          <span className="-rotate-2 border-2 border-[var(--mt-ink)] bg-primary px-2 py-0.5 font-mono text-[11px] font-black uppercase text-primary-foreground">Your turn</span>
         </div>
         {children}
       </div>
@@ -40,7 +40,7 @@ export function Tile({ label, value, className }: { label: string; value: ReactN
 
 export function EnterButton({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="mt-box-sm mt-press flex h-16 shrink-0 items-center gap-2 bg-[#2DD4BF] px-6 text-xl font-black uppercase text-[#1F2937]">
+    <button type="button" onClick={onClick} className="mt-box-sm mt-press flex h-16 shrink-0 items-center gap-2 bg-primary px-6 text-xl font-black uppercase text-primary-foreground">
       Enter <CornerDownLeft className="size-5" strokeWidth={3} />
     </button>
   )
@@ -52,7 +52,7 @@ export function Message({ check }: { check: Check }) {
   const bad = check.state === 'error'
   return (
     <p className={cn('flex min-h-6 items-center gap-2 text-sm font-bold', bad ? 'text-red-500' : 'text-foreground')}>
-      {bad ? <AlertTriangle className="size-4" strokeWidth={3} /> : <CheckIcon className="size-4 text-[#2DD4BF]" strokeWidth={4} />}
+      {bad ? <AlertTriangle className="size-4" strokeWidth={3} /> : <CheckIcon className="size-4 text-primary" strokeWidth={4} />}
       {check.message}
     </p>
   )

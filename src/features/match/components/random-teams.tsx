@@ -81,10 +81,10 @@ export function RandomTeams({ onClose, candidates, initial, initialCount, onGene
               <li key={c.key}>
                 <button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(c.key)}
                   className="flex w-full items-center gap-3 border-b-2 border-dashed border-foreground/20 px-3 py-2.5 text-left last:border-0 hover:bg-muted">
-                  <span className={cn('grid size-6 shrink-0 place-items-center rounded-md border-2 border-[var(--mt-ink)]', on ? 'bg-[#2DD4BF] text-[#1F2937]' : 'bg-card')}>
+                  <span className={cn('grid size-6 shrink-0 place-items-center rounded-md border-2 border-[var(--mt-ink)]', on ? 'bg-primary text-primary-foreground' : 'bg-card')}>
                     {on && <Check className="size-4" strokeWidth={4} />}
                   </span>
-                  <PlayerAvatar name={c.name} image={c.image} guest={c.isGuest} size={40} />
+                  <PlayerAvatar name={c.name} image={c.image} userId={c.userId} guest={c.isGuest} size={40} />
                   <span className="min-w-0 flex-1 truncate font-bold">{c.name}{c.isGuest && <span className="ml-2 text-xs font-black uppercase text-muted-foreground">guest</span>}</span>
                   {!c.isGuest && <EloBadge elo={c.elo} />}
                 </button>
@@ -98,7 +98,7 @@ export function RandomTeams({ onClose, candidates, initial, initialCount, onGene
         {error && <p className="text-sm font-black uppercase text-warning">{error}</p>}
 
         <button type="button" onClick={generate} disabled={!!error}
-          className="mt-box-sm mt-press flex w-full items-center justify-center gap-2 bg-[#2DD4BF] py-3 font-black uppercase text-[#1F2937]">
+          className="mt-box-sm mt-press flex w-full items-center justify-center gap-2 bg-primary py-3 font-black uppercase text-primary-foreground">
           <Shuffle className="size-5" strokeWidth={3} /> Generate teams
         </button>
       </div>

@@ -49,7 +49,7 @@ export function TotalEntry({ remaining, outMode, lastVisit, initial, onSubmit }:
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); submit() } }}
           className={cn(
             'h-16 min-w-0 flex-1 rounded-md border-2 bg-card px-4 text-3xl font-black tabular-nums text-foreground outline-none placeholder:text-muted-foreground/40 focus:ring-4',
-            check.state === 'error' ? 'border-red-500 bg-red-500/10 focus:ring-red-500/40' : 'border-[var(--mt-ink)] focus:ring-[#2DD4BF]',
+            check.state === 'error' ? 'border-red-500 bg-red-500/10 focus:ring-red-500/40' : 'border-[var(--mt-ink)] focus:ring-primary',
           )}
         />
         <EnterButton onClick={submit} />

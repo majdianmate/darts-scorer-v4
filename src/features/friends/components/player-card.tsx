@@ -1,3 +1,5 @@
+import { PlayerTag } from '#/components/player-tag'
+import { PlayerAvatar } from '#/components/player-avatar'
 import { useState } from 'react'
 import { MoreHorizontal, X } from 'lucide-react'
 import { cn } from '#/lib/utils'
@@ -6,7 +8,6 @@ import type { FriendEntry } from '../types/friend.types'
 const BANDS = ['bg-primary', 'bg-warning', 'bg-brand-deep', 'bg-foreground'] as const
 const TILTS = ['-1.5deg', '1deg', '-0.5deg', '1.5deg']
 
-const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?'
 
 interface PlayerCardProps {
   entry: FriendEntry
@@ -35,14 +36,9 @@ export function PlayerCard({ entry, index, busy, onRemove, onBlock }: PlayerCard
         </div>
 
         <div className="px-5 pb-5">
-          <div className="halftone relative -mt-12 grid size-24 place-items-center overflow-hidden rounded-full border-[3px] border-foreground bg-primary">
-            {user.image ? (
-              <img src={user.image} alt="" className="size-full object-cover" />
-            ) : (
-              <span className="display grid size-16 place-items-center rounded-full border-[3px] border-foreground bg-card text-2xl text-foreground">{initials(user.name)}</span>
-            )}
-          </div>
+          <PlayerAvatar name={user.name} image={user.image} userId={user.id} shape="circle" size={96} border={3} className="relative -mt-12" fallbackClassName="display bg-card text-3xl text-foreground" />
           <h3 className="display mt-3 truncate text-3xl">{user.displayName}</h3>
+          <div className="mt-1"><PlayerTag userId={user.id} /></div>
           <p className="mt-1 inline-block bg-foreground px-2 py-0.5 font-mono text-sm font-bold text-background">@{user.username}</p>
 
           {/* A statisztikák a meccs-rendszerből jönnek majd; addig üres jelölők. */}

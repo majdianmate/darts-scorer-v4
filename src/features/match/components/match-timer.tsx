@@ -16,7 +16,7 @@ export function MatchTimer({ since, until }: { since: Date; until: Date | null }
   const m = Math.floor((secs % 3600) / 60)
   const s = secs % 60
   return (
-    <span className="rounded-md bg-[var(--mt-ink)] px-2.5 py-1.5 font-mono text-sm font-black tabular-nums text-[#2DD4BF]">
+    <span className="rounded-md bg-[var(--mt-ink)] px-2.5 py-1.5 font-mono text-sm font-black tabular-nums text-primary">
       {h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`}
     </span>
   )

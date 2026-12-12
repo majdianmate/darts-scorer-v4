@@ -408,6 +408,7 @@ export const ModelName = {
   ClubSquad: 'ClubSquad',
   ClubSquadMember: 'ClubSquadMember',
   Friendship: 'Friendship',
+  UserItem: 'UserItem',
   CurrencyTransaction: 'CurrencyTransaction',
   Bet: 'Bet',
   BetEntry: 'BetEntry'
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship" | "currencyTransaction" | "bet" | "betEntry"
+    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship" | "userItem" | "currencyTransaction" | "bet" | "betEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1244,6 +1245,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    UserItem: {
+      payload: Prisma.$UserItemPayload<ExtArgs>
+      fields: Prisma.UserItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>
+        }
+        findFirst: {
+          args: Prisma.UserItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>
+        }
+        findMany: {
+          args: Prisma.UserItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>[]
+        }
+        create: {
+          args: Prisma.UserItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>
+        }
+        createMany: {
+          args: Prisma.UserItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>[]
+        }
+        delete: {
+          args: Prisma.UserItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>
+        }
+        update: {
+          args: Prisma.UserItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserItemPayload>
+        }
+        aggregate: {
+          args: Prisma.UserItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserItem>
+        }
+        groupBy: {
+          args: Prisma.UserItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserItemCountAggregateOutputType> | number
+        }
+      }
+    }
     CurrencyTransaction: {
       payload: Prisma.$CurrencyTransactionPayload<ExtArgs>
       fields: Prisma.CurrencyTransactionFieldRefs
@@ -1521,7 +1596,8 @@ export const UserScalarFieldEnum = {
   scoreEntry: 'scoreEntry',
   elo: 'elo',
   eloMatches: 'eloMatches',
-  balance: 'balance'
+  balance: 'balance',
+  equipped: 'equipped'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -1680,6 +1756,16 @@ export const FriendshipScalarFieldEnum = {
 export type FriendshipScalarFieldEnum = (typeof FriendshipScalarFieldEnum)[keyof typeof FriendshipScalarFieldEnum]
 
 
+export const UserItemScalarFieldEnum = {
+  userId: 'userId',
+  itemId: 'itemId',
+  qty: 'qty',
+  acquiredAt: 'acquiredAt'
+} as const
+
+export type UserItemScalarFieldEnum = (typeof UserItemScalarFieldEnum)[keyof typeof UserItemScalarFieldEnum]
+
+
 export const CurrencyTransactionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -1765,14 +1851,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -1780,6 +1858,14 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -1852,20 +1938,6 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'MatchStatus'
- */
-export type EnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus'>
-    
-
-
-/**
- * Reference to a field of type 'MatchStatus[]'
- */
-export type ListEnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -1876,6 +1948,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'MatchStatus'
+ */
+export type EnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MatchStatus[]'
+ */
+export type ListEnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus[]'>
     
 
 
@@ -2152,6 +2238,7 @@ export type GlobalOmitConfig = {
   clubSquad?: Prisma.ClubSquadOmit
   clubSquadMember?: Prisma.ClubSquadMemberOmit
   friendship?: Prisma.FriendshipOmit
+  userItem?: Prisma.UserItemOmit
   currencyTransaction?: Prisma.CurrencyTransactionOmit
   bet?: Prisma.BetOmit
   betEntry?: Prisma.BetEntryOmit

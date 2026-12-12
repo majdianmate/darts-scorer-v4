@@ -21,7 +21,7 @@ interface Subject {
   name: string
 }
 
-const chip = (on: boolean) => cn('mt-box-sm mt-press px-3 py-2 text-sm font-black uppercase', on ? 'bg-[#2DD4BF] text-[#1F2937]' : 'bg-card text-foreground')
+const chip = (on: boolean) => cn('mt-box-sm mt-press px-3 py-2 text-sm font-black uppercase', on ? 'bg-primary text-primary-foreground' : 'bg-card text-foreground')
 const Step = ({ n, children }: { n: number; children: string }) => <p className="mb-2 font-mono text-[11px] font-black uppercase tracking-wider text-muted-foreground">{n} · {children}</p>
 
 /** Új állítás: alany (meccs / csapat / játékos, szétbontva) → metrika → határ → TRUE / FALSE → tét. */
@@ -134,7 +134,7 @@ export function NewBetBuilder({ matchId, teams, existing, onDone }: { matchId: s
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex">
               {OPS.map((o) => (
-                <button key={o} type="button" aria-label={`Operator ${OP_LABEL[o]}`} onClick={() => setOp(o)} className={cn('mt-box-sm w-10 py-2 font-mono text-lg font-black', op === o ? 'bg-[#2DD4BF] text-[#1F2937]' : 'bg-card')}>
+                <button key={o} type="button" aria-label={`Operator ${OP_LABEL[o]}`} onClick={() => setOp(o)} className={cn('mt-box-sm w-10 py-2 font-mono text-lg font-black', op === o ? 'bg-primary text-primary-foreground' : 'bg-card')}>
                   {OP_LABEL[o]}
                 </button>
               ))}
@@ -181,7 +181,7 @@ export function NewBetBuilder({ matchId, teams, existing, onDone }: { matchId: s
           type="button"
           disabled={place.isPending || !canAfford}
           onClick={submit}
-          className={cn('mt-box-sm mt-press mt-3 w-full px-5 py-3 text-lg font-black uppercase text-[#1F2937] disabled:opacity-60', match ? 'bg-[#2DD4BF]' : 'bg-warning')}
+          className={cn('mt-box-sm mt-press mt-3 w-full px-5 py-3 text-lg font-black uppercase disabled:opacity-60', match ? 'bg-primary text-primary-foreground' : 'bg-warning text-[#1F2937]')}
         >
           {place.isPending ? 'Placing…' : match ? 'Join this bet' : 'Place bet'}
         </button>

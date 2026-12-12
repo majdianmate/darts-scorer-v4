@@ -16,7 +16,10 @@ import { TeamPanel } from '../components/team-panel'
 import { VisitsChart } from '../components/visits-chart'
 import { legsToWin } from '../engine/structure'
 import { MatchError } from '../errors/match-error'
+import { VictoryOverlay } from '#/features/shop/components/victory/victory-overlay'
+import { useVictory } from '#/features/shop/hooks/use-victory'
 import { useMatch } from '../hooks/use-match'
+import { withLiveColors } from '../lib/live-colors'
 import { useMatchChannel } from '../hooks/use-match-channel'
 import { useSetStarter } from '../hooks/use-set-starter'
 import { useSubmitVisit } from '../hooks/use-submit-visit'
@@ -29,7 +32,6 @@ import { matchStats } from '../lib/match-stats'
 import { leaderOf, STAT_TILES } from '../lib/stats-tiles'
 import { toVisitPayload } from '../lib/to-visit-input'
 import type { Visit } from '../lib/visit-input'
-import { withLiveColors } from '../lib/live-colors'
 
 /** /match/$matchId: az élő meccs. Az állást a szerver-visszaigazolt állapot adja, a pontbevitel a felhasználó saját módjában. */
 export function MatchPage({ matchId }: { matchId: string }) {
@@ -57,12 +59,28 @@ export function MatchPage({ matchId }: { matchId: string }) {
   }, [m?.version])
 
   // A meccs vége (amit ebben az oldalban látunk lezárulni) megnyitja az összegzést; visszavonásnál becsukódik
+  // Előtte a záró dobást dobó játékos victory effektje játszódik le (ha van), utána nyílik az összegzés
   const status = m?.status
   const prevStatus = useRef(status)
+  const victory = useVictory()
+  const endToken = useRef(0)
   useEffect(() => {
-    if (prevStatus.current === 'ONGOING' && status === 'ENDED') setResultOpen(true)
-    if (status !== 'ENDED') setResultOpen(false)
+    if (prevStatus.current === 'ONGOING' && status === 'ENDED' && m) {
+      const token = ++endToken.current
+      const closing = [...rows].reverse().find((r) => r.checkout)
+      const player = closing ? m.teams.flatMap((t) => t.players).find((p) => p.id === closing.playerId) : undefined
+      const team = m.teams.find((t) => t.id === m.winnerTeamId)
+      void victory
+        .run({ userId: player?.userId ?? null, title: team?.name ?? player?.name ?? 'Winner', subtitle: player ? `Checkout by ${player.name}` : undefined, color: team?.color ?? '#F59E0B' })
+        .then(() => { if (endToken.current === token) setResultOpen(true) })
+    }
+    if (status !== 'ENDED') {
+      endToken.current++
+      setResultOpen(false)
+      victory.finish()
+    }
     prevStatus.current = status
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status])
 
   if (isPending) return <PageSpinner />
@@ -165,9 +183,11 @@ export function MatchPage({ matchId }: { matchId: string }) {
         >
           <BarChart3 className="size-4" strokeWidth={3} /> Visits
         </button>
+
         <button type="button" onClick={() => setBetsOpen(true)} className="mt-box-sm mt-press inline-flex items-center gap-2 bg-card px-3 py-2 text-sm font-black uppercase text-foreground">
           <Dices className="size-4" strokeWidth={3} /> Bets
         </button>
+
         {m.status === 'ENDED' && m.winnerTeamId && (
           <button type="button" onClick={() => setResultOpen(true)} className="mt-box-sm mt-press inline-flex items-center gap-2 bg-warning px-3 py-2 text-sm font-black uppercase text-[#1F2937]">
             <Trophy className="size-4" strokeWidth={3} /> Result
@@ -226,16 +246,18 @@ export function MatchPage({ matchId }: { matchId: string }) {
           remaining={throwingRemaining}
           outMode={m.game.outMode}
           lastVisit={lastVisit}
-          enabled={!chart && !settingsOpen}
+          enabled={!chart}
           askCheckout={m.game.askCheckout}
           celebrate={m.game.celebrate}
           onSubmit={save}
         />
       )}
 
-      {settingsOpen && live && <MatchSettingsDialog match={m} onClose={() => setSettingsOpen(false)} />}
       {betsOpen && <MatchBetsDialog matchId={matchId} teams={m.teams.map((t) => ({ id: t.id, name: t.name, color: t.color, players: t.players.map((p) => ({ id: p.id, name: p.name })) }))} onClose={() => setBetsOpen(false)} />}
 
+      {settingsOpen && live && <MatchSettingsDialog match={m} onClose={() => setSettingsOpen(false)} />}
+
+      {victory.show && <VictoryOverlay fxId={victory.show.fxId} title={victory.show.title} subtitle={victory.show.subtitle} color={victory.show.color} onDone={victory.finish} />}
       {m.status === 'ENDED' && resultOpen && <MatchResult match={m} rows={rows} stats={stats} onClose={() => setResultOpen(false)} />}
     </div>
   )

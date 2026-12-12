@@ -41,7 +41,7 @@ export function ClubLeaderboard({ clubId, myMemberId }: { clubId: string; myMemb
               <span className={cn('cl-display grid size-11 shrink-0 place-items-center border-[3px] border-foreground text-xl', rank >= 0 && rank < 3 ? PODIUM[rank] : 'bg-muted text-foreground')}>
                 {rank === 0 ? <Crown className="size-6" strokeWidth={3} /> : rank >= 0 ? rank + 1 : '–'}
               </span>
-              <PlayerAvatar name={r.name} image={r.image} guest={false} size={44} />
+              <PlayerAvatar name={r.name} image={r.image} userId={r.userId} guest={false} size={44} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-lg font-black">
                   {r.name}

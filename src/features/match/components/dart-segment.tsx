@@ -37,7 +37,7 @@ export function DartSegment({ value, mult, active, problem, label, tag, inputRef
         className={cn(
           'relative rounded-md border-2 transition-shadow',
           problem ? 'border-red-500 bg-red-500/10' : 'border-[var(--mt-ink)] bg-card',
-          active && (problem ? 'ring-4 ring-red-500/40' : 'ring-4 ring-[#2DD4BF]'),
+          active && (problem ? 'ring-4 ring-red-500/40' : 'ring-4 ring-primary'),
         )}
       >
         <input

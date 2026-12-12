@@ -86,7 +86,7 @@ export function OverviewStep({ draft, byKey }: { draft: Draft; byKey: Lookup }) 
                   return (
                     <li key={k} className="flex items-center gap-2 text-sm font-bold">
                       <span className="w-6 font-mono text-xs text-muted-foreground">{TEAM_LETTERS[i]}{idx + 1}</span>
-                      <PlayerAvatar name={c?.name ?? '?'} image={c?.image ?? null} guest={c?.isGuest} size={26} />
+                      <PlayerAvatar name={c?.name ?? '?'} image={c?.image ?? null} userId={c?.userId} guest={c?.isGuest} size={26} />
                       <span className="min-w-0 flex-1 truncate">{c?.name ?? '?'}</span>
                       {c && !c.isGuest && <EloBadge elo={c.elo} />}
                     </li>

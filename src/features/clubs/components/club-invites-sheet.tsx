@@ -1,3 +1,4 @@
+import { PlayerAvatar } from '#/components/player-avatar'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Check, X } from 'lucide-react'
@@ -8,7 +9,6 @@ import { useGetIncomingClubInvites } from '../hooks/use-get-incoming-club-invite
 import { useRejectClubInvite } from '../hooks/use-reject-club-invite'
 import { useGetSentClubInvites } from '../hooks/use-get-sent-club-invites'
 import { useWithdrawClubInvite } from '../hooks/use-withdraw-club-invite'
-import { initials } from '../lib/colors'
 import { ClubBanner } from './club-banner'
 import { Sheet, SheetHeader } from './sheet'
 
@@ -88,9 +88,7 @@ function Content() {
               const name = personName(s.user) ?? ''
               return (
                 <li key={s.id} className="cl-rise cl-brut flex items-center gap-4 bg-card p-4" style={{ animationDelay: `${n * 70}ms` }}>
-                  <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-foreground bg-warning font-black text-primary-foreground">
-                    {s.user?.image ? <img src={s.user.image} alt="" className="size-full object-cover" /> : initials(name)}
-                  </span>
+                  <PlayerAvatar name={name} image={s.user?.image} userId={s.user?.id} shape="circle" size={48} border={3} fallbackClassName="bg-warning text-primary-foreground" />
                   <div className="min-w-0 flex-1">
                     <p className="cl-display truncate text-xl">{name}</p>
                     <p className="truncate font-mono text-xs font-bold text-muted-foreground">@{s.user?.username} → {s.club.name}</p>

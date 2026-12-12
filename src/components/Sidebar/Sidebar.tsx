@@ -1,20 +1,21 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, LayoutDashboard, Megaphone, Menu, Settings, Shield, Swords, Target, Users, X, Dices } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, Dices, LayoutDashboard, Megaphone, Menu, Settings, Shield, ShoppingBag, Swords, Target, Users, X } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
+import { useOpenBets } from '#/features/bets/hooks/use-bets'
+import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { cn } from '#/lib/utils'
+import { useApplyPalette } from '#/features/shop/hooks/use-apply-palette'
 import { applyStoredReduceMotion } from '#/features/auth/components/settings/use-reduce-motion'
 import { useLiveMatch } from './live-match'
 import { LiveMatchCard } from './live-match-card'
+import { SidebarWallet } from './sidebar-wallet'
 import { MenuList, type MenuEntry } from './menu-list'
 import { SectionLabel } from './section-label'
 import { ThemeSwitch } from './theme-switch'
 import { UserCard } from './user-card'
 import { useMedia } from './use-media'
 import { useThemeMode } from './use-theme-mode'
-import { useWallet } from '#/features/wallet/hooks/use-wallet'
-import { useOpenBets } from '#/features/bets/hooks/use-bets'
-import { SidebarWallet } from './sidebar-wallet'
 import './sidebar.css'
 
 const COLLAPSE_KEY = 'sidebar-collapsed'
@@ -43,6 +44,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const collapsed = isDesktop && collapsedPref
 
   useEffect(() => { applyStoredReduceMotion() }, [])
+  useApplyPalette()
 
   useEffect(() => { try { localStorage.setItem(COLLAPSE_KEY, collapsedPref ? '1' : '0') } catch { /* nincs tároló */ } }, [collapsedPref])
   useEffect(() => setMobileOpen(false), [pathname])
@@ -61,10 +63,12 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const menu: MenuEntry[] = [
     { to: '/', label: 'Dashboard', icon: <LayoutDashboard {...ICON} /> },
     { to: '/clubs', label: 'Clubs', icon: <Shield {...ICON} />, badge: { count: CLUB_INVITES } },
-    { to: '/friends', label: 'Friends', icon: <Users {...ICON} />, badge: { count: incoming?.length ?? 0 } },
     { to: '/match', label: 'Match', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
+    { to: '/friends', label: 'Friends', icon: <Users {...ICON} />, badge: { count: incoming?.length ?? 0 } },
+    // Pont a jelvényen: a mai napi jutalom még felvehető
     { to: '/bets', label: 'Bets', icon: <Dices {...ICON} />, badge: { count: openBets?.length ?? 0 } },
     { to: '/wallet', label: 'Wallet', icon: <Coins {...ICON} />, badge: { dot: !!wallet && !wallet.claimedToday } },
+    { to: '/shop', label: 'Shop', icon: <ShoppingBag {...ICON} /> },
   ]
   const more: MenuEntry[] = [
     { to: '/settings', label: 'Settings', icon: <Settings {...ICON} /> },

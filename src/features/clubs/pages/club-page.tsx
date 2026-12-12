@@ -11,11 +11,12 @@ import { SquadIcon } from '../components/squad-icon'
 import { SquadModal } from '../components/squad-modal'
 import { ClubLeaderboard } from '../components/club-leaderboard'
 import { ClubMatches } from '#/features/match/components/club-matches'
+import { NewMatchLauncher } from '#/features/match/components/new-match-launcher'
 import { useClub } from '../hooks/use-club'
 import { acceptedMembers, memberName } from '../lib/club-view'
-import { avatarTone, initials, onColor } from '../lib/colors'
+import { onColor } from '../lib/colors'
+import { PlayerAvatar } from '#/components/player-avatar'
 import { canEditClub } from '../lib/permissions'
-import { NewMatchLauncher } from '#/features/match/components/new-match-launcher'
 
 /** A klub oldala. A Match gomb az új meccs ablakát nyitja meg a klubbal előre kiválasztva. */
 export function ClubPage({ clubId }: { clubId: string }) {
@@ -60,7 +61,7 @@ export function ClubPage({ clubId }: { clubId: string }) {
         <div className="absolute inset-0 bg-black/45" />
         <div className="cl-dots absolute inset-0" />
         <div className="relative flex min-h-[24rem] flex-col justify-between gap-6 p-4 md:p-8">
-          <button type="button" onClick={back} className="cl-brut-sm cl-press inline-flex w-fit items-center gap-1 bg-card px-3 py-2 text-sm font-black uppercase text-[#1F2937]">
+          <button type="button" onClick={back} className="cl-brut-sm cl-press inline-flex w-fit items-center gap-1 bg-card px-3 py-2 text-sm font-black uppercase text-foreground">
             <ArrowLeft className="size-4" strokeWidth={3} /> Clubs
           </button>
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -74,12 +75,12 @@ export function ClubPage({ clubId }: { clubId: string }) {
             <div className="flex flex-wrap items-center gap-4">
               <HeroBtn onClick={() => setSheet('edit')} locked={!editable} hint="Captains and leaders only" icon={<Pencil className="size-4" strokeWidth={3} />}>Edit club</HeroBtn>
               <HeroBtn onClick={() => setSheet('members')} icon={<Users className="size-4" strokeWidth={3} />}>Manage members</HeroBtn>
-              <button type="button" onClick={() => {matchOpen && <NewMatchLauncher clubId={club.id} onClose={closeMatch} />}} className="cl-brut cl-press cl-match-halo inline-flex h-16 items-center gap-2 bg-warning px-6 text-xl font-black uppercase text-[#1F2937]">
+              <button type="button" onClick={() => setMatchOpen(true)} className="cl-brut cl-press cl-match-halo inline-flex h-16 items-center gap-2 bg-warning px-6 text-xl font-black uppercase text-[#1F2937]">
                 <Target className="size-6" strokeWidth={3} /> Match
               </button>
             </div>
           </div>
-        </div>  
+        </div>
       </header>
 
       <div className="mx-auto w-full max-w-5xl space-y-12">
@@ -98,8 +99,7 @@ export function ClubPage({ clubId }: { clubId: string }) {
                       {people.slice(0, 4).map((m) => {
                         const name = memberName(m)
                         return (
-                          <span key={m.id} title={name} style={{ background: avatarTone(name) }}
-                            className={cn('-ml-1 grid size-6 place-items-center rounded-full border-2 border-foreground text-[8px] font-black text-[#1F2937] first:ml-0', m.role === 'GUEST' && 'border-dashed')}>{initials(name)}</span>
+                          <PlayerAvatar key={m.id} name={name} image={m.user?.image} userId={m.user?.id} guest={m.role === 'GUEST'} shape="circle" size={24} border={2} className="-ml-1 first:ml-0" />
                         )
                       })}
                     </span>
@@ -109,7 +109,7 @@ export function ClubPage({ clubId }: { clubId: string }) {
             })}
             <li>
               <button type="button" onClick={() => openSquad(null)}
-                className="cl-hatch cl-brut-sm cl-press flex size-36 flex-col items-center justify-center gap-2 bg-card" style={{ boxShadow: '6px 6px 0 #0D9488' }}>
+                className="cl-hatch cl-brut-sm cl-press flex size-36 flex-col items-center justify-center gap-2 bg-card" style={{ boxShadow: '6px 6px 0 var(--dark-cyan)' }}>
                 <Plus className="size-8" strokeWidth={3} />
                 <span className="cl-display text-xs">New squad</span>
               </button>
@@ -124,7 +124,7 @@ export function ClubPage({ clubId }: { clubId: string }) {
         <section>
           <div className="mb-6 flex items-center justify-between gap-4">
             <h2 className="cl-display text-3xl">Members <span className="font-mono text-base font-bold text-muted-foreground">({club._memberCount})</span></h2>
-            <button type="button" onClick={() => setSheet('members')} className="cl-brut-sm cl-press bg-[#0D9488] px-4 py-2 text-sm font-black uppercase text-white" style={{ boxShadow: '4px 4px 0 var(--cl-ink)' }}>Manage</button>
+            <button type="button" onClick={() => setSheet('members')} className="cl-brut-sm cl-press bg-[var(--dark-cyan)] px-4 py-2 text-sm font-black uppercase text-white" style={{ boxShadow: '4px 4px 0 var(--cl-ink)' }}>Manage</button>
           </div>
           <ul className="grid grid-cols-2 gap-x-3 gap-y-5 lg:grid-cols-4">
             {members.map((m) => <MemberCard key={m.id} member={m} isMe={m.id === club.myMemberId} />)}
@@ -135,6 +135,7 @@ export function ClubPage({ clubId }: { clubId: string }) {
       <ClubSheet open={sheet === 'edit'} club={club} onClose={closeSheet} />
       <MemberManager open={sheet === 'members'} club={club} onClose={closeSheet} />
       <SquadModal open={squadOpen} onClose={closeSquad} club={club} squadId={squadId} />
+      {matchOpen && <NewMatchLauncher clubId={club.id} onClose={closeMatch} />}
     </div>
   )
 }
@@ -142,7 +143,7 @@ export function ClubPage({ clubId }: { clubId: string }) {
 function HeroBtn({ children, icon, onClick, locked, hint }: { children: ReactNode; icon: ReactNode; onClick: () => void; locked?: boolean; hint?: string }) {
   return (
     <button type="button" onClick={locked ? undefined : onClick} aria-disabled={locked} title={locked ? hint : undefined}
-      className={cn('cl-brut-sm inline-flex h-12 items-center gap-2 bg-card px-4 text-sm font-black uppercase text-[#1F2937]', locked ? 'cl-locked' : 'cl-press')} style={{ boxShadow: '6px 6px 0 #0D9488' }}>
+    className={cn('cl-brut-sm inline-flex h-12 items-center gap-2 bg-card px-4 text-sm font-black uppercase text-foreground', locked ? 'cl-locked' : 'cl-press')} style={{ boxShadow: '6px 6px 0 var(--dark-cyan)' }}>
       {icon}{children}
     </button>
   )

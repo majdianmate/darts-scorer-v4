@@ -93,6 +93,7 @@ export type UserCountAggregateOutputType = {
   elo: number
   eloMatches: number
   balance: number
+  equipped: number
   _all: number
 }
 
@@ -164,6 +165,7 @@ export type UserCountAggregateInputType = {
   elo?: true
   eloMatches?: true
   balance?: true
+  equipped?: true
   _all?: true
 }
 
@@ -270,6 +272,7 @@ export type UserGroupByOutputType = {
   elo: number
   eloMatches: number
   balance: number
+  equipped: runtime.JsonValue
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -312,6 +315,8 @@ export type UserWhereInput = {
   elo?: Prisma.IntFilter<"User"> | number
   eloMatches?: Prisma.IntFilter<"User"> | number
   balance?: Prisma.IntFilter<"User"> | number
+  equipped?: Prisma.JsonFilter<"User">
+  items?: Prisma.UserItemListRelationFilter
   transactions?: Prisma.CurrencyTransactionListRelationFilter
   betsCreated?: Prisma.BetListRelationFilter
   betEntries?: Prisma.BetEntryListRelationFilter
@@ -346,6 +351,8 @@ export type UserOrderByWithRelationInput = {
   elo?: Prisma.SortOrder
   eloMatches?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  equipped?: Prisma.SortOrder
+  items?: Prisma.UserItemOrderByRelationAggregateInput
   transactions?: Prisma.CurrencyTransactionOrderByRelationAggregateInput
   betsCreated?: Prisma.BetOrderByRelationAggregateInput
   betEntries?: Prisma.BetEntryOrderByRelationAggregateInput
@@ -383,6 +390,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   elo?: Prisma.IntFilter<"User"> | number
   eloMatches?: Prisma.IntFilter<"User"> | number
   balance?: Prisma.IntFilter<"User"> | number
+  equipped?: Prisma.JsonFilter<"User">
+  items?: Prisma.UserItemListRelationFilter
   transactions?: Prisma.CurrencyTransactionListRelationFilter
   betsCreated?: Prisma.BetListRelationFilter
   betEntries?: Prisma.BetEntryListRelationFilter
@@ -417,6 +426,7 @@ export type UserOrderByWithAggregationInput = {
   elo?: Prisma.SortOrder
   eloMatches?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  equipped?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -444,6 +454,7 @@ export type UserScalarWhereWithAggregatesInput = {
   elo?: Prisma.IntWithAggregatesFilter<"User"> | number
   eloMatches?: Prisma.IntWithAggregatesFilter<"User"> | number
   balance?: Prisma.IntWithAggregatesFilter<"User"> | number
+  equipped?: Prisma.JsonWithAggregatesFilter<"User">
 }
 
 export type UserCreateInput = {
@@ -463,6 +474,8 @@ export type UserCreateInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -497,6 +510,8 @@ export type UserUncheckedCreateInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -531,6 +546,8 @@ export type UserUpdateInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -565,6 +582,8 @@ export type UserUncheckedUpdateInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -599,6 +618,7 @@ export type UserCreateManyInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type UserUpdateManyMutationInput = {
@@ -618,6 +638,7 @@ export type UserUpdateManyMutationInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -637,6 +658,7 @@ export type UserUncheckedUpdateManyInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -656,6 +678,7 @@ export type UserCountOrderByAggregateInput = {
   elo?: Prisma.SortOrder
   eloMatches?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  equipped?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
@@ -932,6 +955,20 @@ export type UserUpdateOneWithoutFriendshipsBlockedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFriendshipsBlockedInput, Prisma.UserUpdateWithoutFriendshipsBlockedInput>, Prisma.UserUncheckedUpdateWithoutFriendshipsBlockedInput>
 }
 
+export type UserCreateNestedOneWithoutItemsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutItemsInput, Prisma.UserUncheckedCreateWithoutItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutItemsInput, Prisma.UserUncheckedCreateWithoutItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutItemsInput
+  upsert?: Prisma.UserUpsertWithoutItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutItemsInput, Prisma.UserUpdateWithoutItemsInput>, Prisma.UserUncheckedUpdateWithoutItemsInput>
+}
+
 export type UserCreateNestedOneWithoutTransactionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTransactionsInput
@@ -991,6 +1028,8 @@ export type UserCreateWithoutMatchesCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -1024,6 +1063,8 @@ export type UserUncheckedCreateWithoutMatchesCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -1073,6 +1114,8 @@ export type UserUpdateWithoutMatchesCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -1106,6 +1149,8 @@ export type UserUncheckedUpdateWithoutMatchesCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -1139,6 +1184,8 @@ export type UserCreateWithoutMatchPlayersInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -1172,6 +1219,8 @@ export type UserUncheckedCreateWithoutMatchPlayersInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -1221,6 +1270,8 @@ export type UserUpdateWithoutMatchPlayersInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -1254,6 +1305,8 @@ export type UserUncheckedUpdateWithoutMatchPlayersInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -1287,6 +1340,8 @@ export type UserCreateWithoutClubsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -1320,6 +1375,8 @@ export type UserUncheckedCreateWithoutClubsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -1358,6 +1415,8 @@ export type UserCreateWithoutClubsUpdatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -1391,6 +1450,8 @@ export type UserUncheckedCreateWithoutClubsUpdatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -1440,6 +1501,8 @@ export type UserUpdateWithoutClubsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -1473,6 +1536,8 @@ export type UserUncheckedUpdateWithoutClubsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -1517,6 +1582,8 @@ export type UserUpdateWithoutClubsUpdatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -1550,6 +1617,8 @@ export type UserUncheckedUpdateWithoutClubsUpdatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -1583,6 +1652,8 @@ export type UserCreateWithoutClubMembershipsInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -1616,6 +1687,8 @@ export type UserUncheckedCreateWithoutClubMembershipsInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -1654,6 +1727,8 @@ export type UserCreateWithoutClubInvitesSentInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -1687,6 +1762,8 @@ export type UserUncheckedCreateWithoutClubInvitesSentInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -1725,6 +1802,8 @@ export type UserCreateWithoutGuestsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -1758,6 +1837,8 @@ export type UserUncheckedCreateWithoutGuestsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -1807,6 +1888,8 @@ export type UserUpdateWithoutClubMembershipsInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -1840,6 +1923,8 @@ export type UserUncheckedUpdateWithoutClubMembershipsInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -1884,6 +1969,8 @@ export type UserUpdateWithoutClubInvitesSentInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -1917,6 +2004,8 @@ export type UserUncheckedUpdateWithoutClubInvitesSentInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -1961,6 +2050,8 @@ export type UserUpdateWithoutGuestsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -1994,6 +2085,8 @@ export type UserUncheckedUpdateWithoutGuestsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -2027,6 +2120,8 @@ export type UserCreateWithoutSquadsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -2060,6 +2155,8 @@ export type UserUncheckedCreateWithoutSquadsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -2098,6 +2195,8 @@ export type UserCreateWithoutSquadsUpdatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -2131,6 +2230,8 @@ export type UserUncheckedCreateWithoutSquadsUpdatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -2180,6 +2281,8 @@ export type UserUpdateWithoutSquadsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -2213,6 +2316,8 @@ export type UserUncheckedUpdateWithoutSquadsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -2257,6 +2362,8 @@ export type UserUpdateWithoutSquadsUpdatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -2290,6 +2397,8 @@ export type UserUncheckedUpdateWithoutSquadsUpdatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -2323,6 +2432,8 @@ export type UserCreateWithoutFriendshipsSentInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -2356,6 +2467,8 @@ export type UserUncheckedCreateWithoutFriendshipsSentInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -2394,6 +2507,8 @@ export type UserCreateWithoutFriendshipsReceivedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -2427,6 +2542,8 @@ export type UserUncheckedCreateWithoutFriendshipsReceivedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -2465,6 +2582,8 @@ export type UserCreateWithoutFriendshipsBlockedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
@@ -2498,6 +2617,8 @@ export type UserUncheckedCreateWithoutFriendshipsBlockedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
@@ -2547,6 +2668,8 @@ export type UserUpdateWithoutFriendshipsSentInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -2580,6 +2703,8 @@ export type UserUncheckedUpdateWithoutFriendshipsSentInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -2624,6 +2749,8 @@ export type UserUpdateWithoutFriendshipsReceivedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -2657,6 +2784,8 @@ export type UserUncheckedUpdateWithoutFriendshipsReceivedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -2701,6 +2830,8 @@ export type UserUpdateWithoutFriendshipsBlockedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
@@ -2734,6 +2865,8 @@ export type UserUncheckedUpdateWithoutFriendshipsBlockedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
@@ -2748,6 +2881,162 @@ export type UserUncheckedUpdateWithoutFriendshipsBlockedInput = {
   squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+}
+
+export type UserCreateWithoutItemsInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  color?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
+  balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
+  betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
+  betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
+  matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserUncheckedCreateWithoutItemsInput = {
+  id: string
+  name: string
+  displayName: string
+  username: string
+  email: string
+  image?: string | null
+  color?: string | null
+  isAdmin?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isOnboarded?: boolean
+  scoreEntry?: $Enums.ScoreEntry
+  elo?: number
+  eloMatches?: number
+  balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+  betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
+  betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
+  matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedCreateNestedManyWithoutUserInput
+  clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutInvitedByInput
+  guestsCreated?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsCreated?: Prisma.ClubUncheckedCreateNestedManyWithoutCreatedByInput
+  clubsUpdated?: Prisma.ClubUncheckedCreateNestedManyWithoutUpdatedByInput
+  squadsCreated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutCreatedByInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedCreateNestedManyWithoutUpdatedByInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutBlockedByInput
+}
+
+export type UserCreateOrConnectWithoutItemsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutItemsInput, Prisma.UserUncheckedCreateWithoutItemsInput>
+}
+
+export type UserUpsertWithoutItemsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutItemsInput, Prisma.UserUncheckedUpdateWithoutItemsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutItemsInput, Prisma.UserUncheckedCreateWithoutItemsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutItemsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutItemsInput, Prisma.UserUncheckedUpdateWithoutItemsInput>
+}
+
+export type UserUpdateWithoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
+  betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
+  betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
+  matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUpdateManyWithoutBlockedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isOnboarded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreEntry?: Prisma.EnumScoreEntryFieldUpdateOperationsInput | $Enums.ScoreEntry
+  elo?: Prisma.IntFieldUpdateOperationsInput | number
+  eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+  betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
+  betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
+  matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  matchPlayers?: Prisma.MatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+  clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput
+  clubInvitesSent?: Prisma.ClubMemberUncheckedUpdateManyWithoutInvitedByNestedInput
+  guestsCreated?: Prisma.ClubMemberUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsCreated?: Prisma.ClubUncheckedUpdateManyWithoutCreatedByNestedInput
+  clubsUpdated?: Prisma.ClubUncheckedUpdateManyWithoutUpdatedByNestedInput
+  squadsCreated?: Prisma.ClubSquadUncheckedUpdateManyWithoutCreatedByNestedInput
+  squadsUpdated?: Prisma.ClubSquadUncheckedUpdateManyWithoutUpdatedByNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  friendshipsBlocked?: Prisma.FriendshipUncheckedUpdateManyWithoutBlockedByNestedInput
 }
 
 export type UserCreateWithoutTransactionsInput = {
@@ -2767,6 +3056,8 @@ export type UserCreateWithoutTransactionsInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
@@ -2800,6 +3091,8 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2849,6 +3142,8 @@ export type UserUpdateWithoutTransactionsInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
@@ -2882,6 +3177,8 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2915,6 +3212,8 @@ export type UserCreateWithoutBetsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betEntries?: Prisma.BetEntryCreateNestedManyWithoutUserInput
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
@@ -2948,6 +3247,8 @@ export type UserUncheckedCreateWithoutBetsCreatedInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betEntries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutUserInput
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2997,6 +3298,8 @@ export type UserUpdateWithoutBetsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betEntries?: Prisma.BetEntryUpdateManyWithoutUserNestedInput
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
@@ -3030,6 +3333,8 @@ export type UserUncheckedUpdateWithoutBetsCreatedInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betEntries?: Prisma.BetEntryUncheckedUpdateManyWithoutUserNestedInput
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3063,6 +3368,8 @@ export type UserCreateWithoutBetEntriesInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetCreateNestedManyWithoutCreatedByInput
   matchesCreated?: Prisma.MatchCreateNestedManyWithoutCreatedByInput
@@ -3096,6 +3403,8 @@ export type UserUncheckedCreateWithoutBetEntriesInput = {
   elo?: number
   eloMatches?: number
   balance?: number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedCreateNestedManyWithoutUserInput
   transactions?: Prisma.CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   betsCreated?: Prisma.BetUncheckedCreateNestedManyWithoutCreatedByInput
   matchesCreated?: Prisma.MatchUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3145,6 +3454,8 @@ export type UserUpdateWithoutBetEntriesInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUpdateManyWithoutCreatedByNestedInput
   matchesCreated?: Prisma.MatchUpdateManyWithoutCreatedByNestedInput
@@ -3178,6 +3489,8 @@ export type UserUncheckedUpdateWithoutBetEntriesInput = {
   elo?: Prisma.IntFieldUpdateOperationsInput | number
   eloMatches?: Prisma.IntFieldUpdateOperationsInput | number
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  equipped?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  items?: Prisma.UserItemUncheckedUpdateManyWithoutUserNestedInput
   transactions?: Prisma.CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   betsCreated?: Prisma.BetUncheckedUpdateManyWithoutCreatedByNestedInput
   matchesCreated?: Prisma.MatchUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3200,6 +3513,7 @@ export type UserUncheckedUpdateWithoutBetEntriesInput = {
  */
 
 export type UserCountOutputType = {
+  items: number
   transactions: number
   betsCreated: number
   betEntries: number
@@ -3218,6 +3532,7 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  items?: boolean | UserCountOutputTypeCountItemsArgs
   transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
   betsCreated?: boolean | UserCountOutputTypeCountBetsCreatedArgs
   betEntries?: boolean | UserCountOutputTypeCountBetEntriesArgs
@@ -3243,6 +3558,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserItemWhereInput
 }
 
 /**
@@ -3368,6 +3690,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   elo?: boolean
   eloMatches?: boolean
   balance?: boolean
+  equipped?: boolean
+  items?: boolean | Prisma.User$itemsArgs<ExtArgs>
   transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
   betsCreated?: boolean | Prisma.User$betsCreatedArgs<ExtArgs>
   betEntries?: boolean | Prisma.User$betEntriesArgs<ExtArgs>
@@ -3403,6 +3727,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   elo?: boolean
   eloMatches?: boolean
   balance?: boolean
+  equipped?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -3422,6 +3747,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   elo?: boolean
   eloMatches?: boolean
   balance?: boolean
+  equipped?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -3441,10 +3767,12 @@ export type UserSelectScalar = {
   elo?: boolean
   eloMatches?: boolean
   balance?: boolean
+  equipped?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "displayName" | "username" | "email" | "image" | "color" | "isAdmin" | "isVerified" | "createdAt" | "updatedAt" | "isOnboarded" | "scoreEntry" | "elo" | "eloMatches" | "balance", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "displayName" | "username" | "email" | "image" | "color" | "isAdmin" | "isVerified" | "createdAt" | "updatedAt" | "isOnboarded" | "scoreEntry" | "elo" | "eloMatches" | "balance" | "equipped", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  items?: boolean | Prisma.User$itemsArgs<ExtArgs>
   transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
   betsCreated?: boolean | Prisma.User$betsCreatedArgs<ExtArgs>
   betEntries?: boolean | Prisma.User$betEntriesArgs<ExtArgs>
@@ -3468,6 +3796,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    items: Prisma.$UserItemPayload<ExtArgs>[]
     transactions: Prisma.$CurrencyTransactionPayload<ExtArgs>[]
     betsCreated: Prisma.$BetPayload<ExtArgs>[]
     betEntries: Prisma.$BetEntryPayload<ExtArgs>[]
@@ -3504,6 +3833,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
      * Wolfram egyenleg: csak a wallet_apply() SQL-függvény változtatja (soha nem megy 0 alá)
      */
     balance: number
+    equipped: runtime.JsonValue
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -3898,6 +4228,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  items<T extends Prisma.User$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transactions<T extends Prisma.User$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   betsCreated<T extends Prisma.User$betsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$betsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   betEntries<T extends Prisma.User$betEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$betEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BetEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3958,6 +4289,7 @@ export interface UserFieldRefs {
   readonly elo: Prisma.FieldRef<"User", 'Int'>
   readonly eloMatches: Prisma.FieldRef<"User", 'Int'>
   readonly balance: Prisma.FieldRef<"User", 'Int'>
+  readonly equipped: Prisma.FieldRef<"User", 'Json'>
 }
     
 
@@ -4348,6 +4680,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.items
+ */
+export type User$itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserItem
+   */
+  select?: Prisma.UserItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserItem
+   */
+  omit?: Prisma.UserItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserItemInclude<ExtArgs> | null
+  where?: Prisma.UserItemWhereInput
+  orderBy?: Prisma.UserItemOrderByWithRelationInput | Prisma.UserItemOrderByWithRelationInput[]
+  cursor?: Prisma.UserItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserItemScalarFieldEnum | Prisma.UserItemScalarFieldEnum[]
 }
 
 /**

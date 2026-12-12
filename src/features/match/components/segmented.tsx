@@ -38,7 +38,7 @@ export function Segmented<T extends string | number>({ value, options, onChange,
 export function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button type="button" role="switch" aria-checked={checked} aria-label={label} onClick={() => onChange(!checked)} className="inline-flex items-center gap-3">
-      <span className={cn('relative h-8 w-14 rounded-full border-[3px] border-[var(--mt-ink)] transition-colors', checked ? 'bg-[#2DD4BF]' : 'bg-card')}>
+      <span className={cn('relative h-8 w-14 rounded-full border-[3px] border-[var(--mt-ink)] transition-colors', checked ? 'bg-primary' : 'bg-card')}>
         <span className={cn('absolute top-1/2 size-5 -translate-y-1/2 rounded-full border-2 border-[var(--mt-ink)] bg-[var(--mt-ink)] transition-all', checked ? 'left-[27px]' : 'left-[3px]')} />
       </span>
       <span className="text-sm font-black uppercase">{checked ? 'On' : 'Off'}</span>

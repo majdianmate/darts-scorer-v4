@@ -1,0 +1,63 @@
+/* Shop / Inventory / Item oldal animációk. Csak transform + opacity (olcsó, a GPU viszi); a mozgáscsökkentés kikapcsolja. */
+@keyframes shop-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes shop-pop { 0% { transform: scale(0.85); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes shop-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes shop-shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(320%) skewX(-20deg); } }
+@keyframes shop-spark { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--sx), var(--sy)) scale(0.2); opacity: 0; } }
+@keyframes shop-slide-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+
+/* Belépő animáció: a kártyák egymás után "emelkednek" be (késleltetés: --i × 40 ms, max 12 kártyáig).
+   `backwards`: csak a késleltetés alatt tartja a kezdőállapotot, utána nem írja felül a kártya dőlését. */
+.shop-rise { animation: shop-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(min(var(--i, 0), 12) * 40ms); }
+.shop-slide { animation: shop-slide-in 0.3s ease-out backwards; animation-delay: calc(min(var(--i, 0), 8) * 50ms); }
+
+/* 3D kártya: egérrel megdől (use-tilt írja a --rx / --ry változókat), enyhén megemelkedik; elengedéskor lassan visszaáll */
+.shop-card {
+  position: relative;
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.shop-card:hover { --lift: -3px; }
+.shop-card[data-tilting='true'] { transition: transform 0.06s linear; }
+
+/* A fénycsík követi az egeret (csak transform + opacity) */
+.shop-streak {
+    position: absolute; inset: 0 auto 0 0; width: 46%; pointer-events: none; z-index: 2; opacity: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.1), transparent);
+    transform: translateX(calc(var(--gx, 0) * 2.17% - 50%)) skewX(-20deg);
+    transition: opacity 0.2s ease;
+}
+.shop-card:hover .shop-streak { opacity: 1; }
+
+/* Az előnézet a dőléssel ellentétesen elcsúszik (mélység) */
+.shop-parallax { display: grid; place-items: center; transform: translate(var(--px, 0px), var(--py, 0px)); transition: transform 0.08s linear; }
+
+.shop-pop { animation: shop-pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.shop-float { animation: shop-float 3.2s ease-in-out infinite; }
+
+/* Legendary: a ritkaság-csíkon átfut egy fény (kis, külön elem: nem rajzoltatja újra a kártyát) */
+.shop-shine { position: relative; overflow: hidden; }
+.shop-shine::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 30%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  animation: shop-shine 2.6s ease-in-out infinite;
+}
+
+/* Vásárlás után: szikrák az előnézet körül */
+.shop-spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 2px; animation: shop-spark 0.8s ease-out both; animation-delay: var(--d, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-rise, .shop-slide, .shop-pop, .shop-float, .shop-spark, .shop-shine::after { animation: none; }
+  .shop-card { transition: none; transform: none; }
+  .shop-streak { display: none; }
+  .shop-parallax { transform: none; }
+}
+html[data-reduce-motion='true'] .shop-rise,
+html[data-reduce-motion='true'] .shop-slide,
+html[data-reduce-motion='true'] .shop-pop,
+html[data-reduce-motion='true'] .shop-float,
+html[data-reduce-motion='true'] .shop-spark,
+html[data-reduce-motion='true'] .shop-shine::after { animation: none; }
+html[data-reduce-motion='true'] .shop-card { transition: none; transform: none; }
+html[data-reduce-motion='true'] .shop-streak { display: none; }
+html[data-reduce-motion='true'] .shop-parallax { transform: none; }

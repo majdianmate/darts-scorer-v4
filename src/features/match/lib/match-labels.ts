@@ -1,7 +1,7 @@
 import type { MatchView } from './match-view'
 
 export const STATUS = {
-  ONGOING: { label: 'Live', className: 'bg-[#2DD4BF] text-[#1F2937]' },
+  ONGOING: { label: 'Live', className: 'bg-primary text-primary-foreground' },
   ENDED: { label: 'Finished', className: 'bg-[var(--mt-ink)] text-white' },
   ABANDONED: { label: 'Abandoned', className: 'bg-muted text-muted-foreground' },
 } as const

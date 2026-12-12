@@ -22,7 +22,7 @@ interface TeamStyle {
 function TeamStyleEditor({ index, team, taken, onChange }: { index: number; team: TeamStyle; taken: string[]; onChange: (t: TeamStyle) => void }) {
   const letter = TEAM_LETTERS[index] ?? ''
   return (
-    <div className="mt-box-sm space-y-6 bg-card p-4">
+    <div className="mt-box-sm space-y-4 bg-card p-4">
       <div className="flex items-center gap-3">
         <span className="grid size-10 shrink-0 place-items-center border-2 border-[var(--mt-ink)] text-lg font-black text-[#1F2937]" style={{ background: team.color }}>
           {letter}
@@ -121,10 +121,11 @@ export function MatchSettingsDialog({ match: m, onClose }: Props) {
       <footer className="flex flex-wrap items-center justify-end gap-3 border-t-[3px] border-[var(--mt-ink)] bg-card px-5 py-4">
         {issue && <p className="mr-auto text-sm font-black uppercase text-warning">{issue}</p>}
         <button type="button" onClick={onClose} className="mt-box-sm mt-press bg-card px-5 py-3 font-black uppercase text-foreground">Cancel</button>
-        <button type="button" onClick={save} disabled={!!issue || update.isPending} className="mt-box-sm mt-press bg-[#2DD4BF] px-6 py-3 font-black uppercase text-[#1F2937]">
+        <button type="button" onClick={save} disabled={!!issue || update.isPending} className="mt-box-sm mt-press bg-primary px-6 py-3 font-black uppercase text-primary-foreground">
           {update.isPending ? 'Saving…' : 'Save changes'}
         </button>
       </footer>
     </Dialog>
   )
 }
+

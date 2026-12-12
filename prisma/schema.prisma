@@ -35,6 +35,8 @@ model User {
   eloMatches  Int        @default(0) @map("elo_matches")
     /// Wolfram egyenleg: csak a wallet_apply() SQL-függvény változtatja (soha nem megy 0 alá)
   balance     Int      @default(0)
+  equipped    Json     @default("{}")
+  items       UserItem[]
 
   transactions        CurrencyTransaction[]
   betsCreated         Bet[]         @relation("BetCreatedBy")
@@ -356,6 +358,18 @@ model Friendship {
 
 // ── Wolfram és fogadások ────────────────────────────────
 // A mozgásokat a wallet_apply() SQL-függvény végzi (bets-currency.sql); a kód ezen keresztül ír.
+model UserItem {
+  userId     String   @map("user_id") @db.Uuid
+  itemId     String   @map("item_id")
+  qty        Int      @default(1)
+  acquiredAt DateTime @default(now()) @map("acquired_at") @db.Timestamptz
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, itemId])
+  @@index([userId, acquiredAt(sort: Desc)])
+  @@map("user_items")
+  @@schema("public")
+}
 
 enum CurrencyKind {
   SIGNUP

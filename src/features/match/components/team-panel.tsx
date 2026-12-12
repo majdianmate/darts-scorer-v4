@@ -8,7 +8,10 @@ import { TEAM_LETTERS } from '../lib/teams'
 import type { MatchStatsView } from '../lib/stats/engine'
 import { STAT_TILES } from '../lib/stats-tiles'
 import type { PlayerView, TeamView } from '../lib/match-view'
+import { PlayerTag } from '#/components/player-tag'
+import { useEquippedFrame, useEquippedTag } from '#/features/shop/hooks/use-cosmetics'
 import { DartboardBg } from './dartboard-bg'
+import { PlayerAvatar } from './player-avatar'
 import { PlayerCard } from './player-card'
 import { Sparkline } from './sparkline'
 import { TeamHistory } from './team-history'
@@ -55,7 +58,7 @@ const colorOf = (p: PlayerView): string | null => p.user?.color ?? null
  */
 function teamFill(team: TeamView): string {
   const colors = [...new Set(team.players.map(colorOf).filter((c): c is string => !!c).map((c) => c.toLowerCase()))]
-  return colors.length > 1 ? `linear-gradient(115deg, ${colors.join(', ')})` : team.color
+  return colors.length > 1 ? `linear-gradient(115deg, ${colors.join(', ')})` : team.color // team.color = élő szín (lib/live-colors)
 }
 
 function LegDots({ won, total, color }: { won: number; total: number; color: string }) {
@@ -82,6 +85,8 @@ function LegDots({ won, total, color }: { won: number; total: number; color: str
 function Thrower({ player, color }: { player: PlayerView; color: string }) {
   const frame = useRef<HTMLDivElement>(null)
   const tag = useRef<HTMLSpanElement>(null)
+  const hasFrame = !!useEquippedFrame(player.userId)
+  const hasTag = !!useEquippedTag(player.userId)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -103,17 +108,21 @@ function Thrower({ player, color }: { player: PlayerView; color: string }) {
   }, [player.id])
 
   return (
-    <div className="relative hidden shrink-0 pb-3 @md:block" style={{ width: 'clamp(5.5rem, 15cqw, 9.5rem)' }}>
+    <div className={cn('relative hidden shrink-0 @md:block', hasTag ? 'pb-6' : 'pb-2')} style={{ width: 'clamp(5.5rem, 15cqw, 9.5rem)' }}>
       <div ref={frame} className="rotate-3" style={{ transformOrigin: '50% 70%' }}>
-        <div className="aspect-square w-full overflow-hidden border-[3px] border-black bg-white shadow-[5px_5px_0_#000]">
-          {player.image ? (
-            <img src={player.image} alt={player.name} className="size-full object-cover" draggable={false} />
-          ) : (
-            <span className="cl-display grid size-full place-items-center text-4xl text-black" style={{ background: color }}>
-              {initials(player.name)}
-            </span>
-          )}
-        </div>
+        {hasFrame ? (
+          <PlayerAvatar name={player.name} image={player.image} userId={player.userId} size="fill" className="drop-shadow-[5px_5px_0_#000]" />
+        ) : (
+          <div className="aspect-square w-full overflow-hidden border-[3px] border-black bg-white shadow-[5px_5px_0_#000]">
+            {player.image ? (
+              <img src={player.image} alt={player.name} className="size-full object-cover" draggable={false} />
+            ) : (
+              <span className="cl-display grid size-full place-items-center text-4xl text-black" style={{ background: color }}>
+                {initials(player.name)}
+              </span>
+            )}
+          </div>
+        )}
       </div>
       <span
         ref={tag}
@@ -121,6 +130,7 @@ function Thrower({ player, color }: { player: PlayerView; color: string }) {
       >
         {player.name}
       </span>
+      <div className="mt-2 flex justify-center"><PlayerTag userId={player.userId} /></div>
     </div>
   )
 }

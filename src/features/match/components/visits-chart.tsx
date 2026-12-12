@@ -23,6 +23,7 @@ interface Series {
   name: string
   image: string | null
   guest: boolean
+  userId: string | null
   teamId: string
   teamName: string
   color: string
@@ -43,6 +44,7 @@ export function VisitsChart({ match, rows }: { match: MatchView; rows: TurnRow[]
         name: p.name,
         image: p.image,
         guest: !p.userId,
+        userId: p.userId ?? null,
         teamId: t.id,
         teamName: t.name,
         color: shade(t.color, i),
@@ -103,7 +105,7 @@ export function VisitsChart({ match, rows }: { match: MatchView; rows: TurnRow[]
               )}
             >
               <span className="relative shrink-0">
-                <PlayerAvatar name={s.name} image={s.image} guest={s.guest} size={28} />
+                <PlayerAvatar name={s.name} image={s.image} userId={s.userId} guest={s.guest} size={28} />
                 <span className="absolute -bottom-1 -right-1 size-3.5 rounded-sm border-2 border-white" style={{ background: s.color }} />
               </span>
               {s.name}
@@ -190,7 +192,7 @@ export function VisitsChart({ match, rows }: { match: MatchView; rows: TurnRow[]
               return (
                 <p key={s.id} className="flex items-center gap-2 text-sm font-bold">
                   <span className="relative shrink-0">
-                    <PlayerAvatar name={s.name} image={s.image} guest={s.guest} size={24} />
+                    <PlayerAvatar name={s.name} image={s.image} userId={s.userId} guest={s.guest} size={24} />
                     <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-sm border border-white" style={{ background: s.color }} />
                   </span>
                   <span className="min-w-0 flex-1 truncate">

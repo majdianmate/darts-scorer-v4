@@ -7,8 +7,8 @@ import '#/features/clubs/clubs.css'
 import '#/features/match/match.css'
 import { Sparkline } from '#/features/match/components/sparkline'
 import { useActiveMatches } from '#/features/match/hooks/use-match-lists'
-import { useDashboard } from '../hooks/use-dashboard'
 import { WalletChip } from '#/features/wallet/components/wallet-chip'
+import { useDashboard } from '../hooks/use-dashboard'
 
 const delta = (d: number) => `${d > 0 ? '+' : ''}${d}`
 const deltaCls = (d: number) => (d > 0 ? 'bg-emerald-400 text-black' : d < 0 ? 'bg-red-400 text-black' : 'bg-muted text-foreground')
@@ -20,7 +20,7 @@ export function DashboardPage() {
   const { data: active = [] } = useActiveMatches()
 
   if (isPending) return <PageSpinner />
-  if (error || !data) return <p className="p-8 font-bold text-muted-foreground">{error?.message ?? 'Could not load the dashboard.'}</p>
+  if (error || !data) return <p className="p-8 font-bold text-muted-foreground">Could not load the dashboard.</p>
 
   const winRate = data.played > 0 ? Math.round((data.wins / data.played) * 100) : null
   // A vonal az ELO-tartományhoz skálázva (a sparkline 0-tól skáláz, 1000 körül lapos lenne)
@@ -56,7 +56,7 @@ export function DashboardPage() {
             <p className="mt-3 text-sm font-bold text-muted-foreground">Unranked — finish a match with a registered opponent to get your first rating.</p>
           ) : (
             <>
-              <div className="mt-4"><Sparkline values={trend} width={240} height={56} color="#2DD4BF" /></div>
+              <div className="mt-4"><Sparkline values={trend} width={240} height={56} color="var(--turquoise)" /></div>
               <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{data.rated} rated match{data.rated === 1 ? '' : 'es'}</p>
             </>
           )}

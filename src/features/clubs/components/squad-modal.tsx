@@ -1,3 +1,4 @@
+import { PlayerAvatar } from '#/components/player-avatar'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Check, Trash2, X } from 'lucide-react'
@@ -9,7 +10,7 @@ import { useRemoveMemberFromSquad } from '../hooks/use-remove-member-from-squad'
 import { useRemoveSquad } from '../hooks/use-remove-squad'
 import { useUpdateSquad } from '../hooks/use-update-squad'
 import { acceptedMembers, memberName } from '../lib/club-view'
-import { CLUB_COLORS, initials, onColor } from '../lib/colors'
+import { CLUB_COLORS, onColor } from '../lib/colors'
 import type { MyClub } from '../types/club.types'
 import { Modal } from './sheet'
 import { SQUAD_ICONS, SquadIcon } from './squad-icon'
@@ -146,9 +147,7 @@ function Form({ club, squadId, onClose }: { club: MyClub; squadId: string | null
               <li key={m.id}>
                 <button type="button" role="checkbox" aria-checked={on} disabled={memberBusy} onClick={() => toggle(m.id)}
                   className={cn('flex w-full items-center gap-3 border-b-2 border-foreground/20 px-3 py-2 text-left disabled:opacity-60', on && 'bg-primary/25')}>
-                  <span className={cn('grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-foreground bg-warning text-[11px] font-black text-primary-foreground', guest && 'border-dashed')}>
-                    {m.user?.image ? <img src={m.user.image} alt="" className="size-full object-cover" /> : initials(mname)}
-                  </span>
+                  <PlayerAvatar name={mname} image={m.user?.image} userId={m.user?.id} guest={guest} shape="circle" size={32} border={3} fallbackClassName="bg-warning text-primary-foreground" />
                   <span className="min-w-0 flex-1 truncate font-bold">{mname}{guest && <span className="ml-1 text-xs text-muted-foreground">guest</span>}</span>
                   <span className={cn('grid size-5 place-items-center border-[3px] border-foreground', on && 'bg-primary text-primary-foreground')}>{on && <Check className="size-3" strokeWidth={4} />}</span>
                 </button>

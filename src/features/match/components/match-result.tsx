@@ -24,7 +24,7 @@ interface Props {
 /** Előjeles szám egy tizedessel: +3.2 / −1.5. */
 const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`
 
-/** A meccs összegzése, amikor véget ér (és a "Result" gombra): győztes, kiemelések, ranglista, ELO-változások részletezéssel, klub top 5. */
+/** A meccs összegzése, amikor véget ér (és a "Result" gombra): győztes, kiemelések, ranglista, ELO-változások részletezéssel. */
 export function MatchResult({ match: m, rows, stats, onClose }: Props) {
   const board = useClubLeaderboard(m.club?.id ?? null)
   const [eloOpen, setEloOpen] = useState(true)
@@ -136,7 +136,7 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                 <div className="mt-2 flex flex-wrap gap-2">
                   {t.players.map((p) => (
                     <span key={p.id} className="inline-flex items-center gap-2 rounded-md border-2 border-black bg-card py-1 pl-1 pr-2.5 text-sm font-black">
-                      <PlayerAvatar name={p.name} image={p.image} guest={!p.userId} size={26} /> {p.name}
+                      <PlayerAvatar name={p.name} image={p.image} userId={p.userId} guest={!p.userId} size={26} /> {p.name}
                     </span>
                   ))}
                 </div>
@@ -155,7 +155,7 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                     <p className="cl-display mt-1 text-4xl tabular-nums" style={{ lineHeight: 1 }}>{value}</p>
                     <p className="mt-2 flex items-center gap-2 text-sm font-black">
                       {who ? (
-                        <PlayerAvatar name={who.p.name} image={who.p.image} guest={!who.p.userId} size={24} />
+                        <PlayerAvatar name={who.p.name} image={who.p.image} userId={who.p.userId} guest={!who.p.userId} size={24} />
                       ) : (
                         <span className="size-6 shrink-0 rounded-sm border-2 border-black" style={{ background: color }} />
                       )}
@@ -178,7 +178,7 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                   name: person.p.name,
                   value: avg.toFixed(1),
                   color: person.team.color,
-                  avatar: <PlayerAvatar name={person.p.name} image={person.p.image} guest={!person.p.userId} size={48} />,
+                  avatar: <PlayerAvatar name={person.p.name} image={person.p.image} userId={person.p.userId} guest={!person.p.userId} size={48} />,
                 }))}
               />
             </section>
@@ -205,7 +205,7 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                       <li key={p.id} className="rounded-md border-[3px] border-black bg-card">
                         <button type="button" disabled={!ex} aria-expanded={open} onClick={() => toggleRow(p.id)} className="flex w-full items-center gap-3 px-3 py-2 text-left">
                           <span className="cl-display w-6 text-center text-lg text-muted-foreground">{i + 1}</span>
-                          <PlayerAvatar name={p.name} image={p.image} guest={false} size={36} />
+                          <PlayerAvatar name={p.name} image={p.image} userId={p.userId} guest={false} size={36} />
                           <span className="size-3 shrink-0 rounded-sm border-2 border-black" style={{ background: team.color }} />
                           <span className="min-w-0 flex-1 truncate font-black">{p.name}</span>
                           <span className="font-mono text-sm font-bold tabular-nums text-muted-foreground">{before} → <span className="text-foreground">{after}</span></span>
@@ -249,7 +249,7 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                 {clubTop.map((x, i) => (
                   <li key={x.memberId} className={cn('flex items-center gap-3 rounded-md border-[3px] border-black px-3 py-2', inMatch.has(x.userId) ? 'bg-warning text-[#1F2937]' : 'bg-card')}>
                     <span className="cl-display w-6 text-center text-lg">{i + 1}</span>
-                    <PlayerAvatar name={x.name} image={x.image} guest={false} size={32} />
+                    <PlayerAvatar name={x.name} image={x.image} userId={x.userId} guest={false} size={32} />
                     <span className="min-w-0 flex-1 truncate font-black">{x.name}</span>
                     <span className="cl-display text-2xl tabular-nums">{x.elo}</span>
                   </li>

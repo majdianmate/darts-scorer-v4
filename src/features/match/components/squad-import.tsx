@@ -52,7 +52,7 @@ export function SquadImport({ onClose, clubId, candidates, usedKeys, remaining, 
                 <span className="block truncate text-xl font-black uppercase">{s.name}</span>
                 <span className="mt-1 flex items-center gap-3">
                   <span className="flex">
-                    {members.slice(0, 5).map((p) => <PlayerAvatar key={p.key} name={p.name} image={p.image} guest={p.isGuest} size={28} className="-ml-2 first:ml-0" />)}
+                    {members.slice(0, 5).map((p) => <PlayerAvatar key={p.key} name={p.name} image={p.image} userId={p.userId} guest={p.isGuest} size={28} className="-ml-2 first:ml-0" />)}
                   </span>
                   <span className="font-mono text-[11px] font-black uppercase tracking-wider text-muted-foreground">
                     {disabled ? (remaining <= 0 ? 'Team is full' : 'Already added') : `Add ${free.length} of ${members.length}`}

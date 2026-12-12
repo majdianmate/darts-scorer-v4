@@ -1,3 +1,5 @@
+import { PlayerTag } from '#/components/player-tag'
+import { PlayerAvatar } from '#/components/player-avatar'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { cn } from '#/lib/utils'
@@ -9,7 +11,6 @@ import { Sheet, SheetHeader } from './sheet'
 
 type Tab = 'incoming' | 'sent'
 const stubBtn = 'r-press w-full border-[3px] border-foreground py-2 text-lg font-black uppercase shadow-[3px_3px_0_var(--jet)] disabled:opacity-50'
-const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?'
 
 export function InvitesSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
@@ -46,11 +47,10 @@ function Content() {
       <div className="perforated flex bg-foreground p-[3px]">
         <div className="perforated flex w-full bg-card">
           <div className="flex min-w-0 flex-1 items-center gap-4 p-5">
-            <span className="display grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-foreground bg-warning text-2xl text-primary-foreground">
-              {e.user.image ? <img src={e.user.image} alt="" className="size-full object-cover" /> : initials(e.user.name)}
-            </span>
+            <PlayerAvatar name={e.user.name} image={e.user.image} userId={e.user.id} shape="circle" size={64} border={3} fallbackClassName="display bg-warning text-2xl text-primary-foreground" />
             <div className="min-w-0">
               <p className="display truncate text-2xl">{e.user.displayName}</p>
+              <PlayerTag userId={e.user.id} className="my-1" />
               <p className="truncate font-mono text-sm font-bold text-muted-foreground">@{e.user.username}</p>
               <p className="mt-2 text-[10px] font-black tracking-[0.25em] text-muted-foreground">MATCH INVITE • ADMIT ONE</p>
             </div>

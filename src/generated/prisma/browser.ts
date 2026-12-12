@@ -73,6 +73,11 @@ export type ClubSquadMember = Prisma.ClubSquadMemberModel
  */
 export type Friendship = Prisma.FriendshipModel
 /**
+ * Model UserItem
+ * 
+ */
+export type UserItem = Prisma.UserItemModel
+/**
  * Model CurrencyTransaction
  * Főkönyv: egy sor = egy mozgás (előjeles összeg). Sosem módosítjuk.
  */

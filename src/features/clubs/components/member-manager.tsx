@@ -1,3 +1,4 @@
+import { PlayerAvatar } from '#/components/player-avatar'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Check, Copy, Crown, Ghost, Lock, Mail, Star, Undo2, User, UserPlus, UserX, Users, X } from 'lucide-react'
@@ -9,7 +10,6 @@ import { useRemoveGuest } from '../hooks/use-remove-guest'
 import { useRemoveMember } from '../hooks/use-remove-member'
 import { useWithdrawClubInvite } from '../hooks/use-withdraw-club-invite'
 import { memberName } from '../lib/club-view'
-import { avatarTone, initials } from '../lib/colors'
 import { canKick, canManageGuest, canWithdrawInvite, isRealMember } from '../lib/permissions'
 import type { ClubMember, ClubRole, MyClub } from '../types/club.types'
 import { Sheet } from './sheet'
@@ -37,19 +37,15 @@ export function MemberManager({ open, onClose, club }: { open: boolean; onClose:
 
 const small = 'cl-brut-sm cl-press inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-black uppercase'
 
-function Avatar({ name, image, dashed }: { name: string; image: string | null; dashed?: boolean }) {
-  return (
-    <span className={cn('grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-foreground font-black text-[#1F2937]', dashed && 'border-dashed')} style={{ background: avatarTone(name) }}>
-      {image ? <img src={image} alt="" className="size-full object-cover" /> : initials(name)}
-    </span>
-  )
+function Avatar({ name, image, userId, dashed }: { name: string; image: string | null; userId?: string | null; dashed?: boolean }) {
+  return <PlayerAvatar name={name} image={image} userId={userId} guest={dashed} shape="circle" size={44} border={3} />
 }
 
 const STAMP: Record<ClubRole, { label: string; Icon: typeof Crown; cls: string }> = {
   LEADER: { label: 'Leader', Icon: Crown, cls: 'bg-warning text-[#1F2937]' },
   CAPTAIN: { label: 'Captain', Icon: Star, cls: 'bg-brand-deep text-white' },
   MEMBER: { label: 'Member', Icon: User, cls: 'bg-primary text-[#1F2937]' },
-  GUEST: { label: 'Guest', Icon: Ghost, cls: 'border-dashed bg-card text-[#1F2937]' },
+  GUEST: { label: 'Guest', Icon: Ghost, cls: 'border-dashed bg-card text-foreground' },
 }
 
 function Stamp({ role }: { role: ClubRole }) {
@@ -176,7 +172,7 @@ function MembersTab({ club, members }: { club: MyClub; members: ClubMember[] }) 
                 return (
                   <Ticket key={m.id}
                     left={<>
-                      <Avatar name={name} image={m.user?.image ?? null} />
+                      <Avatar name={name} image={m.user?.image ?? null} userId={m.user?.id} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-extrabold">{name}{isMe && <span className="ml-1 font-mono text-[11px] font-bold text-muted-foreground">(you)</span>}</p>
                         <p className="truncate font-mono text-[11px] text-muted-foreground">{m.user?.username ? `@${m.user.username} · ` : ''}joined {date(m.joinedAt)}</p>
@@ -221,7 +217,7 @@ function InvitedTab({ club, pending }: { club: MyClub; pending: ClubMember[] }) 
           return (
             <Ticket key={p.id}
               left={<>
-                <Avatar name={name} image={p.user?.image ?? null} />
+                <Avatar name={name} image={p.user?.image ?? null} userId={p.user?.id} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-extrabold">{name}</p>
                   <p className="truncate font-mono text-[11px] text-muted-foreground">@{p.user?.username} · invited by {by ?? 'someone'} · {date(p.joinedAt)}</p>

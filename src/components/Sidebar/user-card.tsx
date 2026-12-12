@@ -5,12 +5,16 @@ import { Ellipsis, LogOut, Settings, UserRound } from 'lucide-react'
 import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
 import { useSignOut } from '#/features/auth/hooks/use-sign-out'
 import { cn } from '#/lib/utils'
+import { PlayerAvatar } from '#/components/player-avatar'
+import { useEquippedFrame } from '#/features/shop/hooks/use-cosmetics'
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?'
 
-function Avatar({ name, image, className }: { name: string; image: string | null; className?: string }) {
+function Avatar({ name, image, userId, size }: { name: string; image: string | null; userId: string; size: number }) {
+  const frame = useEquippedFrame(userId)
+  if (frame) return <PlayerAvatar name={name} image={image} userId={userId} shape="circle" size={size} fallbackClassName="sb-display bg-[var(--dark-cyan)] text-[11px] text-white" />
   return (
-    <span className={cn('sb-halftone-ring grid shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-[var(--sb-ink)] bg-[var(--dark-cyan)] p-[3px]', className)}>
+    <span className="sb-halftone-ring grid shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-[var(--sb-ink)] bg-[var(--dark-cyan)] p-[3px]" style={{ width: size, height: size }}>
       {image ? (
         <img src={image} alt="" className="size-full rounded-full object-cover" />
       ) : (
@@ -92,11 +96,11 @@ export function UserCard({ collapsed, onNavigate }: { collapsed: boolean; onNavi
 
       {collapsed ? (
         <button ref={avatarBtn} type="button" aria-label="Account menu" aria-expanded={open} aria-haspopup="menu" onClick={toggle} className="sb-focus sb-press mx-auto block rounded-full">
-          <Avatar name={profile.displayName} image={profile.image} className="size-12" />
+          <Avatar name={profile.displayName} image={profile.image} userId={profile.id} size={48} />
         </button>
       ) : (
         <div className="sb-press flex items-center gap-3 border-[3px] border-[var(--sb-ink)] bg-background p-2">
-          <Avatar name={profile.displayName} image={profile.image} className="size-11" />
+          <Avatar name={profile.displayName} image={profile.image} userId={profile.id} size={44} />
           <div className="min-w-0 flex-1">
             <p className="sb-display truncate text-[13px] leading-tight">{profile.name}</p>
             <p className="sb-mono truncate text-[10px] text-muted-foreground">@{profile.username}</p>

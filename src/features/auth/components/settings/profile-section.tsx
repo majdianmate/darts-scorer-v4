@@ -7,7 +7,7 @@ import { useUploadAvatar } from '../../hooks/use-upload-avatar'
 import { profileSchema } from '../../schemas/auth.schemas'
 import type { UserType } from '../../types/user.types'
 import { FormAlert } from '../form-alert'
-import { UserAvatar } from '../user-avatar'
+import { PlayerAvatar } from '#/components/player-avatar'
 import { Field, Panel, Stamp, btn, inputClass, smallLabel } from './layout'
 import { PlayerCard } from './player-card'
 import { UnsavedBar } from './unsaved-bar'
@@ -90,7 +90,7 @@ function AvatarBlock({ profile }: { profile: UserType }) {
       {error && <FormAlert message={error.message} />}
       <div className="flex flex-wrap items-stretch gap-5">
         <div className="flex flex-col items-center gap-3">
-          <UserAvatar user={profile} className="size-24 border-[3px] shadow-[var(--st-hard-sm)]" />
+          <PlayerAvatar name={profile.displayName} image={profile.image} userId={profile.id} shape="circle" size={96} border={3} className="shadow-[var(--st-hard-sm)]" fallbackClassName="bg-primary text-2xl text-primary-foreground" />
           <button type="button" className={btn('primary', 'sm')} disabled={busy} onClick={() => input.current?.click()}><ImagePlus className="size-3.5" strokeWidth={3} /> {upload.isPending ? 'Uploading…' : 'Upload'}</button>
           <button type="button" className={btn('plain', 'sm')} disabled={busy || !profile.image} onClick={() => remove.mutate()}><Trash2 className="size-3.5" strokeWidth={3} /> Remove</button>
         </div>

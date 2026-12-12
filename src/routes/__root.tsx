@@ -5,6 +5,7 @@ import { Toaster } from '#/components/ui/sonner'
 import { useAuthListener } from '#/features/auth/hooks/use-auth-listener'
 import { ErrorPage } from '#/components/error-page'
 import { NotFound } from '#/components/not-found'
+import { PALETTE_BOOT_SCRIPT } from '#/features/shop/lib/themes'
 import { ThemeProvider } from '#/providers/theme-provider'
 import appCss from '#/styles.css?url'
 
@@ -41,6 +42,7 @@ function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className='dark' suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: PALETTE_BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

@@ -17,7 +17,7 @@ const RESULT = {
 } as const
 
 const STATUS = {
-  OPEN: { label: 'Open', cls: 'bg-[#2DD4BF] text-[#1F2937]' },
+  OPEN: { label: 'Open', cls: 'bg-primary text-primary-foreground' },
   SETTLED: { label: 'Settled', cls: 'bg-muted text-foreground' },
   REFUNDED: { label: 'Refunded', cls: 'bg-muted text-foreground' },
 } as const
@@ -57,7 +57,7 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
 
       {/* A pot két oldala: TRUE (bal, zöldeskék) / FALSE (jobb, borostyán) */}
       <div className="mt-4 flex h-9 overflow-hidden rounded-sm border-2 border-black">
-        <div className="flex items-center bg-[#2DD4BF] px-3 font-mono text-sm font-black text-[#1F2937]" style={{ width: `${trueShare}%`, minWidth: bet.agree.stake > 0 ? '2.5rem' : 0 }}>
+        <div className="flex items-center bg-primary px-3 font-mono text-sm font-black text-primary-foreground" style={{ width: `${trueShare}%`, minWidth: bet.agree.stake > 0 ? '2.5rem' : 0 }}>
           {bet.agree.stake > 0 ? formatWolfram(bet.agree.stake) : ''}
         </div>
         <div className="flex flex-1 items-center justify-end bg-warning px-3 font-mono text-sm font-black text-[#1F2937]">{bet.against.stake > 0 ? formatWolfram(bet.against.stake) : ''}</div>
@@ -91,7 +91,7 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
             <>
               <StakePicker value={stake} onChange={setStake} balance={balance} />
               <div className="grid grid-cols-2 gap-3">
-                <button type="button" disabled={join.isPending} onClick={() => send('AGREE')} className="mt-box-sm mt-press flex flex-col items-center bg-[#2DD4BF] px-3 py-2.5 font-black uppercase text-[#1F2937] disabled:opacity-60">
+                <button type="button" disabled={join.isPending} onClick={() => send('AGREE')} className="mt-box-sm mt-press flex flex-col items-center bg-primary px-3 py-2.5 font-black uppercase text-primary-foreground disabled:opacity-60">
                   Back true
                   <span className="font-mono text-[11px] font-bold normal-case">pays {formatWolfram(paysOut(bet.agree.stake, bet.pot, amount))}</span>
                 </button>

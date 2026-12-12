@@ -1,3 +1,5 @@
+import { PlayerTag } from '#/components/player-tag'
+import { PlayerAvatar } from '#/components/player-avatar'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Dartboard } from '#/features/auth/components/dartboard'
@@ -9,7 +11,6 @@ import type { SearchResult } from '../types/friend.types'
 import { DartArt } from './art'
 import { Sheet, SheetHeader } from './sheet'
 
-const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?'
 const actionBtn = 'r-brut r-press flex w-full items-center justify-center gap-2 py-3 text-xl font-black uppercase'
 
 export function AddRivalSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -83,11 +84,10 @@ function Content() {
           {results.map((r, i) => (
             <li key={r.user.id} className="r-rise r-brut flex flex-col gap-4 bg-card p-5" style={{ animationDelay: `${i * 50}ms` }}>
               <div className="flex items-center gap-4">
-                <span className="display grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-foreground bg-primary text-2xl text-primary-foreground">
-                  {r.user.image ? <img src={r.user.image} alt="" className="size-full object-cover" /> : initials(r.user.name)}
-                </span>
+                <PlayerAvatar name={r.user.name} image={r.user.image} userId={r.user.id} shape="circle" size={64} border={3} fallbackClassName="display bg-primary text-2xl text-primary-foreground" />
                 <span className="min-w-0">
                   <span className="display block truncate text-2xl">{r.user.displayName}</span>
+                  <PlayerTag userId={r.user.id} className="my-1" />
                   <span className="block truncate font-mono text-sm font-bold text-muted-foreground">@{r.user.username}</span>
                 </span>
               </div>

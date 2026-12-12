@@ -44,7 +44,7 @@ export function MatchCard({ match: m, showClub = true }: Props) {
               <span className="shrink-0 font-mono text-lg font-black tabular-nums" title={sets ? 'Sets won' : 'Legs won'}>{sets ? t.sets : t.legs}</span>
               <span className="flex shrink-0">
                 {t.players.map((p) => (
-                  <PlayerAvatar key={p.id} name={p.name} image={p.image} guest={!p.userId} size={30} className="-ml-2 first:ml-0" />
+                  <PlayerAvatar key={p.id} name={p.name} image={p.image} userId={p.userId} guest={!p.userId} size={30} className="-ml-2 first:ml-0" />
                 ))}
               </span>
             </li>

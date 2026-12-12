@@ -37,7 +37,7 @@ export function CandidatePicker({ title, onClose, candidates, usedKeys, remainin
             <li key={c.key}>
               <button type="button" disabled={remaining <= 0} onClick={() => onPick(c)}
                 className="flex w-full items-center gap-3 border-b-2 border-dashed border-foreground/20 px-3 py-2.5 text-left last:border-0 hover:bg-muted disabled:opacity-50">
-                <PlayerAvatar name={c.name} image={c.image} guest={c.isGuest} size={40} />
+                <PlayerAvatar name={c.name} image={c.image} userId={c.userId} guest={c.isGuest} size={40} />
                 <span className="min-w-0 flex-1 truncate font-bold">{c.name}{c.isGuest && <span className="ml-2 text-xs font-black uppercase text-muted-foreground">guest</span>}</span>
                 {!c.isGuest && <EloBadge elo={c.elo} />}
               </button>
@@ -45,7 +45,7 @@ export function CandidatePicker({ title, onClose, candidates, usedKeys, remainin
           ))}
           {rows.length === 0 && <li className="p-4 text-sm font-bold text-muted-foreground">No one to add.</li>}
         </ul>
-        <button type="button" onClick={onClose} className="mt-box-sm mt-press flex w-full items-center justify-center gap-2 bg-[#2DD4BF] py-3 font-black uppercase text-[#1F2937]">
+        <button type="button" onClick={onClose} className="mt-box-sm mt-press flex w-full items-center justify-center gap-2 bg-primary py-3 font-black uppercase text-primary-foreground">
           <Check className="size-5" strokeWidth={4} /> Done
         </button>
       </div>
