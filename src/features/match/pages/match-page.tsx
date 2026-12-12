@@ -29,10 +29,13 @@ import { matchStats } from '../lib/match-stats'
 import { leaderOf, STAT_TILES } from '../lib/stats-tiles'
 import { toVisitPayload } from '../lib/to-visit-input'
 import type { Visit } from '../lib/visit-input'
+import { withLiveColors } from '../lib/live-colors'
 
 /** /match/$matchId: az élő meccs. Az állást a szerver-visszaigazolt állapot adja, a pontbevitel a felhasználó saját módjában. */
 export function MatchPage({ matchId }: { matchId: string }) {
-  const { data: m, isPending, error, refetch } = useMatch(matchId)
+  const { data: raw, isPending, error, refetch } = useMatch(matchId)
+  // A csapatszín a játékosok élő színéből jön (a settingsben átállított szín a régi meccseken is látszik)
+  const m = useMemo(() => (raw ? withLiveColors(raw) : undefined), [raw])
   useMatchChannel(matchId)
   const submit = useSubmitVisit(matchId)
   const undo = useUndoVisit(matchId)

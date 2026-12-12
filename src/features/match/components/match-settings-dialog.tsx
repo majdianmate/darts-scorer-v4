@@ -22,7 +22,7 @@ interface TeamStyle {
 function TeamStyleEditor({ index, team, taken, onChange }: { index: number; team: TeamStyle; taken: string[]; onChange: (t: TeamStyle) => void }) {
   const letter = TEAM_LETTERS[index] ?? ''
   return (
-    <div className="mt-box-sm space-y-4 bg-card p-4">
+    <div className="mt-box-sm space-y-6 bg-card p-4">
       <div className="flex items-center gap-3">
         <span className="grid size-10 shrink-0 place-items-center border-2 border-[var(--mt-ink)] text-lg font-black text-[#1F2937]" style={{ background: team.color }}>
           {letter}

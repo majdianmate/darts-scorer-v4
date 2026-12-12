@@ -54,19 +54,8 @@ export const submitVisit = createServerFn({ method: 'POST' })
     await requireMatchAccess(data.matchId, me, 'score')
 
     // ACTION
-    return prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM public.matches WHERE id = ${data.matchId}::uuid FOR UPDATE`
-
-      const m = await tx.match.findUnique({
-        where: { id: data.matchId },
-        select: {
-          gameMode: true,
-          settings: true,
-          status: true,
-          state: true,
-          version: true,
-        },
-      })
+    const out = await prisma.$transaction(async (tx) => {
+      const m = await tx.match.findUnique({ where: { id: data.matchId }, select: { gameMode: true, settings: true, status: true, state: true, version: true, legs: { where: { endedAt: null }, select: { id: true, number: true } } } })
       if (!m) throw new MatchError('NOT_FOUND')
       if (m.status !== 'ONGOING') throw new MatchError('MATCH_LOCKED')
       if (!m.state) throw new MatchError('NO_STARTER')
@@ -87,15 +76,8 @@ export const submitVisit = createServerFn({ method: 'POST' })
       if (!result.ok) return { ok: false as const, problem: result.problem }
       const { state: next, visit } = result
 
-      const leg = await tx.leg.findUnique({
-        where: {
-          matchId_number: {
-            matchId: data.matchId,
-            number: (m.state as unknown as X01State).legNumber,
-          },
-        },
-        select: { id: true },
-      })
+      // Az éppen futó leg (a meccs lekérdezésével együtt jött, nincs külön kör az adatbázisba)
+      const leg = m.legs.find((l) => l.number === (m.state as unknown as X01State).legNumber)
       if (!leg) throw new MatchError('INVALID_MATCH')
 
       const turn = await tx.turn.create({
@@ -132,8 +114,9 @@ export const submitVisit = createServerFn({ method: 'POST' })
         }
       }
 
+      // A `version` feltétel a zárolás helyett véd: ha közben más kör került be, a frissítés elbukik (P2025) és az egész tranzakció visszagördül
       const head = await tx.match.update({
-        where: { id: data.matchId },
+        where: { id: data.matchId, version: data.expectedVersion },
         data: {
           state: next as unknown as Prisma.InputJsonObject,
           version: next.version,
@@ -163,5 +146,12 @@ export const submitVisit = createServerFn({ method: 'POST' })
         turn: toTurnRow(turn),
         ended: visit.matchWon,
       }
+    }).catch((e: unknown) => {
+      // Két egyszerre érkező kör: az egyik a (matchId, seq) egyediségen (P2002), vagy a version feltételen (P2025) bukik el
+      const code = (e as { code?: string } | null)?.code
+      if (code === 'P2002' || code === 'P2025') throw new MatchError('OUT_OF_SYNC')
+      throw e
     })
-  })
+    return out
+})
+

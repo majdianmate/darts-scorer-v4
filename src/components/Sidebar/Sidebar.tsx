@@ -14,6 +14,7 @@ import { useMedia } from './use-media'
 import { useThemeMode } from './use-theme-mode'
 import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { useOpenBets } from '#/features/bets/hooks/use-bets'
+import { SidebarWallet } from './sidebar-wallet'
 import './sidebar.css'
 
 const COLLAPSE_KEY = 'sidebar-collapsed'
@@ -129,6 +130,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
       </div>
 
       <div className="flex flex-col gap-3 border-t-[3px] border-[var(--sb-ink)] p-3">
+        <SidebarWallet collapsed={collapsed} onNavigate={close} />
         <ThemeSwitch mode={themeMode} onChange={setThemeMode} collapsed={collapsed} />
         <UserCard collapsed={collapsed} onNavigate={close} />
       </div>

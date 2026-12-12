@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 
 const COLORS = ['#FFC857', '#FF5D5D', '#2DD4BF', '#7C5CFF', '#FF8FD1', '#7BE05B', '#FFFFFF']
-const MAX_PIECES = 300
+const MAX_PIECES = 80
 
 const CSS = `
 @keyframes vc-fall {

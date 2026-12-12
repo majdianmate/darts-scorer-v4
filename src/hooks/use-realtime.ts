@@ -6,6 +6,8 @@ import { clubKeys } from '#/features/clubs/lib/query-keys'
 import { friendKeys } from '#/features/friends/lib/query-keys'
 import { topic } from '#/lib/realtime/topics'
 import { useTopics } from '#/lib/realtime/use-topics'
+import { betKeys } from '#/features/bets/lib/query-keys'
+import { walletKeys } from '#/features/wallet/lib/query-keys'
 
 /** Melyik tábla változása melyik lekérdezéseket érvényteleníti. Új feature ide veszi fel a saját tábláit. */
 const TABLE_KEYS: Record<string, readonly unknown[]> = {
@@ -14,6 +16,9 @@ const TABLE_KEYS: Record<string, readonly unknown[]> = {
   club_squads: clubKeys.all,
   club_squad_members: clubKeys.all,
   friendships: friendKeys.all,
+  bets: betKeys.all,
+  bet_entries: betKeys.all,
+  currency_transactions: walletKeys.all,
 }
 
 /** Gyors egymásutáni jelzések (pl. egy klub törlése sok sort érint) egyetlen frissítésbe gyűlnek. */
