@@ -91,7 +91,7 @@ model MatchTeam {
   turns   Turn[]
 
   @@unique([matchId, order])
-  @@map("match_teams")
+  @@map("legacy_match_teams")
   @@schema("public")
 }
 
@@ -135,7 +135,7 @@ model Match {
 
   @@index([createdById])
   @@index([clubId])
-  @@map("matches")
+  @@map("legacy_matches")
   @@schema("public")
 }
 
@@ -158,7 +158,7 @@ model MatchPlayer {
 
   @@unique([teamId, order])
   @@index([userId])
-  @@map("match_players")
+  @@map("legacy_match_players")
   @@schema("public")
 }
 
@@ -175,7 +175,7 @@ model Leg {
   turns Turn[]
 
   @@unique([matchId, number])
-  @@map("legs")
+  @@map("legacy_legs")
   @@schema("public")
 }
 
@@ -200,7 +200,7 @@ model Turn {
 
   @@index([legId, createdAt])
   @@index([matchId])
-  @@map("turns")
+  @@map("legacy_turns")
   @@schema("public")
 }
 
