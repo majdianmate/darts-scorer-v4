@@ -1801,7 +1801,9 @@ export const BetScalarFieldEnum = {
   teamName: 'teamName',
   matchLabel: 'matchLabel',
   createdAt: 'createdAt',
-  settledAt: 'settledAt'
+  settledAt: 'settledAt',
+  multiplierAgree: 'multiplierAgree',
+  multiplierAgainst: 'multiplierAgainst'
 } as const
 
 export type BetScalarFieldEnum = (typeof BetScalarFieldEnum)[keyof typeof BetScalarFieldEnum]

@@ -4,7 +4,9 @@ import { prisma } from '#/db'
 import { authed } from '#/features/clubs/server/authed'
 import { BetError } from '../errors/bet-error'
 import { describeClaim, isValidClaim, OPS, type Metric, type Op, type SubjectKind } from '../lib/claim'
+import { oddsFor } from '../lib/odds'
 import { betRelation } from '../server/bet-access'
+import { loadOddsContext } from '../server/odds-context'
 
 const uuid = z.string().uuid()
 const METRIC_VALUES = ['WINNER', 'FINAL_LEGS', 'HIGHEST_CHECKOUT', 'AVERAGE', 'CHECKOUT_PCT', 'DARTS_THROWN', 'SCORES_100', 'HAS_180'] as const
@@ -81,6 +83,8 @@ export const openBet = createServerFn({ method: 'POST' })
         })
         let betId = existing?.id
         if (!betId) {
+          // A szorzók a nyitáskor rögzülnek (a statisztikából); aki később beszáll, ugyanezt kapja
+          const odds = oddsFor(data.metric, op, line, data.kind, await loadOddsContext(tx, { matchId: data.matchId, kind: data.kind, subjectId: data.subjectId ?? null, metric: data.metric }))
           const created = await tx.bet.create({
             data: {
               matchId: data.matchId,
@@ -96,6 +100,8 @@ export const openBet = createServerFn({ method: 'POST' })
               clubName: m.club?.name ?? null,
               teamName: subjectName,
               matchLabel: m.teams.map((t) => t.name).join(' vs '),
+              multiplierAgree: odds.agree,
+              multiplierAgainst: odds.against,
             },
             select: { id: true },
           })

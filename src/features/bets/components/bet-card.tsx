@@ -5,8 +5,8 @@ import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { formatWolfram, signed } from '#/features/wallet/lib/kinds'
 import { useJoinBet } from '../hooks/use-bet-actions'
 import { netOf, type BetView } from '../lib/bet-view'
-import { multiplier, paysOut } from '../lib/claim'
 import { BET_MIN, maxStake } from '../lib/limits'
+import { winnerPayout } from '../lib/odds'
 import { StakePicker } from './stake-picker'
 
 const RESULT = {
@@ -64,10 +64,10 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
       </div>
       <div className="mt-2 flex items-center justify-between font-mono text-xs font-black uppercase">
         <span className={cn(bet.winningSide === 'AGREE' && 'underline decoration-2')}>
-          True <span className="ml-1 rounded-sm bg-muted px-1.5 py-0.5">{x(multiplier(bet.agree.stake, bet.pot))}</span> <span className="text-muted-foreground">· {bet.agree.count}</span>
+          True <span className="ml-1 rounded-sm bg-muted px-1.5 py-0.5">{x(bet.multiplierAgree)}</span> <span className="text-muted-foreground">· {bet.agree.count}</span>
         </span>
         <span className={cn(bet.winningSide === 'AGAINST' && 'underline decoration-2')}>
-          <span className="text-muted-foreground">{bet.against.count} ·</span> <span className="mr-1 rounded-sm bg-muted px-1.5 py-0.5">{x(multiplier(bet.against.stake, bet.pot))}</span> False
+          <span className="text-muted-foreground">{bet.against.count} ·</span> <span className="mr-1 rounded-sm bg-muted px-1.5 py-0.5">{x(bet.multiplierAgainst)}</span> False
         </span>
       </div>
 
@@ -78,7 +78,7 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
             You backed {bet.my.side === 'AGREE' ? 'TRUE' : 'FALSE'}: {formatWolfram(bet.my.stake)}
           </span>
           {bet.my.status === 'ACTIVE' ? (
-            <span>pays {formatWolfram(Math.floor((bet.my.stake * bet.pot) / Math.max(mySide.stake, 1)))}</span>
+            <span>pays {formatWolfram(winnerPayout(bet.my.stake, bet.my.side === 'AGREE' ? bet.multiplierAgree : bet.multiplierAgainst, mySide.stake, (bet.my.side === 'AGREE' ? bet.against : bet.agree).stake))}</span>
           ) : (
             <span className="font-mono tabular-nums">{signed(netOf(bet.my))}</span>
           )}
@@ -93,11 +93,11 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
               <div className="grid grid-cols-2 gap-3">
                 <button type="button" disabled={join.isPending} onClick={() => send('AGREE')} className="mt-box-sm mt-press flex flex-col items-center bg-primary px-3 py-2.5 font-black uppercase text-primary-foreground disabled:opacity-60">
                   Back true
-                  <span className="font-mono text-[11px] font-bold normal-case">pays {formatWolfram(paysOut(bet.agree.stake, bet.pot, amount))}</span>
+                  <span className="font-mono text-[11px] font-bold normal-case">pays {formatWolfram(winnerPayout(amount, bet.multiplierAgree, bet.agree.stake + amount, bet.against.stake))}</span>
                 </button>
                 <button type="button" disabled={join.isPending} onClick={() => send('AGAINST')} className="mt-box-sm mt-press flex flex-col items-center bg-warning px-3 py-2.5 font-black uppercase text-[#1F2937] disabled:opacity-60">
                   Back false
-                  <span className="font-mono text-[11px] font-bold normal-case">pays {formatWolfram(paysOut(bet.against.stake, bet.pot, amount))}</span>
+                  <span className="font-mono text-[11px] font-bold normal-case">pays {formatWolfram(winnerPayout(amount, bet.multiplierAgainst, bet.against.stake + amount, bet.agree.stake))}</span>
                 </button>
               </div>
             </>

@@ -30,7 +30,7 @@ export const updateMatchSettings = createServerFn({ method: 'POST' })
 
       const m = await tx.match.findUnique({
         where: { id: data.matchId },
-        select: { gameMode: true, settings: true, status: true, version: true, teams: { select: { id: true } } },
+        select: { gameMode: true, settings: true, status: true, version: true, state: true, teams: { select: { id: true } } },
       })
       if (!m) throw new MatchError('NOT_FOUND')
       if (m.status !== 'ONGOING') throw new MatchError('MATCH_LOCKED')
@@ -57,7 +57,15 @@ export const updateMatchSettings = createServerFn({ method: 'POST' })
       const raw = isRecord(m.settings) ? m.settings : {}
       const settings = { ...MATCH.withPatch(raw, data.match), game: kit.withPatch(raw.game, data.game.config) }
 
-      await tx.match.update({ where: { id: data.matchId }, data: { settings: settings as unknown as Prisma.InputJsonObject } })
+      // Az első kör előtt a kezdőpont módosítható: a már létrehozott kezdőállapotban is át kell írni a hátralévő pontot
+      const startingScore = (settings.game as { startingScore?: unknown } | undefined)?.startingScore
+      const state = m.state as { teams?: { remaining: number }[] } | null
+      const stateData =
+        !started && state?.teams && typeof startingScore === 'number'
+          ? { state: { ...state, teams: state.teams.map((t) => ({ ...t, remaining: startingScore })) } as unknown as Prisma.InputJsonObject }
+          : {}
+
+      await tx.match.update({ where: { id: data.matchId }, data: { settings: settings as unknown as Prisma.InputJsonObject, ...stateData } })
       for (const t of data.teams) await tx.matchTeam.update({ where: { id: t.id }, data: { name: t.name, color: t.color, icon: t.icon } })
 
       return { id: data.matchId }

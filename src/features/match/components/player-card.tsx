@@ -71,30 +71,30 @@ export function PlayerCard({ player, stats, up, next, interactive, onSelect, acc
       {(up || next) && (
         <span className="absolute -top-3 right-3 border-2 border-black bg-warning px-2 py-0.5 font-mono text-[11px] font-black leading-tight text-black">{up ? 'UP' : 'NEXT'}</span>
       )}
-      <PlayerAvatar name={player.name} image={player.image} userId={player.userId} guest={!player.userId} size={56} />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-xl font-black leading-tight">{player.name}</span>
-        <span className="mt-2 grid grid-cols-3 gap-3">
-          <Stat label="Match" value={match} />
-          <Stat label="Leg" value={leg} />
-          <Stat
-            label="ELO"
-            value={elo != null ? String(elo) : '–'}
-            extra={
-              delta !== null && (
-                <span className={cn('font-mono text-xs font-black not-italic', delta >= 0 ? (lightBg ? 'text-emerald-700' : 'text-emerald-400') : lightBg ? 'text-red-700' : 'text-red-400')}>
-                  {delta >= 0 ? '+' : ''}{delta}
-                </span>
-              )
-            }
-          />
-        </span>
+      <span className="flex min-w-0 items-center gap-3">
+        <PlayerAvatar name={player.name} image={player.image} userId={player.userId} guest={!player.userId} size={44} />
+        <span className="min-w-0 flex-1 truncate text-lg font-black leading-tight">{player.name}</span>
+      </span>
+      <span className="grid grid-cols-3 gap-x-2 gap-y-1">
+        <Stat label="Match" value={match} />
+        <Stat label="Leg" value={leg} />
+        <Stat
+          label="ELO"
+          value={elo != null ? String(elo) : '–'}
+          extra={
+            delta !== null && (
+              <span className={cn('font-mono text-xs font-black not-italic', delta >= 0 ? (lightBg ? 'text-emerald-700' : 'text-emerald-400') : lightBg ? 'text-red-700' : 'text-red-400')}>
+                {delta >= 0 ? '+' : ''}{delta}
+              </span>
+            )
+          }
+        />
       </span>
     </>
   )
 
   const cls = cn(
-    'relative flex w-full min-w-0 items-center gap-4 border-[3px] px-4 py-3.5 text-left',
+    'relative flex w-full min-w-0 flex-col gap-3 border-[3px] px-3.5 py-3 text-left',
     ghost
       ? lit
         ? 'shadow-[4px_4px_0_rgba(255,255,255,0.18)]'

@@ -13,9 +13,7 @@ import type { PlayerView, TeamView } from '../lib/match-view'
 import { DartBg } from './dart-bg'
 import { LegPips } from './leg-pips'
 import { PlayerCard } from './player-card'
-import { TeamHistory } from './team-history'
 import { TeamStatsFace } from './team-stats-face'
-import { TeamStrip } from './team-strip'
 import { Thrower } from './thrower'
 import { VisitsStrip } from './visits-strip'
 
@@ -91,6 +89,7 @@ function teamElo(team: TeamView): number | null {
  *  - várakozó: sötét panel, kontúros ("ghost") szám a csapat színével – kattintásra ő dob (hibajavítás)
  * Fent a csapat neve + átlag ELO + megnyert legek, középen a hátralévő pont (rács és nyíl-vízjel előtt),
  * alul a dobott pontok vonaldiagramja, a játékosok (alap statisztikákkal) és a csapat statisztika-sávja.
+ * A panel SEHOL sem görgethető: kevés magasságnál a Visits grafikon, majd a statisztika-rács eltűnik (lásd match.css).
  */
 export function TeamPanel({
   index, team, legsToWin, setsToWin, standing, stats, view, rows, currentLegId, isLeader,
@@ -100,7 +99,6 @@ export function TeamPanel({
   const pick = view !== 'score' ? undefined : canPickStarter ? onPickStarter : canSwitch && !isCurrent ? () => onSwitch() : undefined
   const clickable = !!pick
   const scores = rows.map((r) => r.score)
-  const teamView = stats.teams[team.id]
   const thrower = isCurrent ? (team.players.find((p) => p.id === currentPlayerId) ?? team.players[0]) : undefined
 
   const ghost = !isCurrent
@@ -132,7 +130,7 @@ export function TeamPanel({
   ].filter(Boolean).join(' · ')
 
   const numberStyle: CSSProperties = {
-    fontSize: 'clamp(3rem, min(28cqw, 112cqh), 15rem)',
+    fontSize: 'clamp(2rem, min(28cqw, 112cqh), 15rem)',
     lineHeight: 0.85,
   }
 
@@ -159,22 +157,17 @@ export function TeamPanel({
 
       <div key={view} className="mt-flip relative flex min-h-0 flex-1 flex-col overflow-hidden">
         {view === 'stats' && (
-          <div className="tp-surface min-h-0 flex-1 overflow-y-auto">
+          <div className="tp-surface min-h-0 flex-1 overflow-hidden">
             <TeamStatsFace team={team} stats={stats} isLeader={isLeader} rows={rows} currentLegId={currentLegId} />
           </div>
         )}
-        {view === 'history' && (
-          <div className="tp-surface min-h-0 flex-1 overflow-y-auto">
-            <TeamHistory rows={rows} />
-          </div>
-        )}
-        {view === 'score' && (
-          <div className="relative isolate flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
+                {view === 'score' && (
+          <div className="tp-score relative isolate flex min-h-0 flex-1 flex-col overflow-hidden">
             {/* háttér: rács + átlós nyíl */}
             <div aria-hidden className="tp-grid pointer-events-none absolute inset-0 -z-10" />
             <DartBg className="pointer-events-none absolute -right-[12%] -top-[6%] -z-10 w-[82%] opacity-[0.16]" />
 
-            <div className="tp-numbox relative flex min-h-[7rem] flex-1 items-center justify-center px-4 py-3">
+            <div className="tp-numbox relative flex min-h-0 flex-1 items-center justify-center px-4 py-3">
               {isCurrent && !won && (
                 <span className="absolute left-4 top-4 flex -rotate-2 items-center gap-2 bg-black px-3 py-1.5 text-xs font-black uppercase text-white">
                   <span className="size-2.5 animate-pulse rounded-full bg-warning" /> Throwing now
@@ -198,7 +191,7 @@ export function TeamPanel({
             </div>
 
             {route && (
-              <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t-2 px-5 py-2.5" style={{ borderColor: line }} title="Suggested checkout">
+              <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t-2 px-5 py-2.5" style={{ borderColor: line }} title="Suggested checkout">
                 <span className="font-mono text-[11px] font-black uppercase tracking-[0.16em] opacity-70">Checkout</span>
                 <span className="flex flex-wrap items-center gap-x-3 font-mono text-lg font-black tabular-nums @md:text-xl">
                   {route.map((d, i) => (
@@ -210,10 +203,7 @@ export function TeamPanel({
                 </span>
               </div>
             )}
-
-            <VisitsStrip scores={scores} className="shrink-0 border-t-2 px-5 pb-3 pt-3" />
-
-            <div className={cn('grid shrink-0 gap-3 border-t-2 p-4 pt-5', team.players.length > 1 && '@3xl:grid-cols-2')} style={{ borderColor: line }}>
+            <div className={cn('grid shrink-0 items-start gap-3 border-t-2 p-4 pt-5', team.players.length > 1 && 'grid-cols-2')} style={{ borderColor: line }}>
               {team.players.map((pl) => {
                 const here = pl.id === currentPlayerId
                 return (
@@ -233,8 +223,8 @@ export function TeamPanel({
                 )
               })}
             </div>
+            <VisitsStrip scores={scores} className="tp-sec-visits shrink-0 border-t-2 px-5 pb-3 pt-3" />
 
-            <TeamStrip stats={teamView} isLeader={isLeader} line={line} />
           </div>
         )}
       </div>

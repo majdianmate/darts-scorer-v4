@@ -38,6 +38,9 @@ export interface BetView {
   openedBy: { id: string; name: string }
   agree: SideTotals
   against: SideTotals
+  /** A két oldal szorzója (a nyitáskor rögzül): a tét ennyiszerese jár, ha az oldal nyer. */
+  multiplierAgree: number
+  multiplierAgainst: number
   pot: number
   my: MyEntry | null
   /** Csatlakozhat-e most (nyitott, nem résztvevő, még nem csatlakozott). */

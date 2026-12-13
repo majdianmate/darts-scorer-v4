@@ -4,9 +4,11 @@ import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { formatWolfram } from '#/features/wallet/lib/kinds'
 import { useOpenBet } from '../hooks/use-bet-actions'
 import type { BetView } from '../lib/bet-view'
-import { describeClaim, METRICS, METRICS_FOR, multiplier, OP_LABEL, OPS, paysOut, type Metric, type Op, type SubjectKind } from '../lib/claim'
+import { describeClaim, METRICS, METRICS_FOR, OP_LABEL, OPS, type Metric, type Op, type SubjectKind } from '../lib/claim'
 import { BET_MIN, maxStake } from '../lib/limits'
+import { oddsFor, winnerPayout } from '../lib/odds'
 import { StakePicker } from './stake-picker'
+import { useOddsContext } from '../hooks/use-odds-context'
 
 export interface BuilderTeam {
   id: string
@@ -69,9 +71,15 @@ export function NewBetBuilder({ matchId, teams, existing, onDone }: { matchId: s
       ),
     [existing, subject, metric, op, line, def.numeric],
   )
+  // Szorzók: ha a fogadás már létezik, a rögzített; különben a statisztikából számolt (a határral együtt változik)
+  const { data: oddsCtx } = useOddsContext(matchId, subject.kind, subject.id, metric)
+  const odds = useMemo(() => oddsFor(metric, def.numeric ? op : null, def.numeric ? line : null, subject.kind, oddsCtx ?? {}), [metric, def.numeric, op, line, subject.kind, oddsCtx])
+  const multAgree = match ? match.multiplierAgree : odds.agree
+  const multAgainst = match ? match.multiplierAgainst : odds.against
+  const mult = side === 'AGREE' ? multAgree : multAgainst
   const sideStake = match ? (side === 'AGREE' ? match.agree.stake : match.against.stake) : 0
-  const pot = match?.pot ?? 0
-  const mult = multiplier(sideStake, pot, amount)
+  const opposingStake = match ? (side === 'AGREE' ? match.against.stake : match.agree.stake) : 0
+  const payout = winnerPayout(amount, mult, sideStake + amount, opposingStake)
   const canAfford = maxStake(balance) >= BET_MIN
   const bump = (d: number) => setLine((l) => Math.min(def.max, Math.max(def.min, Math.round((l + d * def.step) * 10) / 10)))
 
@@ -160,10 +168,10 @@ export function NewBetBuilder({ matchId, teams, existing, onDone }: { matchId: s
       <div>
         <Step n={def.numeric ? 4 : 3}>Side</Step>
         <div className="flex gap-2">
-          <button type="button" className={chip(side === 'AGREE')} onClick={() => setSide('AGREE')}>True</button>
-          <button type="button" className={cn(chip(side === 'AGAINST'), side === 'AGAINST' && 'bg-warning')} onClick={() => setSide('AGAINST')}>False</button>
+          <button type="button" className={chip(side === 'AGREE')} onClick={() => setSide('AGREE')}>True <span className="ml-1 font-mono text-xs">×{multAgree.toFixed(2)}</span></button>
+          <button type="button" className={cn(chip(side === 'AGAINST'), side === 'AGAINST' && 'bg-warning')} onClick={() => setSide('AGAINST')}>False <span className="ml-1 font-mono text-xs">×{multAgainst.toFixed(2)}</span></button>
         </div>
-        <p className="mt-2 font-mono text-[10px] font-bold uppercase text-muted-foreground">True: the claim comes true · False: it doesn’t</p>
+        <p className="mt-2 font-mono text-[10px] font-bold uppercase text-muted-foreground">True: the claim comes true · False: it doesn’t · the bolder the claim, the higher the multiplier</p>
       </div>
 
       <div>
@@ -174,7 +182,7 @@ export function NewBetBuilder({ matchId, teams, existing, onDone }: { matchId: s
       <div className="mt-box bg-muted p-4">
         <p className="text-lg font-black uppercase">“{claim}” — {side === 'AGREE' ? 'True' : 'False'}</p>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-black">
-          Multiplier <span className="rounded-sm border-2 border-black bg-card px-2 py-0.5 font-mono">×{mult.toFixed(2)}</span> · pays {formatWolfram(paysOut(sideStake, pot, amount))}
+          Multiplier <span className="rounded-sm border-2 border-black bg-card px-2 py-0.5 font-mono">×{mult.toFixed(2)}</span> · pays {formatWolfram(payout)}
         </p>
         {match && <p className="mt-1 text-sm font-bold text-muted-foreground">This bet exists — join it.</p>}
         <button

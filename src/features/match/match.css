@@ -79,3 +79,7 @@
 
 /* Statisztika / történet oldal: mindig a sötét, sima felületen */
 .tp-surface { min-height: 100%; background-color: var(--tp-surface, #06080C); color: #fff; }
+/* Score nézet: nincs görgetés. A szám összeszűkül; csak extrém kis magasságnál tűnnek el blokkok (a szám + játékosok mindig látszanak). */
+.tp-score { container: tpscore / size; }
+@container tpscore (max-height: 30rem) { .tp-sec-visits { display: none; } }
+@container tpscore (max-height: 24rem) { .tp-sec-strip { display: none; } }

@@ -7,12 +7,15 @@ import type { BetView } from '../lib/bet-view'
 import { betRelation, myCircle } from '../server/bet-access'
 import { betSelect, toBetView } from '../server/bet-select'
 
-/** GET OPEN BETS: a nyitott fogadások, amikre csatlakozhatok (a klubjaim meccsei és a barátaim meccsei; a sajátomat nem). */
+/**
+ * GET OPEN BETS: a nyitott fogadások a klubjaim és a barátaim meccsein, valamint a saját meccseimen.
+ * A saját meccsemen (létrehozó / játékos) látom őket, de nem csatlakozhatok (canJoin = false).
+ */
 export const getOpenBets = createServerFn({ method: 'GET' })
   .middleware([authed])
   .handler(async ({ context: { me } }): Promise<BetView[]> => {
     const { clubIds, friendIds } = await myCircle(prisma, me)
-    if (clubIds.length === 0 && friendIds.length === 0) return []
+    const mine = { OR: [{ createdById: me }, { players: { some: { OR: [{ userId: me }, { clubMember: { userId: me } }] } } }] }
 
     const rows = await prisma.bet.findMany({
       where: {
@@ -20,17 +23,19 @@ export const getOpenBets = createServerFn({ method: 'GET' })
         match: {
           status: 'ONGOING',
           version: 0,
-          createdById: { not: me },
-          OR: [{ clubId: { in: clubIds } }, { clubId: null, createdById: { in: friendIds } }],
-          // A meccs játékosa nem fogadhat a saját meccsére
-          NOT: { players: { some: { OR: [{ userId: me }, { clubMember: { userId: me } }] } } },
+          OR: [{ clubId: { in: clubIds } }, { clubId: null, createdById: { in: friendIds } }, mine],
         },
       },
       orderBy: { createdAt: 'desc' },
       take: 100,
       select: betSelect,
     })
-    return rows.map((b) => toBetView(b, me, true))
+
+    // Mely meccsek a sajátjaim (ott csak nézhetem a fogadásokat)
+    const matchIds = [...new Set(rows.map((b) => b.matchId).filter((id): id is string => !!id))]
+    const own = matchIds.length ? await prisma.match.findMany({ where: { id: { in: matchIds }, ...mine }, select: { id: true } }) : []
+    const ownIds = new Set(own.map((m) => m.id))
+    return rows.map((b) => toBetView(b, me, !(b.matchId && ownIds.has(b.matchId))))
   })
 
 /** GET MY BETS: azok a fogadások, amikben részt veszek (aktív és korábbi), a legfrissebb elöl. */

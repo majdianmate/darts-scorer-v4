@@ -28,10 +28,14 @@ export type AggregateBet = {
 
 export type BetAvgAggregateOutputType = {
   line: number | null
+  multiplierAgree: number | null
+  multiplierAgainst: number | null
 }
 
 export type BetSumAggregateOutputType = {
   line: number | null
+  multiplierAgree: number | null
+  multiplierAgainst: number | null
 }
 
 export type BetMinAggregateOutputType = {
@@ -53,6 +57,8 @@ export type BetMinAggregateOutputType = {
   matchLabel: string | null
   createdAt: Date | null
   settledAt: Date | null
+  multiplierAgree: number | null
+  multiplierAgainst: number | null
 }
 
 export type BetMaxAggregateOutputType = {
@@ -74,6 +80,8 @@ export type BetMaxAggregateOutputType = {
   matchLabel: string | null
   createdAt: Date | null
   settledAt: Date | null
+  multiplierAgree: number | null
+  multiplierAgainst: number | null
 }
 
 export type BetCountAggregateOutputType = {
@@ -95,16 +103,22 @@ export type BetCountAggregateOutputType = {
   matchLabel: number
   createdAt: number
   settledAt: number
+  multiplierAgree: number
+  multiplierAgainst: number
   _all: number
 }
 
 
 export type BetAvgAggregateInputType = {
   line?: true
+  multiplierAgree?: true
+  multiplierAgainst?: true
 }
 
 export type BetSumAggregateInputType = {
   line?: true
+  multiplierAgree?: true
+  multiplierAgainst?: true
 }
 
 export type BetMinAggregateInputType = {
@@ -126,6 +140,8 @@ export type BetMinAggregateInputType = {
   matchLabel?: true
   createdAt?: true
   settledAt?: true
+  multiplierAgree?: true
+  multiplierAgainst?: true
 }
 
 export type BetMaxAggregateInputType = {
@@ -147,6 +163,8 @@ export type BetMaxAggregateInputType = {
   matchLabel?: true
   createdAt?: true
   settledAt?: true
+  multiplierAgree?: true
+  multiplierAgainst?: true
 }
 
 export type BetCountAggregateInputType = {
@@ -168,6 +186,8 @@ export type BetCountAggregateInputType = {
   matchLabel?: true
   createdAt?: true
   settledAt?: true
+  multiplierAgree?: true
+  multiplierAgainst?: true
   _all?: true
 }
 
@@ -276,6 +296,8 @@ export type BetGroupByOutputType = {
   matchLabel: string
   createdAt: Date
   settledAt: Date | null
+  multiplierAgree: number
+  multiplierAgainst: number
   _count: BetCountAggregateOutputType | null
   _avg: BetAvgAggregateOutputType | null
   _sum: BetSumAggregateOutputType | null
@@ -320,6 +342,8 @@ export type BetWhereInput = {
   matchLabel?: Prisma.StringFilter<"Bet"> | string
   createdAt?: Prisma.DateTimeFilter<"Bet"> | Date | string
   settledAt?: Prisma.DateTimeNullableFilter<"Bet"> | Date | string | null
+  multiplierAgree?: Prisma.FloatFilter<"Bet"> | number
+  multiplierAgainst?: Prisma.FloatFilter<"Bet"> | number
   match?: Prisma.XOR<Prisma.MatchNullableScalarRelationFilter, Prisma.MatchWhereInput> | null
   team?: Prisma.XOR<Prisma.MatchTeamNullableScalarRelationFilter, Prisma.MatchTeamWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -345,6 +369,8 @@ export type BetOrderByWithRelationInput = {
   matchLabel?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   settledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  multiplierAgree?: Prisma.SortOrder
+  multiplierAgainst?: Prisma.SortOrder
   match?: Prisma.MatchOrderByWithRelationInput
   team?: Prisma.MatchTeamOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
@@ -373,6 +399,8 @@ export type BetWhereUniqueInput = Prisma.AtLeast<{
   matchLabel?: Prisma.StringFilter<"Bet"> | string
   createdAt?: Prisma.DateTimeFilter<"Bet"> | Date | string
   settledAt?: Prisma.DateTimeNullableFilter<"Bet"> | Date | string | null
+  multiplierAgree?: Prisma.FloatFilter<"Bet"> | number
+  multiplierAgainst?: Prisma.FloatFilter<"Bet"> | number
   match?: Prisma.XOR<Prisma.MatchNullableScalarRelationFilter, Prisma.MatchWhereInput> | null
   team?: Prisma.XOR<Prisma.MatchTeamNullableScalarRelationFilter, Prisma.MatchTeamWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -398,6 +426,8 @@ export type BetOrderByWithAggregationInput = {
   matchLabel?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   settledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  multiplierAgree?: Prisma.SortOrder
+  multiplierAgainst?: Prisma.SortOrder
   _count?: Prisma.BetCountOrderByAggregateInput
   _avg?: Prisma.BetAvgOrderByAggregateInput
   _max?: Prisma.BetMaxOrderByAggregateInput
@@ -427,6 +457,8 @@ export type BetScalarWhereWithAggregatesInput = {
   matchLabel?: Prisma.StringWithAggregatesFilter<"Bet"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Bet"> | Date | string
   settledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Bet"> | Date | string | null
+  multiplierAgree?: Prisma.FloatWithAggregatesFilter<"Bet"> | number
+  multiplierAgainst?: Prisma.FloatWithAggregatesFilter<"Bet"> | number
 }
 
 export type BetCreateInput = {
@@ -445,6 +477,8 @@ export type BetCreateInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   match?: Prisma.MatchCreateNestedOneWithoutBetsInput
   team?: Prisma.MatchTeamCreateNestedOneWithoutBetsInput
   createdBy: Prisma.UserCreateNestedOneWithoutBetsCreatedInput
@@ -470,6 +504,8 @@ export type BetUncheckedCreateInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   entries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutBetInput
 }
 
@@ -489,6 +525,8 @@ export type BetUpdateInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   match?: Prisma.MatchUpdateOneWithoutBetsNestedInput
   team?: Prisma.MatchTeamUpdateOneWithoutBetsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutBetsCreatedNestedInput
@@ -514,6 +552,8 @@ export type BetUncheckedUpdateInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   entries?: Prisma.BetEntryUncheckedUpdateManyWithoutBetNestedInput
 }
 
@@ -536,6 +576,8 @@ export type BetCreateManyInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
 }
 
 export type BetUpdateManyMutationInput = {
@@ -554,6 +596,8 @@ export type BetUpdateManyMutationInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
 }
 
 export type BetUncheckedUpdateManyInput = {
@@ -575,6 +619,8 @@ export type BetUncheckedUpdateManyInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
 }
 
 export type BetListRelationFilter = {
@@ -606,10 +652,14 @@ export type BetCountOrderByAggregateInput = {
   matchLabel?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   settledAt?: Prisma.SortOrder
+  multiplierAgree?: Prisma.SortOrder
+  multiplierAgainst?: Prisma.SortOrder
 }
 
 export type BetAvgOrderByAggregateInput = {
   line?: Prisma.SortOrder
+  multiplierAgree?: Prisma.SortOrder
+  multiplierAgainst?: Prisma.SortOrder
 }
 
 export type BetMaxOrderByAggregateInput = {
@@ -631,6 +681,8 @@ export type BetMaxOrderByAggregateInput = {
   matchLabel?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   settledAt?: Prisma.SortOrder
+  multiplierAgree?: Prisma.SortOrder
+  multiplierAgainst?: Prisma.SortOrder
 }
 
 export type BetMinOrderByAggregateInput = {
@@ -652,10 +704,14 @@ export type BetMinOrderByAggregateInput = {
   matchLabel?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   settledAt?: Prisma.SortOrder
+  multiplierAgree?: Prisma.SortOrder
+  multiplierAgainst?: Prisma.SortOrder
 }
 
 export type BetSumOrderByAggregateInput = {
   line?: Prisma.SortOrder
+  multiplierAgree?: Prisma.SortOrder
+  multiplierAgainst?: Prisma.SortOrder
 }
 
 export type BetScalarRelationFilter = {
@@ -805,6 +861,14 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type FloatFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type BetCreateNestedOneWithoutEntriesInput = {
   create?: Prisma.XOR<Prisma.BetCreateWithoutEntriesInput, Prisma.BetUncheckedCreateWithoutEntriesInput>
   connectOrCreate?: Prisma.BetCreateOrConnectWithoutEntriesInput
@@ -835,6 +899,8 @@ export type BetCreateWithoutCreatedByInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   match?: Prisma.MatchCreateNestedOneWithoutBetsInput
   team?: Prisma.MatchTeamCreateNestedOneWithoutBetsInput
   entries?: Prisma.BetEntryCreateNestedManyWithoutBetInput
@@ -858,6 +924,8 @@ export type BetUncheckedCreateWithoutCreatedByInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   entries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutBetInput
 }
 
@@ -909,6 +977,8 @@ export type BetScalarWhereInput = {
   matchLabel?: Prisma.StringFilter<"Bet"> | string
   createdAt?: Prisma.DateTimeFilter<"Bet"> | Date | string
   settledAt?: Prisma.DateTimeNullableFilter<"Bet"> | Date | string | null
+  multiplierAgree?: Prisma.FloatFilter<"Bet"> | number
+  multiplierAgainst?: Prisma.FloatFilter<"Bet"> | number
 }
 
 export type BetCreateWithoutMatchInput = {
@@ -927,6 +997,8 @@ export type BetCreateWithoutMatchInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   team?: Prisma.MatchTeamCreateNestedOneWithoutBetsInput
   createdBy: Prisma.UserCreateNestedOneWithoutBetsCreatedInput
   entries?: Prisma.BetEntryCreateNestedManyWithoutBetInput
@@ -950,6 +1022,8 @@ export type BetUncheckedCreateWithoutMatchInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   entries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutBetInput
 }
 
@@ -995,6 +1069,8 @@ export type BetCreateWithoutTeamInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   match?: Prisma.MatchCreateNestedOneWithoutBetsInput
   createdBy: Prisma.UserCreateNestedOneWithoutBetsCreatedInput
   entries?: Prisma.BetEntryCreateNestedManyWithoutBetInput
@@ -1018,6 +1094,8 @@ export type BetUncheckedCreateWithoutTeamInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   entries?: Prisma.BetEntryUncheckedCreateNestedManyWithoutBetInput
 }
 
@@ -1063,6 +1141,8 @@ export type BetCreateWithoutEntriesInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
   match?: Prisma.MatchCreateNestedOneWithoutBetsInput
   team?: Prisma.MatchTeamCreateNestedOneWithoutBetsInput
   createdBy: Prisma.UserCreateNestedOneWithoutBetsCreatedInput
@@ -1087,6 +1167,8 @@ export type BetUncheckedCreateWithoutEntriesInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
 }
 
 export type BetCreateOrConnectWithoutEntriesInput = {
@@ -1121,6 +1203,8 @@ export type BetUpdateWithoutEntriesInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   match?: Prisma.MatchUpdateOneWithoutBetsNestedInput
   team?: Prisma.MatchTeamUpdateOneWithoutBetsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutBetsCreatedNestedInput
@@ -1145,6 +1229,8 @@ export type BetUncheckedUpdateWithoutEntriesInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
 }
 
 export type BetCreateManyCreatedByInput = {
@@ -1165,6 +1251,8 @@ export type BetCreateManyCreatedByInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
 }
 
 export type BetUpdateWithoutCreatedByInput = {
@@ -1183,6 +1271,8 @@ export type BetUpdateWithoutCreatedByInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   match?: Prisma.MatchUpdateOneWithoutBetsNestedInput
   team?: Prisma.MatchTeamUpdateOneWithoutBetsNestedInput
   entries?: Prisma.BetEntryUpdateManyWithoutBetNestedInput
@@ -1206,6 +1296,8 @@ export type BetUncheckedUpdateWithoutCreatedByInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   entries?: Prisma.BetEntryUncheckedUpdateManyWithoutBetNestedInput
 }
 
@@ -1227,6 +1319,8 @@ export type BetUncheckedUpdateManyWithoutCreatedByInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
 }
 
 export type BetCreateManyMatchInput = {
@@ -1247,6 +1341,8 @@ export type BetCreateManyMatchInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
 }
 
 export type BetUpdateWithoutMatchInput = {
@@ -1265,6 +1361,8 @@ export type BetUpdateWithoutMatchInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   team?: Prisma.MatchTeamUpdateOneWithoutBetsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutBetsCreatedNestedInput
   entries?: Prisma.BetEntryUpdateManyWithoutBetNestedInput
@@ -1288,6 +1386,8 @@ export type BetUncheckedUpdateWithoutMatchInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   entries?: Prisma.BetEntryUncheckedUpdateManyWithoutBetNestedInput
 }
 
@@ -1309,6 +1409,8 @@ export type BetUncheckedUpdateManyWithoutMatchInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
 }
 
 export type BetCreateManyTeamInput = {
@@ -1329,6 +1431,8 @@ export type BetCreateManyTeamInput = {
   matchLabel: string
   createdAt?: Date | string
   settledAt?: Date | string | null
+  multiplierAgree?: number
+  multiplierAgainst?: number
 }
 
 export type BetUpdateWithoutTeamInput = {
@@ -1347,6 +1451,8 @@ export type BetUpdateWithoutTeamInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   match?: Prisma.MatchUpdateOneWithoutBetsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutBetsCreatedNestedInput
   entries?: Prisma.BetEntryUpdateManyWithoutBetNestedInput
@@ -1370,6 +1476,8 @@ export type BetUncheckedUpdateWithoutTeamInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
   entries?: Prisma.BetEntryUncheckedUpdateManyWithoutBetNestedInput
 }
 
@@ -1391,6 +1499,8 @@ export type BetUncheckedUpdateManyWithoutTeamInput = {
   matchLabel?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  multiplierAgree?: Prisma.FloatFieldUpdateOperationsInput | number
+  multiplierAgainst?: Prisma.FloatFieldUpdateOperationsInput | number
 }
 
 
@@ -1443,6 +1553,8 @@ export type BetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   matchLabel?: boolean
   createdAt?: boolean
   settledAt?: boolean
+  multiplierAgree?: boolean
+  multiplierAgainst?: boolean
   match?: boolean | Prisma.Bet$matchArgs<ExtArgs>
   team?: boolean | Prisma.Bet$teamArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1469,6 +1581,8 @@ export type BetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   matchLabel?: boolean
   createdAt?: boolean
   settledAt?: boolean
+  multiplierAgree?: boolean
+  multiplierAgainst?: boolean
   match?: boolean | Prisma.Bet$matchArgs<ExtArgs>
   team?: boolean | Prisma.Bet$teamArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1493,6 +1607,8 @@ export type BetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   matchLabel?: boolean
   createdAt?: boolean
   settledAt?: boolean
+  multiplierAgree?: boolean
+  multiplierAgainst?: boolean
   match?: boolean | Prisma.Bet$matchArgs<ExtArgs>
   team?: boolean | Prisma.Bet$teamArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1517,9 +1633,11 @@ export type BetSelectScalar = {
   matchLabel?: boolean
   createdAt?: boolean
   settledAt?: boolean
+  multiplierAgree?: boolean
+  multiplierAgainst?: boolean
 }
 
-export type BetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "clubId" | "createdById" | "teamId" | "status" | "winningSide" | "clubName" | "subjectKind" | "playerId" | "metric" | "op" | "line" | "claim" | "teamName" | "matchLabel" | "createdAt" | "settledAt", ExtArgs["result"]["bet"]>
+export type BetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "clubId" | "createdById" | "teamId" | "status" | "winningSide" | "clubName" | "subjectKind" | "playerId" | "metric" | "op" | "line" | "claim" | "teamName" | "matchLabel" | "createdAt" | "settledAt" | "multiplierAgree" | "multiplierAgainst", ExtArgs["result"]["bet"]>
 export type BetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.Bet$matchArgs<ExtArgs>
   team?: boolean | Prisma.Bet$teamArgs<ExtArgs>
@@ -1583,6 +1701,8 @@ export type $BetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     matchLabel: string
     createdAt: Date
     settledAt: Date | null
+    multiplierAgree: number
+    multiplierAgainst: number
   }, ExtArgs["result"]["bet"]>
   composites: {}
 }
@@ -2028,6 +2148,8 @@ export interface BetFieldRefs {
   readonly matchLabel: Prisma.FieldRef<"Bet", 'String'>
   readonly createdAt: Prisma.FieldRef<"Bet", 'DateTime'>
   readonly settledAt: Prisma.FieldRef<"Bet", 'DateTime'>
+  readonly multiplierAgree: Prisma.FieldRef<"Bet", 'Float'>
+  readonly multiplierAgainst: Prisma.FieldRef<"Bet", 'Float'>
 }
     
 

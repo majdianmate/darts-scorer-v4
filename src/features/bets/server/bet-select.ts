@@ -19,6 +19,8 @@ export const betSelect = {
   winningSide: true,
   createdAt: true,
   settledAt: true,
+  multiplierAgree: true,
+  multiplierAgainst: true,
   createdBy: { select: { id: true, displayName: true, name: true } },
   entries: { select: { userId: true, side: true, stake: true, status: true, payout: true } },
 } satisfies Prisma.BetSelect
@@ -54,6 +56,8 @@ export function toBetView(b: BetRow, me: string, eligible: boolean): BetView {
     openedBy: { id: b.createdBy.id, name: b.createdBy.displayName || b.createdBy.name },
     agree,
     against,
+    multiplierAgree: b.multiplierAgree,
+    multiplierAgainst: b.multiplierAgainst,
     pot: agree.stake + against.stake,
     my,
     canJoin: eligible && b.status === 'OPEN' && !my,
