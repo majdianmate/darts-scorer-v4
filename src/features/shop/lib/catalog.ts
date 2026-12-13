@@ -1,5 +1,6 @@
 import { BUNDLES, ITEMS } from './items'
-import { RARITIES, SLOTS, type Bundle, type Equipped, type ItemType, type Rarity, type ShopItem, type Slot } from './types'
+import { kindOf, SLOTS } from './kinds'
+import { RARITIES, type Bundle, type Equipped, type ItemType, type Rarity, type ShopItem, type Slot } from './types'
 
 /** A bundle kedvezménye: a tételek összárának ennyi százaléka a bundle ára. */
 export const BUNDLE_PRICE_PERCENT = 80
@@ -10,8 +11,8 @@ const bundleById = new Map(BUNDLES.map((b) => [b.id, b]))
 export const getItem = (id: string): ShopItem | undefined => byId.get(id)
 export const getBundle = (id: string): Bundle | undefined => bundleById.get(id)
 
-/** A tétel slotja; a fogyóeszköznek (shield) nincs. */
-export const slotOf = (type: ItemType): Slot | null => (type === 'shield' ? null : type)
+/** A tétel slotja; a nem felvehető típusnak (fogyóeszköz, pl. shield) nincs. */
+export const slotOf = (type: ItemType): Slot | null => (kindOf(type).equippable ? (type as Slot) : null)
 
 export const bundleItems = (b: Bundle): ShopItem[] => b.itemIds.map((id) => byId.get(id)).filter((i): i is ShopItem => !!i)
 export const bundleFullPrice = (b: Bundle): number => bundleItems(b).reduce((sum, i) => sum + i.price, 0)

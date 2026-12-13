@@ -5,7 +5,7 @@ import { setting } from './define'
 
 export const celebrate = setting({
   label: 'Big score',
-  hint: "Show the visit's score full screen, with one confetti per point.",
+  hint: "Show each visit's score full screen for everyone watching, with the thrower's equipped score display (confetti by default).",
   group: 'assist',
   edit: 'always',
   schema: z.boolean(),

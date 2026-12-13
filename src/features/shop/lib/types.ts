@@ -1,54 +1,51 @@
+import type { FrameVariant } from './kinds/frame'
+import type { ScoreVariant } from './kinds/score-fx'
+import type { ItemRow } from './kinds/define-kind'
+import type { GlyphKey, TagVariant } from './kinds/tag'
+import type { ItemType, Slot } from './kinds'
+
 /** Ritkaság: a megjelenést és az árszintet adja (Common 100–200 W, Rare 300–600, Epic 800–1500, Legendary 2500+). */
 export const RARITIES = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY'] as const
 export type Rarity = (typeof RARITIES)[number]
 
-/** A felvehető slotok (a `users.equipped` kulcsai; az SQL `shop_equip` ugyanezt a listát ismeri). */
-export const SLOTS = ['frame', 'tag', 'flight', 'scoreFx', 'victoryFx', 'throwSound', 'theme'] as const
-export type Slot = (typeof SLOTS)[number]
-
-/** A tétel típusa. A `shield` fogyóeszköz, nincs slotja. */
-export type ItemType = Slot | 'shield'
-
-/** Az avatar-keret megjelenési módja (az `AvatarFrame` rajzolja). */
-export const FRAME_VARIANTS = ['solid', 'double', 'dashed', 'checker', 'gradient', 'spin', 'glow', 'crown'] as const
-export type FrameVariant = (typeof FRAME_VARIANTS)[number]
-
-/** A címke megjelenési módja (a `UserTag` rajzolja). */
-export const TAG_VARIANTS = ['plain', 'outline', 'gradient', 'shimmer'] as const
-export type TagVariant = (typeof TAG_VARIANTS)[number]
-
-/** A címke ikonjai (lucide, lásd `glyphs.ts`). */
-export const GLYPH_KEYS = ['bullseye', 'flame', 'crown', 'star', 'bolt', 'trophy', 'heart', 'beer'] as const
-export type GlyphKey = (typeof GLYPH_KEYS)[number]
+// A típusok és a slotok a `kinds/` listájából jönnek (egy helyen vannak megadva); innen is elérhetők.
+export { SLOTS } from './kinds'
+export type { ItemType, Slot } from './kinds'
+export { FRAME_VARIANTS } from './kinds/frame'
+export type { FrameVariant } from './kinds/frame'
+export { GLYPH_KEYS, TAG_VARIANTS } from './kinds/tag'
+export type { GlyphKey, TagVariant } from './kinds/tag'
+export { SCORE_VARIANTS } from './kinds/score-fx'
+export type { ScoreVariant } from './kinds/score-fx'
 
 /**
  * A tétel megjelenése. A kód rajzolja (SVG/CSS); a végleges kép vagy modell az `src`-be kerül
  * (pl. '/shop/flights/sky-slim.png'), a kód többi része nem változik.
+ * ÚJ PROP: vedd fel ide opcionálisan, és olvasd ki abban a `components/kinds/<típus>.tsx`-ben, amelyik használja.
  */
 export interface ItemArt {
   color: string
   accent?: string
+  /** Témánál: a mély árnyalat (a `--dark-cyan`). */
+  deep?: string
+  /** Teljes témánál: a sötét alap (`--jet`: a dark mód háttere, a light mód szövege) és a világos alap (`--smoke`: a light mód háttere, a dark mód szövege). */
+  jet?: string
+  smoke?: string
+  /** Teljes témánál: melyik módban látszik a legjobban (a bátrabb háttér ott van). */
+  mode?: 'light' | 'dark'
   label?: string
   src?: string
-  /** Keretnél: FrameVariant; címkénél: TagVariant. */
-  variant?: FrameVariant | TagVariant
+  /** Keretnél: FrameVariant; címkénél: TagVariant; pontszám-kijelzésnél: ScoreVariant. */
+  variant?: FrameVariant | TagVariant | ScoreVariant
   /** Címkénél: a felirat előtti ikon. */
   glyph?: GlyphKey
   /** Dobás-hangnál: a hangfájl útvonala a `public/` alatt (pl. '/sounds/throw/ding-pop.mp3'). */
   audio?: string
 }
 
-export interface ShopItem {
-  id: string
+/** Egy tétel a katalógusban: a típusa a sor fájljából jön (lásd `items.ts`). */
+export interface ShopItem extends ItemRow {
   type: ItemType
-  name: string
-  rarity: Rarity
-  /** Wolframban. */
-  price: number
-  description?: string
-  /** Többször megvehető (a darabszám nő), pl. ELO-pajzs. */
-  stackable?: boolean
-  art: ItemArt
 }
 
 export interface Bundle {

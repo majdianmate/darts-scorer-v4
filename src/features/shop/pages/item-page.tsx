@@ -1,15 +1,13 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Check } from 'lucide-react'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
 import '#/features/clubs/clubs.css'
 import '../shop.css'
-import { VictoryOverlay } from '../components/victory/victory-overlay'
-import { isVictoryFx } from '../lib/victory-fx'
-import { playSound } from '../lib/sound'
 import { BuyDialog } from '../components/buy-dialog'
 import { ItemPreview } from '../components/item-art'
+import { KIND_UI } from '../components/kinds'
 import { RarityTag } from '../components/item-card'
 import { PlayerPreview } from '../components/player-preview'
 import { Price } from '../components/price'
@@ -22,15 +20,12 @@ import { bundleFullPrice, bundleItems, bundlePrice, getItem, slotOf } from '../l
 import { BUNDLES, ITEMS } from '../lib/items'
 import { RARITY_META, TYPE_META } from '../lib/meta'
 
-const TRY_ON = new Set(['frame', 'tag', 'flight'])
-
 /** /shop/$itemId: egy tétel külön oldalon: nagy előnézet (próbáld fel), leírás, ár, vásárlás / equip, a bundle-ök, amikben benne van, és hasonló tételek. */
 export function ItemPage({ itemId }: { itemId: string }) {
   const { data, isPending, error } = useInventory()
   const { profile } = useCurrentUser()
   const flow = useBuyFlow(data?.balance ?? 0)
   const equip = useEquip()
-  const [fxPlaying, setFxPlaying] = useState(false)
   const item = getItem(itemId)
   const related = useMemo(() => (item ? ITEMS.filter((i) => i.type === item.type && i.id !== item.id).slice(0, 4) : []), [item])
   const inBundles = useMemo(() => BUNDLES.filter((b) => item && b.itemIds.includes(item.id)), [item])
@@ -46,6 +41,8 @@ export function ItemPage({ itemId }: { itemId: string }) {
     )
   }
 
+  const ui = KIND_UI[item.type]
+  const Detail = ui.Detail
   const slot = slotOf(item.type)
   const qty = data.owned.find((o) => o.itemId === item.id)?.qty ?? 0
   const owned = qty > 0
@@ -67,23 +64,14 @@ export function ItemPage({ itemId }: { itemId: string }) {
         <section className="mt-box shop-rise overflow-hidden bg-card text-foreground">
           <div className="h-3" style={{ background: RARITY_META[item.rarity].stripe }} />
           <div className="mt-dots grid min-h-80 place-items-center p-8">
-            {TRY_ON.has(item.type) ? (
+            {ui.tryOn ? (
               <div className="shop-float"><PlayerPreview name={name} image={profile?.image ?? null} equipped={tryOn} /></div>
             ) : (
               <div className="shop-float origin-center scale-[1.8]"><ItemPreview item={item} /></div>
             )}
           </div>
-          {isVictoryFx(item.id) && (
-            <div className="border-t-[3px] border-[var(--mt-ink)] p-3">
-              <button type="button" onClick={() => setFxPlaying(true)} className="mt-box-sm mt-press w-full bg-warning px-5 py-3 font-black uppercase text-[#1F2937]">Play preview</button>
-            </div>
-          )}
-          {item.type === 'throwSound' && item.art.audio && (
-            <div className="border-t-[3px] border-[var(--mt-ink)] p-3">
-              <button type="button" onClick={() => playSound(item.art.audio as string, { force: true })} className="mt-box-sm mt-press w-full bg-warning px-5 py-3 font-black uppercase text-[#1F2937]">Listen</button>
-            </div>
-          )}
-          {TRY_ON.has(item.type) && <p className="border-t-[3px] border-[var(--mt-ink)] px-4 py-2 font-mono text-[11px] font-black uppercase text-muted-foreground">Try-on preview with your profile</p>}
+          {Detail && <Detail item={item} name={name} />}
+          {ui.tryOn && <p className="border-t-[3px] border-[var(--mt-ink)] px-4 py-2 font-mono text-[11px] font-black uppercase text-muted-foreground">Try-on preview with your profile</p>}
         </section>
 
         <section className="shop-rise space-y-5" style={{ '--i': 2 } as CSSProperties}>
@@ -93,7 +81,7 @@ export function ItemPage({ itemId }: { itemId: string }) {
             {owned && <span className="inline-flex items-center gap-1 border-2 border-[#0B1220] bg-primary px-2 py-0.5 font-mono text-[10px] font-black uppercase text-primary-foreground"><Check className="size-3" strokeWidth={4} /> {item.stackable ? `×${qty} owned` : 'Owned'}</span>}
           </div>
 
-          <p className="text-base font-semibold text-muted-foreground">{item.description ?? `A ${RARITY_META[item.rarity].label.toLowerCase()} ${TYPE_META[item.type].label.toLowerCase().replace(/s$/, '')} for your profile.`}</p>
+          <p className="text-base font-semibold text-muted-foreground">{item.description ?? `A ${RARITY_META[item.rarity].label.toLowerCase()} ${TYPE_META[item.type].singular.toLowerCase()} for your profile.`}</p>
 
           <div className="flex items-baseline gap-4"><Price amount={item.price} className="!text-3xl" /></div>
 
@@ -141,8 +129,6 @@ export function ItemPage({ itemId }: { itemId: string }) {
           </div>
         </section>
       )}
-
-      {fxPlaying && isVictoryFx(item.id) && <VictoryOverlay fxId={item.id} title={name} subtitle="Preview: click anywhere to skip" color="#2C7BFF" skippable onDone={() => setFxPlaying(false)} />}
 
       {flow.target && (
         <BuyDialog target={flow.target} balanceBefore={flow.before} pending={flow.pending} done={flow.done} onConfirm={flow.confirm} onEquip={flow.equipNow} onClose={flow.close} />
