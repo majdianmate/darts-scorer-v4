@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Coins } from 'lucide-react'
+import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { Dialog } from '#/features/match/components/dialog'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import { useWallet } from '#/features/wallet/hooks/use-wallet'
@@ -31,7 +31,7 @@ export function MatchBetsDialog({ matchId, teams, onClose }: Props) {
         <div className="flex items-start justify-between gap-3">
           <p className="font-bold text-muted-foreground">Back a side or make your own claim.</p>
           <span className="mt-box-sm inline-flex shrink-0 items-center gap-2 bg-muted px-3 py-1.5 font-black">
-            <Coins className="size-4" strokeWidth={3} /> <span className="tabular-nums">{wallet ? formatWolfram(wallet.balance) : '–'}</span>
+          <WolframIcon className="size-4" /> <span className="tabular-nums">{wallet ? formatWolfram(wallet.balance) : '–'}</span>
           </span>
         </div>
 

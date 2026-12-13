@@ -12,6 +12,7 @@ import { revertMatchElo } from '../server/apply-elo'
 import { requireMatchAccess } from '../server/match-access'
 import { headSelect, toHead } from '../server/match-select'
 import { parseSettings } from '../settings/stored'
+import { revertCheckoutCards } from '#/features/checkout_cards/server/award-checkout-cards'
 
 /**
  * UNDO VISIT: az utolsó kör visszavonása. A meccs állapota az előző kör `state_after`-je (ha nincs előző, a kezdőállapot),
@@ -68,6 +69,8 @@ export const undoVisit = createServerFn({ method: 'POST' })
         )
       }
 
+      // A visszavont (újranyitott) leg és az azutáni legek kiszálló kártyái visszavonódnak
+      await revertCheckoutCards(tx, data.matchId, state.legNumber)
       await tx.leg.deleteMany({ where: { matchId: data.matchId, number: { gt: state.legNumber } } })
       await tx.leg.update({
         where: { matchId_number: { matchId: data.matchId, number: state.legNumber } },

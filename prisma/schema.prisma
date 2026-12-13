@@ -41,6 +41,8 @@ model User {
   transactions        CurrencyTransaction[]
   betsCreated         Bet[]         @relation("BetCreatedBy")
   betEntries          BetEntry[]
+  checkoutCards      CheckoutCard[]
+  checkoutCardAwards CheckoutCardAward[]
 
   matchesCreated      Match[]       @relation("MatchCreatedBy")
   matchPlayers        MatchPlayer[]
@@ -493,5 +495,34 @@ model BetEntry {
   @@unique([betId, userId])
   @@index([userId, createdAt(sort: Desc)])
   @@map("bet_entries")
+  @@schema("public")
+}
+
+model CheckoutCard {
+  userId     String   @map("user_id") @db.Uuid
+  value      Int
+  count      Int      @default(1)
+  firstLegId String?  @map("first_leg_id") @db.Uuid
+  firstAt    DateTime @default(now()) @map("first_at") @db.Timestamptz(6)
+  lastAt     DateTime @default(now()) @map("last_at") @db.Timestamptz(6)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, value])
+  @@map("checkout_cards")
+  @@schema("public")
+}
+
+model CheckoutCardAward {
+  legId       String   @map("leg_id") @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  value       Int
+  darts       Json?
+  dartsThrown Int?     @map("darts_thrown") @db.SmallInt
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([legId, userId])
+  @@index([userId, value, createdAt])
+  @@map("checkout_card_awards")
   @@schema("public")
 }

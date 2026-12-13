@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Coins } from 'lucide-react'
+import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { cn } from '#/lib/utils'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import '#/features/clubs/clubs.css'
@@ -41,7 +41,7 @@ function HistoryRow({ bet }: { bet: BetView }) {
       </span>
       <span className="font-mono text-xs font-bold uppercase text-muted-foreground">{when(bet.settledAt ?? bet.createdAt)}</span>
       <span className="font-mono text-xs font-black tabular-nums">stake {formatWolfram(my.stake)}</span>
-      <span className={cn('rounded-sm border-2 border-black px-2 py-0.5 font-mono text-sm font-black tabular-nums', net > 0 ? 'bg-emerald-400 text-black' : net < 0 ? 'bg-red-400 text-black' : 'bg-muted')}>{signed(net)}</span>
+      <span className={cn('rounded-sm border-2 border-black px-2 py-0.5 font-mono text-sm font-black tabular-nums flex gap-2 justify-center items-center', net > 0 ? 'bg-emerald-400 text-black' : net < 0 ? 'bg-red-400 text-black' : 'bg-muted')}>{signed(net)} <WolframIcon className="size-4" /></span>
     </li>
   )
 }
@@ -68,7 +68,7 @@ export function BetsPage() {
           <h1 className="cl-display text-5xl md:text-6xl" style={{ lineHeight: 1 }}>Place your bets</h1>
         </div>
         <Link to="/wallet" className="mt-box-sm mt-press inline-flex items-center gap-2 bg-card px-4 py-3 text-sm font-black uppercase text-foreground no-underline">
-          <Coins className="size-4" strokeWidth={3} /> Wallet
+        <WolframIcon className="size-4" /> Wallet
         </Link>
       </header>
 

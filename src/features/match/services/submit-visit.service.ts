@@ -18,6 +18,7 @@ import {
 import { parseSettings } from '../settings/stored'
 import { settleMatchBets } from '#/features/bets/server/settle-bets'
 import { applyMatchRewards } from '#/features/wallet/server/match-rewards'
+import { awardCheckoutCard, type CardAward } from '#/features/checkout_cards/server/award-checkout-cards'
 
 const mult = z.enum(['S', 'D', 'T'])
 const dart = z.object({
@@ -98,11 +99,19 @@ export const submitVisit = createServerFn({ method: 'POST' })
         select: turnSelect,
       })
 
+      // A leg záró köre kiszálló kártyát ad (a nyilakkal együtt, ha megvannak); vendég és nem x01 mód nem kap
+      const cards: CardAward[] = []
       if (visit.legWon) {
-        await tx.leg.update({
-          where: { id: leg.id },
-          data: { endedAt: new Date(), winnerTeamId: visit.teamId },
+        await tx.leg.update({ where: { id: leg.id }, data: { endedAt: new Date(), winnerTeamId: visit.teamId } })
+        const award = await awardCheckoutCard(tx, {
+          gameMode: m.gameMode,
+          legId: leg.id,
+          playerId: visit.playerId,
+          score: visit.scored,
+          darts: data.darts?.map((d) => ({ value: d.value, mult: d.mult })),
+          dartsThrown: visit.dartsThrown,
         })
+        if (award) cards.push(award)
         if (!visit.matchWon) {
           await tx.leg.create({
             data: {
@@ -140,12 +149,7 @@ export const submitVisit = createServerFn({ method: 'POST' })
         await settleMatchBets(tx, data.matchId)
       }
 
-      return {
-        ok: true as const,
-        head: toHead(head),
-        turn: toTurnRow(turn),
-        ended: visit.matchWon,
-      }
+      return { ok: true as const, head: toHead(head), turn: toTurnRow(turn), ended: visit.matchWon, cards }
     }).catch((e: unknown) => {
       // Két egyszerre érkező kör: az egyik a (matchId, seq) egyediségen (P2002), vagy a version feltételen (P2025) bukik el
       const code = (e as { code?: string } | null)?.code

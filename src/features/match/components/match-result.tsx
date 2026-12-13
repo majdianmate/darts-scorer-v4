@@ -14,6 +14,7 @@ import type { MatchStatsView } from '../lib/stats/engine'
 import type { TurnRow } from '../lib/history'
 import { PlayerAvatar } from './player-avatar'
 import { Podium } from './podium'
+import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 
 interface Props {
   match: MatchView
@@ -141,7 +142,7 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                     {t.id === winner.id && <Trophy className="size-5 shrink-0" strokeWidth={3} />}
                     {teamReward > 0 && (
                       <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-sm border-2 border-black bg-warning px-2 py-0.5 font-mono text-sm font-black text-[#1F2937]">
-                        <Hexagon className="size-3.5" strokeWidth={3} /> +{teamReward} W
+                        <WolframIcon className="size-4" /> +{teamReward} W
                       </span>
                     )}
                   </p>

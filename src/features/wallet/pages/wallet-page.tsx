@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Coins, Gift, Swords } from 'lucide-react'
+import { Gift, Swords } from 'lucide-react'
+import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { cn } from '#/lib/utils'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import '#/features/clubs/clubs.css'
@@ -32,7 +33,7 @@ export function WalletPage() {
         <section className="mt-box bg-card p-5 md:col-span-2">
           <p className="font-mono text-[11px] font-black uppercase tracking-wider text-muted-foreground">Balance</p>
           <p className="mt-1 flex items-center gap-3">
-            <Coins className="size-10" strokeWidth={3} />
+            <WolframIcon className="size-10" />
             <span className="cl-display text-7xl tabular-nums" style={{ lineHeight: 1 }}>{formatWolfram(data.balance)}</span>
           </p>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs font-black uppercase text-muted-foreground">

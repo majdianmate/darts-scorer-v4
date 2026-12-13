@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Hexagon } from 'lucide-react'
+import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { cn } from '#/lib/utils'
 import { formatWolfram } from '#/features/wallet/lib/kinds'
 
@@ -13,7 +13,7 @@ export function ShopHeader({ kicker, title, balance, tab }: { kicker: string; ti
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Link to="/wallet" className="mt-box-sm mt-press inline-flex items-center gap-2 bg-warning px-4 py-2.5 text-lg font-black text-[#1F2937] no-underline">
-          <Hexagon className="size-5" strokeWidth={3} /> <span key={balance} className="shop-pop inline-block tabular-nums">{balance === undefined ? '–' : formatWolfram(balance)} W</span>
+        <WolframIcon className="size-6" /> <span key={balance} className="shop-pop inline-block tabular-nums">{balance === undefined ? '–' : formatWolfram(balance)} W</span>
         </Link>
         <nav className="mt-box-sm flex bg-card">
           {(['shop', 'inventory'] as const).map((t, i) => (

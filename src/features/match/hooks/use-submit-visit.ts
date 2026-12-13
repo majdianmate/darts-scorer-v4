@@ -31,6 +31,7 @@ export function useSubmitVisit(matchId: string) {
       if (!result.ok) throw new MatchError('INVALID_VISIT', result.problem)
       qc.setQueryData<MatchView>(key, (old) => (old ? addTurn(applyHead(old, result.head), result.turn) : old))
       // Meccs vége: az ELO-változás (játékosok eloBefore / eloAfter, user.elo) újratöltéssel érkezik
+      // Kiszálló kártya: értesítés a beíró eszközön (egy telefonon játszva ez mutatja, ki mit kapott)
       if (result.ended) {
         void qc.invalidateQueries({ queryKey: key })
         // A listák, a dashboard és a klub ranglistája is változik
