@@ -6,8 +6,7 @@
 @keyframes shop-spark { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--sx), var(--sy)) scale(0.2); opacity: 0; } }
 @keyframes shop-slide-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
 
-/* Belépő animáció: a kártyák egymás után "emelkednek" be (késleltetés: --i × 40 ms, max 12 kártyáig).
-   `backwards`: csak a késleltetés alatt tartja a kezdőállapotot, utána nem írja felül a kártya dőlését. */
+/* Belépő animáció: a kártyák egymás után "emelkednek" be (késleltetés: --i × 40 ms, max 12 kártyáig) */
 .shop-rise { animation: shop-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(min(var(--i, 0), 12) * 40ms); }
 .shop-slide { animation: shop-slide-in 0.3s ease-out backwards; animation-delay: calc(min(var(--i, 0), 8) * 50ms); }
 
@@ -22,10 +21,10 @@
 
 /* A fénycsík követi az egeret (csak transform + opacity) */
 .shop-streak {
-    position: absolute; inset: 0 auto 0 0; width: 46%; pointer-events: none; z-index: 2; opacity: 0;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.1), transparent);
-    transform: translateX(calc(var(--gx, 0) * 2.17% - 50%)) skewX(-20deg);
-    transition: opacity 0.2s ease;
+  position: absolute; inset: 0 auto 0 0; width: 46%; pointer-events: none; z-index: 2; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.1), transparent);
+  transform: translateX(calc(var(--gx, 0) * 2.17% - 50%)) skewX(-20deg);
+  transition: opacity 0.2s ease;
 }
 .shop-card:hover .shop-streak { opacity: 1; }
 

@@ -7,7 +7,6 @@ import { MULT_VALUE, type DartEntry, type Finish, type OutMode, type Visit } fro
 import { CheckoutDialog, DoublesDialog } from './checkout-dialog'
 import { DartsEntry, DartsTargetEntry } from './darts-entry'
 import { TotalEntry } from './total-entry'
-import { VisitCelebration } from './visit-celebration'
 
 interface Props {
   /** A user saját módja (a beállításaiból). */
@@ -19,8 +18,6 @@ interface Props {
   enabled: boolean
   /** Megkérdezi, hány nyilat dobtál a duplára (master outnál triplára), kiszállónál a nyilak számát is. Alapból be. */
   askCheckout?: boolean
-  /** Mentés után teljes képernyős pontszám + konfetti. Alapból be. */
-  celebrate?: boolean
   /** A mentés; ha hibát dob, a panel nyitva marad a beírt értékkel. */
   onSubmit: (v: Visit) => void | Promise<void>
 }
@@ -71,12 +68,11 @@ function useKeyboardInset() {
  *  - nem kiszálló körnél: ha lehetett a kiszálló nyílra dobni, hány nyilat dobtál duplára / triplára
  *  - "dart + target" módban a célzásból számolódik, ott nem kérdez
  */
-export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCheckout = true, celebrate = true, onSubmit }: Props) {
+export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCheckout = true, onSubmit }: Props) {
   const [open, setOpen] = useState(false)
   const [seed, setSeed] = useState<string | undefined>()
   const [view, setView] = useState<ScoreEntryMode | null>(null)
   const [pending, setPending] = useState<Pending | null>(null)
-  const [burst, setBurst] = useState<{ id: number; score: number } | null>(null)
   const busy = useRef(false)
   const shown = view ?? mode
   const keyboard = useKeyboardInset()
@@ -116,7 +112,6 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
     busy.current = true
     try {
       await onSubmit(finish ? { ...v, finish } : v)
-      if (celebrate) setBurst({ id: Date.now(), score: v.score })
       close()
     } catch {
       // a hibát a hívó jelzi, a panel nyitva marad
@@ -155,8 +150,6 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
 
   return (
     <>
-      {burst && <VisitCelebration key={burst.id} score={burst.score} onDone={() => setBurst(null)} />}
-
       {/* Telefonon / tableten nincs billentyű: ez a gomb nyitja a panelt */}
       {!open && !pending && enabled && (
         <button

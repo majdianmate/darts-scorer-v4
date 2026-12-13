@@ -23,6 +23,8 @@ import { useInventory } from '#/features/shop/hooks/use-inventory'
 import { shieldCount } from '#/features/shop/lib/shield'
 import { SoundToggle } from '#/features/shop/components/sound-toggle'
 import { useThrowSound } from '#/features/shop/hooks/use-throw-sound'
+import { ScoreDisplayOverlay } from '#/features/shop/components/score-display/score-display-overlay'
+import { useScoreDisplay } from '#/features/shop/hooks/use-score-display'
 import { useActivateShield } from '../hooks/use-activate-shield'
 import { useMatch } from '../hooks/use-match'
 import { withLiveColors } from '../lib/live-colors'
@@ -83,6 +85,23 @@ export function MatchPage({ matchId }: { matchId: string }) {
     const last = rows[n - 1]
     if (!last || last.checkout || last.score === 180 || last.score === 0) return
     playThrow(m.teams.flatMap((t) => t.players).find((p) => p.id === last.playerId)?.userId)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows.length])
+
+    // Nagy pontszám: új kör érkezésekor (nálam és realtime-ban a nézőknél is) a dobó felvett "Score display" tétele jelenik meg, mindenkinél.
+  // Nem jelenik meg az első betöltéskor, visszavonáskor, ha a "Big score" beállítás ki van kapcsolva, 0 pontnál, és a meccs végén (ott a victory effekt megy).
+  const scoreDisplay = useScoreDisplay()
+  const seenDisplayVisits = useRef<number | null>(null)
+  useEffect(() => {
+    if (!m) return
+    const n = rows.length
+    const prev = seenDisplayVisits.current
+    seenDisplayVisits.current = n
+    if (prev !== null && n < prev) scoreDisplay.cancel()
+    if (prev === null || n <= prev) return
+    const last = rows[n - 1]
+    if (!last || last.score === 0 || !m.game.celebrate || m.status === 'ENDED') return
+    scoreDisplay.run(m.teams.flatMap((t) => t.players).find((p) => p.id === last.playerId)?.userId, last.score)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows.length])
 
@@ -282,7 +301,6 @@ export function MatchPage({ matchId }: { matchId: string }) {
           lastVisit={lastVisit}
           enabled={!chart}
           askCheckout={m.game.askCheckout}
-          celebrate={m.game.celebrate}
           onSubmit={save}
         />
       )}
@@ -291,6 +309,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
 
       {settingsOpen && live && <MatchSettingsDialog match={m} onClose={() => setSettingsOpen(false)} />}
 
+      {scoreDisplay.show && <ScoreDisplayOverlay key={scoreDisplay.show.id} score={scoreDisplay.show.score} itemId={scoreDisplay.show.itemId} onDone={scoreDisplay.finish} />}
       {victory.show && <VictoryOverlay fxId={victory.show.fxId} title={victory.show.title} subtitle={victory.show.subtitle} color={victory.show.color} onDone={victory.finish} />}
       {m.status === 'ENDED' && resultOpen && <MatchResult match={m} rows={rows} stats={stats} onClose={() => setResultOpen(false)} />}
     </div>

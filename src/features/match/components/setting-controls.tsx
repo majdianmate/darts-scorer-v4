@@ -5,12 +5,14 @@ import { Segmented, Stepper, Switch, type SegOption } from './segmented'
 /** Egy beállítás sora: felirat (és súgó) balra, a vezérlő jobbra. */
 export function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
-    <div className="grid items-center gap-3 border-b-2 border-dashed border-foreground/20 py-5 last:border-0 sm:grid-cols-[190px_1fr]">
-      <div>
-        <p className="text-base font-black uppercase leading-tight">{label}</p>
-        {hint && <p className="mt-1 text-sm font-medium normal-case text-muted-foreground">{hint}</p>}
+    <div className="@container border-b-2 border-dashed border-foreground/20 py-5 last:border-0">
+      <div className="grid items-center gap-3 @xl:grid-cols-[190px_1fr]">
+        <div>
+          <p className="text-base font-black uppercase leading-tight">{label}</p>
+          {hint && <p className="mt-1 text-sm font-medium normal-case text-muted-foreground">{hint}</p>}
+        </div>
+        <div className="min-w-0">{children}</div>
       </div>
-      <div className="min-w-0">{children}</div>
     </div>
   )
 }

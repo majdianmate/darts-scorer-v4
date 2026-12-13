@@ -1,19 +1,24 @@
+import { theme } from './kinds/theme'
+
 /**
  * Színtémák: az app három "márkaszínét" cserélik (a jet és a smoke alap marad):
  *  primary = a `--turquoise` (gombok, kiemelések), deep = a `--dark-cyan` (mély árnyalat, fókusz), accent = az `--orange` (warning, meleg akcent).
- * A téma csak a saját felületet színezi. Új téma = egy sor ide + egy `theme` típusú tétel az `items.ts`-ben.
+ * A TELJES témák a jet-et és a smoke-ot is cserélik: dark módban a háttér a jet-ből, light módban a smoke-ból jön (a másik a szöveg).
+ * A téma csak a saját felületet színezi. Új téma = egy sor a `kinds/theme.ts`-ben.
  */
 export interface Palette {
   primary: string
   deep: string
   accent: string
+  /** Teljes témánál: a sötét alap (`--jet`) és a világos alap (`--smoke`). Dark módban a háttér a jet, light módban a smoke. */
+  jet?: string
+  smoke?: string
 }
 
-export const THEMES: Record<string, Palette> = {
-  'blueberry-punch': { primary: '#2C7BFF', deep: '#1E40AF', accent: '#EC4899' },
-  'garden-party': { primary: '#10B981', deep: '#059669', accent: '#F97316' },
-  'red-velvet': { primary: '#FB7185', deep: '#E11D48', accent: '#06B6D4' },
-}
+/** A paletták a `kinds/theme.ts` tételeiből készülnek (art.color = primary, art.deep, art.accent): új téma = egy sor ott. */
+export const THEMES: Record<string, Palette> = Object.fromEntries(
+  theme.items.map((r) => [r.id, { primary: r.art.color, deep: r.art.deep ?? r.art.color, accent: r.art.accent ?? r.art.color, jet: r.art.jet, smoke: r.art.smoke }]),
+)
 
 export const PALETTE_STORAGE_KEY = 'palette-vars'
 
@@ -29,7 +34,7 @@ function luminance(hex: string): number {
   return 0.2126 * ch[0]! + 0.7152 * ch[1]! + 0.0722 * ch[2]!
 }
 
-const contrast = (a: string, b: string) => {
+export const contrast = (a: string, b: string) => {
   const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p)
   return (x! + 0.05) / (y! + 0.05)
 }
@@ -44,21 +49,27 @@ export function paletteVars(p: Palette): Record<string, string> {
     '--turquoise': p.primary,
     '--dark-cyan': p.deep,
     '--orange': p.accent,
+    ...(p.jet && p.smoke ? { '--jet': p.jet, '--smoke': p.smoke } : {}),
     '--primary-foreground': fg,
     '--sidebar-primary-foreground': fg,
   }
 }
 
-/** Ráteszi a témát a <html>-re (null = az alap színek), és eltárolja, hogy a következő betöltésnél villanás nélkül jöjjön. */
-export function applyPalette(themeId: string | null | undefined): void {
+/** Minden változó, amit egy téma beállíthat (váltáskor ezeket töröljük, hogy egy kisebb téma ne örököljön a nagyobbtól). */
+const ALL_VARS = ['--turquoise', '--dark-cyan', '--orange', '--jet', '--smoke', '--primary-foreground', '--sidebar-primary-foreground']
+
+/** Ráteszi a témát a <html>-re (null = az alap színek), és eltárolja, hogy a következő betöltésnél villanás nélkül jöjjön (`persist = false`: csak kipróbálás, nem tárolja). */
+export function applyPalette(themeId: string | null | undefined, persist = true): void {
   if (typeof document === 'undefined') return
   const palette = themeId ? THEMES[themeId] : undefined
   const style = document.documentElement.style
   const vars = palette ? paletteVars(palette) : null
-  for (const k of Object.keys(paletteVars(THEMES['garden-party']!))) {
-    if (vars) style.setProperty(k, vars[k]!)
+  for (const k of ALL_VARS) {
+    const v = vars?.[k]
+    if (v) style.setProperty(k, v)
     else style.removeProperty(k)
   }
+  if (!persist) return // csak kipróbálás: a böngésző nem jegyzi meg
   try {
     if (vars) localStorage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(vars))
     else localStorage.removeItem(PALETTE_STORAGE_KEY)

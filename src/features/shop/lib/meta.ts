@@ -1,28 +1,14 @@
-import type { ItemType, Rarity } from './types'
+import { ITEM_TYPES, KINDS, type ItemType, type Slot } from './kinds'
+import type { Rarity } from './types'
 
-/** A típusok felirata és sorrendje a szűrősávban. */
-export const TYPE_META: Record<ItemType, { label: string }> = {
-  frame: { label: 'Avatar frames' },
-  tag: { label: 'Name tags' },
-  flight: { label: 'Dart flights' },
-  scoreFx: { label: 'Score effects' },
-  victoryFx: { label: 'Victory effects' },
-  throwSound: { label: 'Throw sounds' },
-  theme: { label: 'Themes' },
-  shield: { label: 'Shields' },
-}
-export const TYPE_ORDER: ItemType[] = ['frame', 'tag', 'flight', 'scoreFx', 'victoryFx', 'throwSound', 'theme', 'shield']
+/** A típusok felirata (a `kinds/` fájlokból): `label` többes szám (szűrő, fejléc), `singular` egyes szám. */
+export const TYPE_META = Object.fromEntries(KINDS.map((k) => [k.type, { label: k.label, singular: k.singular }])) as Record<ItemType, { label: string; singular: string }>
+
+/** A típusok sorrendje a szűrősávban és a kategóriákban: a `KINDS` sorrendje. */
+export const TYPE_ORDER: ItemType[] = [...ITEM_TYPES]
 
 /** Egy slot felirata (inventory, settings). */
-export const SLOT_LABEL = {
-  frame: 'Frame',
-  tag: 'Tag',
-  flight: 'Flight',
-  scoreFx: 'Score effect',
-  victoryFx: 'Victory effect',
-  throwSound: 'Throw sound',
-  theme: 'Theme',
-} as const
+export const SLOT_LABEL = Object.fromEntries(KINDS.filter((k) => k.equippable).map((k) => [k.type, k.singular])) as Record<Slot, string>
 
 /** A ritkaság megjelenése: címke és a kártya tetején lévő csík. */
 export const RARITY_META: Record<Rarity, { label: string; stripe: string; tag: string }> = {

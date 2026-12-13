@@ -1,13 +1,13 @@
 import { getItem, rarityRank } from './catalog'
 import type { ItemType, Rarity, ShopItem } from './types'
-import { ITEMS } from './items'
+import { KINDS } from './kinds'
 
 export type SortKey = 'newest' | 'price-asc' | 'price-desc' | 'rarity'
 export const SORTS: { key: SortKey; label: string }[] = [
+  { key: 'rarity', label: 'Rarity (best first)' },
   { key: 'newest', label: 'Newest' },
   { key: 'price-asc', label: 'Price low to high' },
   { key: 'price-desc', label: 'Price high to low' },
-  { key: 'rarity', label: 'Rarity' },
 ]
 
 export interface ItemFilter {
@@ -17,10 +17,10 @@ export interface ItemFilter {
   sort: SortKey
 }
 
-export const EMPTY_FILTER: ItemFilter = { types: [], rarity: 'ALL', search: '', sort: 'newest' }
+export const EMPTY_FILTER: ItemFilter = { types: [], rarity: 'ALL', search: '', sort: 'rarity' }
 
-/** A katalógus sorrendje az "újdonság": a lista végén lévő tétel a legújabb. */
-const order = new Map(ITEMS.map((i, k) => [i.id, k]))
+/** Az "újdonság": egy típuson belül a lista végén lévő tétel a legújabb (a típusok így nem szorítják ki egymást). */
+const order = new Map<string, number>(KINDS.flatMap((k) => k.items.map((row, n) => [row.id, n] as const)))
 
 /** A szűrés és rendezés a shopban és az inventoryban is ugyanez. */
 export function applyFilter(items: ShopItem[], f: ItemFilter): ShopItem[] {
