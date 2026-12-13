@@ -18,6 +18,7 @@ import {
 import { parseSettings } from '../settings/stored'
 import { settleMatchBets } from '#/features/bets/server/settle-bets'
 import { applyMatchRewards } from '#/features/wallet/server/match-rewards'
+import { awardMatchXp } from '#/features/darts-pass/server/pass-xp'
 import { awardCheckoutCard, type CardAward } from '#/features/checkout_cards/server/award-checkout-cards'
 
 const mult = z.enum(['S', 'D', 'T'])
@@ -146,6 +147,7 @@ export const submitVisit = createServerFn({ method: 'POST' })
       if (visit.matchWon) {
         await applyMatchElo(tx, data.matchId)
         await applyMatchRewards(tx, data.matchId)
+        await awardMatchXp(tx, data.matchId)
         await settleMatchBets(tx, data.matchId)
       }
 

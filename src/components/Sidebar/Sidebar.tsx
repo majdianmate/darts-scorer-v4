@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { CardSim, ChevronsLeft, ChevronsRight, CircleHelp, Coins, Dices, LayoutDashboard, Megaphone, Menu, Settings, Shield, ShoppingBag, Swords, Target, Users, X } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, Dices, Layers, LayoutDashboard, Megaphone, Menu, Settings, Shield, ShoppingBag, Swords, Target, Trophy, Users, X } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
 import { useOpenBets } from '#/features/bets/hooks/use-bets'
 import { useWallet } from '#/features/wallet/hooks/use-wallet'
@@ -70,8 +70,10 @@ export function Sidebar({ children }: { children: ReactNode }) {
     { to: '/bets', label: 'Bets', icon: <Dices {...ICON} />, badge: { count: openBets?.length ?? 0 } },
     { to: '/wallet', label: 'Wallet', icon: <Coins {...ICON} />, badge: { dot: !!wallet && !wallet.claimedToday } },
     { to: '/shop', label: 'Shop', icon: <ShoppingBag {...ICON} /> },
-    { to: '/cards', label: 'Collection', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-playing-cards-fan preview-icon"><path d="M12.65 7.65a2 2 0 0 1 2.629-1.046l5.51 2.374a2 2 0 0 1 1.046 2.628l-3.957 9.184a2 2 0 0 1-2.628 1.046l-5.51-2.374a2 2 0 0 1-1.046-2.628z"/><path d="M18 7.777V4a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v10a2 2 0 0 0 1.137 1.805"/><path d="m8 4.389-4.364.809a2 2 0 0 0-1.602 2.33l1.822 9.833a2 2 0 0 0 2.331 1.602l2.542-.47"/></svg> },
+    { to: '/cards', label: 'Cards', icon: <Layers {...ICON} /> },
+    { to: '/passes', label: 'Passes', icon: <Trophy {...ICON} /> },
   ]
+
   const more: MenuEntry[] = [
     { to: '/settings', label: 'Settings', icon: <Settings {...ICON} /> },
     { to: '/patch-notes', label: 'Patch notes', icon: <Megaphone {...ICON} />, badge: PATCH_NOTES_UNREAD ? { sticker: 'NEW' } : undefined },

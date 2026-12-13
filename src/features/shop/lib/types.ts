@@ -4,8 +4,8 @@ import type { ItemRow } from './kinds/define-kind'
 import type { GlyphKey, TagVariant } from './kinds/tag'
 import type { ItemType, Slot } from './kinds'
 
-/** Ritkaság: a megjelenést és az árszintet adja (Common 100–200 W, Rare 300–600, Epic 800–1500, Legendary 2500+). */
-export const RARITIES = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY'] as const
+/** Ritkaság: a megjelenést és az árszintet adja (Common 100–200 W, Rare 300–600, Epic 800–1500, Legendary 2500+). A Mythic csak passból szerezhető (`passOnly`). */
+export const RARITIES = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] as const
 export type Rarity = (typeof RARITIES)[number]
 
 // A típusok és a slotok a `kinds/` listájából jönnek (egy helyen vannak megadva); innen is elérhetők.

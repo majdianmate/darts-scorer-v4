@@ -8,6 +8,8 @@ export interface ItemRow {
   /** Wolframban. */
   price: number
   description?: string
+  /** Csak passból szerezhető: a shop nem listázza, és nem vehető meg (a készletben, az inventoryban és a felvételnél normál tétel). */
+  passOnly?: boolean
   /** Többször megvehető (a darabszám nő), pl. ELO-pajzs. */
   stackable?: boolean
   art: ItemArt

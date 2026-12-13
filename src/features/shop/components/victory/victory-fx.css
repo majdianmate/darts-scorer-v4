@@ -57,6 +57,16 @@
 .vf-crown { position: relative; z-index: 4; margin-bottom: -10px; color: #FDE68A; filter: drop-shadow(0 4px 0 #0B1220); animation: vf-drop var(--vf-ms) cubic-bezier(0.3, 1.4, 0.5, 1) 900ms both; }
 @keyframes vf-drop { 0% { transform: translateY(-60vh) rotate(-30deg); opacity: 0; } 8% { opacity: 1; } 14% { transform: translateY(0) rotate(-6deg); } 18% { transform: translateY(-14px) rotate(-6deg); } 22%, 100% { transform: translateY(0) rotate(-6deg); opacity: 1; } }
 
+/* Crimson Reign */
+.vf-crimson .vf-stamp { background: linear-gradient(135deg, #7F1226, #E11D48 50%, #7F1226); color: #FFF1F2; border-color: #1A0408; box-shadow: 8px 8px 0 #1A0408, 0 0 40px rgb(225 29 72 / 0.55); }
+.vf-wash { position: absolute; width: 130vmax; height: 130vmax; border-radius: 50%; background: radial-gradient(circle, rgb(225 29 72 / 0.8), rgb(127 18 38 / 0.55) 40%, transparent 70%); animation: vf-wash var(--vf-ms) ease-out both; }
+@keyframes vf-wash { 0% { transform: scale(0.1); opacity: 0; } 22% { opacity: 1; } 55% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(1.2); opacity: 0; } }
+.vf-slash { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 2.2vmin; margin-left: -75vmax; background: linear-gradient(90deg, transparent, #fff 45%, #FB7185 55%, transparent); transform-origin: 50% 50%; opacity: 0; animation: vf-slash 900ms cubic-bezier(0.2, 0.9, 0.2, 1) var(--d) both; }
+.vf-slash.a { --d: 150ms; --r: -26deg; }
+.vf-slash.b { --d: 330ms; --r: 26deg; }
+@keyframes vf-slash { 0% { transform: rotate(var(--r)) scaleX(0); opacity: 1; } 35% { transform: rotate(var(--r)) scaleX(1); opacity: 1; } 100% { transform: rotate(var(--r)) scaleX(1.05); opacity: 0; } }
+.vf-ember { position: absolute; bottom: -3vh; border-radius: 50%; background: #FB7185; box-shadow: 0 0 8px 2px rgb(225 29 72 / 0.85); animation: vf-rise-dust var(--dur) ease-out var(--delay) both; }
+
 /* Dart Storm */
 .vf-board { position: absolute; width: 78vmin; height: 78vmin; border-radius: 50%; background: repeating-conic-gradient(#111827 0 9deg, #F3E8C8 9deg 18deg); box-shadow: 0 0 0 5px #0B1220; animation: vf-board var(--vf-ms) cubic-bezier(0.2, 1.1, 0.4, 1) both; opacity: 0.92; }
 .vf-board i { position: absolute; border-radius: 50%; }

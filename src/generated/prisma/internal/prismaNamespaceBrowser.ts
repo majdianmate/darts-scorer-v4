@@ -65,7 +65,13 @@ export const ModelName = {
   UserItem: 'UserItem',
   CurrencyTransaction: 'CurrencyTransaction',
   Bet: 'Bet',
-  BetEntry: 'BetEntry'
+  BetEntry: 'BetEntry',
+  CheckoutCard: 'CheckoutCard',
+  CheckoutCardAward: 'CheckoutCardAward',
+  PassProgress: 'PassProgress',
+  PassXpEvent: 'PassXpEvent',
+  PassEntitlement: 'PassEntitlement',
+  PassClaim: 'PassClaim'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -325,6 +331,82 @@ export const BetEntryScalarFieldEnum = {
 } as const
 
 export type BetEntryScalarFieldEnum = (typeof BetEntryScalarFieldEnum)[keyof typeof BetEntryScalarFieldEnum]
+
+
+export const CheckoutCardScalarFieldEnum = {
+  userId: 'userId',
+  value: 'value',
+  count: 'count',
+  firstLegId: 'firstLegId',
+  firstAt: 'firstAt',
+  lastAt: 'lastAt'
+} as const
+
+export type CheckoutCardScalarFieldEnum = (typeof CheckoutCardScalarFieldEnum)[keyof typeof CheckoutCardScalarFieldEnum]
+
+
+export const CheckoutCardAwardScalarFieldEnum = {
+  legId: 'legId',
+  userId: 'userId',
+  value: 'value',
+  darts: 'darts',
+  dartsThrown: 'dartsThrown',
+  createdAt: 'createdAt'
+} as const
+
+export type CheckoutCardAwardScalarFieldEnum = (typeof CheckoutCardAwardScalarFieldEnum)[keyof typeof CheckoutCardAwardScalarFieldEnum]
+
+
+export const PassProgressScalarFieldEnum = {
+  userId: 'userId',
+  passId: 'passId',
+  xp: 'xp',
+  boostUntil: 'boostUntil',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PassProgressScalarFieldEnum = (typeof PassProgressScalarFieldEnum)[keyof typeof PassProgressScalarFieldEnum]
+
+
+export const PassXpEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  passId: 'passId',
+  source: 'source',
+  amount: 'amount',
+  base: 'base',
+  boosted: 'boosted',
+  matchId: 'matchId',
+  legId: 'legId',
+  ref: 'ref',
+  createdAt: 'createdAt'
+} as const
+
+export type PassXpEventScalarFieldEnum = (typeof PassXpEventScalarFieldEnum)[keyof typeof PassXpEventScalarFieldEnum]
+
+
+export const PassEntitlementScalarFieldEnum = {
+  userId: 'userId',
+  passId: 'passId',
+  tier: 'tier',
+  source: 'source',
+  ref: 'ref',
+  createdAt: 'createdAt'
+} as const
+
+export type PassEntitlementScalarFieldEnum = (typeof PassEntitlementScalarFieldEnum)[keyof typeof PassEntitlementScalarFieldEnum]
+
+
+export const PassClaimScalarFieldEnum = {
+  userId: 'userId',
+  passId: 'passId',
+  level: 'level',
+  track: 'track',
+  reward: 'reward',
+  claimedAt: 'claimedAt'
+} as const
+
+export type PassClaimScalarFieldEnum = (typeof PassClaimScalarFieldEnum)[keyof typeof PassClaimScalarFieldEnum]
 
 
 export const SortOrder = {

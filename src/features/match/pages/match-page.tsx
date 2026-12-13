@@ -16,15 +16,17 @@ import { TeamPanel } from '../components/team-panel'
 import { VisitsChart } from '../components/visits-chart'
 import { legsToWin } from '../engine/structure'
 import { MatchError } from '../errors/match-error'
+import { ScoreDisplayOverlay } from '#/features/shop/components/score-display/score-display-overlay'
+import { EntranceOverlay } from '#/features/shop/components/entrance/entrance-overlay'
 import { VictoryOverlay } from '#/features/shop/components/victory/victory-overlay'
+import { useEntrances } from '#/features/shop/hooks/use-entrances'
 import { useVictory } from '#/features/shop/hooks/use-victory'
 import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
 import { useInventory } from '#/features/shop/hooks/use-inventory'
 import { shieldCount } from '#/features/shop/lib/shield'
 import { SoundToggle } from '#/features/shop/components/sound-toggle'
-import { useThrowSound } from '#/features/shop/hooks/use-throw-sound'
-import { ScoreDisplayOverlay } from '#/features/shop/components/score-display/score-display-overlay'
 import { useScoreDisplay } from '#/features/shop/hooks/use-score-display'
+import { useThrowSound } from '#/features/shop/hooks/use-throw-sound'
 import { useActivateShield } from '../hooks/use-activate-shield'
 import { useMatch } from '../hooks/use-match'
 import { withLiveColors } from '../lib/live-colors'
@@ -41,7 +43,6 @@ import { matchStats } from '../lib/match-stats'
 import { leaderOf, STAT_TILES } from '../lib/stats-tiles'
 import { toVisitPayload } from '../lib/to-visit-input'
 import type { Visit } from '../lib/visit-input'
-
 
 /** /match/$matchId: az élő meccs. Az állást a szerver-visszaigazolt állapot adja, a pontbevitel a felhasználó saját módjában. */
 export function MatchPage({ matchId }: { matchId: string }) {
@@ -88,7 +89,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows.length])
 
-    // Nagy pontszám: új kör érkezésekor (nálam és realtime-ban a nézőknél is) a dobó felvett "Score display" tétele jelenik meg, mindenkinél.
+  // Nagy pontszám: új kör érkezésekor (nálam és realtime-ban a nézőknél is) a dobó felvett "Score display" tétele jelenik meg, mindenkinél.
   // Nem jelenik meg az első betöltéskor, visszavonáskor, ha a "Big score" beállítás ki van kapcsolva, 0 pontnál, és a meccs végén (ott a victory effekt megy).
   const scoreDisplay = useScoreDisplay()
   const seenDisplayVisits = useRef<number | null>(null)
@@ -104,6 +105,25 @@ export function MatchPage({ matchId }: { matchId: string }) {
     scoreDisplay.run(m.teams.flatMap((t) => t.players).find((p) => p.id === last.playerId)?.userId, last.score)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows.length])
+
+  // Belépők: a meccs elején (még nem dobtak, és ezt a meccset ebben a böngészőben még nem játszottuk le) a játékosok felvett belépő animációi
+  // egymás után lejátszódnak, mindenkinél, aki az oldalt éppen megnyitja. Kattintásra átugorható; újratöltésnél nem ismétlődik.
+  const entrances = useEntrances()
+  const entranceChecked = useRef(false)
+  useEffect(() => {
+    if (!m || entranceChecked.current) return
+    entranceChecked.current = true
+    if (m.status !== 'ONGOING' || rows.length > 0) return
+    const key = `entrance-seen:${matchId}`
+    try {
+      if (localStorage.getItem(key)) return
+      localStorage.setItem(key, '1')
+    } catch {
+      /* a tárolás nem elérhető: ilyenkor is lejátszódik, csak újratöltésnél ismétlődhet */
+    }
+    void entrances.run(m.teams.flatMap((t) => t.players.map((p) => ({ userId: p.userId ?? null, title: p.name, subtitle: t.name, color: t.color }))))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [m !== undefined])
 
   // A meccs vége (amit ebben az oldalban látunk lezárulni) megnyitja az összegzést; visszavonásnál becsukódik
   // Előtte a záró dobást dobó játékos victory effektje játszódik le (ha van), utána nyílik az összegzés
@@ -310,6 +330,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
       {settingsOpen && live && <MatchSettingsDialog match={m} onClose={() => setSettingsOpen(false)} />}
 
       {scoreDisplay.show && <ScoreDisplayOverlay key={scoreDisplay.show.id} score={scoreDisplay.show.score} itemId={scoreDisplay.show.itemId} onDone={scoreDisplay.finish} />}
+      {entrances.show && <EntranceOverlay key={entrances.show.userId} fxId={entrances.show.fxId} title={entrances.show.title} subtitle={entrances.show.subtitle} color={entrances.show.color} onDone={entrances.finish} />}
       {victory.show && <VictoryOverlay fxId={victory.show.fxId} title={victory.show.title} subtitle={victory.show.subtitle} color={victory.show.color} onDone={victory.finish} />}
       {m.status === 'ENDED' && resultOpen && <MatchResult match={m} rows={rows} stats={stats} onClose={() => setResultOpen(false)} />}
     </div>

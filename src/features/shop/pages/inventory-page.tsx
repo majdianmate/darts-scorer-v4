@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Shield } from 'lucide-react'
+import { Shield, Zap } from 'lucide-react'
+import { XpBoostButton } from '#/features/darts-pass/components/xp-boost-button'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
 import '#/features/clubs/clubs.css'
@@ -14,11 +15,12 @@ import { ShopHeader } from '../components/shop-header'
 import { useEquip } from '../hooks/use-shop-actions'
 import { useInventory } from '../hooks/use-inventory'
 import { getItem, slotOf } from '../lib/catalog'
+import { kindOf } from '../lib/kinds'
 import { applyFilter, EMPTY_FILTER, itemsOf, type ItemFilter } from '../lib/filters'
 import { SLOT_LABEL, TYPE_ORDER } from '../lib/meta'
 import { SLOTS } from '../lib/types'
 
-const OWNABLE = TYPE_ORDER.filter((t) => t !== 'shield')
+const OWNABLE = TYPE_ORDER.filter((t) => kindOf(t).equippable)
 
 /** /inventory: a felvett tételek előnézettel, a birtokolt tételek (equip / unequip), az ELO-pajzsok és a legutóbbi vásárlások. */
 export function InventoryPage() {
@@ -34,6 +36,7 @@ export function InventoryPage() {
   if (error || !data) return <p className="p-8 font-bold text-muted-foreground">{error?.message ?? 'Could not load your inventory.'}</p>
 
   const shields = data.owned.find((o) => o.itemId === 'elo-shield')?.qty ?? 0
+  const boosts = data.owned.find((o) => o.itemId === 'xp-boost')?.qty ?? 0
   const recent = itemsOf(data.owned.map((o) => o.itemId)).slice(0, 3)
   const name = profile?.displayName || profile?.name || 'You'
 
@@ -79,6 +82,15 @@ export function InventoryPage() {
             <h3 className="cl-display flex items-center gap-2 text-xl uppercase"><Shield className="size-5" strokeWidth={3} /> ELO shields: {shields}</h3>
             <p className="mt-2 text-sm font-semibold">{getItem('elo-shield')?.description}</p>
             <Link to={'/shop' as never} className="mt-3 inline-block font-mono text-xs font-black uppercase underline">Get more</Link>
+          </section>
+
+          <section className="mt-box bg-[#78350F] p-4 text-white">
+            <h3 className="cl-display flex items-center gap-2 text-xl uppercase"><Zap className="size-5" strokeWidth={3} /> XP boosts: {boosts}</h3>
+            <p className="mt-2 text-sm font-semibold">{getItem('xp-boost')?.description}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-4">
+              <XpBoostButton className="mt-box-sm mt-press inline-flex items-center gap-2 bg-warning px-4 py-2 text-xs font-black uppercase text-[#1F2937] disabled:opacity-50" />
+              <Link to={'/shop' as never} className="font-mono text-xs font-black uppercase underline">Get more</Link>
+            </div>
           </section>
         </aside>
 

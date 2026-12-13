@@ -116,3 +116,33 @@ export type Bet = Prisma.BetModel
  * 
  */
 export type BetEntry = Prisma.BetEntryModel
+/**
+ * Model CheckoutCard
+ * 
+ */
+export type CheckoutCard = Prisma.CheckoutCardModel
+/**
+ * Model CheckoutCardAward
+ * 
+ */
+export type CheckoutCardAward = Prisma.CheckoutCardAwardModel
+/**
+ * Model PassProgress
+ * 
+ */
+export type PassProgress = Prisma.PassProgressModel
+/**
+ * Model PassXpEvent
+ * 
+ */
+export type PassXpEvent = Prisma.PassXpEventModel
+/**
+ * Model PassEntitlement
+ * 
+ */
+export type PassEntitlement = Prisma.PassEntitlementModel
+/**
+ * Model PassClaim
+ * 
+ */
+export type PassClaim = Prisma.PassClaimModel

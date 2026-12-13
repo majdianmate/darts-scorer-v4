@@ -59,6 +59,21 @@ function GoldenHour() {
   )
 }
 
+/** Crimson Reign: vörös hullám, két keresztbe vágó penge és felszálló parázs. */
+function CrimsonReign() {
+  const embers = useMemo(() => Array.from({ length: 46 }, () => ({ left: rand(0, 100), size: rand(4, 10), delay: rand(0, 1.6), dur: rand(1.6, 2.8), dx: rand(-8, 8) })), [])
+  return (
+    <>
+      <span aria-hidden className="vf-wash" />
+      <span aria-hidden className="vf-slash a" />
+      <span aria-hidden className="vf-slash b" />
+      {embers.map((d, i) => (
+        <span key={i} aria-hidden className="vf-ember" style={{ left: `${d.left}%`, width: d.size, height: d.size, '--dur': `${d.dur}s`, '--delay': `${d.delay}s`, '--dx': `${d.dx}vw` } as CSSProperties} />
+      ))}
+    </>
+  )
+}
+
 const DARTS = [0, 60, 120, 180, 240, 300].map((a, i) => ({ a: a + 30, delay: 250 + i * 150 }))
 
 /** Dart Storm: egy céltábla, a nyilak sorban belecsapódnak, a végén megremeg a kép és becsapódik a név. */
@@ -84,7 +99,7 @@ function DartStorm({ color }: FxProps) {
   )
 }
 
-const DELAY: Record<VictoryFxId, number> = { 'confetti-pop': 200, 'champion-stand': 900, 'golden-hour': 700, 'dart-storm': 1500 }
+const DELAY: Record<VictoryFxId, number> = { 'confetti-pop': 200, 'champion-stand': 900, 'golden-hour': 700, 'dart-storm': 1500, 'crimson-reign': 800 }
 
 interface Props {
   fxId: VictoryFxId
@@ -120,7 +135,8 @@ export function VictoryOverlay({ fxId, title, subtitle, color, onDone, skippable
   }, [skippable])
 
   const gold = fxId === 'golden-hour'
-  const stampColor = gold ? '#F59E0B' : color
+  const crimson = fxId === 'crimson-reign'
+  const stampColor = gold ? '#F59E0B' : crimson ? '#BE123C' : color
   const vars = { '--vf-ms': `${ms}ms`, '--vf-c': stampColor, '--vf-on': onColor(stampColor), '--vf-delay': `${DELAY[fxId]}ms` } as CSSProperties
 
   // A body-ra portolva: egy transzformált szülő (pl. a döntött kártya) nem vághatja le a teljes képernyős réteget
@@ -128,7 +144,7 @@ export function VictoryOverlay({ fxId, title, subtitle, color, onDone, skippable
     <div
       role="status"
       aria-label={`${title} wins`}
-      className={`vf-root ${gold ? 'vf-gold' : ''} ${reduced ? 'vf-static' : ''}`}
+      className={`vf-root ${gold ? 'vf-gold' : ''} ${crimson ? 'vf-crimson' : ''} ${reduced ? 'vf-static' : ''}`}
       style={vars}
       onClick={skippable ? () => done.current() : undefined}
     >
@@ -139,6 +155,7 @@ export function VictoryOverlay({ fxId, title, subtitle, color, onDone, skippable
           {fxId === 'champion-stand' && <ChampionStand />}
           {fxId === 'golden-hour' && <GoldenHour />}
           {fxId === 'dart-storm' && <DartStorm color={color} />}
+          {crimson && <CrimsonReign />}
         </div>
       )}
       <div className={`vf-stage ${fxId === 'dart-storm' && !reduced ? 'vf-shake' : ''}`} style={{ position: 'relative', zIndex: 3 }}>

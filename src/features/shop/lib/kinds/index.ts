@@ -1,3 +1,5 @@
+import { boost } from './boost'
+import { entrance } from './entrance'
 import { flight } from './flight'
 import { frame } from './frame'
 import { scoreFx } from './score-fx'
@@ -8,7 +10,7 @@ import { throwSound } from './throw-sound'
 import { victoryFx } from './victory-fx'
 
 /** A TÍPUSOK LISTÁJA: a sorrend a shop és az inventory kategória-sorrendje. Új típus = új fájl + egy sor ide. */
-export const KINDS = [frame, tag, flight, scoreFx, victoryFx, throwSound, theme, shield] as const
+export const KINDS = [frame, tag, flight, scoreFx, victoryFx, entrance, throwSound, theme, shield, boost] as const
 
 export type Kind = (typeof KINDS)[number]
 /** Minden tételtípus (a KINDS-ből levezetve). */

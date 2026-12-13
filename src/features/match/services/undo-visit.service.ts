@@ -13,6 +13,7 @@ import { requireMatchAccess } from '../server/match-access'
 import { headSelect, toHead } from '../server/match-select'
 import { parseSettings } from '../settings/stored'
 import { revertCheckoutCards } from '#/features/checkout_cards/server/award-checkout-cards'
+import { revertMatchXp } from '#/features/darts-pass/server/pass-xp'
 
 /**
  * UNDO VISIT: az utolsó kör visszavonása. A meccs állapota az előző kör `state_after`-je (ha nincs előző, a kezdőállapot),
@@ -51,7 +52,7 @@ export const undoVisit = createServerFn({ method: 'POST' })
       const wasEnded = m.status === 'ENDED'
       if (wasEnded) {
         await revertMatchElo(tx, data.matchId)
-        await revertMatchRewards(tx, data.matchId)
+        await revertMatchXp(tx, data.matchId)
       }
       await tx.turn.delete({ where: { id: last.id } })
 

@@ -14,6 +14,7 @@ export const buyItem = createServerFn({ method: 'POST' })
   .handler(async ({ data, context: { me } }): Promise<{ balance: number }> => {
     const item = getItem(data.itemId)
     if (!item) throw new ShopError('UNKNOWN_ITEM')
+    if (item.passOnly) throw new ShopError('NOT_FOR_SALE')
     let rows: { balance: number }[]
     try {
       rows = await prisma.$queryRaw<{ balance: number }[]>`SELECT public.shop_buy(${me}::uuid, ${item.id}::text, ${item.price}::int, ${item.stackable === true}::boolean) AS balance`

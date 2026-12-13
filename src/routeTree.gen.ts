@@ -20,6 +20,7 @@ import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/_admin'
 import { Route as AuthenticatedBetsRouteImport } from './routes/_authenticated/bets'
+import { Route as AuthenticatedCardsRouteImport } from './routes/_authenticated/cards'
 import { Route as AuthenticatedClubsRouteImport } from './routes/_authenticated/clubs'
 import { Route as AuthenticatedFriendsRouteImport } from './routes/_authenticated/friends'
 import { Route as AuthenticatedInventoryRouteImport } from './routes/_authenticated/inventory'
@@ -31,6 +32,8 @@ import { Route as AuthenticatedClubsClubIdRouteImport } from './routes/_authenti
 import { Route as AuthenticatedMatchIndexRouteImport } from './routes/_authenticated/match.index'
 import { Route as AuthenticatedMatchMatchIdRouteImport } from './routes/_authenticated/match.$matchId'
 import { Route as AuthenticatedMatchNewRouteImport } from './routes/_authenticated/match.new'
+import { Route as AuthenticatedPassesIndexRouteImport } from './routes/_authenticated/passes.index'
+import { Route as AuthenticatedPassesPassIdRouteImport } from './routes/_authenticated/passes.$passId'
 import { Route as AuthenticatedShopIndexRouteImport } from './routes/_authenticated/shop.index'
 import { Route as AuthenticatedShopItemIdRouteImport } from './routes/_authenticated/shop.$itemId'
 
@@ -84,6 +87,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const AuthenticatedBetsRoute = AuthenticatedBetsRouteImport.update({
   id: '/bets',
   path: '/bets',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCardsRoute = AuthenticatedCardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedClubsRoute = AuthenticatedClubsRouteImport.update({
@@ -143,6 +151,18 @@ const AuthenticatedMatchNewRoute = AuthenticatedMatchNewRouteImport.update({
   path: '/match/new',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedPassesIndexRoute =
+  AuthenticatedPassesIndexRouteImport.update({
+    id: '/passes/',
+    path: '/passes/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedPassesPassIdRoute =
+  AuthenticatedPassesPassIdRouteImport.update({
+    id: '/passes/$passId',
+    path: '/passes/$passId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedShopIndexRoute = AuthenticatedShopIndexRouteImport.update({
   id: '/shop/',
   path: '/shop/',
@@ -163,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/bets': typeof AuthenticatedBetsRoute
+  '/cards': typeof AuthenticatedCardsRoute
   '/clubs': typeof AuthenticatedClubsRouteWithChildren
   '/friends': typeof AuthenticatedFriendsRoute
   '/inventory': typeof AuthenticatedInventoryRoute
@@ -172,9 +193,11 @@ export interface FileRoutesByFullPath {
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
   '/match/new': typeof AuthenticatedMatchNewRoute
+  '/passes/$passId': typeof AuthenticatedPassesPassIdRoute
   '/shop/$itemId': typeof AuthenticatedShopItemIdRoute
   '/clubs/': typeof AuthenticatedClubsIndexRoute
   '/match/': typeof AuthenticatedMatchIndexRoute
+  '/passes/': typeof AuthenticatedPassesIndexRoute
   '/shop/': typeof AuthenticatedShopIndexRoute
 }
 export interface FileRoutesByTo {
@@ -186,6 +209,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/bets': typeof AuthenticatedBetsRoute
+  '/cards': typeof AuthenticatedCardsRoute
   '/friends': typeof AuthenticatedFriendsRoute
   '/inventory': typeof AuthenticatedInventoryRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -194,9 +218,11 @@ export interface FileRoutesByTo {
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
   '/match/new': typeof AuthenticatedMatchNewRoute
+  '/passes/$passId': typeof AuthenticatedPassesPassIdRoute
   '/shop/$itemId': typeof AuthenticatedShopItemIdRoute
   '/clubs': typeof AuthenticatedClubsIndexRoute
   '/match': typeof AuthenticatedMatchIndexRoute
+  '/passes': typeof AuthenticatedPassesIndexRoute
   '/shop': typeof AuthenticatedShopIndexRoute
 }
 export interface FileRoutesById {
@@ -211,6 +237,7 @@ export interface FileRoutesById {
   '/_auth/sign-up': typeof AuthSignUpRoute
   '/_authenticated/_admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/bets': typeof AuthenticatedBetsRoute
+  '/_authenticated/cards': typeof AuthenticatedCardsRoute
   '/_authenticated/clubs': typeof AuthenticatedClubsRouteWithChildren
   '/_authenticated/friends': typeof AuthenticatedFriendsRoute
   '/_authenticated/inventory': typeof AuthenticatedInventoryRoute
@@ -221,9 +248,11 @@ export interface FileRoutesById {
   '/_authenticated/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/_authenticated/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
   '/_authenticated/match/new': typeof AuthenticatedMatchNewRoute
+  '/_authenticated/passes/$passId': typeof AuthenticatedPassesPassIdRoute
   '/_authenticated/shop/$itemId': typeof AuthenticatedShopItemIdRoute
   '/_authenticated/clubs/': typeof AuthenticatedClubsIndexRoute
   '/_authenticated/match/': typeof AuthenticatedMatchIndexRoute
+  '/_authenticated/passes/': typeof AuthenticatedPassesIndexRoute
   '/_authenticated/shop/': typeof AuthenticatedShopIndexRoute
 }
 export interface FileRouteTypes {
@@ -237,6 +266,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/bets'
+    | '/cards'
     | '/clubs'
     | '/friends'
     | '/inventory'
@@ -246,9 +276,11 @@ export interface FileRouteTypes {
     | '/clubs/$clubId'
     | '/match/$matchId'
     | '/match/new'
+    | '/passes/$passId'
     | '/shop/$itemId'
     | '/clubs/'
     | '/match/'
+    | '/passes/'
     | '/shop/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -260,6 +292,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/bets'
+    | '/cards'
     | '/friends'
     | '/inventory'
     | '/settings'
@@ -268,9 +301,11 @@ export interface FileRouteTypes {
     | '/clubs/$clubId'
     | '/match/$matchId'
     | '/match/new'
+    | '/passes/$passId'
     | '/shop/$itemId'
     | '/clubs'
     | '/match'
+    | '/passes'
     | '/shop'
   id:
     | '__root__'
@@ -284,6 +319,7 @@ export interface FileRouteTypes {
     | '/_auth/sign-up'
     | '/_authenticated/_admin'
     | '/_authenticated/bets'
+    | '/_authenticated/cards'
     | '/_authenticated/clubs'
     | '/_authenticated/friends'
     | '/_authenticated/inventory'
@@ -294,9 +330,11 @@ export interface FileRouteTypes {
     | '/_authenticated/clubs/$clubId'
     | '/_authenticated/match/$matchId'
     | '/_authenticated/match/new'
+    | '/_authenticated/passes/$passId'
     | '/_authenticated/shop/$itemId'
     | '/_authenticated/clubs/'
     | '/_authenticated/match/'
+    | '/_authenticated/passes/'
     | '/_authenticated/shop/'
   fileRoutesById: FileRoutesById
 }
@@ -387,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBetsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/cards': {
+      id: '/_authenticated/cards'
+      path: '/cards'
+      fullPath: '/cards'
+      preLoaderRoute: typeof AuthenticatedCardsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/clubs': {
       id: '/_authenticated/clubs'
       path: '/clubs'
@@ -464,6 +509,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMatchNewRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/passes/': {
+      id: '/_authenticated/passes/'
+      path: '/passes'
+      fullPath: '/passes/'
+      preLoaderRoute: typeof AuthenticatedPassesIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/passes/$passId': {
+      id: '/_authenticated/passes/$passId'
+      path: '/passes/$passId'
+      fullPath: '/passes/$passId'
+      preLoaderRoute: typeof AuthenticatedPassesPassIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/shop/': {
       id: '/_authenticated/shop/'
       path: '/shop'
@@ -522,6 +581,7 @@ const AuthenticatedClubsRouteWithChildren =
 interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedBetsRoute: typeof AuthenticatedBetsRoute
+  AuthenticatedCardsRoute: typeof AuthenticatedCardsRoute
   AuthenticatedClubsRoute: typeof AuthenticatedClubsRouteWithChildren
   AuthenticatedFriendsRoute: typeof AuthenticatedFriendsRoute
   AuthenticatedInventoryRoute: typeof AuthenticatedInventoryRoute
@@ -530,14 +590,17 @@ interface AuthenticatedRouteChildren {
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedMatchMatchIdRoute: typeof AuthenticatedMatchMatchIdRoute
   AuthenticatedMatchNewRoute: typeof AuthenticatedMatchNewRoute
+  AuthenticatedPassesPassIdRoute: typeof AuthenticatedPassesPassIdRoute
   AuthenticatedShopItemIdRoute: typeof AuthenticatedShopItemIdRoute
   AuthenticatedMatchIndexRoute: typeof AuthenticatedMatchIndexRoute
+  AuthenticatedPassesIndexRoute: typeof AuthenticatedPassesIndexRoute
   AuthenticatedShopIndexRoute: typeof AuthenticatedShopIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedBetsRoute: AuthenticatedBetsRoute,
+  AuthenticatedCardsRoute: AuthenticatedCardsRoute,
   AuthenticatedClubsRoute: AuthenticatedClubsRouteWithChildren,
   AuthenticatedFriendsRoute: AuthenticatedFriendsRoute,
   AuthenticatedInventoryRoute: AuthenticatedInventoryRoute,
@@ -546,8 +609,10 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedMatchMatchIdRoute: AuthenticatedMatchMatchIdRoute,
   AuthenticatedMatchNewRoute: AuthenticatedMatchNewRoute,
+  AuthenticatedPassesPassIdRoute: AuthenticatedPassesPassIdRoute,
   AuthenticatedShopItemIdRoute: AuthenticatedShopItemIdRoute,
   AuthenticatedMatchIndexRoute: AuthenticatedMatchIndexRoute,
+  AuthenticatedPassesIndexRoute: AuthenticatedPassesIndexRoute,
   AuthenticatedShopIndexRoute: AuthenticatedShopIndexRoute,
 }
 

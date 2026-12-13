@@ -1,5 +1,7 @@
 import type { ItemType } from '../../lib/kinds'
 import type { KindUi } from './define-ui'
+import { boostUi } from './boost'
+import { entranceUi } from './entrance'
 import { flightUi } from './flight'
 import { frameUi } from './frame'
 import { scoreFxUi } from './score-fx'
@@ -19,7 +21,9 @@ export const KIND_UI: Record<ItemType, KindUi> = {
   flight: flightUi,
   scoreFx: scoreFxUi,
   victoryFx: victoryFxUi,
+  entrance: entranceUi,
   throwSound: throwSoundUi,
   theme: themeUi,
   shield: shieldUi,
+  boost: boostUi,
 }

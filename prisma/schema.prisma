@@ -43,6 +43,10 @@ model User {
   betEntries          BetEntry[]
   checkoutCards      CheckoutCard[]
   checkoutCardAwards CheckoutCardAward[]
+  passProgress     PassProgress[]
+  passXpEvents     PassXpEvent[]
+  passEntitlements PassEntitlement[]
+  passClaims       PassClaim[]
 
   matchesCreated      Match[]       @relation("MatchCreatedBy")
   matchPlayers        MatchPlayer[]
@@ -524,5 +528,67 @@ model CheckoutCardAward {
   @@id([legId, userId])
   @@index([userId, value, createdAt])
   @@map("checkout_card_awards")
+  @@schema("public")
+}
+
+model PassProgress {
+  userId     String    @map("user_id") @db.Uuid
+  passId     String    @map("pass_id")
+  xp         Int       @default(0)
+  boostUntil DateTime? @map("boost_until") @db.Timestamptz(6)
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, passId])
+  @@map("pass_progress")
+  @@schema("public")
+}
+
+model PassXpEvent {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  passId    String   @map("pass_id")
+  source    String
+  amount    Int
+  base      Int
+  boosted   Boolean  @default(false)
+  matchId   String?  @map("match_id") @db.Uuid
+  legId     String?  @map("leg_id") @db.Uuid
+  ref       String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, passId, ref])
+  @@index([legId])
+  @@index([matchId])
+  @@map("pass_xp_events")
+  @@schema("public")
+}
+
+model PassEntitlement {
+  userId    String   @map("user_id") @db.Uuid
+  passId    String   @map("pass_id")
+  tier      String   @default("PREMIUM")
+  source    String   @default("WOLFRAM")
+  ref       String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, passId, tier])
+  @@map("pass_entitlements")
+  @@schema("public")
+}
+
+model PassClaim {
+  userId    String   @map("user_id") @db.Uuid
+  passId    String   @map("pass_id")
+  level     Int
+  track     String
+  reward    String?
+  claimedAt DateTime @default(now()) @map("claimed_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, passId, level, track])
+  @@map("pass_claims")
   @@schema("public")
 }

@@ -2,11 +2,11 @@ import { defineKind, type ItemRow } from './define-kind'
 import type { Rarity } from '../types'
 
 /** Az avatar-keret megjelenési módja (a CSS-t lásd: components/kinds/frame.css; új változat = egy `case` ott + egy név ide). */
-export const FRAME_VARIANTS = ['solid', 'double', 'dashed', 'checker', 'gradient', 'spin', 'glow', 'crown', 'neon', 'stripes', 'dots', 'pulse', 'rainbow', 'fire', 'shine', 'glitch'] as const
+export const FRAME_VARIANTS = ['solid', 'double', 'dashed', 'checker', 'gradient', 'spin', 'glow', 'crown', 'neon', 'stripes', 'dots', 'pulse', 'rainbow', 'fire', 'shine', 'glitch', 'crimson'] as const
 export type FrameVariant = (typeof FRAME_VARIANTS)[number]
 
 /** Ezeknek a változatoknak kell kiegészítő szín (`art.accent`). */
-const NEEDS_ACCENT: readonly FrameVariant[] = ['gradient', 'spin', 'double', 'checker', 'crown']
+const NEEDS_ACCENT: readonly FrameVariant[] = ['gradient', 'spin', 'double', 'checker', 'crown', 'crimson']
 
 type FrameRow = [id: string, name: string, price: number, color: string, accent?: string]
 
@@ -56,6 +56,9 @@ export const frame = defineKind({
     { id: 'platinum-crown', name: 'Platinum Crown', rarity: 'LEGENDARY', price: 3200, art: { color: '#CBD5E1', accent: '#F8FAFC', variant: 'crown' } },
     { id: 'ruby-crown', name: 'Ruby Crown', rarity: 'LEGENDARY', price: 3400, art: { color: '#DC2626', accent: '#FCA5A5', variant: 'crown' } },
     { id: 'emerald-crown', name: 'Emerald Crown', rarity: 'LEGENDARY', price: 3400, art: { color: '#059669', accent: '#6EE7B7', variant: 'crown' } },
+
+    // ── Mythic (csak passból) ──
+    { id: 'blood-moon', name: 'Blood Moon', rarity: 'MYTHIC', price: 6000, passOnly: true, description: 'A dark ring with crimson light circling it and a heartbeat glow.', art: { color: '#E11D48', accent: '#FDA4B4', variant: 'crimson' } },
 
     // ── Családok (frames: család × színváltozat) ──
     // Stitch: szaggatott varrás-keret

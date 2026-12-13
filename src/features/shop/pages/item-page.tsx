@@ -17,7 +17,7 @@ import { useBuyFlow } from '../hooks/use-buy-flow'
 import { useInventory } from '../hooks/use-inventory'
 import { useEquip } from '../hooks/use-shop-actions'
 import { bundleFullPrice, bundleItems, bundlePrice, getItem, slotOf } from '../lib/catalog'
-import { BUNDLES, ITEMS } from '../lib/items'
+import { BUNDLES, SHOP_ITEMS } from '../lib/items'
 import { RARITY_META, TYPE_META } from '../lib/meta'
 
 /** /shop/$itemId: egy tétel külön oldalon: nagy előnézet (próbáld fel), leírás, ár, vásárlás / equip, a bundle-ök, amikben benne van, és hasonló tételek. */
@@ -27,7 +27,7 @@ export function ItemPage({ itemId }: { itemId: string }) {
   const flow = useBuyFlow(data?.balance ?? 0)
   const equip = useEquip()
   const item = getItem(itemId)
-  const related = useMemo(() => (item ? ITEMS.filter((i) => i.type === item.type && i.id !== item.id).slice(0, 4) : []), [item])
+  const related = useMemo(() => (item ? SHOP_ITEMS.filter((i) => i.type === item.type && i.id !== item.id).slice(0, 4) : []), [item])
   const inBundles = useMemo(() => BUNDLES.filter((b) => item && b.itemIds.includes(item.id)), [item])
 
   if (isPending) return <PageSpinner />
@@ -83,10 +83,14 @@ export function ItemPage({ itemId }: { itemId: string }) {
 
           <p className="text-base font-semibold text-muted-foreground">{item.description ?? `A ${RARITY_META[item.rarity].label.toLowerCase()} ${TYPE_META[item.type].singular.toLowerCase()} for your profile.`}</p>
 
-          <div className="flex items-baseline gap-4"><Price amount={item.price} className="!text-3xl" /></div>
+          {item.passOnly ? (
+            <p className="mt-box-sm bg-card px-4 py-3 font-mono text-xs font-black uppercase text-foreground">Not sold in the shop: earn it from a pass.</p>
+          ) : (
+            <div className="flex items-baseline gap-4"><Price amount={item.price} className="!text-3xl" /></div>
+          )}
 
           <div className="space-y-3">
-            {(!owned || item.stackable) &&
+            {!item.passOnly && (!owned || item.stackable) &&
               (missing > 0 ? (
                 <button type="button" disabled className="mt-box-sm mt-hatch w-full bg-muted px-5 py-4 text-base font-black uppercase text-foreground opacity-70">Not enough W −{missing.toLocaleString('en-US')}</button>
               ) : (

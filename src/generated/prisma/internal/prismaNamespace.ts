@@ -411,7 +411,13 @@ export const ModelName = {
   UserItem: 'UserItem',
   CurrencyTransaction: 'CurrencyTransaction',
   Bet: 'Bet',
-  BetEntry: 'BetEntry'
+  BetEntry: 'BetEntry',
+  CheckoutCard: 'CheckoutCard',
+  CheckoutCardAward: 'CheckoutCardAward',
+  PassProgress: 'PassProgress',
+  PassXpEvent: 'PassXpEvent',
+  PassEntitlement: 'PassEntitlement',
+  PassClaim: 'PassClaim'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship" | "userItem" | "currencyTransaction" | "bet" | "betEntry"
+    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship" | "userItem" | "currencyTransaction" | "bet" | "betEntry" | "checkoutCard" | "checkoutCardAward" | "passProgress" | "passXpEvent" | "passEntitlement" | "passClaim"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1547,450 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CheckoutCard: {
+      payload: Prisma.$CheckoutCardPayload<ExtArgs>
+      fields: Prisma.CheckoutCardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CheckoutCardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CheckoutCardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>
+        }
+        findFirst: {
+          args: Prisma.CheckoutCardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CheckoutCardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>
+        }
+        findMany: {
+          args: Prisma.CheckoutCardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>[]
+        }
+        create: {
+          args: Prisma.CheckoutCardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>
+        }
+        createMany: {
+          args: Prisma.CheckoutCardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CheckoutCardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>[]
+        }
+        delete: {
+          args: Prisma.CheckoutCardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>
+        }
+        update: {
+          args: Prisma.CheckoutCardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>
+        }
+        deleteMany: {
+          args: Prisma.CheckoutCardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CheckoutCardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CheckoutCardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>[]
+        }
+        upsert: {
+          args: Prisma.CheckoutCardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardPayload>
+        }
+        aggregate: {
+          args: Prisma.CheckoutCardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCheckoutCard>
+        }
+        groupBy: {
+          args: Prisma.CheckoutCardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CheckoutCardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CheckoutCardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CheckoutCardCountAggregateOutputType> | number
+        }
+      }
+    }
+    CheckoutCardAward: {
+      payload: Prisma.$CheckoutCardAwardPayload<ExtArgs>
+      fields: Prisma.CheckoutCardAwardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CheckoutCardAwardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CheckoutCardAwardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>
+        }
+        findFirst: {
+          args: Prisma.CheckoutCardAwardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CheckoutCardAwardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>
+        }
+        findMany: {
+          args: Prisma.CheckoutCardAwardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>[]
+        }
+        create: {
+          args: Prisma.CheckoutCardAwardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>
+        }
+        createMany: {
+          args: Prisma.CheckoutCardAwardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CheckoutCardAwardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>[]
+        }
+        delete: {
+          args: Prisma.CheckoutCardAwardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>
+        }
+        update: {
+          args: Prisma.CheckoutCardAwardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>
+        }
+        deleteMany: {
+          args: Prisma.CheckoutCardAwardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CheckoutCardAwardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CheckoutCardAwardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>[]
+        }
+        upsert: {
+          args: Prisma.CheckoutCardAwardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutCardAwardPayload>
+        }
+        aggregate: {
+          args: Prisma.CheckoutCardAwardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCheckoutCardAward>
+        }
+        groupBy: {
+          args: Prisma.CheckoutCardAwardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CheckoutCardAwardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CheckoutCardAwardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CheckoutCardAwardCountAggregateOutputType> | number
+        }
+      }
+    }
+    PassProgress: {
+      payload: Prisma.$PassProgressPayload<ExtArgs>
+      fields: Prisma.PassProgressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PassProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PassProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>
+        }
+        findFirst: {
+          args: Prisma.PassProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PassProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>
+        }
+        findMany: {
+          args: Prisma.PassProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>[]
+        }
+        create: {
+          args: Prisma.PassProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>
+        }
+        createMany: {
+          args: Prisma.PassProgressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PassProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>[]
+        }
+        delete: {
+          args: Prisma.PassProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>
+        }
+        update: {
+          args: Prisma.PassProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>
+        }
+        deleteMany: {
+          args: Prisma.PassProgressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PassProgressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PassProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>[]
+        }
+        upsert: {
+          args: Prisma.PassProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassProgressPayload>
+        }
+        aggregate: {
+          args: Prisma.PassProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePassProgress>
+        }
+        groupBy: {
+          args: Prisma.PassProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassProgressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PassProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassProgressCountAggregateOutputType> | number
+        }
+      }
+    }
+    PassXpEvent: {
+      payload: Prisma.$PassXpEventPayload<ExtArgs>
+      fields: Prisma.PassXpEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PassXpEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PassXpEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>
+        }
+        findFirst: {
+          args: Prisma.PassXpEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PassXpEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>
+        }
+        findMany: {
+          args: Prisma.PassXpEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>[]
+        }
+        create: {
+          args: Prisma.PassXpEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>
+        }
+        createMany: {
+          args: Prisma.PassXpEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PassXpEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>[]
+        }
+        delete: {
+          args: Prisma.PassXpEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>
+        }
+        update: {
+          args: Prisma.PassXpEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.PassXpEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PassXpEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PassXpEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.PassXpEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassXpEventPayload>
+        }
+        aggregate: {
+          args: Prisma.PassXpEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePassXpEvent>
+        }
+        groupBy: {
+          args: Prisma.PassXpEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassXpEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PassXpEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassXpEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    PassEntitlement: {
+      payload: Prisma.$PassEntitlementPayload<ExtArgs>
+      fields: Prisma.PassEntitlementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PassEntitlementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PassEntitlementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>
+        }
+        findFirst: {
+          args: Prisma.PassEntitlementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PassEntitlementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>
+        }
+        findMany: {
+          args: Prisma.PassEntitlementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>[]
+        }
+        create: {
+          args: Prisma.PassEntitlementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>
+        }
+        createMany: {
+          args: Prisma.PassEntitlementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PassEntitlementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>[]
+        }
+        delete: {
+          args: Prisma.PassEntitlementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>
+        }
+        update: {
+          args: Prisma.PassEntitlementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>
+        }
+        deleteMany: {
+          args: Prisma.PassEntitlementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PassEntitlementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PassEntitlementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>[]
+        }
+        upsert: {
+          args: Prisma.PassEntitlementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassEntitlementPayload>
+        }
+        aggregate: {
+          args: Prisma.PassEntitlementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePassEntitlement>
+        }
+        groupBy: {
+          args: Prisma.PassEntitlementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassEntitlementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PassEntitlementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassEntitlementCountAggregateOutputType> | number
+        }
+      }
+    }
+    PassClaim: {
+      payload: Prisma.$PassClaimPayload<ExtArgs>
+      fields: Prisma.PassClaimFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PassClaimFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PassClaimFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>
+        }
+        findFirst: {
+          args: Prisma.PassClaimFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PassClaimFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>
+        }
+        findMany: {
+          args: Prisma.PassClaimFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>[]
+        }
+        create: {
+          args: Prisma.PassClaimCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>
+        }
+        createMany: {
+          args: Prisma.PassClaimCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PassClaimCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>[]
+        }
+        delete: {
+          args: Prisma.PassClaimDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>
+        }
+        update: {
+          args: Prisma.PassClaimUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>
+        }
+        deleteMany: {
+          args: Prisma.PassClaimDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PassClaimUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PassClaimUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>[]
+        }
+        upsert: {
+          args: Prisma.PassClaimUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PassClaimPayload>
+        }
+        aggregate: {
+          args: Prisma.PassClaimAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePassClaim>
+        }
+        groupBy: {
+          args: Prisma.PassClaimGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassClaimGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PassClaimCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PassClaimCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1821,6 +2271,82 @@ export const BetEntryScalarFieldEnum = {
 } as const
 
 export type BetEntryScalarFieldEnum = (typeof BetEntryScalarFieldEnum)[keyof typeof BetEntryScalarFieldEnum]
+
+
+export const CheckoutCardScalarFieldEnum = {
+  userId: 'userId',
+  value: 'value',
+  count: 'count',
+  firstLegId: 'firstLegId',
+  firstAt: 'firstAt',
+  lastAt: 'lastAt'
+} as const
+
+export type CheckoutCardScalarFieldEnum = (typeof CheckoutCardScalarFieldEnum)[keyof typeof CheckoutCardScalarFieldEnum]
+
+
+export const CheckoutCardAwardScalarFieldEnum = {
+  legId: 'legId',
+  userId: 'userId',
+  value: 'value',
+  darts: 'darts',
+  dartsThrown: 'dartsThrown',
+  createdAt: 'createdAt'
+} as const
+
+export type CheckoutCardAwardScalarFieldEnum = (typeof CheckoutCardAwardScalarFieldEnum)[keyof typeof CheckoutCardAwardScalarFieldEnum]
+
+
+export const PassProgressScalarFieldEnum = {
+  userId: 'userId',
+  passId: 'passId',
+  xp: 'xp',
+  boostUntil: 'boostUntil',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PassProgressScalarFieldEnum = (typeof PassProgressScalarFieldEnum)[keyof typeof PassProgressScalarFieldEnum]
+
+
+export const PassXpEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  passId: 'passId',
+  source: 'source',
+  amount: 'amount',
+  base: 'base',
+  boosted: 'boosted',
+  matchId: 'matchId',
+  legId: 'legId',
+  ref: 'ref',
+  createdAt: 'createdAt'
+} as const
+
+export type PassXpEventScalarFieldEnum = (typeof PassXpEventScalarFieldEnum)[keyof typeof PassXpEventScalarFieldEnum]
+
+
+export const PassEntitlementScalarFieldEnum = {
+  userId: 'userId',
+  passId: 'passId',
+  tier: 'tier',
+  source: 'source',
+  ref: 'ref',
+  createdAt: 'createdAt'
+} as const
+
+export type PassEntitlementScalarFieldEnum = (typeof PassEntitlementScalarFieldEnum)[keyof typeof PassEntitlementScalarFieldEnum]
+
+
+export const PassClaimScalarFieldEnum = {
+  userId: 'userId',
+  passId: 'passId',
+  level: 'level',
+  track: 'track',
+  reward: 'reward',
+  claimedAt: 'claimedAt'
+} as const
+
+export type PassClaimScalarFieldEnum = (typeof PassClaimScalarFieldEnum)[keyof typeof PassClaimScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2245,6 +2771,12 @@ export type GlobalOmitConfig = {
   currencyTransaction?: Prisma.CurrencyTransactionOmit
   bet?: Prisma.BetOmit
   betEntry?: Prisma.BetEntryOmit
+  checkoutCard?: Prisma.CheckoutCardOmit
+  checkoutCardAward?: Prisma.CheckoutCardAwardOmit
+  passProgress?: Prisma.PassProgressOmit
+  passXpEvent?: Prisma.PassXpEventOmit
+  passEntitlement?: Prisma.PassEntitlementOmit
+  passClaim?: Prisma.PassClaimOmit
 }
 
 /* Types for Logging */

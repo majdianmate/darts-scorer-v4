@@ -12,8 +12,11 @@ import { useBuyFlow } from '../hooks/use-buy-flow'
 import { useInventory } from '../hooks/use-inventory'
 import { bundlePrice } from '../lib/catalog'
 import { applyFilter, EMPTY_FILTER, type ItemFilter } from '../lib/filters'
-import { ITEMS, BUNDLES } from '../lib/items'
+import { SHOP_ITEMS, BUNDLES } from '../lib/items'
 import { TYPE_ORDER } from '../lib/meta'
+
+/** A szűrősávban csak azok a típusok, amikből a shopban van tétel (a csak passból járó típus, pl. a belépő animáció, nem jelenik meg üresen). */
+const SHOP_TYPES = TYPE_ORDER.filter((t) => SHOP_ITEMS.some((i) => i.type === t))
 
 /** /shop: a katalógus (kiemelt bundle-ök és tételek), szűrhető, rendezhető; vásárlás megerősítéssel. */
 export function ShopPage() {
@@ -23,7 +26,7 @@ export function ShopPage() {
 
   const qty = useMemo(() => new Map((data?.owned ?? []).map((o) => [o.itemId, o.qty])), [data])
   const ownedIds = useMemo(() => new Set(qty.keys()), [qty])
-  const items = useMemo(() => applyFilter(ITEMS, filter), [filter])
+  const items = useMemo(() => applyFilter(SHOP_ITEMS, filter), [filter])
 
   if (isPending) return <PageSpinner />
   if (error || !data) return <p className="p-8 font-bold text-muted-foreground">{error?.message ?? 'Could not load the shop.'}</p>
@@ -33,7 +36,7 @@ export function ShopPage() {
   return (
     <div className="clubs w-full min-w-0 max-w-7xl space-y-8 px-5">
       <ShopHeader kicker="Spend your Wolfram" title="Shop" balance={data.balance} tab="shop" />
-      <FilterBar value={filter} onChange={setFilter} types={TYPE_ORDER} allOn />
+      <FilterBar value={filter} onChange={setFilter} types={SHOP_TYPES} allOn />
 
       {showBundles && (
         <section className="space-y-4">

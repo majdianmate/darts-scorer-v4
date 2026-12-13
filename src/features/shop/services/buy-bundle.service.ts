@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { prisma } from '#/db'
 import { authed } from '#/features/clubs/server/authed'
 import { ShopError } from '../errors/shop-error'
-import { bundlePrice, getBundle } from '../lib/catalog'
+import { bundleItems, bundlePrice, getBundle } from '../lib/catalog'
 
 export const buyBundleSchema = z.object({ bundleId: z.string().min(1).max(64) })
 
@@ -14,6 +14,7 @@ export const buyBundle = createServerFn({ method: 'POST' })
   .handler(async ({ data, context: { me } }): Promise<{ balance: number }> => {
     const bundle = getBundle(data.bundleId)
     if (!bundle) throw new ShopError('UNKNOWN_ITEM')
+    if (bundleItems(bundle).some((i) => i.passOnly)) throw new ShopError('NOT_FOR_SALE')
     let rows: { balance: number }[]
     try {
       rows = await prisma.$queryRaw<{ balance: number }[]>`SELECT public.shop_buy_bundle(${me}::uuid, ${bundle.id}::text, ${bundlePrice(bundle)}::int, ${bundle.itemIds}::text[]) AS balance`

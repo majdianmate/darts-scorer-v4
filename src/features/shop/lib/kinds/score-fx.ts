@@ -6,7 +6,7 @@ import type { Rarity } from '../types'
  * components/score-display/ (új változat = egy `case` a CSS-ben + egy sor a `lib/score-display.ts` VARIANT_CFG-ben + egy név ide).
  * A `confetti` az alapértelmezett (ha nincs felvett tétel), ahhoz nincs tétel.
  */
-export const SCORE_VARIANTS = ['confetti', 'pulse', 'chalk', 'pixel', 'neon', 'slam', 'flip', 'ember', 'glitch', 'frost', 'solar', 'lightning'] as const
+export const SCORE_VARIANTS = ['confetti', 'pulse', 'chalk', 'pixel', 'neon', 'slam', 'flip', 'ember', 'glitch', 'frost', 'solar', 'lightning', 'crimson'] as const
 export type ScoreVariant = (typeof SCORE_VARIANTS)[number]
 
 type Row = [id: string, name: string, price: number, color: string, accent: string, description: string]
@@ -32,5 +32,6 @@ export const scoreFx = defineKind({
     ...display('EPIC', 'frost', [['frostbite', 'Frostbite', 1000, '#7DD3FC', '#E0F2FE', 'An icy score with snow falling over the board.']]),
     ...display('LEGENDARY', 'solar', [['solar-flare', 'Solar Flare', 2600, '#F59E0B', '#FDE68A', 'A golden sun bursts behind your score, sparks flying.']]),
     ...display('LEGENDARY', 'lightning', [['thunder-strike', 'Thunder Strike', 2800, '#FDE047', '#6366F1', 'Lightning flashes and the score strikes down.']]),
+    ...display('MYTHIC', 'crimson', [['crimson-surge', 'Crimson Surge', 6000, '#E11D48', '#FB7185', 'The score crashes in with a red flash, beats like a heart and bleeds embers.']]).map((r) => ({ ...r, passOnly: true })),
   ],
 })

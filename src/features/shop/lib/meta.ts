@@ -16,4 +16,5 @@ export const RARITY_META: Record<Rarity, { label: string; stripe: string; tag: s
   RARE: { label: 'Rare', stripe: '#3B82F6', tag: 'bg-[#3B82F6] text-white' },
   EPIC: { label: 'Epic', stripe: 'linear-gradient(90deg, #8B5CF6, #F472B6)', tag: 'bg-[#8B5CF6] text-white' },
   LEGENDARY: { label: 'Legendary', stripe: 'linear-gradient(90deg, #F59E0B, #FDE68A)', tag: 'bg-[#F59E0B] text-[#1F2937]' },
+  MYTHIC: { label: 'Mythic', stripe: 'linear-gradient(90deg, #7F1226, #E11D48, #FB923C)', tag: 'bg-[#E11D48] text-white' },
 }

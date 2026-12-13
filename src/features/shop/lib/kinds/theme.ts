@@ -44,6 +44,7 @@ export const theme = defineKind({
     { id: 'sky-paper', name: 'Sky Paper', rarity: 'LEGENDARY', price: 5400, description: 'A light-mode theme: pale sky backgrounds, ocean blue buttons and an orange accent.', art: { color: '#0EA5E9', deep: '#0369A1', accent: '#FB923C', jet: '#0C2D48', smoke: '#DDF1FF', mode: 'light' } },
     { id: 'sand-dune', name: 'Sand Dune', rarity: 'LEGENDARY', price: 5900, description: 'A light-mode theme: warm sand backgrounds, terracotta buttons and a turquoise accent.', art: { color: '#C2410C', deep: '#7C2D12', accent: '#2DD4BF', jet: '#3A2A1A', smoke: '#F6E7CF', mode: 'light' } },
     { id: 'ember-black', name: 'Ember Black', rarity: 'LEGENDARY', price: 6000, description: 'A dark-mode theme: charred brown-black backgrounds, glowing orange buttons and a sky blue accent.', art: { color: '#FB923C', deep: '#C2410C', accent: '#38BDF8', jet: '#1C1209', smoke: '#FBF1E3', mode: 'dark' } },
+    { id: 'crimson-eclipse', name: 'Crimson Eclipse', rarity: 'MYTHIC', price: 9000, passOnly: true, description: 'A dark-mode theme: near-black red backgrounds, blazing crimson buttons and an amber accent.', art: { color: '#FF3B5C', deep: '#9F1239', accent: '#FDBA74', jet: '#14070B', smoke: '#FFE9EC', mode: 'dark' } },
     { id: 'royal-velvet', name: 'Royal Velvet', rarity: 'LEGENDARY', price: 6200, description: 'A dark-mode theme: deep indigo backgrounds, periwinkle buttons and a lemon accent.', art: { color: '#818CF8', deep: '#4338CA', accent: '#FDE047', jet: '#1E1B4B', smoke: '#EEF0FF', mode: 'dark' } },
   ],
 })

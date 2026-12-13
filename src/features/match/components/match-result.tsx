@@ -4,8 +4,10 @@ import { ChevronDown, ChevronsUp, Crosshair, Flame, Hexagon, TrendingUp, Trophy,
 import { cn } from '#/lib/utils'
 import { useClubLeaderboard } from '#/features/clubs/hooks/use-club-leaderboard'
 import { onColor } from '#/features/clubs/lib/colors'
+import { PASSES, type PassId } from '#/features/darts-pass/lib/passes'
 import '../match.css'
 import { useMatchRewards } from '../hooks/use-match-rewards'
+import { useMatchXp } from '../hooks/use-match-xp'
 import { ELO, type EloExplanation, type EloPart } from '../lib/elo'
 import { matchLine } from '../lib/match-labels'
 import { buildResult, type Person } from '../lib/match-result'
@@ -14,7 +16,6 @@ import type { MatchStatsView } from '../lib/stats/engine'
 import type { TurnRow } from '../lib/history'
 import { PlayerAvatar } from './player-avatar'
 import { Podium } from './podium'
-import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 
 interface Props {
   match: MatchView
@@ -26,10 +27,11 @@ interface Props {
 /** Előjeles szám egy tizedessel: +3.2 / −1.5. */
 const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`
 
-/** A meccs összegzése, amikor véget ér (és a "Result" gombra): győztes, kiemelések, ranglista, ELO-változások részletezéssel és a kifizetett Wolfram. */
+/** A meccs összegzése, amikor véget ér (és a "Result" gombra): győztes, kiemelések, ranglista, ELO-változások részletezéssel. */
 export function MatchResult({ match: m, rows, stats, onClose }: Props) {
   const board = useClubLeaderboard(m.club?.id ?? null)
   const rewards = useMatchRewards(m.id, m.status === 'ENDED')
+  const xp = useMatchXp(m.id, m.status === 'ENDED')
   const [eloOpen, setEloOpen] = useState(true)
   const [openRows, setOpenRows] = useState<Set<string>>(new Set())
   const toggleRow = (id: string) =>
@@ -142,7 +144,7 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                     {t.id === winner.id && <Trophy className="size-5 shrink-0" strokeWidth={3} />}
                     {teamReward > 0 && (
                       <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-sm border-2 border-black bg-warning px-2 py-0.5 font-mono text-sm font-black text-[#1F2937]">
-                        <WolframIcon className="size-4" /> +{teamReward} W
+                        <Hexagon className="size-3.5" strokeWidth={3} /> +{teamReward} W
                       </span>
                     )}
                   </p>
@@ -151,6 +153,12 @@ export function MatchResult({ match: m, rows, stats, onClose }: Props) {
                       <span key={p.id} className="inline-flex items-center gap-2 rounded-md border-2 border-black bg-card py-1 pl-1 pr-2.5 text-sm font-black">
                         <PlayerAvatar name={p.name} image={p.image} userId={p.userId} guest={!p.userId} size={26} /> {p.name}
                         {paid[p.id] ? <span className="font-mono text-xs font-black text-amber-600">+{paid[p.id]} W</span> : null}
+                        {(xp.data?.[p.id] ?? []).map((x) => (
+                          <span key={x.passId} title={`${PASSES[x.passId as PassId]?.name ?? 'Pass'} XP`} className="inline-flex items-center gap-1 font-mono text-xs font-black text-sky-600">
+                            +{x.xp} XP
+                            {x.bonus > 0 && <span className="inline-flex items-center gap-0.5 rounded-sm border-2 border-black bg-warning px-1 text-[10px] text-[#1F2937]" title="XP Boost bonus"><Zap className="size-3" strokeWidth={3} fill="currentColor" />+{x.bonus}</span>}
+                          </span>
+                        ))}
                       </span>
                     ))}
                   </div>

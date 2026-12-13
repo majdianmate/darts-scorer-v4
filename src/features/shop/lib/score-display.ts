@@ -32,6 +32,7 @@ export const VARIANT_CFG: Record<ScoreVariant, VariantCfg> = {
   frost: { ms: 2000, dim: 0.5, particles: 'snow', count: 50 },
   solar: { ms: 2100, dim: 0.55, particles: 'rays', count: 1 },
   lightning: { ms: 1700, dim: 0.6, particles: 'sparks', count: 20, flash: true },
+  crimson: { ms: 2300, dim: 0.68, particles: 'embers', count: 56, flash: true },
 }
 
 export interface ResolvedDisplay {

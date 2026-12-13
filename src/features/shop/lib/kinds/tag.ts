@@ -2,7 +2,7 @@ import { defineKind, type ItemRow } from './define-kind'
 import type { Rarity } from '../types'
 
 /** A címke megjelenési módja (a CSS-t lásd: components/kinds/tag.css). */
-export const TAG_VARIANTS = ['plain', 'outline', 'gradient', 'shimmer', 'neon', 'stamp', 'ribbon', 'rainbow', 'glitch'] as const
+export const TAG_VARIANTS = ['plain', 'outline', 'gradient', 'shimmer', 'neon', 'stamp', 'ribbon', 'rainbow', 'glitch', 'crimson'] as const
 export type TagVariant = (typeof TAG_VARIANTS)[number]
 
 /** A címke ikonjai (lucide, lásd lib/glyphs.ts). */
@@ -38,6 +38,9 @@ export const tag = defineKind({
     { id: 'the-power-ish', name: 'The Power-ish', rarity: 'EPIC', price: 950, art: { color: '#8B5CF6', accent: '#EC4899', label: 'THE POWER-ISH', variant: 'gradient', glyph: 'bolt' } },
     { id: 'mighty-ish-mike', name: 'Mighty-ish Mike', rarity: 'EPIC', price: 1000, art: { color: '#38BDF8', accent: '#6366F1', label: 'MIGHTY-ISH MIKE', variant: 'shimmer', glyph: 'trophy' } },
     { id: 'the-landlord', name: 'The Landlord', rarity: 'LEGENDARY', price: 2800, art: { color: '#F59E0B', accent: '#FDE68A', label: 'THE LANDLORD', variant: 'shimmer', glyph: 'crown' } },
+
+    // ── Mythic (csak passból) ──
+    { id: 'crimson-sovereign', name: 'Crimson Sovereign', rarity: 'MYTHIC', price: 6000, passOnly: true, art: { color: '#E11D48', accent: '#7F1226', label: 'CRIMSON SOVEREIGN', variant: 'crimson', glyph: 'crown' } },
 
     // ── Családok ──
     ...family('COMMON', 'plain', [

@@ -1,0 +1,95 @@
+/* Belépő animációk (a meccs elején): teljes képernyős, ~3,2 mp. Csak transform / opacity animálódik (nincs blur, nincs layout-váltás). */
+.en-root { position: fixed; inset: 0; z-index: 85; overflow: hidden; display: grid; place-items: center; cursor: pointer; }
+.en-root * { box-sizing: border-box; }
+.en-dim { position: absolute; inset: 0; background: var(--en-dim, rgb(10 2 5 / 0.86)); animation: en-dim var(--en-ms) ease both; }
+@keyframes en-dim { 0% { opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+
+.en-stage { position: relative; z-index: 6; display: grid; place-items: center; width: 100%; height: 100%; animation: en-out var(--en-ms) linear both; }
+@keyframes en-out { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+/* A tábla: a név, a csapat színével a bal szélén; a belépését a százalékok időzítik (ajtónyílás után) */
+.en-plate {
+  position: relative; text-align: left; max-width: 92vw; overflow: hidden;
+  padding: 14px clamp(22px, 5vw, 46px) 16px clamp(26px, 5.5vw, 52px); color: var(--en-plate-fg, #FFF1F2);
+  background: var(--en-plate-bg, linear-gradient(135deg, #7F1226, #E11D48 55%, #7F1226)); border: 4px solid var(--en-edge, #1A0408);
+  box-shadow: 8px 8px 0 var(--en-edge, #1A0408), 0 0 44px var(--en-glow, rgb(225 29 72 / 0.55));
+  animation: en-walk var(--en-ms) cubic-bezier(0.25, 1, 0.4, 1) both;
+}
+.en-plate::before { content: ''; position: absolute; inset: 0 auto 0 0; width: clamp(10px, 1.6vw, 16px); background: var(--en-team); border-right: 3px solid var(--en-edge, #1A0408); }
+.en-plate::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent); animation: en-sheen var(--en-ms) ease-in-out both; }
+.en-kicker { font: 900 clamp(12px, 2.2vw, 19px) ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.32em; text-transform: uppercase; opacity: 0.9; }
+.en-title { margin-top: 4px; font-size: clamp(34px, 9vw, 96px); line-height: 1; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
+.en-sub { margin-top: 8px; font: 800 clamp(12px, 2vw, 16px) ui-sans-serif, system-ui, sans-serif; opacity: 0.85; }
+@keyframes en-walk {
+  0%, 36% { transform: translateX(-70vw) skewX(-16deg); opacity: 0; }
+  38% { opacity: 1; }
+  54% { transform: translateX(2.2vw) skewX(-6deg); }
+  62% { transform: translateX(-0.8vw) skewX(0); }
+  68%, 100% { transform: translateX(0) skewX(0); opacity: 1; }
+}
+@keyframes en-sheen { 0%, 62% { transform: translateX(-130%) skewX(-20deg); } 85%, 100% { transform: translateX(330%) skewX(-20deg); } }
+
+/* Crimson Walk-On: ajtók, fénykéve, padló-fény, parázs */
+.en-door { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 5;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 38px), linear-gradient(180deg, #5E0E1F, #A3142F 50%, #4A0A18);
+  border: 0 solid #1A0408; }
+.en-door.l { left: 0; border-right-width: 5px; animation: en-door-l var(--en-ms) cubic-bezier(0.7, 0, 0.2, 1) both; }
+.en-door.r { right: 0; border-left-width: 5px; animation: en-door-r var(--en-ms) cubic-bezier(0.7, 0, 0.2, 1) both; }
+@keyframes en-door-l { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 16% { transform: translateX(0); } 38%, 100% { transform: translateX(-104%); opacity: 1; } }
+@keyframes en-door-r { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 16% { transform: translateX(0); } 38%, 100% { transform: translateX(104%); opacity: 1; } }
+.en-beam { position: absolute; top: -6vh; left: 50%; width: min(80vw, 90vh); height: 112vh; margin-left: calc(min(80vw, 90vh) / -2); z-index: 2; opacity: 0;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); background: linear-gradient(to bottom, var(--en-beam-a, rgb(255 226 230 / 0.55)), var(--en-beam-b, rgb(225 29 72 / 0.18)) 70%, transparent);
+  animation: en-beam var(--en-ms) ease-out both; }
+@keyframes en-beam { 0%, 24% { opacity: 0; transform: scaleX(0.4); } 46% { opacity: 1; transform: scaleX(1); } 88% { opacity: 0.8; } 100% { opacity: 0; } }
+.en-floor { position: absolute; left: 50%; bottom: 8vh; width: 90vmin; height: 26vmin; margin-left: -45vmin; z-index: 2; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, var(--en-floor-a, rgb(225 29 72 / 0.7)), var(--en-floor-b, rgb(127 18 38 / 0.35)) 60%, transparent); animation: en-floor var(--en-ms) ease-out both; }
+@keyframes en-floor { 0%, 30% { opacity: 0; transform: scale(0.3); } 56% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.2); } }
+.en-ember { position: absolute; bottom: -3vh; z-index: 3; border-radius: 50%; background: #FB7185; box-shadow: 0 0 8px 2px rgb(225 29 72 / 0.85); animation: en-rise var(--dur) ease-out var(--delay) both; }
+@keyframes en-rise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate3d(var(--dx), -80vh, 0); opacity: 0; } }
+
+/* Spotlight Walk: sárga-fehér kéve, ami balról a közép felé lendül */
+.en-fx-spotlight-walk { --en-dim: rgb(6 8 14 / 0.88); --en-plate-bg: linear-gradient(135deg, #FDE047, #FACC15 55%, #EAB308); --en-plate-fg: #1F2937; --en-edge: #0B1220; --en-glow: rgb(250 204 21 / 0.5);
+  --en-beam-a: rgb(255 250 220 / 0.6); --en-beam-b: rgb(250 204 21 / 0.2); --en-floor-a: rgb(250 204 21 / 0.65); --en-floor-b: rgb(161 98 7 / 0.3); }
+.en-fx-spotlight-walk .en-beam { transform-origin: 50% 0; animation-name: en-sweep; }
+@keyframes en-sweep { 0%, 6% { opacity: 0; transform: rotate(-34deg); } 22% { opacity: 1; transform: rotate(-34deg); } 52% { opacity: 1; transform: rotate(0); } 88% { opacity: 0.8; transform: rotate(0); } 100% { opacity: 0; transform: rotate(0); } }
+.en-fx-spotlight-walk .en-floor { animation-name: en-pool; }
+@keyframes en-pool { 0%, 40% { opacity: 0; transform: scale(0.3); } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+
+/* Board Slam: tábla-gyűrűk, lökéshullám, lecsapódó tábla + rázkódás */
+.en-fx-board-slam { --en-dim: rgb(3 16 18 / 0.88); --en-plate-bg: linear-gradient(135deg, #0F766E, #14B8A6 55%, #0F766E); --en-plate-fg: #F0FDFA; --en-edge: #021615; --en-glow: rgb(20 184 166 / 0.5); }
+.en-fx-board-slam .en-plate { animation-name: en-slam; animation-timing-function: linear; }
+.en-fx-board-slam .en-stage { animation: en-out var(--en-ms) linear both, en-shake var(--en-ms) linear both; }
+@keyframes en-slam {
+  0%, 30% { transform: translateY(-85vh) scale(1.35); opacity: 0; }
+  32% { opacity: 1; }
+  44% { transform: translateY(0) scale(1); }
+  48% { transform: translateY(-3vh) scale(1.02); }
+  53%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes en-shake { 0%, 43% { transform: translate(0, 0); } 45% { transform: translate(-10px, 7px); } 47% { transform: translate(9px, -6px); } 49% { transform: translate(-6px, 4px); } 51% { transform: translate(4px, -3px); } 53%, 100% { transform: translate(0, 0); } }
+.en-rings { position: absolute; left: 50%; top: 50%; z-index: 2; width: 130vmin; height: 130vmin; margin: -65vmin 0 0 -65vmin; border-radius: 50%; opacity: 0;
+  background: repeating-radial-gradient(circle, #EF4444 0 4%, #0F172A 4% 10%, #14B8A6 10% 16%, #F8FAFC 16% 22%);
+  animation: en-rings var(--en-ms) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes en-rings { 0% { opacity: 0; transform: scale(2.6) rotate(0); } 20% { opacity: 0.4; } 44% { opacity: 0.4; transform: scale(1) rotate(25deg); } 90% { opacity: 0.25; transform: scale(1.05) rotate(30deg); } 100% { opacity: 0; transform: scale(1.1) rotate(32deg); } }
+.en-shock { position: absolute; left: 50%; top: 50%; z-index: 4; width: 40vmin; height: 40vmin; margin: -20vmin 0 0 -20vmin; border-radius: 50%; border: 8px solid #5EEAD4; opacity: 0;
+  animation: en-shock var(--en-ms) ease-out both; }
+@keyframes en-shock { 0%, 43% { opacity: 0; transform: scale(0.2); } 45% { opacity: 1; transform: scale(0.3); } 75%, 100% { opacity: 0; transform: scale(3); } }
+
+/* Neon Run: neoncsíkok és szkennelés, a tábla villogva kapcsol be */
+.en-fx-neon-run { --en-dim: rgb(8 2 20 / 0.9); --en-plate-bg: #12062B; --en-plate-fg: #F5D0FE; --en-edge: #22D3EE; --en-glow: rgb(168 85 247 / 0.75); }
+.en-fx-neon-run .en-plate { animation-name: en-flicker; animation-timing-function: linear; box-shadow: 0 0 14px #22D3EE, 0 0 46px #A855F7, inset 0 0 22px rgb(168 85 247 / 0.45); }
+.en-fx-neon-run .en-title { text-shadow: 0 0 10px #E879F9, 0 0 28px #A855F7; }
+@keyframes en-flicker { 0%, 34% { opacity: 0; } 36% { opacity: 1; } 39% { opacity: 0.15; } 42% { opacity: 1; } 45% { opacity: 0.35; } 48%, 100% { opacity: 1; } }
+.en-scan { position: absolute; inset: 0; z-index: 2; opacity: 0; background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 5px); animation: en-scan var(--en-ms) ease both; }
+@keyframes en-scan { 0%, 6% { opacity: 0; } 20%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.en-neon { position: absolute; left: 0; right: 0; height: 6px; z-index: 3; border-radius: 3px; opacity: 0;
+  background: #22D3EE; box-shadow: 0 0 10px 2px #22D3EE, 0 0 34px 6px rgb(34 211 238 / 0.6); }
+.en-neon.a { top: 33%; transform-origin: 0 50%; animation: en-neon var(--en-ms) cubic-bezier(0.7, 0, 0.2, 1) both; }
+.en-neon.b { top: 67%; transform-origin: 100% 50%; background: #E879F9; box-shadow: 0 0 10px 2px #E879F9, 0 0 34px 6px rgb(232 121 249 / 0.6); animation: en-neon var(--en-ms) cubic-bezier(0.7, 0, 0.2, 1) 0.08s both; }
+@keyframes en-neon { 0% { opacity: 0; transform: scaleX(0); } 6% { opacity: 1; transform: scaleX(0); } 30% { opacity: 1; transform: scaleX(1); } 88% { opacity: 0.9; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+
+.en-static .en-plate, .en-static .en-plate::after, .en-static .en-dim, .en-static .en-stage { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .en-root *, .en-root *::after { animation: none !important; }
+}
+html[data-reduce-motion='true'] .en-root *, html[data-reduce-motion='true'] .en-root *::after { animation: none !important; }
