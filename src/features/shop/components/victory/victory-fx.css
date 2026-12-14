@@ -1,0 +1,31 @@
+/* Victory effektek, a KÖZÖS rész: teljes képernyős, ~3,4 mp. Csak transform / opacity animálódik (nincs blur, nincs layout-váltás).
+   Az effektek saját rétegei és díszei a tétel fájljában vannak (`items/victory-fx/<id>.tsx`, `fx.css`). */
+.vf-root { position: fixed; inset: 0; z-index: 80; overflow: hidden; display: grid; place-items: center; }
+.vf-root * { box-sizing: border-box; }
+.vf-dim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.58); animation: vf-dim var(--vf-ms) ease both; }
+@keyframes vf-dim { 0% { opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+
+.vf-stage { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; height: 100%; animation: vf-out var(--vf-ms) linear both; }
+@keyframes vf-out { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+/* A bélyeg: közös minden effektben; a belépését az effekt `--vf-delay`-e időzíti */
+.vf-stamp { position: relative; z-index: 3; overflow: hidden; text-align: center; padding: 14px clamp(20px, 5vw, 44px) 16px; color: var(--vf-on); background: var(--vf-c); border: 4px solid #0B1220; box-shadow: 8px 8px 0 #0B1220; transform: rotate(-3deg);
+  animation: vf-slam var(--vf-ms) cubic-bezier(0.3, 1.2, 0.5, 1) var(--vf-delay, 0ms) both; max-width: 92vw; }
+.vf-kicker { font: 900 clamp(12px, 2.4vw, 20px) ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.32em; text-transform: uppercase; }
+.vf-title { margin-top: 4px; font-size: clamp(34px, 9vw, 92px); line-height: 1; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
+.vf-sub { margin-top: 8px; font: 800 clamp(12px, 2vw, 16px) ui-sans-serif, system-ui, sans-serif; opacity: 0.85; }
+@keyframes vf-slam {
+  0% { transform: scale(2.8) rotate(-14deg); opacity: 0; }
+  10% { opacity: 1; }
+  16% { transform: scale(0.9) rotate(-3deg); }
+  22% { transform: scale(1.05) rotate(-3deg); }
+  28%, 100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+
+.vf-static .vf-stamp { animation: none; }
+.vf-static .vf-dim, .vf-static .vf-stage { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-root *, .vf-root *::after { animation: none !important; }
+}
+html[data-reduce-motion='true'] .vf-root *, html[data-reduce-motion='true'] .vf-root *::after { animation: none !important; }

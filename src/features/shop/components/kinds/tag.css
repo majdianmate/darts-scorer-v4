@@ -1,0 +1,23 @@
+/* Névcímkék megjelenése (a UserTag importálja). */
+
+.ut { position: relative; display: inline-flex; align-items: center; gap: 4px; overflow: hidden; border: 2px solid #0B1220; padding: 2px 8px; transform: rotate(-2deg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; }
+.ut-shine::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent); animation: ut-shine 2.8s ease-in-out infinite; }
+@keyframes ut-shine { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(330%) skewX(-20deg); } }
+
+.ut-stamp { transform: rotate(3deg); letter-spacing: 0.12em; border-style: double; border-width: 4px; padding: 1px 8px; background: transparent; }
+.ut-ribbon { border: none; transform: none; padding: 3px 16px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%); }
+.ut-neon { text-shadow: 0 0 6px currentColor; }
+.ut-glitch { animation: ut-jit 1.6s steps(1) infinite; }
+.ut-crimson { animation: ut-flow 3s linear infinite; text-shadow: 0 1px 0 rgb(0 0 0 / 0.45); }
+.ut-crystal { animation: ut-flow 3.6s linear infinite; text-shadow: 0 1px 0 rgb(255 255 255 / 0.5); }
+@keyframes ut-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@keyframes ut-jit { 0% { transform: rotate(-2deg) translate(0, 0); } 25% { transform: rotate(-2deg) translate(1px, 0); } 50% { transform: rotate(-2deg) translate(-1px, 1px); } 75% { transform: rotate(-2deg) translate(0, -1px); } 100% { transform: rotate(-2deg) translate(0, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ut-shine::after, .ut-glitch, .ut-crimson, .ut-crystal { animation: none; }
+}
+html[data-reduce-motion='true'] .ut-shine::after,
+html[data-reduce-motion='true'] .ut-glitch,
+html[data-reduce-motion='true'] .ut-crimson,
+html[data-reduce-motion='true'] .ut-crystal { animation: none; }
