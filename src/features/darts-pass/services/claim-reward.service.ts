@@ -9,7 +9,8 @@ import { claimReward, type ClaimResult } from '../server/claim-reward'
 
 export const claimRewardSchema = z.object({
   passId: z.enum(PASS_IDS),
-  level: z.number().int().min(1).max(100),
+  /** 0 = a kezdő ajándék, 1..maxLevel = a szintek jutalmai. */
+  level: z.number().int().min(0).max(100),
   track: z.enum(TRACKS),
   /** Választós jutalomnál a választott tétel. */
   choice: z.string().min(1).max(64).optional(),

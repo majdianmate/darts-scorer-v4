@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { MAX_PARTICLES, resolveDisplay, VARIANT_CFG, type Particle } from '../../lib/score-display'
+import { MAX_PARTICLES, resolveDisplay, type Particle } from '../../lib/score-display'
 import './score-display.css'
 
 const CONFETTI = ['#FFC857', '#FF5D5D', '#2DD4BF', '#7C5CFF', '#FF8FD1', '#7BE05B', '#FFFFFF']
@@ -48,14 +48,13 @@ function makePiece(kind: Particle, color: string, accent: string): Piece {
 
 /**
  * A dobás értéke teljes képernyőn, a dobó felvett "Score display" tételének megjelenésével (nincs felvett tétel: arany szám konfettivel).
- * Magától eltűnik, a bevitelt nem blokkolja. A kinézet a `lib/score-display.ts` + `score-display.css` párosból jön.
+ * Magától eltűnik, a bevitelt nem blokkolja. A közös rész a `score-display.css`-ben van, a kijelzés saját stílusa és beállításai a tétel fájljában (`items/score-fx/`).
  */
 export function ScoreDisplayOverlay({ score, itemId, onDone }: { score: number; itemId: string | null; onDone: () => void }) {
   const done = useRef(onDone)
   done.current = onDone
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const { variant, color, accent } = resolveDisplay(itemId)
-  const cfg = VARIANT_CFG[variant]
+  const { variant, color, accent, cfg, css } = resolveDisplay(itemId)
 
   const pieces = useMemo(() => {
     if (reduced || !cfg.particles || cfg.particles === 'rays') return []
@@ -71,6 +70,7 @@ export function ScoreDisplayOverlay({ score, itemId, onDone }: { score: number; 
   const root = { '--ms': `${cfg.ms}ms`, '--dim': cfg.dim, '--c': color, '--a': accent } as CSSProperties
   const node = (
     <div aria-hidden className="sd-root" style={root}>
+      {css && <style>{css}</style>}
       <div className="sd-dim" />
       {cfg.flash && <div className="sd-flash" />}
       {cfg.particles === 'rays' && <div className="sd-rays" />}

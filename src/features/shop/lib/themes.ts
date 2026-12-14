@@ -1,10 +1,10 @@
-import { theme } from './kinds/theme'
+import { ITEMS } from './items'
 
 /**
  * Színtémák: az app három "márkaszínét" cserélik (a jet és a smoke alap marad):
  *  primary = a `--turquoise` (gombok, kiemelések), deep = a `--dark-cyan` (mély árnyalat, fókusz), accent = az `--orange` (warning, meleg akcent).
  * A TELJES témák a jet-et és a smoke-ot is cserélik: dark módban a háttér a jet-ből, light módban a smoke-ból jön (a másik a szöveg).
- * A téma csak a saját felületet színezi. Új téma = egy sor a `kinds/theme.ts`-ben.
+ * A téma csak a saját felületet színezi. Új téma = egy fájl az `items/theme/` alatt.
  */
 export interface Palette {
   primary: string
@@ -15,9 +15,9 @@ export interface Palette {
   smoke?: string
 }
 
-/** A paletták a `kinds/theme.ts` tételeiből készülnek (art.color = primary, art.deep, art.accent): új téma = egy sor ott. */
+/** A paletták az `items/theme/` tételeiből készülnek (art.color = primary, art.deep, art.accent): új téma = egy fájl ott. */
 export const THEMES: Record<string, Palette> = Object.fromEntries(
-  theme.items.map((r) => [r.id, { primary: r.art.color, deep: r.art.deep ?? r.art.color, accent: r.art.accent ?? r.art.color, jet: r.art.jet, smoke: r.art.smoke }]),
+  ITEMS.filter((r) => r.type === 'theme').map((r) => [r.id, { primary: r.art.color, deep: r.art.deep ?? r.art.color, accent: r.art.accent ?? r.art.color, jet: r.art.jet, smoke: r.art.smoke }]),
 )
 
 export const PALETTE_STORAGE_KEY = 'palette-vars'

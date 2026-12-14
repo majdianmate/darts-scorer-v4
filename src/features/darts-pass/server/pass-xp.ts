@@ -2,6 +2,7 @@ import type { Prisma } from '#/generated/prisma/client'
 import { boostedAmount } from '../lib/boost'
 import { PASS_IDS, passDef, type PassId } from '../lib/passes'
 import { computeMatchXp, dayKey, XP_KINDS, xpRef, type XpLine } from '../lib/xp'
+import { availability } from '../lib/availability'
 
 type Tx = Prisma.TransactionClient
 
@@ -74,6 +75,8 @@ export async function awardMatchXp(tx: Tx, matchId: string): Promise<void> {
   const users = [...new Set(ranked.flatMap((t) => t.players.map((p) => p.userId)).filter((u): u is string => !!u))]
 
   for (const passId of PASS_IDS) {
+    // Lejárt pass (`endsAt`) már nem ad XP-t; az eddigi XP és a jutalmak megmaradnak
+    if (availability(passDef(passId)).kind === 'ended') continue
     const rules = passDef(passId).xp
     const lines = computeMatchXp({ teams: ranked, legs: m.legs, turns: m.turns }, rules)
     const rows: { line: XpLine; ref: string; matchId?: string }[] = lines.map((line) => ({ line, ref: xpRef(line.kind, matchId), matchId }))

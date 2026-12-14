@@ -17,13 +17,16 @@ export function cardState(s: Standing, track: Track, level: number): CardState {
   return 'claimable'
 }
 
-/** Hány jutalom vehető át azonnal a "Claim all" gombbal (a választós és a "soon" nélkül) és hány a választós. */
+/**
+ * Hány jutalom vehető át azonnal a "Claim all" gombbal (a választós és a "soon" nélkül) és hány a választós.
+ * A 0. szint a kezdő ajándék (csak a FREE sávban): mindenkinek azonnal átvehető.
+ */
 export function countClaimable(passId: PassId, s: Standing): { plain: number; choice: number } {
   const def = passDef(passId)
   let plain = 0
   let choice = 0
   for (const track of ['FREE', 'PREMIUM'] as const) {
-    for (let level = 1; level <= def.maxLevel; level++) {
+    for (let level = 0; level <= def.maxLevel; level++) {
       const r = def.rewards[track][level]
       if (!r || cardState(s, track, level) !== 'claimable') continue
       if (r.kind === 'choice') choice += 1

@@ -33,7 +33,7 @@ export interface XpRules {
 
 /**
  * A pass színei. Minden szín CSS változóvá válik az oldal gyökerén (`lib/theme.ts`), a komponensek csak a változókat használják,
- * ezért egy új téma (kristály, crimson, arany ...) csak egy új objektum a regiszterben.
+ * ezért egy új téma (kristály, crimson, arany ...) csak egy új objektum a pass fájljában.
  *  - accent:     a fő szín: fejlécek, szegélyek, kitöltött sáv, gombok
  *  - accentDeep: sötétebb árnyalat: árnyék, aktív szegély
  *  - accentSoft: világos árnyalat: szöveg és csúcsfény a sötét alapon
@@ -53,6 +53,10 @@ export interface PassTheme {
 }
 
 export interface PassDef {
+  /** A pass azonosítója (a fájl neve a `passes/` mappában); ez kerül a `pass_id` oszlopokba és az URL-be. */
+  id: string
+  /** A passok listájának sorrendje (kisebb elöl). */
+  order: number
   name: string
   maxLevel: number
   /** Mennyi XP kell az (n-1)-edik szintről az n-edikre (n = 1..maxLevel). */
@@ -64,4 +68,6 @@ export interface PassDef {
   theme: PassTheme
   /** A nagy jutalmú szintek: ezeket színezi a sáv (a Mythic és a választós jutalom is ilyen). */
   milestones: readonly number[]
+  /** Meddig szerezhető a pass: ISO időpont (pl. '2027-03-31T23:59:59+02:00'); `null` = határidő nélkül (végtelen). Csak megjelenítés: a passok listájának szalagja (`lib/availability.ts`). */
+  endsAt: string | null
 }

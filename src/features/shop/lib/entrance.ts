@@ -1,8 +1,10 @@
-/** A belépő animációk azonosítói (az `entrance` típusú tételek id-ja); minden id-hoz van egy megvalósítás a `components/entrance/` alatt. */
-export const ENTRANCE_IDS = ['spotlight-walk', 'board-slam', 'neon-run', 'crimson-walk-on'] as const
-export type EntranceId = (typeof ENTRANCE_IDS)[number]
+import { getItem } from './catalog'
 
-export const isEntrance = (id: string | undefined | null): id is EntranceId => !!id && (ENTRANCE_IDS as readonly string[]).includes(id)
+/** Egy belépő azonosítója: az `entrance` típusú tétel id-ja (a megvalósítás a tétel saját fájljában van: `items/entrance/`). */
+export type EntranceId = string
+
+/** Belépő-e az id? (Az ismeretlen vagy más típusú tétel nem az.) */
+export const isEntrance = (id: string | undefined | null): id is EntranceId => !!id && getItem(id)?.type === 'entrance'
 
 /** Egy belépő hossza (ms). Mozgáscsökkentésnél csak a statikus tábla látszik, rövidebb ideig. */
 export const ENTRANCE_MS = 3200

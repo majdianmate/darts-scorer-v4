@@ -25,8 +25,8 @@ export async function readStanding(tx: Tx, userId: string, passId: PassId): Prom
 }
 
 /**
- * Egy jutalom átvétele (a hívó tranzakciójában). Szabályok: létezik a jutalom, elérted a szintet, a premium sávhoz kell a prémium,
- * a "soon" jutalom még nem vehető át, a választós jutalomhoz meg kell adni a választást. Az átvétel (`pass_claims`) egyedi kulcsa
+ * Egy jutalom átvétele (a hívó tranzakciójában). Szabályok: létezik a jutalom, elérted a szintet (a 0. szint, a kezdő ajándék, mindig megvan),
+ * a premium sávhoz kell a prémium, a "soon" jutalom még nem vehető át, a választós jutalomhoz meg kell adni a választást. Az átvétel (`pass_claims`) egyedi kulcsa
  * védi a dupla átvételtől, ezért két egyszerre érkező kattintás közül csak az egyik fizet.
  */
 export async function claimReward(
@@ -66,7 +66,7 @@ export interface ClaimAllResult {
 }
 
 /**
- * Minden átvehető jutalom egyszerre (a hívó tranzakciójában): az elért szintekig, a FREE és (ha megvan a prémium) a PREMIUM sávon.
+ * Minden átvehető jutalom egyszerre (a hívó tranzakciójában): a kezdő ajándéktól (0. szint) az elért szintekig, a FREE és (ha megvan a prémium) a PREMIUM sávon.
  * A választós és a még nem elérhető ("soon") jutalmat kihagyja.
  */
 export async function claimAllRewards(tx: Tx, userId: string, passId: PassId): Promise<ClaimAllResult> {
@@ -77,7 +77,7 @@ export async function claimAllRewards(tx: Tx, userId: string, passId: PassId): P
 
   const out: ClaimAllResult = { count: 0, wolfram: 0, items: 0, needsChoice: 0 }
   for (const track of tracks) {
-    for (let level = 1; level <= standing.level; level++) {
+    for (let level = 0; level <= standing.level; level++) {
       const reward = passDef(passId).rewards[track][level]
       if (!reward || claimed.has(`${track}:${level}`) || reward.kind === 'soon') continue
       if (reward.kind === 'choice') {

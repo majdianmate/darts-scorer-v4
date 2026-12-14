@@ -1,93 +1,100 @@
 /*
  * Darts Pass. A színek a téma CSS változóiból jönnek (`lib/theme.ts` állítja be az oldal gyökerén):
- * --dp-accent, --dp-accent-deep, --dp-accent-soft, --dp-on-accent, --dp-premium, --dp-milestone, --dp-bg, --dp-glow.
+ * --dp-accent, --dp-accent-deep, --dp-accent-soft, --dp-on-accent, --dp-premium, --dp-milestone, --dp-hot (a mérföldkő 3. színe), --dp-bg, --dp-glow.
  * Új téma = új `theme` objektum a `lib/passes.ts`-ben, ide nem kell hozzányúlni.
  */
 
 /* Háttér (a "színpad"): sötét alap, a téma fénye, pontrács és halvány körök a kártya mögött */
 .dp-stage {
-    background:
-      radial-gradient(60% 75% at 50% 58%, var(--dp-glow), transparent 72%),
-      radial-gradient(rgb(255 255 255 / 0.07) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
-      repeating-radial-gradient(circle at 50% 58%, transparent 0 86px, rgb(255 255 255 / 0.04) 86px 87px),
-      var(--dp-bg);
-  }
-  
-  /* A sáv panelje a kép aljára simul: a háttérnél kicsit világosabb, felül a téma színével */
-  .dp-track-bg { background: color-mix(in srgb, var(--dp-bg) 90%, white); }
-  .dp-track { border-top: 4px solid var(--dp-accent); }
-  
-  /* Gombok */
-  .dp-btn { background: var(--dp-accent); color: var(--dp-on-accent); }
-  .dp-btn-premium { background: var(--dp-premium); color: #1f2937; }
-  .dp-accent-text { color: var(--dp-accent-soft); }
-  .dp-premium-text { color: var(--dp-premium); }
-  
-  /* XP-sáv a fejlécben */
-  .dp-bar { background: rgb(255 255 255 / 0.14); border: 2px solid #0b1220; }
-  .dp-bar > i { display: block; height: 100%; background: var(--dp-accent); transition: width 0.4s; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.2); }
-  
-  /* A nagy jutalmú (milestone) kártya: átmenetes csík és a téma szegélye */
-  .dp-milestone-bg { background: var(--dp-milestone); }
-  .dp-card-milestone { border-color: var(--dp-accent); }
-  .dp-selected { box-shadow: 0 0 0 4px var(--dp-accent); }
-  
-  /* A két sáv közti haladás-vonal: a félig kitöltött vonal és a szint csomópontjai */
-  .dp-rail { position: relative; height: 36px; flex-shrink: 0; }
-  .dp-rail-half { position: absolute; top: 50%; width: calc(50% + 6px); height: 8px; transform: translateY(-50%); background: rgb(255 255 255 / 0.12); overflow: hidden; }
-  .dp-rail-half.l { left: -6px; }
-  .dp-rail-half.r { right: -6px; }
-  .dp-rail-half > i { display: block; height: 100%; background: var(--dp-accent); transition: width 0.4s; }
-  .dp-node {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px;
-    font: 800 10px/1 ui-monospace, monospace; color: rgb(255 255 255 / 0.55);
-    background: #1a2130; border: 3px solid #0b1220; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.12);
-  }
-  .dp-node.reached { background: var(--dp-accent); color: var(--dp-on-accent); box-shadow: 0 0 0 2px var(--dp-accent-deep); }
-  .dp-node.milestone {
-    width: 32px; height: 32px; color: #fff; border: 3px solid transparent;
-    background: linear-gradient(#1a2130, #1a2130) padding-box, var(--dp-milestone) border-box;
-    box-shadow: 0 0 12px -2px var(--dp-accent);
-  }
-  .dp-node.milestone.reached { background: var(--dp-milestone) border-box; }
-  .dp-node.current { width: 36px; height: 36px; font-size: 12px; animation: dp-ring 1.8s ease-in-out infinite; }
-  @keyframes dp-ring {
-    0%, 100% { box-shadow: 0 0 0 3px #0b1220, 0 0 0 6px var(--dp-accent); }
-    50% { box-shadow: 0 0 0 3px #0b1220, 0 0 0 10px transparent; }
-  }
-  
-  /* Mythic: a pass színeiből futó, fénylő átmenet (a téma adja a színeket) */
-  .dp-mythic {
-    background: linear-gradient(120deg, var(--dp-accent-deep), var(--dp-accent), var(--dp-accent-soft), #fb923c, var(--dp-accent-deep));
-    background-size: 300% 100%;
-    animation: dp-holo 6s linear infinite;
-  }
-  .dp-mythic::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.6) 48%, transparent 66%);
-    background-size: 250% 100%;
-    mix-blend-mode: soft-light;
-    animation: dp-shine 3.4s ease-in-out infinite;
-  }
-  @keyframes dp-holo { to { background-position: 300% 0; } }
-  @keyframes dp-shine {
-    0%, 25% { background-position: 150% 0; }
-    70%, 100% { background-position: -80% 0; }
-  }
-  
-  /* Átvehető jutalom lüktetése a téma színével */
-  .dp-pulse { animation: dp-pulse 1.6s ease-in-out infinite; }
-  @keyframes dp-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 var(--dp-accent); }
-    50% { box-shadow: 0 0 0 6px transparent; }
-  }
-  
-  .dp-scroll { scrollbar-width: none; overscroll-behavior: contain; }
-  .dp-scroll::-webkit-scrollbar { display: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .dp-mythic, .dp-mythic::after, .dp-pulse, .dp-node.current { animation: none; }
-  }
+  background:
+    radial-gradient(60% 75% at 50% 58%, var(--dp-glow), transparent 72%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
+    repeating-radial-gradient(circle at 50% 58%, transparent 0 86px, rgb(255 255 255 / 0.04) 86px 87px),
+    var(--dp-bg);
+}
+
+/* A sáv panelje a kép aljára simul: a háttérnél kicsit világosabb, felül a téma színével */
+.dp-track-bg { background: color-mix(in srgb, var(--dp-bg) 90%, white); }
+.dp-track { border-top: 4px solid var(--dp-accent); }
+
+/* Gombok */
+.dp-btn { background: var(--dp-accent); color: var(--dp-on-accent); }
+.dp-btn-premium { background: var(--dp-premium); color: #1f2937; }
+.dp-accent-text { color: var(--dp-accent-soft); }
+.dp-premium-text { color: var(--dp-premium); }
+
+/* XP-sáv a fejlécben */
+.dp-bar { background: rgb(255 255 255 / 0.14); border: 2px solid #0b1220; }
+.dp-bar > i { display: block; height: 100%; background: var(--dp-accent); transition: width 0.4s; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.2); }
+
+/* A nagy jutalmú (milestone) kártya: átmenetes csík és a téma szegélye */
+.dp-milestone-bg { background: var(--dp-milestone); }
+.dp-card-milestone { border-color: var(--dp-accent); }
+.dp-selected { box-shadow: 0 0 0 4px var(--dp-accent); }
+
+/* A két sáv közti haladás-vonal: a félig kitöltött vonal és a szint csomópontjai */
+.dp-rail { position: relative; height: 36px; flex-shrink: 0; }
+.dp-rail-half { position: absolute; top: 50%; width: calc(50% + 6px); height: 8px; transform: translateY(-50%); background: rgb(255 255 255 / 0.12); overflow: hidden; }
+.dp-rail-half.l { left: -6px; }
+.dp-rail-half.r { right: -6px; }
+.dp-rail-half > i { display: block; height: 100%; background: var(--dp-accent); transition: width 0.4s; }
+.dp-node {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px;
+  font: 800 10px/1 ui-monospace, monospace; color: rgb(255 255 255 / 0.55);
+  background: #1a2130; border: 3px solid #0b1220; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.12);
+}
+.dp-node.reached { background: var(--dp-accent); color: var(--dp-on-accent); box-shadow: 0 0 0 2px var(--dp-accent-deep); }
+.dp-node.milestone {
+  width: 32px; height: 32px; color: #fff; border: 3px solid transparent;
+  background: linear-gradient(#1a2130, #1a2130) padding-box, var(--dp-milestone) border-box;
+  box-shadow: 0 0 12px -2px var(--dp-accent);
+}
+.dp-node.milestone.reached { background: var(--dp-milestone) border-box; }
+.dp-node.current { width: 36px; height: 36px; font-size: 12px; animation: dp-ring 1.8s ease-in-out infinite; }
+@keyframes dp-ring {
+  0%, 100% { box-shadow: 0 0 0 3px #0b1220, 0 0 0 6px var(--dp-accent); }
+  50% { box-shadow: 0 0 0 3px #0b1220, 0 0 0 10px transparent; }
+}
+
+/* Mythic: a pass színeiből futó, fénylő átmenet (a téma adja a színeket) */
+.dp-mythic {
+  background: linear-gradient(120deg, var(--dp-accent-deep), var(--dp-accent), var(--dp-accent-soft), var(--dp-hot, #fb923c), var(--dp-accent-deep));
+  background-size: 300% 100%;
+  animation: dp-holo 6s linear infinite;
+}
+.dp-mythic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.6) 48%, transparent 66%);
+  background-size: 250% 100%;
+  mix-blend-mode: soft-light;
+  animation: dp-shine 3.4s ease-in-out infinite;
+}
+@keyframes dp-holo { to { background-position: 300% 0; } }
+@keyframes dp-shine {
+  0%, 25% { background-position: 150% 0; }
+  70%, 100% { background-position: -80% 0; }
+}
+
+/* Exkluzív (Mythic) jutalom a sávban: kis átlós szalag a kártya jobb felső sarkában (a fejléc alatt); a színeit a téma adja (`.dp-mythic`) */
+.dp-ribbon { position: absolute; top: 1.5rem; right: 0; width: 74px; height: 74px; overflow: hidden; pointer-events: none; z-index: 2; }
+.dp-ribbon > b {
+  position: absolute; top: 13px; right: -26px; width: 104px; padding: 2px 0; text-align: center; transform: rotate(45deg);
+  font: 900 8px/1.3 ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #0b1220; border-block: 2px solid #0b1220;
+}
+
+/* Átvehető jutalom lüktetése a téma színével */
+.dp-pulse { animation: dp-pulse 1.6s ease-in-out infinite; }
+@keyframes dp-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--dp-accent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+.dp-scroll { scrollbar-width: none; overscroll-behavior: contain; }
+.dp-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dp-mythic, .dp-mythic::after, .dp-pulse, .dp-node.current { animation: none; }
+}

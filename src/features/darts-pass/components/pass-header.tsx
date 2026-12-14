@@ -16,7 +16,7 @@ interface Props {
   onSwitch: (id: PassId) => void
 }
 
-/** A pass fejléce a színpad tetején: a pass választó, szint, XP-sáv, egyenleg, "Claim all" és a prémium. Telefonon két sorba rendeződik. Színek a témából. */
+/** A pass fejléce a színpad tetején: a pass választó, szint, XP-sáv, egyenleg, "Claim all" és a prémium (lejárt passnál "Ended"). Telefonon két sorba rendeződik. Színek a témából. */
 export function PassHeader({ state, busy, onClaimAll, onPremium, onSwitch }: Props) {
   const { plain, choice } = countClaimable(state.passId, state)
   const pct = state.maxed ? 100 : Math.round((state.into / state.need) * 100)
@@ -58,6 +58,10 @@ export function PassHeader({ state, busy, onClaimAll, onPremium, onSwitch }: Pro
         {!state.hasPremium ? null : state.premium ? (
           <span className="mt-box-sm dp-btn-premium inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-black uppercase md:px-4 md:py-2 md:text-xs">
             <Crown className="size-4" strokeWidth={3} /> Premium
+          </span>
+        ) : state.ended ? (
+          <span className="mt-box-sm inline-flex items-center gap-1.5 bg-black/40 px-3 py-1.5 text-[11px] font-black uppercase text-white/60 md:px-4 md:py-2 md:text-xs" title="This pass has ended">
+            <Crown className="size-4" strokeWidth={3} /> Ended
           </span>
         ) : (
           <button type="button" onClick={onPremium} className="mt-box-sm mt-press dp-btn-premium inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-black uppercase md:px-4 md:py-2 md:text-xs">

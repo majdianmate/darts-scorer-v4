@@ -1,16 +1,26 @@
 import { KINDS } from './kinds'
 import { RARITIES, type Bundle, type ShopItem } from './types'
 
+/** Az `items/` alatti fájlok (egy tétel = egy fájl, a default exportjuk a tétel). Új tétel = új fájl ott, ide nem kell nyúlni. */
+const modules = import.meta.glob<{ default: ShopItem }>('../items/**/*.{ts,tsx}', { eager: true })
+
+/** Az "újdonság" sorszáma: a régi tételeken az `order`, az új (sorszám nélküli) tétel a legújabb. */
+export const NEWEST = 1_000_000
+const kindIndex = new Map<string, number>(KINDS.map((k, n) => [k.type, n]))
+
 /**
- * A SHOP KATALÓGUSA: a `kinds/` alatti fájlok tételei egy listába szedve (típusonként a fájl sorrendjében). Új tételt a típusa
- * fájljába kell írni (egy sor), ide nem kell nyúlni. Az árat a szerver innen veszi (a kliens nem küldhet árat).
+ * A SHOP KATALÓGUSA: az `items/` fájljai egy listába szedve. Sorrend: típusonként (a `KINDS` sorrendjében), azon belül a legritkább elöl
+ * (Legendary → Epic → Rare → Common), az azonos ritkaságúak a sorszámuk szerint (az új tétel a végén). Az árat a szerver innen veszi (a kliens nem küldhet árat).
  */
-export const ITEMS: ShopItem[] = KINDS.flatMap((k) =>
-  k.items
-    .map((row): ShopItem => ({ ...row, type: k.type }))
-    // Típuson belül a legritkább elöl (Legendary → Epic → Rare → Common); az azonos ritkaságúak a fájl sorrendjében maradnak
-    .sort((a, b) => RARITIES.indexOf(b.rarity) - RARITIES.indexOf(a.rarity)),
-)
+export const ITEMS: ShopItem[] = Object.values(modules)
+  .map((m) => m.default)
+  .sort(
+    (a, b) =>
+      (kindIndex.get(a.type) ?? 0) - (kindIndex.get(b.type) ?? 0) ||
+      RARITIES.indexOf(b.rarity) - RARITIES.indexOf(a.rarity) ||
+      (a.order ?? NEWEST) - (b.order ?? NEWEST) ||
+      a.id.localeCompare(b.id),
+  )
 
 /** A shopban látható tételek: a pass-exkluzív (Mythic) tételek nincsenek köztük. */
 export const SHOP_ITEMS: ShopItem[] = ITEMS.filter((i) => !i.passOnly)

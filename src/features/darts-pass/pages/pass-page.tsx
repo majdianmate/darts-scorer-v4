@@ -3,6 +3,7 @@ import { useMedia } from '#/components/Sidebar/use-media'
 import { cn } from '#/lib/utils'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import { ChoiceDialog } from '../components/choice-dialog'
+import { ExclusivePreview } from '../components/exclusive-preview'
 import { PassHeader } from '../components/pass-header'
 import { PassStage } from '../components/pass-stage'
 import { PassThemeProvider } from '../components/pass-theme'
@@ -24,8 +25,8 @@ interface Props {
 
 /**
  * Egy pass saját oldala (`/passes/<passId>`): egy képernyőt kitöltő doboz. Felül a háttér (fejléc + a saját kártya a felpróbált tétellel),
- * alul a görgethető jutalomsáv. Nem görget lefelé (csak a sáv oldalra). A színeket a pass témája adja (`lib/passes.ts`).
- * Prémium nélküli passnál egy sor kártya van, ezért a sáv kisebb és a színpad (az előnézet) nagyobb.
+ * alul a görgethető jutalomsáv. Nem görget lefelé (csak a sáv oldalra). A kártya szeme felugró ablakban mutatja a tételt az animációjával.
+ * A színeket a pass témája adja (`lib/passes.ts`).
  */
 export function PassPage({ passId, onSwitch }: Props) {
   const { data, isPending, error } = usePass(passId)
@@ -35,7 +36,9 @@ export function PassPage({ passId, onSwitch }: Props) {
   const [picked, setPicked] = useState<Selection | null>(null)
   const [choice, setChoice] = useState<Selection | null>(null)
   const [premiumOpen, setPremiumOpen] = useState(false)
-  // Telefonon nincs hely a háttérnek: az előnézet felugró ablakban nyílik (a kártya szemére koppintva)
+  // A kártya szeme: a jutalom tétele(i) a saját animációjukkal / váltásukkal
+  const [look, setLook] = useState<Selection | null>(null)
+  // Telefonon nincs hely a háttérnek: a részletek felugró ablakban nyílnak (a kártyára koppintva)
   const wide = useMedia('(min-width: 768px)')
   const [sheet, setSheet] = useState(false)
   const fill = useFillViewport()
@@ -50,11 +53,11 @@ export function PassPage({ passId, onSwitch }: Props) {
     return () => el.removeEventListener('wheel', stop)
   }, [data === undefined])
 
-  // Alapból: az első átvehető jutalom, különben a következő a free sávban
+  // Alapból: az első átvehető jutalom (a kezdő ajándék, a 0. szint is), különben a következő a free sávban
   const first = useMemo<Selection | null>(() => {
     if (!data) return null
     const def = passDef(passId)
-    for (let level = 1; level <= def.maxLevel; level++) for (const track of ['FREE', 'PREMIUM'] as const) { const r = def.rewards[track][level]; if (r && r.kind !== 'soon' && cardState(data, track, level) === 'claimable') return { track, level } }
+    for (let level = 0; level <= def.maxLevel; level++) for (const track of ['FREE', 'PREMIUM'] as const) { const r = def.rewards[track][level]; if (r && r.kind !== 'soon' && cardState(data, track, level) === 'claimable') return { track, level } }
     return { track: 'FREE', level: Math.min(def.maxLevel, data.level + 1) }
   }, [data, passId])
 
@@ -73,6 +76,18 @@ export function PassPage({ passId, onSwitch }: Props) {
   }
   const choiceReward = choice ? def.rewards[choice.track][choice.level] : undefined
 
+  // A szem: a jutalom tételei (választósnál mind) a saját lejátszójukkal; ha nincs tétel (Wolfram, boost ...), csak kijelöli
+  const rewardAt = (s: Selection) => def.rewards[s.track][s.level]
+  const lookView = look && rewardAt(look) ? viewReward(rewardAt(look)!) : null
+  const lookItems = look && lookView ? (lookView.options ?? (lookView.item ? [lookView.item] : [])).map((item) => ({ track: look.track, level: look.level, item })) : []
+  const onPreview = (s: Selection) => {
+    setPicked(s)
+    const r = rewardAt(s)
+    const v = r ? viewReward(r) : null
+    if (v?.item || v?.options?.length) setLook(s)
+    else if (!wide) setSheet(true)
+  }
+
   return (
     <PassThemeProvider passId={passId} className="clubs w-full overflow-hidden" setEl={fill.setEl} style={fill.style}>
       <div ref={root} className="flex h-full flex-col overflow-hidden">
@@ -89,6 +104,7 @@ export function PassPage({ passId, onSwitch }: Props) {
             if (!wide) setSheet(true)
           }}
           onClaim={doClaim}
+          onPreview={onPreview}
         />
       </div>
 
@@ -97,7 +113,8 @@ export function PassPage({ passId, onSwitch }: Props) {
           <PassStage compact state={data} selected={selected} busy={claim.isPending} onClaim={() => doClaim(selected)} onPremium={() => setPremiumOpen(true)} />
         </Modal>
       )}
-      {premiumOpen && data.hasPremium && !data.premium && data.premiumPrice !== null && (
+      {look && lookItems.length > 0 && <ExclusivePreview items={lookItems} initial={0} onClose={() => setLook(null)} />}
+      {premiumOpen && data.hasPremium && !data.premium && !data.ended && data.premiumPrice !== null && (
         <PremiumDialog
           name={data.name}
           price={data.premiumPrice}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Gift, Star } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import '../darts-pass.css'
 import { cardState } from '../lib/card-state'
@@ -20,20 +20,26 @@ interface Props {
   busyKey: string | null
   onSelect: (s: Selection) => void
   onClaim: (s: Selection) => void
+  /** A kártya szeme: a tétel megnézése az animációjával. */
+  onPreview: (s: Selection) => void
 }
 
 const COL = 196
 
 /**
  * A szintek sávja a színpad alján, a magasságát a szülő adja. Egy oszlop = egy szint: felül a FREE, alul a PREMIUM jutalom, a kettő között a haladás-vonal
- * (kitöltve odáig, ahol a játékos tart, a nagy jutalmú szintek színezett csomóponttal). Oldalra görget (görgő: egy oszlop egy kattintás, húzás, nyilak)
- * és az oszlopokra beáll. A függőleges görgetést nem engedi tovább az oldalnak. Prémium nélküli passnál csak a FREE sor van, ezért a sáv alacsonyabb.
+ * (kitöltve odáig, ahol a játékos tart, a nagy jutalmú szintek színezett csomóponttal). Ha a pass FREE sávjában van 0. szintű jutalom, az az első oszlop:
+ * a kezdő ajándék (ajándék ikonnal). Oldalra görget (görgő: egy oszlop egy kattintás, húzás, nyilak)
+ * és az oszlopokra beáll. A függőleges görgetést nem engedi tovább az oldalnak.
  */
-export function PassTrack({ state, selected, busyKey, onSelect, onClaim }: Props) {
+export function PassTrack({ state, selected, busyKey, onSelect, onClaim, onPreview }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
   const def = passDef(state.passId)
-  const levels = Array.from({ length: def.maxLevel }, (_, i) => i + 1)
+  // A 0. oszlop a kezdő ajándék (ha a pass FREE sávjában van 0. szintű jutalom); utána az 1..maxLevel szintek
+  const hasStart = !!def.rewards.FREE[0]
+  const levels = Array.from({ length: def.maxLevel + (hasStart ? 1 : 0) }, (_, i) => i + (hasStart ? 0 : 1))
+  const col = (level: number) => (hasStart ? level : level - 1)
   const progress = state.maxed ? 1 : state.need > 0 ? state.into / state.need : 0
   const nextLevel = state.maxed ? 0 : state.level + 1
 
@@ -42,7 +48,7 @@ export function PassTrack({ state, selected, busyKey, onSelect, onClaim }: Props
     const el = ref.current
     if (!el) return
     const target = Math.max(1, Math.min(def.maxLevel, state.level || 1))
-    el.scrollLeft = Math.max(0, (target - 2) * COL)
+    el.scrollLeft = Math.max(0, (col(target) - 1) * COL)
     // csak az első betöltéskor: a későbbi frissítés ne ugrassa el
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -137,16 +143,16 @@ export function PassTrack({ state, selected, busyKey, onSelect, onClaim }: Props
             const current = level === state.level
             return (
               <div key={level} data-level={level} className={cn('flex h-full shrink-0 snap-start flex-col px-1.5', current && 'bg-white/[0.05]')} style={{ width: COL }}>
-                <div className="min-h-0 flex-1"><Card state={state} track="FREE" level={level} milestone={milestone} next={level === nextLevel} progress={{ into: state.into, need: state.need }} selected={selected} busyKey={busyKey} onSelect={onSelect} onClaim={onClaim} /></div>
-                <div className="dp-rail" aria-label={`Level ${level}`}>
+                <div className="min-h-0 flex-1"><Card state={state} track="FREE" level={level} milestone={milestone} next={level === nextLevel} progress={{ into: state.into, need: state.need }} selected={selected} busyKey={busyKey} onSelect={onSelect} onClaim={onClaim} onPreview={onPreview} /></div>
+                <div className="dp-rail" aria-label={level === 0 ? 'Starter gift' : `Level ${level}`}>
                   {/* a vonal a szomszéd oszlopokkal összeér: az oszlop szélén nincs rés */}
                   <span className="dp-rail-half l"><i style={{ width: `${fill.left * 100}%` }} /></span>
                   <span className="dp-rail-half r"><i style={{ width: `${fill.right * 100}%` }} /></span>
                   <span className={cn('dp-node', reached && 'reached', milestone && 'milestone', current && 'current')}>
-                    {milestone ? <Star className="size-3.5 fill-current" strokeWidth={2} /> : level}
+                    {level === 0 ? <Gift className="size-3.5" strokeWidth={2.5} /> : milestone ? <Star className="size-3.5 fill-current" strokeWidth={2} /> : level}
                   </span>
                 </div>
-                {state.hasPremium && <div className="min-h-0 flex-1"><Card state={state} track="PREMIUM" level={level} milestone={milestone} next={level === nextLevel} progress={{ into: state.into, need: state.need }} selected={selected} busyKey={busyKey} onSelect={onSelect} onClaim={onClaim} /></div>}
+                {state.hasPremium && <div className="min-h-0 flex-1"><Card state={state} track="PREMIUM" level={level} milestone={milestone} next={level === nextLevel} progress={{ into: state.into, need: state.need }} selected={selected} busyKey={busyKey} onSelect={onSelect} onClaim={onClaim} onPreview={onPreview} /></div>}
               </div>
             )
           })}
@@ -156,7 +162,7 @@ export function PassTrack({ state, selected, busyKey, onSelect, onClaim }: Props
   )
 }
 
-function Card({ state, track, level, milestone, next, progress, selected, busyKey, onSelect, onClaim }: { state: PassState; track: Track; level: number; milestone: boolean; next: boolean; progress: { into: number; need: number } } & Pick<Props, 'selected' | 'busyKey' | 'onSelect' | 'onClaim'>) {
+function Card({ state, track, level, milestone, next, progress, selected, busyKey, onSelect, onClaim, onPreview }: { state: PassState; track: Track; level: number; milestone: boolean; next: boolean; progress: { into: number; need: number } } & Pick<Props, 'selected' | 'busyKey' | 'onSelect' | 'onClaim' | 'onPreview'>) {
   const reward = passDef(state.passId).rewards[track][level]
   if (!reward) return null
   return (
@@ -171,6 +177,7 @@ function Card({ state, track, level, milestone, next, progress, selected, busyKe
       busy={busyKey === `${track}:${level}`}
       onSelect={() => onSelect({ track, level })}
       onClaim={() => onClaim({ track, level })}
+      onPreview={() => onPreview({ track, level })}
     />
   )
 }

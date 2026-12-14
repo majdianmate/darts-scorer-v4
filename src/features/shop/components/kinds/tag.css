@@ -10,12 +10,14 @@
 .ut-neon { text-shadow: 0 0 6px currentColor; }
 .ut-glitch { animation: ut-jit 1.6s steps(1) infinite; }
 .ut-crimson { animation: ut-flow 3s linear infinite; text-shadow: 0 1px 0 rgb(0 0 0 / 0.45); }
+.ut-crystal { animation: ut-flow 3.6s linear infinite; text-shadow: 0 1px 0 rgb(255 255 255 / 0.5); }
 @keyframes ut-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
 @keyframes ut-jit { 0% { transform: rotate(-2deg) translate(0, 0); } 25% { transform: rotate(-2deg) translate(1px, 0); } 50% { transform: rotate(-2deg) translate(-1px, 1px); } 75% { transform: rotate(-2deg) translate(0, -1px); } 100% { transform: rotate(-2deg) translate(0, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ut-shine::after, .ut-glitch, .ut-crimson { animation: none; }
+  .ut-shine::after, .ut-glitch, .ut-crimson, .ut-crystal { animation: none; }
 }
 html[data-reduce-motion='true'] .ut-shine::after,
 html[data-reduce-motion='true'] .ut-glitch,
-html[data-reduce-motion='true'] .ut-crimson { animation: none; }
+html[data-reduce-motion='true'] .ut-crimson,
+html[data-reduce-motion='true'] .ut-crystal { animation: none; }

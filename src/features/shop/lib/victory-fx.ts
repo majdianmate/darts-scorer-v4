@@ -1,8 +1,10 @@
-/** A victory effektek azonosítói (a `victoryFx` típusú tételek id-ja); minden id-hoz van egy megvalósítás a `components/victory/` alatt. */
-export const VICTORY_FX_IDS = ['confetti-pop', 'champion-stand', 'golden-hour', 'dart-storm', 'crimson-reign'] as const
-export type VictoryFxId = (typeof VICTORY_FX_IDS)[number]
+import { getItem } from './catalog'
 
-export const isVictoryFx = (id: string | undefined | null): id is VictoryFxId => !!id && (VICTORY_FX_IDS as readonly string[]).includes(id)
+/** Egy victory effekt azonosítója: a `victoryFx` típusú tétel id-ja (a megvalósítás a tétel saját fájljában van: `items/victory-fx/`). */
+export type VictoryFxId = string
+
+/** Victory effekt-e az id? (Az ismeretlen vagy más típusú tétel nem az.) */
+export const isVictoryFx = (id: string | undefined | null): id is VictoryFxId => !!id && getItem(id)?.type === 'victoryFx'
 
 /** Egy effekt hossza (ms). Mozgáscsökkentésnél csak a statikus felirat jelenik meg, rövidebb ideig. */
 export const VICTORY_FX_MS = 3400

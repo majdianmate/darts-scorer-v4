@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { prisma } from '#/db'
 import { authed } from '#/features/clubs/server/authed'
 import { PassError } from '../errors/pass-error'
+import { availability } from '../lib/availability'
 import { levelFromXp, type LevelInfo } from '../lib/levels'
 import { boostActive } from '../lib/boost'
 import { hasPremium, PASSES, PASS_IDS, type PassId } from '../lib/passes'
@@ -17,6 +18,8 @@ export interface PassState extends LevelInfo {
   hasPremium: boolean
   premium: boolean
   premiumPrice: number | null
+  /** Lejárt a pass (`endsAt`): nincs több XP és nem vehető prémium, az elért jutalmak átvehetők. */
+  ended: boolean
   /** Az XP Boost lejárata (ISO), ha éppen él. */
   boostUntil: string | null
   /** Az átvett jutalmak: "FREE:3", "PREMIUM:5". */
@@ -50,6 +53,7 @@ export const getPass = createServerFn({ method: 'GET' })
       hasPremium: hasPremium(passId),
       premium: !!ent,
       premiumPrice: def.premiumPrice,
+      ended: availability(def).kind === 'ended',
       boostUntil: progress && boostActive(progress.boostUntil) ? progress.boostUntil!.toISOString() : null,
       claimed: claims.filter((c: { track: string }) => (TRACKS as readonly string[]).includes(c.track)).map((c: { track: string; level: number }) => `${c.track as Track}:${c.level}`),
       balance: user.balance,

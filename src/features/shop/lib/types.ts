@@ -1,7 +1,5 @@
-import type { FrameVariant } from './kinds/frame'
-import type { ScoreVariant } from './kinds/score-fx'
 import type { ItemRow } from './kinds/define-kind'
-import type { GlyphKey, TagVariant } from './kinds/tag'
+import type { GlyphKey } from './kinds/tag'
 import type { ItemType, Slot } from './kinds'
 
 /** Ritkaság: a megjelenést és az árszintet adja (Common 100–200 W, Rare 300–600, Epic 800–1500, Legendary 2500+). A Mythic csak passból szerezhető (`passOnly`). */
@@ -15,8 +13,6 @@ export { FRAME_VARIANTS } from './kinds/frame'
 export type { FrameVariant } from './kinds/frame'
 export { GLYPH_KEYS, TAG_VARIANTS } from './kinds/tag'
 export type { GlyphKey, TagVariant } from './kinds/tag'
-export { SCORE_VARIANTS } from './kinds/score-fx'
-export type { ScoreVariant } from './kinds/score-fx'
 
 /**
  * A tétel megjelenése. A kód rajzolja (SVG/CSS); a végleges kép vagy modell az `src`-be kerül
@@ -35,8 +31,8 @@ export interface ItemArt {
   mode?: 'light' | 'dark'
   label?: string
   src?: string
-  /** Keretnél: FrameVariant; címkénél: TagVariant; pontszám-kijelzésnél: ScoreVariant. */
-  variant?: FrameVariant | TagVariant | ScoreVariant
+  /** Keretnél: FrameVariant; címkénél: TagVariant; pontszám-kijelzésnél: a `data-v` érték, amit a tétel CSS-e céloz (a kijelzés neve). */
+  variant?: string
   /** Címkénél: a felirat előtti ikon. */
   glyph?: GlyphKey
   /** Dobás-hangnál: a hangfájl útvonala a `public/` alatt (pl. '/sounds/throw/ding-pop.mp3'). */

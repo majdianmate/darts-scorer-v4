@@ -11,6 +11,7 @@ export function themeVars(theme: PassTheme): CSSProperties {
     '--dp-on-accent': theme.onAccent,
     '--dp-premium': theme.premium,
     '--dp-milestone': `linear-gradient(135deg, ${m1}, ${m2} 55%, ${m3})`,
+    '--dp-hot': m3,
     '--dp-bg': theme.backdrop.base,
     '--dp-glow': theme.backdrop.glow,
   } as CSSProperties

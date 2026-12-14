@@ -15,6 +15,7 @@ const CLASS: Partial<Record<TagVariant, string>> = {
   neon: 'ut-neon',
   glitch: 'ut-glitch',
   crimson: 'ut-shine ut-crimson',
+  crystal: 'ut-shine ut-crystal',
 }
 
 function styleOf(variant: TagVariant, color: string, accent: string | undefined): CSSProperties {
@@ -29,6 +30,8 @@ function styleOf(variant: TagVariant, color: string, accent: string | undefined)
       return { background: '#0B1220', color, borderColor: accent ?? color, textShadow: `2px 0 ${accent ?? color}, -2px 0 ${color}66` }
     case 'crimson':
       return { background: `linear-gradient(90deg, ${accent ?? color}, ${color}, #FB923C, ${color}, ${accent ?? color})`, backgroundSize: '200% 100%', color: '#FFF1F2', borderColor: '#0B1220', boxShadow: `0 0 10px ${color}` }
+    case 'crystal':
+      return { background: `linear-gradient(90deg, ${accent ?? color}, ${color}, #FFFFFF, ${color}, ${accent ?? color})`, backgroundSize: '200% 100%', color: '#0B2A4A', borderColor: '#0B1220', boxShadow: `0 0 10px ${color}` }
     case 'rainbow':
       return { background: RAINBOW, color: '#0B1220' }
     case 'gradient':
@@ -40,7 +43,7 @@ function styleOf(variant: TagVariant, color: string, accent: string | undefined)
 }
 
 /**
- * A név alatti címke. A megjelenést az item `art.variant` adja (plain, outline, gradient, shimmer, neon, stamp, ribbon, rainbow, glitch, crimson)
+ * A név alatti címke. A megjelenést az item `art.variant` adja (plain, outline, gradient, shimmer, neon, stamp, ribbon, rainbow, glitch)
  * és az opcionális ikon. A játékos neve alatt minden helyen ezt használjuk.
  */
 export function UserTag({ item, className }: { item: ShopItem; className?: string }) {

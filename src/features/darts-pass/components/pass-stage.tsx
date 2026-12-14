@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Lock } from 'lucide-react'
-import { ItemPreview, MiniThumb } from '#/features/shop/components/item-art'
-import { KIND_UI } from '#/features/shop/components/kinds'
+import { MiniThumb } from '#/features/shop/components/item-art'
 import { slotOf } from '#/features/shop/lib/catalog'
 import { RARITY_META } from '#/features/shop/lib/meta'
 import type { Equipped } from '#/features/shop/lib/types'
@@ -47,8 +46,8 @@ function useFit() {
 
 /**
  * A színpad: a háttér előtt középen a játékos kártyája a kiválasztott jutalommal felvéve (keret, címke, flight), bal oldalt a jutalom részletei
- * és a fő gomb, jobbra a tétel előnézete. Felpróbálás: kattints egy kártyára a sávban. A választós jutalomnál a tételek között is lehet váltani.
- * Kompakt módban (telefon) a kártya és a részletek egymás alatt vannak.
+ * és a fő gomb, jobbra a választható tételek. Felpróbálás: kattints egy kártyára a sávban. A választós jutalomnál a tételek között is lehet váltani.
+ * Az animációt / lejátszást a sáv kártyájának szeme nyitja (`ExclusivePreview`). Kompakt módban (telefon) a kártya és a részletek egymás alatt vannak.
  */
 export function PassStage({ state, selected, busy, onClaim, onPremium, compact }: Props) {
   const reward = passDef(state.passId).rewards[selected.track][selected.level]
@@ -70,17 +69,9 @@ export function PassStage({ state, selected, busy, onClaim, onPremium, compact }
     st === 'claimed' ? { label: 'Claimed', disabled: true, run: () => {}, premium: false }
     : view.soon ? { label: 'Coming soon', disabled: true, run: () => {}, premium: false }
     : st === 'claimable' ? { label: reward.kind === 'choice' ? 'Choose reward' : 'Claim reward', disabled: busy, run: onClaim, premium: false }
+    : st === 'premium-locked' && state.ended ? { label: 'Pass ended', disabled: true, run: () => {}, premium: false }
     : st === 'premium-locked' ? { label: `Unlock premium · ${(state.premiumPrice ?? 0).toLocaleString('en-US')}`, disabled: false, run: onPremium, premium: true }
     : { label: `Reach level ${selected.level}`, disabled: true, run: () => {}, premium: false }
-
-  // A tétel előnézete, ugyanaz, mint a shopban: a kép és a típus saját lejátszója (score display, win animáció, téma, belépő animáció ...)
-  const Detail = item ? KIND_UI[item.type].Detail : undefined
-  const preview = item && (
-    <div className="w-full max-w-xs overflow-hidden rounded-md border-[3px] border-white/15 bg-black/30">
-      <div className="grid place-items-center overflow-hidden p-3"><ItemPreview item={item} name={card.name} /></div>
-      {Detail && <Detail item={item} name={card.name} />}
-    </div>
-  )
 
   const options = view.options && (
     <ul className={cn('flex flex-wrap gap-2', compact ? 'justify-center' : 'justify-end')}>
@@ -99,7 +90,7 @@ export function PassStage({ state, selected, busy, onClaim, onPremium, compact }
       <div className={cn('flex items-start gap-3', compact && 'flex-col items-center')}>
         <RewardArt view={view} size={compact ? 48 : 64} />
         <div className="min-w-0">
-          <p className="font-mono text-[10px] font-black uppercase tracking-widest text-white/60">{selected.track === 'FREE' ? 'Free' : 'Premium'} · Level {selected.level}</p>
+          <p className="font-mono text-[10px] font-black uppercase tracking-widest text-white/60">{selected.level === 0 ? 'Starter gift' : `${selected.track === 'FREE' ? 'Free' : 'Premium'} · Level ${selected.level}`}</p>
           <h2 className="cl-display text-2xl uppercase md:text-3xl" style={{ lineHeight: 1 }}>{view.title}</h2>
           <p className={cn('mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase text-white/60', compact && 'justify-center')}>
             {view.sub}
@@ -127,7 +118,6 @@ export function PassStage({ state, selected, busy, onClaim, onPremium, compact }
         <UserCard {...card} className="w-[15rem]" />
         {options}
         {details}
-        {preview}
       </div>
     )
   }
@@ -144,11 +134,8 @@ export function PassStage({ state, selected, busy, onClaim, onPremium, compact }
         </div>
       </div>
 
-      {/* Jobb: a tétel előnézete (hang, effekt, flight) és a választható tételek */}
-      <div className="order-3 flex min-w-0 flex-col items-end gap-3">
-        {options}
-        {preview}
-      </div>
+      {/* Jobb: a választható tételek; az animáció a kártya szemére kattintva nyílik */}
+      <div className="order-3 flex min-w-0 flex-col items-end gap-3">{options}</div>
     </section>
   )
 }

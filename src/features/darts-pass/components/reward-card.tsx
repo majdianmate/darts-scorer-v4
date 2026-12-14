@@ -13,6 +13,7 @@ const stripe = (r: RewardRarity | null): string => (r === 'MYTHIC' ? 'var(--dp-m
 interface Props {
   reward: PassReward
   track: Track
+  /** A szint; a 0 a kezdő ajándék. */
   level: number
   state: CardState
   /** Nagy jutalmú szint: a téma átmenetével jelölt fejléc. */
@@ -23,13 +24,15 @@ interface Props {
   busy: boolean
   onSelect: () => void
   onClaim: () => void
+  /** A szem: a tétel megnézése (animáció, váltás). */
+  onPreview: () => void
 }
 
 /**
- * Egy jutalom a sávban: fejléc (szint, ritkaság), rombusz-keretes kép, típus és név, állapot, gombok (átvétel + szem = felpróbálás) és a ritkaság csíkja.
- * Magassága a sávhoz igazodik (a kép rugalmasan zsugorodik). A színek a téma változóiból jönnek.
+ * Egy jutalom a sávban: fejléc (szint, ritkaság), rombusz-keretes kép, típus és név, állapot, gombok (átvétel + szem = megnézés az animációval) és a ritkaság csíkja.
+ * Az exkluzív (Mythic) jutalmon átlós "Mythic" szalag van a jobb szélen. A 0. szint (kezdő ajándék) fejléce "Starter". Magassága a sávhoz igazodik (a kép rugalmasan zsugorodik). A színek a téma változóiból jönnek.
  */
-export function RewardCard({ reward, track, level, state, milestone, next, selected, busy, onSelect, onClaim }: Props) {
+export function RewardCard({ reward, track, level, state, milestone, next, selected, busy, onSelect, onClaim, onPreview }: Props) {
   const view = viewReward(reward)
   const dim = state === 'locked' || state === 'premium-locked'
   const color = COLOR[view.rarity ?? 'COMMON']
@@ -49,12 +52,12 @@ export function RewardCard({ reward, track, level, state, milestone, next, selec
     : view.soon ? 'Soon'
     : canClaim ? (reward.kind === 'choice' ? 'Choose' : 'Claim')
     : state === 'premium-locked' ? 'Premium'
-    : `Lvl ${level}`
+    : level === 0 ? 'Start' : `Lvl ${level}`
 
   return (
     <div
       onClick={onSelect}
-      aria-label={`${track === 'FREE' ? 'Free' : 'Premium'} level ${level}: ${view.title}`}
+      aria-label={level === 0 ? `Starter gift: ${view.title}` : `${track === 'FREE' ? 'Free' : 'Premium'} level ${level}: ${view.title}`}
       className={cn(
         'mt-box-sm relative flex h-full w-full cursor-pointer flex-col overflow-hidden bg-card text-left text-foreground',
         milestone && 'dp-card-milestone',
@@ -64,9 +67,12 @@ export function RewardCard({ reward, track, level, state, milestone, next, selec
       )}
     >
       <div className={cn('flex h-7 [@media(max-height:820px)]:h-6 shrink-0 items-center justify-between px-3 font-mono text-[10px] font-black uppercase', milestone ? 'dp-milestone-bg text-white' : 'bg-black/10')}>
-        <span><span className="opacity-70">Lvl</span> <span className="text-base">{String(level).padStart(2, '0')}</span></span>
+        {level === 0 ? <span className="text-base">Starter</span> : <span><span className="opacity-70">Lvl</span> <span className="text-base">{String(level).padStart(2, '0')}</span></span>}
         <span>{milestone ? '✦ Milestone' : (view.rarity ? RARITY_META[view.rarity].label : track === 'FREE' ? 'Free' : 'Premium')}</span>
       </div>
+
+      {/* Exkluzív (Mythic) jutalom: átlós szalag a kártya jobb szélén, a fejléc alatt */}
+      {mythic && <span aria-hidden className="dp-ribbon"><b className="dp-mythic">Mythic</b></span>}
 
       <div className={cn('relative grid min-h-[48px] flex-1 place-items-center overflow-hidden', dim && 'opacity-60')}>
         <div className="relative grid aspect-square h-full max-h-[104px] place-items-center rounded-full border-2 border-dashed border-foreground/20">
@@ -97,6 +103,9 @@ export function RewardCard({ reward, track, level, state, milestone, next, selec
           className={cn('mt-box-sm mt-press h-8 [@media(max-height:820px)]:h-7 flex-1 font-mono text-[11px] font-black uppercase', canClaim ? 'dp-btn' : 'bg-muted text-muted-foreground opacity-70')}
         >
           {label}
+        </button>
+        <button type="button" aria-label="Preview" onClick={(e) => (e.stopPropagation(), onPreview())} className="mt-box-sm mt-press grid size-8 [@media(max-height:820px)]:size-7 shrink-0 place-items-center bg-card">
+          <Eye className="size-4" strokeWidth={2.5} />
         </button>
       </div>
 
