@@ -91,12 +91,12 @@
     },
     {
     "from": "src/components/player-avatar.tsx",
-    "to": "src/components/player-avatar.tsx",
+    "to": "src/features/shop/components/player-avatar.tsx",
     "branch": "03"
     },
     {
     "from": "src/components/player-tag.tsx",
-    "to": "src/components/player-tag.tsx",
+    "to": "src/features/shop/components/player-tag.tsx",
     "branch": "03"
     },
     {
@@ -2542,7 +2542,7 @@
     {
     "from": "src/features/shop/components/player-preview.tsx",
     "to": "src/features/shop/components/player-preview.tsx",
-    "branch": "03"
+    "branch": "08"
     },
     {
     "from": "src/features/shop/components/price.tsx",
@@ -2582,7 +2582,7 @@
     {
     "from": "src/features/shop/components/try-on-button.tsx",
     "to": "src/features/shop/components/try-on-button.tsx",
-    "branch": "03"
+    "branch": "08"
     },
     {
     "from": "src/features/shop/components/user-tag.tsx",

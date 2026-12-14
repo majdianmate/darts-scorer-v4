@@ -1,0 +1,55 @@
+/* Avatar-keretek és címkék megjelenése. Az animációk csak transform / opacity; a mozgáscsökkentés kikapcsolja. */
+
+/* ── Avatar-keret ───────────────────────────────────────────────────────── */
+.af { position: relative; display: inline-block; flex-shrink: 0; border-radius: var(--r, 8px); isolation: isolate; }
+.af-ring { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--c); z-index: -1; }
+.af-inner { position: absolute; inset: var(--b); border-radius: calc(var(--r, 8px) - var(--b) + 2px); overflow: hidden; display: grid; place-items: center; background: #0B1220; }
+.af-inner > img { width: 100%; height: 100%; object-fit: cover; }
+
+.af[data-shape='circle'], .af[data-shape='circle'] .af-inner { border-radius: 50%; }
+.af[data-v='double'] { box-shadow: 0 0 0 3px var(--a); }
+.af[data-v='dashed'] .af-ring { background: none; border: var(--b) dashed var(--c); }
+.af[data-v='checker'] .af-ring { background: conic-gradient(var(--c) 25%, var(--a) 0 50%, var(--c) 0 75%, var(--a) 0) 0 0 / 14px 14px; }
+.af[data-v='gradient'] .af-ring { background: repeating-conic-gradient(from 11deg, var(--c) 0 22.5deg, var(--a) 22.5deg 45deg); } /* dartstábla-szeletek: két szín váltakozik */
+.af[data-v='spin'] .af-ring::before { content: ''; position: absolute; inset: -60%; background: conic-gradient(var(--c), var(--a), var(--c), var(--a), var(--c)); animation: af-spin 3.2s linear infinite; }
+.af[data-v='glow']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 18px 3px var(--c); pointer-events: none; z-index: -2; animation: af-glow 1.8s ease-in-out infinite alternate; }
+.af[data-v='crown'] .af-ring { background: linear-gradient(135deg, var(--a), var(--c) 45%, var(--a) 90%); }
+.af[data-v='crown']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 14px 2px var(--c); pointer-events: none; z-index: -2; opacity: 0.6; animation: af-glow 2.4s ease-in-out infinite alternate; }
+.af-crown { position: absolute; left: 50%; top: 0; transform: translate(-50%, -62%); color: var(--a); filter: drop-shadow(0 2px 0 #0B1220); z-index: 3; pointer-events: none; }
+
+.af[data-v='neon'] { box-shadow: 0 0 10px 1px var(--c); }
+.af[data-v='neon'] .af-ring { background: none; border: var(--b) solid var(--c); box-shadow: inset 0 0 8px var(--c); }
+.af[data-v='stripes'] .af-ring { background: repeating-linear-gradient(45deg, var(--c) 0 7px, var(--a) 7px 14px); }
+.af[data-v='dots'] .af-ring { background: radial-gradient(circle at 50% 50%, var(--a) 28%, transparent 32%) 0 0 / 9px 9px, var(--c); }
+.af[data-v='pulse']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--c); pointer-events: none; z-index: -2; animation: af-pulse 1.6s ease-out infinite; }
+.af[data-v='rainbow'] .af-ring::before { content: ''; position: absolute; inset: -60%; background: conic-gradient(#f43f5e, #f59e0b, #84cc16, #22d3ee, #8b5cf6, #f43f5e); animation: af-spin 3.2s linear infinite; }
+.af[data-v='fire'] .af-ring::before { content: ''; position: absolute; inset: -100% 0; background: linear-gradient(0deg, var(--a), var(--c), var(--a), var(--c), var(--a)); animation: af-rise 2.2s linear infinite; }
+.af[data-v='shine'] .af-ring { background: linear-gradient(135deg, var(--c), var(--a) 50%, var(--c)); }
+.af[data-v='shine'] .af-ring::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent); animation: ut-shine 2.6s ease-in-out infinite; }
+.af[data-v='glitch']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: var(--b) solid var(--a); pointer-events: none; z-index: -2; animation: af-glitch 1.2s steps(1) infinite; }
+
+@keyframes af-spin { to { transform: rotate(360deg); } }
+@keyframes af-glow { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes af-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.24); opacity: 0; } }
+@keyframes af-rise { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes af-glitch { 0% { transform: translate(0, 0); } 20% { transform: translate(3px, -2px); } 40% { transform: translate(-3px, 2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(-2px, -2px); } 100% { transform: translate(0, 0); } }
+
+/* ── Címke ──────────────────────────────────────────────────────────────── */
+.ut { position: relative; display: inline-flex; align-items: center; gap: 4px; overflow: hidden; border: 2px solid #0B1220; padding: 2px 8px; transform: rotate(-2deg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; }
+.ut-shine::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent); animation: ut-shine 2.8s ease-in-out infinite; }
+@keyframes ut-shine { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(330%) skewX(-20deg); } }
+
+.ut-stamp { transform: rotate(3deg); letter-spacing: 0.12em; border-style: double; border-width: 4px; padding: 1px 8px; background: transparent; }
+.ut-ribbon { border: none; transform: none; padding: 3px 16px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%); }
+.ut-neon { text-shadow: 0 0 6px currentColor; }
+.ut-glitch { animation: ut-jit 1.6s steps(1) infinite; }
+@keyframes ut-jit { 0% { transform: rotate(-2deg) translate(0, 0); } 25% { transform: rotate(-2deg) translate(1px, 0); } 50% { transform: rotate(-2deg) translate(-1px, 1px); } 75% { transform: rotate(-2deg) translate(0, -1px); } 100% { transform: rotate(-2deg) translate(0, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .af-ring::before, .af::after, .ut-shine::after, .ut-glitch { animation: none; }
+}
+html[data-reduce-motion='true'] .af-ring::before,
+html[data-reduce-motion='true'] .af::after,
+html[data-reduce-motion='true'] .ut-shine::after,
+html[data-reduce-motion='true'] .ut-glitch { animation: none; }

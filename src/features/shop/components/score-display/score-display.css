@@ -1,0 +1,48 @@
+/* Nagy pontszám-kijelzés (a dobás értéke teljes képernyőn). Csak transform / opacity animáció (nincs blur: mobilon lassú).
+   Változók: --c a szám színe, --a a kiegészítő szín, --ms az időtartam. A kijelzések saját stílusa (`.sd-num[data-v='...']` + a saját keyframe-ek) és beállításai a tétel fájljában van: `items/score-fx/<id>.ts`. */
+
+.sd-root { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+.sd-dim { position: absolute; inset: 0; background: #000; opacity: 0; animation: sd-dim calc(var(--ms) * 0.94) ease-out forwards; }
+.sd-center { position: absolute; inset: 0; display: grid; place-items: center; perspective: 900px; }
+.sd-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: sd-flash 0.7s ease-out forwards; }
+
+.sd-num {
+  display: block; user-select: none; font-variant-numeric: tabular-nums; font-weight: 900; line-height: 1; color: var(--c);
+  font-size: clamp(7rem, 38vmin, 26rem); -webkit-text-stroke: 0.04em #1F2937; text-shadow: 0.06em 0.06em 0 #1F2937;
+  animation: sd-pop var(--ms) ease-out forwards;
+}
+.sd-num.sd-static { font-size: inherit; animation: none; }
+
+
+/* ── Részecskék ─────────────────────────────────────────────────────────── */
+.sd-p { position: absolute; display: block; background: var(--bg); width: var(--w); height: var(--h); border-radius: var(--r, 0); }
+.sd-p--fall { top: -3vh; left: var(--x); animation: sd-fall var(--t) var(--d) ease-in forwards; }
+.sd-p--embers { bottom: -3vh; left: var(--x); box-shadow: 0 0 0.6vmin var(--bg); animation: sd-rise var(--t) var(--d) ease-out forwards; }
+.sd-p--sparks { top: 50%; left: 50%; animation: sd-burst var(--t) var(--d) ease-out forwards; }
+.sd-p--lines { left: -35vw; top: var(--y); width: 35vw; height: var(--h); background: linear-gradient(90deg, transparent, var(--bg)); animation: sd-line var(--t) var(--d) ease-out forwards; }
+.sd-p--rings { top: 50%; left: 50%; width: 26vmin; height: 26vmin; margin: -13vmin 0 0 -13vmin; border-radius: 50%; background: none; border: 0.8vmin solid var(--bg); animation: sd-ring var(--t) var(--d) ease-out forwards; }
+.sd-rays { position: absolute; top: 50%; left: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c) 55%, transparent) 0 6deg, transparent 6deg 20deg);
+  animation: sd-rays var(--ms) linear forwards; }
+
+/* ── Mozgások ───────────────────────────────────────────────────────────── */
+@keyframes sd-dim { 0% { opacity: 0; } 15% { opacity: var(--dim); } 75% { opacity: var(--dim); } 100% { opacity: 0; } }
+@keyframes sd-flash { 0% { opacity: 0.9; } 18% { opacity: 0; } 30% { opacity: 0.6; } 50% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes sd-pop { 0% { transform: scale(0.3); opacity: 0; } 18% { transform: scale(1.12); opacity: 1; } 30% { transform: scale(1); } 80% { opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
+@keyframes sd-fall { 0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate3d(var(--dx), 108vh, 0) rotate(var(--rot)); opacity: 0; } }
+@keyframes sd-rise { 0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate3d(var(--dx), -85vh, 0) scale(0.25); opacity: 0; } }
+@keyframes sd-burst { 0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } 100% { transform: translate3d(var(--dx), var(--dy), 0) scale(0.2); opacity: 0; } }
+@keyframes sd-line { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateX(170vw); opacity: 0; } }
+@keyframes sd-ring { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(4.5); opacity: 0; } }
+@keyframes sd-rays { 0% { transform: rotate(0deg) scale(0.4); opacity: 0; } 15% { opacity: 0.7; } 80% { opacity: 0.6; } 100% { transform: rotate(40deg) scale(1); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-num, .sd-dim, .sd-flash, .sd-rays { animation: none; }
+  .sd-dim { opacity: var(--dim); }
+  .sd-flash, .sd-rays { display: none; }
+}
+html[data-reduce-motion='true'] .sd-num,
+html[data-reduce-motion='true'] .sd-dim { animation: none; }
+html[data-reduce-motion='true'] .sd-dim { opacity: var(--dim); }
+html[data-reduce-motion='true'] .sd-flash,
+html[data-reduce-motion='true'] .sd-rays { display: none; }
