@@ -22,5 +22,5 @@ export default definePass({
     backdrop: { base: '#0E1526', glow: 'rgb(124 200 245 / 0.22)' },
   },
   // Határidős pass (csak megjelenítés: a szalag a passok listáján); `null` = végtelen
-  endsAt: '2026-03-31T23:59:59+02:00',
+  endsAt: '2027-03-31T23:59:59+02:00',
 })
