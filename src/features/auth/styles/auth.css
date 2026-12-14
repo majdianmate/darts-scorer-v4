@@ -1,0 +1,273 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* ═══ Auth oldalak: plakát-stílus. Natív CSS, "au-" előtaggal; a styles.css-hez nem nyúl. ═══ */
+
+.au-root {
+  --au-ink: var(--foreground);
+  --au-hard: 6px 6px 0 var(--au-ink);
+  --au-hard-sm: 4px 4px 0 var(--au-ink);
+  --au-hard-xs: 3px 3px 0 var(--au-ink);
+  --au-topbar: 56px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+}
+.au-display { font-family: 'Archivo Variable', 'Archivo Black', 'Arial Black', sans-serif; font-weight: 900; font-stretch: 125%; letter-spacing: -0.02em; text-transform: uppercase; }
+.au-label { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.au-mono { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', monospace; }
+
+/* ── Felső sáv ── */
+.au-topbar {
+  position: sticky; top: 0; z-index: 20; height: var(--au-topbar); flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; border-bottom: 3px solid var(--au-ink); background: var(--background);
+}
+.au-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--foreground); text-decoration: none; }
+.au-brand-word { display: inline-flex; align-items: flex-end; font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+.au-brand-tag {
+  transform: rotate(3deg); background: var(--turquoise); color: var(--jet); padding: 3px 7px; border: 2px solid var(--au-ink);
+  font-size: 9px; box-shadow: 2px 2px 0 var(--au-ink);
+}
+.au-theme {
+  width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer;
+  background: var(--smoke); color: var(--jet); border: 3px solid var(--au-ink); box-shadow: var(--au-hard-xs);
+  transition: transform .1s, box-shadow .1s;
+}
+.au-theme:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--au-ink); }
+.au-theme:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* ── Kétoszlopos váz ── */
+.au-split { flex: 1; display: grid; grid-template-columns: 1fr; min-height: 0; }
+@media (min-width: 1024px) {
+  .au-split { grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--au-topbar)); }
+}
+
+/* ── Plakát (bal oldal) ── */
+.au-poster {
+  position: relative; overflow: hidden; background: var(--dark-cyan); color: var(--smoke);
+  display: flex; flex-direction: column; min-height: 150px; border-bottom: 3px solid var(--au-ink);
+}
+@media (min-width: 1024px) { .au-poster { border-bottom: 0; border-right: 3px solid var(--au-ink); min-height: 0; position: sticky; top: var(--au-topbar); height: calc(100vh - var(--au-topbar)); align-self: start; } }
+.au-poster-word {
+  position: absolute; left: 12%; top: -2%; white-space: nowrap; pointer-events: none; user-select: none;
+  font-size: clamp(7rem, 17vw, 17rem); line-height: 1; color: transparent; -webkit-text-stroke: 3px var(--turquoise); opacity: .75;
+}
+.au-poster-board-wrap { display: none; }
+.au-poster-headline {
+  position: relative; z-index: 2; margin: 0; padding: 22px 24px; font-size: clamp(2rem, 9vw, 2.75rem); line-height: .92; color: var(--smoke);
+}
+.au-marquee { display: none; }
+@media (min-width: 1024px) {
+  .au-poster-board-wrap { display: block; position: relative; flex: 1; min-height: 0; }
+  .au-board { position: absolute; left: 50%; top: 52%; width: min(54%, 420px, 46vh); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-3deg); filter: drop-shadow(8px 8px 0 rgba(31,41,55,.55)); }
+  .au-poster-headline { padding: 0 32px 32px; font-size: clamp(2.6rem, min(6.4vw, 10vh), 5.5rem); }
+  .au-marquee {
+    display: block; overflow: hidden; background: var(--orange); color: var(--jet); border-top: 3px solid var(--au-ink);
+    height: 48px; white-space: nowrap; contain: inline-size;
+  }
+}
+.au-marquee-track { display: inline-flex; align-items: center; height: 100%; animation: au-marquee 32s linear infinite; will-change: transform; }
+.au-marquee-item { display: inline-flex; align-items: center; font-size: 17px; padding: 0 14px; letter-spacing: 0; }
+.au-marquee-dia { width: 9px; height: 9px; background: var(--jet); transform: rotate(45deg); }
+@keyframes au-marquee { to { transform: translateX(-50%); } }
+
+.au-sticker {
+  position: absolute; z-index: 3; padding: 5px 10px; border: 3px solid var(--au-ink); box-shadow: 3px 3px 0 var(--au-ink);
+  white-space: nowrap; font-size: 12px; animation: au-sticker .5s cubic-bezier(.3,1.4,.5,1) .5s both;
+}
+.au-sticker[data-tone='orange'] { background: var(--orange); color: var(--jet); }
+.au-sticker[data-tone='smoke'] { background: var(--smoke); color: var(--jet); }
+.au-sticker[data-tone='turq'] { background: var(--turquoise); color: var(--jet); }
+.au-sticker[data-pos='tl'] { left: -6%; top: 6%; --r: -3deg; }
+.au-sticker[data-pos='br'] { right: -10%; bottom: 7%; --r: 2deg; }
+@keyframes au-sticker { from { transform: scale(0) rotate(-20deg); } to { transform: scale(1) rotate(var(--r, 0deg)); } }
+.au-sticker { transform: rotate(var(--r, 0deg)); }
+
+.au-spin { transform-origin: 200px 200px; animation: au-spin 90s linear infinite; }
+@keyframes au-spin { to { transform: rotate(360deg); } }
+
+/* ── Űrlap oldal (jobb) ── */
+.au-formside {
+  position: relative; display: flex; flex-direction: column; padding: 0 24px;
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 20%, transparent) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+.au-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 0; }
+.au-col { width: 100%; max-width: 440px; }
+.au-foot { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 20px; color: var(--muted-foreground); }
+.au-foot a { color: inherit; margin-left: 14px; text-decoration: none; }
+.au-foot a:hover { color: var(--foreground); }
+
+.au-eyebrow { color: var(--muted-foreground); margin: 0 0 10px; }
+.au-title { margin: 0; font-size: clamp(2.2rem, 5vw, 3.1rem); line-height: .92; }
+.au-desc { margin: 14px 0 0; max-width: 34ch; font-size: 12.5px; line-height: 1.5; color: var(--muted-foreground); }
+.au-card {
+  position: relative; margin-top: 26px; padding: 22px; background: var(--background);
+  border: 3px solid var(--au-ink); box-shadow: var(--au-hard);
+}
+.au-card-tag {
+  position: absolute; right: -12px; top: -14px; transform: rotate(3deg); background: var(--turquoise); color: var(--jet);
+  border: 2px solid var(--au-ink); padding: 3px 8px; box-shadow: 2px 2px 0 var(--au-ink);
+}
+.au-below { margin-top: 24px; text-align: center; font-size: 13px; color: var(--foreground); }
+.au-below .au-mono { color: var(--muted-foreground); }
+
+.au-slam { animation: au-slam .45s cubic-bezier(.3,1.3,.5,1) both; }
+.au-slam[data-d='1'] { animation-delay: .06s; } .au-slam[data-d='2'] { animation-delay: .12s; } .au-slam[data-d='3'] { animation-delay: .18s; }
+@keyframes au-slam { from { opacity: 0; transform: translateY(14px) scale(.96) rotate(-.6deg); } to { opacity: 1; transform: none; } }
+.au-step-in { animation: au-step .35s cubic-bezier(.3,1.2,.5,1) both; }
+@keyframes au-step { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+
+/* ── Link ── */
+.au-link {
+  color: var(--foreground); text-decoration: none; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; background: none; border: 0; padding: 0 0 2px; cursor: pointer;
+  border-bottom: 3px solid var(--turquoise);
+}
+.au-link:hover { background: var(--turquoise); color: var(--jet); }
+
+/* ── Mező ── */
+.au-field { display: block; margin-bottom: 16px; }
+.au-field-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
+.au-field-label { color: var(--foreground); }
+.au-input-wrap { position: relative; display: flex; align-items: stretch; }
+.au-input {
+  width: 100%; height: 46px; padding: 0 14px; background: var(--background); color: var(--foreground);
+  border: 3px solid var(--au-ink); border-radius: 0; outline: none; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+  transition: box-shadow .12s;
+}
+.au-input::placeholder { color: color-mix(in oklab, var(--foreground) 38%, transparent); font-weight: 500; }
+.au-input:focus { box-shadow: 4px 4px 0 var(--turquoise); }
+.au-input[aria-invalid='true'] { border-color: var(--orange); box-shadow: 4px 4px 0 var(--orange); }
+.au-input[data-pad='r'] { padding-right: 56px; }
+.au-addon {
+  position: absolute; right: 5px; top: 5px; bottom: 5px; min-width: 36px; display: grid; place-items: center; cursor: pointer;
+  background: var(--smoke); color: var(--jet); border: 0; padding: 0 8px;
+}
+.au-addon:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 1px; }
+.au-addon-static { pointer-events: none; background: transparent; color: var(--muted-foreground); font-family: ui-monospace, monospace; font-weight: 800; }
+.au-err {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 3px 8px; background: var(--orange); color: var(--jet);
+  border: 2px solid var(--au-ink); box-shadow: 2px 2px 0 var(--au-ink); font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800;
+  transform: rotate(-.7deg); animation: au-slam .3s cubic-bezier(.3,1.3,.5,1) both;
+}
+.au-hint { margin-top: 8px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted-foreground); }
+
+/* ── Gombok ── */
+.au-btn {
+  display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 20px; cursor: pointer;
+  font-family: 'Archivo Variable', 'Archivo Black', 'Arial Black', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; text-decoration: none;
+  border: 3px solid var(--au-ink); box-shadow: var(--au-hard-sm); transition: transform .1s, box-shadow .1s;
+}
+.au-btn:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--au-ink); }
+.au-btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--au-ink); }
+.au-btn:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+.au-btn:disabled { cursor: not-allowed; }
+.au-btn[data-v='primary'] { background: var(--orange); color: var(--jet); }
+.au-btn[data-v='secondary'] { background: var(--smoke); color: var(--jet); }
+.au-btn:disabled { background: color-mix(in oklab, var(--foreground) 35%, var(--background)); color: color-mix(in oklab, var(--foreground) 60%, var(--background)); box-shadow: var(--au-hard-sm); }
+.au-btn[data-auto] { width: auto; }
+.au-btn[data-size='sm'] { height: 40px; font-size: 13px; padding: 0 14px; }
+.au-btn[data-size='lg'] { height: 62px; font-size: 20px; }
+.au-spinner { width: 16px; height: 16px; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: au-rot .7s linear infinite; }
+@keyframes au-rot { to { transform: rotate(360deg); } }
+
+.au-or { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
+.au-or::before, .au-or::after { content: ''; flex: 1; height: 3px; background: var(--au-ink); }
+.au-or span { border: 2px solid var(--au-ink); padding: 2px 8px; background: var(--background); }
+
+.au-alert {
+  margin-bottom: 16px; padding: 10px 12px; border: 3px solid var(--orange); background: color-mix(in oklab, var(--orange) 16%, var(--background));
+  box-shadow: 3px 3px 0 var(--orange); font-size: 13px; font-weight: 700; display: flex; gap: 10px; align-items: flex-start;
+}
+
+/* ── Jelszó-erősség ── */
+.au-meter { display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 6px; align-items: center; margin: -4px 0 10px; }
+.au-meter-seg { height: 12px; border: 2px solid var(--au-ink); background: transparent; transition: background .15s; }
+.au-meter-seg[data-on='low'] { background: var(--orange); }
+.au-meter-seg[data-on='high'] { background: var(--turquoise); }
+.au-meter-text { min-width: 54px; text-align: right; color: var(--muted-foreground); }
+.au-checks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.au-checks li { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-family: ui-monospace, monospace; color: var(--muted-foreground); }
+.au-checks li[data-ok='true'] { color: var(--foreground); }
+.au-checks i { width: 13px; height: 13px; border: 2px solid var(--au-ink); display: grid; place-items: center; background: transparent; color: var(--jet); }
+.au-checks li[data-ok='true'] i { background: var(--turquoise); }
+
+/* ── Jelölőnégyzet ── */
+.au-check { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 18px; cursor: pointer; font-size: 12px; font-weight: 600; line-height: 1.5; }
+.au-check input { position: absolute; opacity: 0; pointer-events: none; }
+.au-check-box { flex: none; width: 24px; height: 24px; border: 3px solid var(--au-ink); display: grid; place-items: center; background: var(--background); color: var(--jet); transition: background .1s; }
+.au-check input:checked + .au-check-box { background: var(--turquoise); }
+.au-check input:focus-visible + .au-check-box { outline: 3px solid var(--turquoise); outline-offset: 2px; }
+.au-check a { color: var(--foreground); font-weight: 800; text-decoration: underline; text-decoration-color: var(--turquoise); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* ── Levél-állapot ── */
+.au-mail-art { display: flex; justify-content: center; margin: 4px 0 14px; }
+.au-chip { display: inline-block; padding: 5px 10px; background: var(--turquoise); color: var(--jet); border: 2px solid var(--au-ink); box-shadow: 2px 2px 0 var(--au-ink); font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; max-width: 100%; overflow-wrap: anywhere; }
+.au-center { text-align: center; }
+.au-badge-round { width: 68px; height: 68px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--jet); border: 3px solid var(--au-ink); box-shadow: var(--au-hard-xs); }
+.au-badge-round[data-tone='turq'] { background: var(--turquoise); }
+
+/* ── Onboarding ── */
+.au-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 22px; }
+.au-steps i { height: 14px; border: 3px solid var(--au-ink); background: transparent; display: block; }
+.au-steps i[data-s='done'] { background: var(--turquoise); }
+.au-steps i[data-s='now'] { background: var(--orange); }
+.au-steps-head { display: flex; justify-content: space-between; }
+.au-steps-head span:last-child { color: var(--muted-foreground); }
+
+.au-pcard { margin-top: 22px; margin-bottom: 22px; border: 3px solid var(--au-ink); box-shadow: var(--au-hard-sm); transform: rotate(-1deg); background: var(--background); transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+.au-pcard:hover { transform: rotate(0deg) scale(1.01); }
+.au-pcard-head { display: flex; justify-content: space-between; padding: 6px 14px; background: var(--orange); color: var(--jet); border-bottom: 3px solid var(--au-ink); }
+.au-pcard-body { display: flex; gap: 14px; align-items: center; padding: 14px; }
+.au-pcard-avatar { flex: none; width: 62px; height: 62px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--orange); color: var(--jet); border: 3px solid var(--au-ink); font-size: 26px; }
+.au-pcard-avatar img, .au-pcard-avatar svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.au-pcard-name { font-size: 26px; line-height: 1; overflow-wrap: anywhere; }
+.au-pcard-name[data-empty] { color: var(--muted-foreground); }
+.au-pcard-user { margin-top: 5px; color: var(--muted-foreground); font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600; }
+
+.au-status { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 3px 7px; border: 2px solid var(--au-ink); background: var(--background); font-size: 9px; }
+.au-status[data-s='ok'] { background: var(--turquoise); color: var(--jet); }
+.au-status[data-s='bad'] { background: var(--orange); color: var(--jet); }
+.au-status .au-spinner { width: 10px; height: 10px; border-width: 2px; }
+
+.au-drop { display: grid; justify-items: center; gap: 8px; padding: 26px 14px; border: 3px dashed var(--au-ink); text-align: center; cursor: pointer; background: transparent; width: 100%; color: inherit; transition: background .12s; }
+.au-drop:hover, .au-drop[data-over='true'] { background: color-mix(in oklab, var(--turquoise) 18%, transparent); }
+.au-drop:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+.au-drop-ico { width: 40px; height: 40px; display: grid; place-items: center; background: var(--orange); color: var(--jet); border: 2px solid var(--au-ink); }
+.au-drop-title { font-size: 18px; }
+.au-drop-sub { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted-foreground); }
+.au-faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.au-face { position: relative; aspect-ratio: 1; padding: 0; border-radius: 50%; overflow: hidden; cursor: pointer; border: 3px solid var(--au-ink); background: none; box-shadow: 3px 3px 0 var(--au-ink); transition: transform .12s; }
+.au-face svg { width: 100%; height: 100%; display: block; }
+.au-face:hover { transform: translate(1px, 1px) scale(1.04); }
+.au-face[aria-pressed='true'] { outline: 4px solid var(--turquoise); outline-offset: 2px; }
+.au-face-check { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in oklab, var(--jet) 55%, transparent); color: var(--turquoise); }
+
+.au-nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; }
+.au-nav .au-btn { width: auto; }
+.au-nav-right { margin-left: auto; }
+.au-ready-text { margin: 0 0 22px; font-family: ui-monospace, monospace; font-size: 12.5px; color: var(--muted-foreground); line-height: 1.55; }
+
+.au-burst { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.au-burst i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; background: var(--c); border: 2px solid var(--au-ink); animation: au-burst .75s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes au-burst { from { transform: translate(-50%, -50%) scale(.3); opacity: 1; } to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .au-slam, .au-step-in, .au-sticker, .au-err, .au-burst i { animation: none !important; }
+  .au-marquee-track, .au-spin { animation: none !important; }
+  .au-sticker { transform: rotate(var(--r, 0deg)); }
+}
+@media (max-width: 420px) {
+  .au-card { padding: 16px; }
+  .au-btn { font-size: 13px; padding: 0 12px; white-space: nowrap; }
+  .au-faces { gap: 8px; }
+}
+
+/* Állapot-kártyák (a cím a kártyán belül, középre igazítva) */
+.au-card.au-center .au-title { font-size: clamp(1.9rem, 4vw, 2.5rem); overflow-wrap: anywhere; }
+.au-card.au-center .au-desc { margin-inline: auto; }
+.au-card.au-center .au-badge-round { margin-bottom: 18px; }
+.au-card.au-center .au-mail-art { margin-bottom: 18px; }
