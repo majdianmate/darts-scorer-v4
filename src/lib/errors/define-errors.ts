@@ -7,6 +7,8 @@ const COMMON_MESSAGES = {
   
   interface ErrorOptions {
     cause?: unknown
+    /** Melyik űrlapmezőhöz tartozik a hiba (pl. 'email'), hogy az űrlap a mező alatt mutathassa. */
+    field?: string
   }
   
   /**
@@ -32,11 +34,13 @@ const COMMON_MESSAGES = {
       static readonly messages = all
       override readonly name = `${name}Error`
       readonly code: Code
+      readonly field?: string
   
       constructor(code: Code, message: string = code, opts: ErrorOptions = {}) {
         super(message, { cause: opts.cause })
         Object.setPrototypeOf(this, new.target.prototype)
         this.code = code
+        this.field = opts.field
       }
   
       static is(error: unknown): error is DomainError {
