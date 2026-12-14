@@ -1,14 +1,20 @@
-/** Rétegszabályok. Az alap: nincs körkörös import, nincs feloldhatatlan import. Minden új branch a saját feature-jének tiltásait ide írja. */
+/** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
-    forbidden: [
-      { name: 'no-circular', severity: 'error', comment: 'Körkörös import tilos.', from: {}, to: { circular: true } },
-      { name: 'no-unresolvable', severity: 'error', comment: 'Nem létező fájlra mutató import.', from: {}, to: { couldNotResolve: true } },
-    ],
-    options: {
-      tsConfig: { fileName: 'tsconfig.json' },
-      exclude: { path: ['node_modules', 'src/generated', 'routeTree.gen'] },
-      doNotFollow: { path: 'node_modules' },
-      tsPreCompilationDeps: false,
-      enhancedResolveOptions: { exportsFields: ['exports'], conditionNames: ['import', 'require', 'node', 'default'] },
+  forbidden: [
+    { name: 'no-circular', severity: 'error', comment: 'Körkörös import tilos.', from: {}, to: { circular: true } },
+    { name: 'no-unresolvable', severity: 'error', from: {}, to: { couldNotResolve: true } },
+    {
+      name: 'foundation-no-features',
+      severity: 'error',
+      comment: 'Az alap (lib, server, hooks, components, ...) nem importálhat feature-t.',
+      from: { path: '^src/(lib|server|hooks|components|providers|store|integrations)/' },
+      to: { path: '^src/features/' },
     },
-  }
+  ],
+  options: {
+    tsConfig: { fileName: 'tsconfig.json' },
+    doNotFollow: { path: 'node_modules' },
+    exclude: { path: '(^src/generated/|routeTree\\.gen\\.ts$)' },
+    enhancedResolveOptions: { exportsFields: ['exports'], conditionNames: ['import', 'require', 'node', 'default', 'types'] },
+  },
+}
