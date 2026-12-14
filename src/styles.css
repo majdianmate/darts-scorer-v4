@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+
+/* A sötét módot a <html class="dark"> kapcsolja */
+@custom-variant dark (&:is(.dark *));
+
+/* Paletta: jet #1F2937, dark cyan #0D9488, turquoise #2DD4BF, orange #F59E0B, smoke #F5F5F5 */
+:root {
+  --jet: #1f2937;
+  --dark-cyan: #0d9488;
+  --turquoise: #2dd4bf;
+  --orange: #f59e0b;
+  --smoke: #f5f5f5;
+
+  --background: var(--smoke);
+  --foreground: var(--jet);
+  --card: #ffffff;
+  --card-foreground: var(--jet);
+  --primary: var(--turquoise);
+  --primary-foreground: var(--jet);
+  --muted: rgb(31 41 55 / 0.06);
+  --muted-foreground: color-mix(in oklab, var(--jet) 68%, var(--smoke));
+  --destructive: #dc2626;
+  --border: rgb(31 41 55 / 0.18);
+  --ring: var(--dark-cyan);
+  --warning: var(--orange);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: var(--jet);
+  --foreground: var(--smoke);
+  --card: color-mix(in oklab, var(--jet) 86%, white);
+  --card-foreground: var(--smoke);
+  --muted: rgb(245 245 245 / 0.08);
+  --muted-foreground: color-mix(in oklab, var(--smoke) 68%, var(--jet));
+  --destructive: #f87171;
+  --border: rgb(245 245 245 / 0.2);
+  --ring: var(--turquoise);
+}
+
+/* Ezekből lesznek a Tailwind-osztályok: bg-card, text-muted-foreground, border-border ... */
+@theme inline {
+  --font-sans: 'Inter Variable', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-warning: var(--warning);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ---------- A közös, plakátszerű stílus: vastag keret + eltolt, éles árnyék ---------- */
+@utility box {
+  border: 3px solid var(--foreground);
+  box-shadow: 6px 6px 0 var(--foreground);
+}
+@utility box-sm {
+  border: 3px solid var(--foreground);
+  box-shadow: 3px 3px 0 var(--foreground);
+}
+@utility box-lg {
+  border: 3px solid var(--foreground);
+  box-shadow: 10px 10px 0 var(--foreground);
+}
+/* Gomb: lenyomódik a saját árnyékába */
+@utility press {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  &:hover:not(:disabled) { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--foreground); }
+  &:active:not(:disabled) { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--foreground); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+/* Nagy, vastag címsor */
+@utility display {
+  font-family: 'Arial Black', 'Inter Variable', Impact, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button:not(:disabled), [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
