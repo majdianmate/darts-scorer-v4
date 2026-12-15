@@ -62,10 +62,18 @@ export function shrink(prior: Prior | undefined, def: { mean: number; sd: number
   return { mean: w * prior.mean + (1 - w) * def.mean, sd: Math.max(def.sd * 0.5, w * prior.sd + (1 - w) * def.sd) }
 }
 
-/** P(X op line) normális közelítéssel; az egész értékű mutatóknál félegység-korrekcióval. */
+/**
+ * P(X op line) normális közelítéssel; az egész értékű mutatóknál félegység-korrekcióval.
+ * A mutatók nem lehetnek negatívak, ezért az eloszlást 0-nál levágjuk (a negatív rész súlyát a többi között osztjuk szét).
+ * Így a "= 0" és a "≤ 0" ugyanazt az esélyt kapja, a "< 0" pedig lehetetlen (0).
+ */
 export function probabilityOf(op: Op, line: number, mean: number, sd: number, integer: boolean): number {
   const h = integer ? 0.5 : 0
-  const cdf = (x: number) => normalCdf((x - mean) / sd)
+  const raw = (x: number) => normalCdf((x - mean) / sd)
+  const below = raw(-h) // a 0 alá eső (lehetetlen) rész
+  const mass = Math.max(1 - below, 1e-9)
+  /** A levágott eloszlásfüggvény: P(X ≤ x) a megengedett értékek között. */
+  const cdf = (x: number) => Math.max(0, raw(x) - below) / mass
   switch (op) {
     case '>=': return 1 - cdf(line - h)
     case '>': return 1 - cdf(line + h)
