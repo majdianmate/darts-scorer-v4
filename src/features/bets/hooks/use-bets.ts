@@ -36,7 +36,7 @@ export function useMatchBets(matchId: string, enabled = true) {
     },
     onResync: () => void qc.invalidateQueries({ queryKey: key }),
   })
-  return useQuery<{ bets: BetView[]; canOpen: boolean; participant: boolean }, BetError>({
+  return useQuery<{ bets: BetView[]; canOpen: boolean; participant: boolean; closesInMs: number | null }, BetError>({
     queryKey: key,
     queryFn: () => wrap(() => getMatchBets({ data: { matchId } })),
     enabled,

@@ -5,6 +5,7 @@ import { authed } from '#/features/clubs/server/authed'
 import { BetError } from '../errors/bet-error'
 import { describeClaim, isValidClaim, OPS, type Metric, type Op, type SubjectKind } from '../lib/claim'
 import { oddsFor } from '../lib/odds'
+import { isBettingOpen } from '../lib/window'
 import { betRelation } from '../server/bet-access'
 import { loadOddsContext } from '../server/odds-context'
 
@@ -25,7 +26,7 @@ export const openBetSchema = z.object({
 })
 
 /**
- * OPEN BET: új állítás nyitása, a nyitó a választott oldalra (TRUE / FALSE) tesz. Csak az első dobás előtt, jogosult felhasználó.
+ * OPEN BET: új állítás nyitása, a nyitó a választott oldalra (TRUE / FALSE) tesz. Az első dobás után még 3 percig, jogosult felhasználó.
  * Ha ugyanez az állítás már nyitva van, a nyitó csatlakozik hozzá (nem jön létre kettő).
  * A tétet és a határokat az SQL-függvény (bet_place_entry) ellenőrzi és vonja le, ugyanebben a tranzakcióban.
  */
@@ -52,13 +53,14 @@ export const openBet = createServerFn({ method: 'POST' })
           select: {
             status: true,
             version: true,
+            turns: { where: { seq: 1 }, take: 1, select: { createdAt: true } },
             clubId: true,
             club: { select: { name: true } },
             teams: { orderBy: { position: 'asc' }, select: { id: true, name: true, players: { select: { id: true, name: true } } } },
           },
         })
         if (!m) throw new BetError('NOT_FOUND')
-        if (m.status !== 'ONGOING' || m.version > 0) throw new BetError('CLOSED')
+        if (!isBettingOpen({ status: m.status, version: m.version, firstThrowAt: m.turns[0]?.createdAt ?? null })) throw new BetError('CLOSED')
 
         // Az alany a meccsé-e
         let subjectName = 'Match'
