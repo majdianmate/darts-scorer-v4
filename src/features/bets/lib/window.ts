@@ -1,5 +1,5 @@
 /** A fogadás ennyi ideig nyitva marad az első dobás után (hogy közben lehessen játszani). */
-export const BET_WINDOW_MS = 30_000
+export const BET_WINDOW_MS = 3 * 60_000
 
 /**
  * Lehet-e még fogadni a meccsre: amíg nem dobtak, igen; az első dobás után `BET_WINDOW_MS`-ig is.

@@ -1,5 +1,6 @@
 import type { Prisma } from '#/generated/prisma/client'
 import type { BetView, MyEntry } from '../lib/bet-view'
+import { parseModel } from '../lib/bet-model'
 import type { Metric, Op, SubjectKind } from '../lib/claim'
 
 /** Egy fogadás minden, ami a nézethez kell. */
@@ -14,6 +15,8 @@ export const betSelect = {
   op: true,
   line: true,
   matchLabel: true,
+  teamName: true,
+  model: true,
   clubName: true,
   status: true,
   winningSide: true,
@@ -48,6 +51,8 @@ export function toBetView(b: BetRow, me: string, eligible: boolean): BetView {
     op: b.op as Op | null,
     line: b.line,
     matchLabel: b.matchLabel,
+    subjectName: b.teamName,
+    model: parseModel(b.model),
     clubName: b.clubName,
     status: b.status,
     winningSide: b.winningSide,

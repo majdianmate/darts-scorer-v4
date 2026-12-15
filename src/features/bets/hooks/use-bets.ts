@@ -2,7 +2,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { BetError } from '../errors/bet-error'
 import type { BetView } from '../lib/bet-view'
 import { betKeys } from '../lib/query-keys'
-import { getMatchBets, getMyBets, getOpenBets } from '../services/get-bets.service'
+import { getMyBets, getOpenBets } from '../services/get-bets.service'
+import { getMatchBets } from '../services/match-bets.service'
+import type { MatchBets } from '../services/match-bets.service'
 import { topic } from '#/lib/realtime/topics'
 import { useTopics } from '#/lib/realtime/use-topics'
 
@@ -31,12 +33,12 @@ export function useMatchBets(matchId: string, enabled = true) {
   const key = betKeys.match(matchId)
   useTopics(enabled ? [topic.match(matchId)] : [], {
     onMessage: ({ payload }) => {
-      const table = typeof payload === 'object' && payload !== null && 'table' in payload ? String((payload as { table: unknown }).table) : null
+      const table = typeof payload === 'object' && payload !== null && 'table' in payload ? String((payload).table) : null
       if (table === 'bets' || table === 'bet_entries') void qc.invalidateQueries({ queryKey: key })
     },
     onResync: () => void qc.invalidateQueries({ queryKey: key }),
   })
-  return useQuery<{ bets: BetView[]; canOpen: boolean; participant: boolean; closesInMs: number | null }, BetError>({
+  return useQuery<MatchBets, BetError>({
     queryKey: key,
     queryFn: () => wrap(() => getMatchBets({ data: { matchId } })),
     enabled,

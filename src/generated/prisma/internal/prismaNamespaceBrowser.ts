@@ -313,7 +313,8 @@ export const BetScalarFieldEnum = {
   createdAt: 'createdAt',
   settledAt: 'settledAt',
   multiplierAgree: 'multiplierAgree',
-  multiplierAgainst: 'multiplierAgainst'
+  multiplierAgainst: 'multiplierAgainst',
+  model: 'model'
 } as const
 
 export type BetScalarFieldEnum = (typeof BetScalarFieldEnum)[keyof typeof BetScalarFieldEnum]

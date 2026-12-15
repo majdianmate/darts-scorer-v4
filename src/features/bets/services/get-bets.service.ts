@@ -1,11 +1,9 @@
 import { createServerFn } from '@tanstack/react-start'
-import { z } from 'zod'
 import { prisma } from '#/db'
 import { authed } from '#/features/clubs/server/authed'
-import { BetError } from '../errors/bet-error'
 import type { BetView } from '../lib/bet-view'
-import { BET_WINDOW_MS, isBettingOpen } from '../lib/window'
-import { betRelation, myCircle } from '../server/bet-access'
+import { BET_WINDOW_MS } from '../lib/window'
+import { myCircle } from '../server/bet-access'
 import { betSelect, toBetView } from '../server/bet-select'
 
 /**
@@ -52,28 +50,4 @@ export const getMyBets = createServerFn({ method: 'GET' })
       select: betSelect,
     })
     return rows.map((b) => toBetView(b, me, false))
-  })
-
-/** GET MATCH BETS: egy meccs fogadásai (a meccs oldalához) + hogy nyithat-e újat, és mennyi ideig még. */
-export const getMatchBets = createServerFn({ method: 'GET' })
-  .middleware([authed])
-  .validator(z.object({ matchId: z.string().uuid() }))
-  .handler(async ({ data, context: { me } }): Promise<{ bets: BetView[]; canOpen: boolean; participant: boolean; closesInMs: number | null }> => {
-    const rel = await betRelation(prisma, data.matchId, me)
-    if (!rel?.visible) throw new BetError('NOT_FOUND')
-
-    const [m, rows] = await Promise.all([
-      prisma.match.findUnique({ where: { id: data.matchId }, select: { status: true, version: true, turns: { where: { seq: 1 }, take: 1, select: { createdAt: true } } } }),
-      prisma.bet.findMany({ where: { matchId: data.matchId }, orderBy: { createdAt: 'asc' }, select: betSelect }),
-    ])
-    const firstThrowAt = m?.turns[0]?.createdAt ?? null
-    const open = !!m && isBettingOpen({ status: m.status, version: m.version, firstThrowAt })
-    // A számláló: csak az első dobás után fut (addig nincs határidő)
-    const closesInMs = open && m.version > 0 && firstThrowAt ? Math.max(0, firstThrowAt.getTime() + BET_WINDOW_MS - Date.now()) : null
-    return {
-      bets: rows.map((b) => toBetView(b, me, rel.eligible && open)),
-      canOpen: rel.eligible && open,
-      participant: rel.participant,
-      closesInMs,
-    }
   })

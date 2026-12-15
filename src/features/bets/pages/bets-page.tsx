@@ -6,8 +6,10 @@ import { PageSpinner } from '#/features/auth/components/page-spinner'
 import '#/features/clubs/clubs.css'
 import { formatWolfram, signed } from '#/features/wallet/lib/kinds'
 import { BetCard } from '../components/bet-card'
+import { ModelChart } from '../components/model-chart'
 import { useMyBets, useOpenBets } from '../hooks/use-bets'
-import { netOf, type BetView } from '../lib/bet-view'
+import { netOf  } from '../lib/bet-view'
+import type {BetView} from '../lib/bet-view';
 
 type Tab = 'open' | 'active' | 'history'
 
@@ -20,28 +22,61 @@ const RESULT = {
   ACTIVE: { label: 'Active', cls: 'bg-warning' },
 } as const
 
+type Filter = 'all' | 'WON' | 'LOST' | 'REFUNDED'
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'WON', label: 'Won' },
+  { id: 'LOST', label: 'Lost' },
+  { id: 'REFUNDED', label: 'Refunded' },
+]
+
+function Stat({ label, value, tone, icon }: { label: string; value: string; tone?: string; icon?: boolean }) {
+  return (
+    <div>
+      <p className="font-mono text-xs font-black uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className={cn('mt-1 inline-flex items-center gap-2 text-3xl font-black tabular-nums', tone)}>{icon && <WolframIcon className="size-5" />} {value}</p>
+    </div>
+  )
+}
+
 function Empty({ children }: { children: string }) {
   return <p className="font-bold text-muted-foreground">{children}</p>
 }
 
-/** A korábbi fogadások sora: klub, fogadás, tét, eredmény és a Wolfram-mozgás. */
+/** A korábbi fogadások sora: állítás, tipp, szorzó, tét és kifizetés, mini grafikon az eséllyel és a nettó Wolfram-mozgás. */
 function HistoryRow({ bet }: { bet: BetView }) {
   const my = bet.my
   if (!my) return null
   const net = netOf(my)
+  const mult = my.side === 'AGREE' ? bet.multiplierAgree : bet.multiplierAgainst
   return (
-    <li className="mt-box-sm flex flex-wrap items-center gap-3 bg-card px-4 py-3">
-      <span className={cn('border-2 border-black px-2 py-0.5 text-[10px] font-black uppercase text-black', RESULT[my.status].cls)}>{RESULT[my.status].label}</span>
-      {bet.clubName && <span className="border-2 border-black bg-muted px-2 py-0.5 text-[10px] font-black uppercase">{bet.clubName}</span>}
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-black">
-        {bet.claim} · you backed {my.side === 'AGREE' ? 'TRUE' : 'FALSE'}
-        </span>
-        <span className="block truncate font-mono text-[11px] font-bold uppercase text-muted-foreground">{bet.matchLabel}</span>
-      </span>
-      <span className="font-mono text-xs font-bold uppercase text-muted-foreground">{when(bet.settledAt ?? bet.createdAt)}</span>
-      <span className="font-mono text-xs font-black tabular-nums">stake {formatWolfram(my.stake)}</span>
-      <span className={cn('rounded-sm border-2 border-black px-2 py-0.5 font-mono text-sm font-black tabular-nums flex gap-2 justify-center items-center', net > 0 ? 'bg-emerald-400 text-black' : net < 0 ? 'bg-red-400 text-black' : 'bg-muted')}>{signed(net)} <WolframIcon className="size-4" /></span>
+    <li className="mt-box bg-card p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h3 className="min-w-0 flex-1 basis-64 text-2xl font-black uppercase leading-tight">{bet.claim}</h3>
+        <span className={cn('border-2 border-black px-2.5 py-0.5 text-xs font-black uppercase text-white', my.status === 'WON' ? 'bg-emerald-600' : my.status === 'LOST' ? 'bg-red-600' : 'bg-muted text-foreground')}>{RESULT[my.status].label}</span>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0 flex-1 basis-72">
+          <p className="truncate font-bold text-muted-foreground">{bet.clubName ? `${bet.clubName} · ` : ''}{bet.matchLabel} · {when(bet.settledAt ?? bet.createdAt)}</p>
+          <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-black">
+            <span className="border-2 border-black bg-[#2DD4BF] px-2.5 py-1 font-mono text-xs uppercase text-black">Pick: {my.side === 'AGREE' ? 'Yes' : 'No'}</span>
+            <span className="font-mono">×{mult.toFixed(2)}</span>
+            <span className="inline-flex items-center gap-1.5">Stake <WolframIcon className="size-4" /> <span className="font-mono">{formatWolfram(my.stake)} W</span></span>
+            <span className="inline-flex items-center gap-1.5">Returned <WolframIcon className="size-4" /> <span className="font-mono">{formatWolfram(my.payout ?? 0)} W</span></span>
+          </p>
+        </div>
+        <div className="flex items-center gap-4">
+          {bet.model && (
+            <>
+              <div className="mt-box-sm hidden w-32 overflow-hidden bg-background sm:block"><ModelChart model={bet.model} compact showRef={false} className="block h-14 w-full text-foreground" /></div>
+              <p className="hidden font-black leading-tight sm:block"><span className="block text-lg">{Math.round(bet.model.p * 100)}%</span><span className="text-sm text-muted-foreground">chance</span></p>
+            </>
+          )}
+          <span className={cn('inline-flex items-center gap-1.5 font-mono text-2xl font-black tabular-nums', net > 0 ? 'text-emerald-500' : net < 0 ? 'text-red-500' : 'text-muted-foreground')}>
+            <WolframIcon className="size-5" /> {signed(net)} W
+          </span>
+        </div>
+      </div>
     </li>
   )
 }
@@ -49,11 +84,16 @@ function HistoryRow({ bet }: { bet: BetView }) {
 /** /bets: a nyitott fogadások (csatlakozhatok), az aktív és a korábbi fogadásaim. */
 export function BetsPage() {
   const [tab, setTab] = useState<Tab>('open')
+  const [filter, setFilter] = useState<Filter>('all')
   const open = useOpenBets()
   const mine = useMyBets()
 
   const active = (mine.data ?? []).filter((b) => b.status === 'OPEN')
   const history = (mine.data ?? []).filter((b) => b.status !== 'OPEN')
+  const shown = history.filter((b) => filter === 'all' || b.my?.status === filter)
+  const staked = history.reduce((a, b) => a + (b.my?.stake ?? 0), 0)
+  const nets = history.reduce((a, b) => a + (b.my ? netOf(b.my) : 0), 0)
+  const returned = staked + nets
   const tabs: { id: Tab; label: string; count: number }[] = [
     { id: 'open', label: 'Open', count: open.data?.length ?? 0 },
     { id: 'active', label: 'My active', count: active.length },
@@ -75,7 +115,7 @@ export function BetsPage() {
       <div role="tablist" className="flex flex-wrap gap-3">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} type="button" onClick={() => setTab(t.id)} className={cn('mt-box-sm mt-press px-4 py-2 font-black uppercase', tab === t.id ? 'bg-warning text-[#1F2937]' : 'bg-card')}>
-            {t.label} <span className="font-mono text-xs">({t.count})</span>
+            {t.label} <span className="ml-1 rounded-sm bg-black px-1.5 py-0.5 font-mono text-xs text-white">{t.count}</span>
           </button>
         ))}
       </div>
@@ -110,7 +150,21 @@ export function BetsPage() {
         ) : history.length === 0 ? (
           <Empty>No finished bets yet.</Empty>
         ) : (
-          <ul className="space-y-3">{history.map((b) => <HistoryRow key={b.id} bet={b} />)}</ul>
+          <>
+            <div className="mt-box grid grid-cols-3 gap-3 bg-card p-5">
+              <Stat label="Staked" value={`${formatWolfram(staked)} W`} icon />
+              <Stat label="Returned" value={`${formatWolfram(returned)} W`} icon />
+              <Stat label="Profit" value={`${signed(nets)} W`} icon tone={nets > 0 ? 'text-emerald-500' : nets < 0 ? 'text-red-500' : undefined} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {FILTERS.map((f) => (
+                <button key={f.id} type="button" onClick={() => setFilter(f.id)} className={cn('mt-box-sm mt-press px-3 py-1.5 text-sm font-black uppercase', filter === f.id ? 'bg-black text-white' : 'bg-card')}>
+                  {f.label}
+                </button>
+              ))}
+            </div>
+            <ul className="space-y-3">{shown.map((b) => <HistoryRow key={b.id} bet={b} />)}</ul>
+          </>
         ))}
     </div>
   )

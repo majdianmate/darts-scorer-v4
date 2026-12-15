@@ -4,7 +4,7 @@ import type { Op } from '../checkout/size'
 import type { ScenarioStore } from './match'
 import type { SimResult } from './run'
 
-export type MarketKind = 'winner' | 'legScore' | 'highestCheckout' | 'anyCheckout' | 'highestVisit' | 'average' | 'dartsThrown' | 'checkoutRate'
+export type MarketKind = 'winner' | 'legsWon' | 'legScore' | 'highestCheckout' | 'anyCheckout' | 'highestVisit' | 'average' | 'dartsThrown' | 'checkoutRate'
 /** Kire szól a piac: a meccsre, vagy az A / B játékosra. */
 export type Subject = 'match' | 'A' | 'B'
 
@@ -31,6 +31,7 @@ export interface KindInfo {
 
 export const KIND_INFO: Record<MarketKind, KindInfo> = {
   winner: { label: 'Wins the match', ops: [], min: 0, max: 0, step: 1, unit: '' },
+  legsWon: { label: 'Legs won', ops: ALL_OPS, min: 0, max: 21, step: 1, unit: 'legs' },
   legScore: { label: 'Final leg score', ops: ['='], min: 0, max: 21, step: 1, unit: 'legs' },
   highestCheckout: { label: 'Highest checkout', ops: ALL_OPS, min: 0, max: 170, step: 1, unit: '' },
   anyCheckout: { label: 'At least one checkout', ops: ALL_OPS, min: 2, max: 170, step: 1, unit: '' },
@@ -53,13 +54,13 @@ export function marketKinds(subject: SubjectType, teamSize: number): MarketKind[
   if (subject === 'match') return ['legScore', 'highestCheckout', 'highestVisit', 'dartsThrown']
   if (subject === 'team') return teamSize >= 2 ? ['winner'] : []
   const stats: MarketKind[] = ['highestCheckout', 'anyCheckout', 'highestVisit', 'average', 'dartsThrown', 'checkoutRate']
-  return teamSize === 1 ? ['winner', ...stats] : stats
+  return teamSize === 1 ? ['winner', 'legsWon', ...stats] : stats
 }
 
 /** A piac értelmes-e a meccsre: a leg-eredmény érvényes (pontosan az egyik fél nyerte meg a meccset). */
 export function isValidMarket(m: Market, legsToWin: number): boolean {
   if (m.kind === 'legScore') return Number.isInteger(m.x) && Number.isInteger(m.y) && ((m.x === legsToWin && m.y >= 0 && m.y < legsToWin) || (m.y === legsToWin && m.x >= 0 && m.x < legsToWin))
-  if (m.kind === 'winner') return m.subject !== 'match'
+  if (m.kind === 'winner' || m.kind === 'legsWon') return m.subject !== 'match' && (m.kind === 'winner' || (Number.isInteger(m.x) && m.x >= 0 && m.x <= 21 && KIND_INFO.legsWon.ops.includes(m.op)))
   const info = KIND_INFO[m.kind]
   return Number.isFinite(m.x) && m.x >= info.min && m.x <= info.max && info.ops.includes(m.op) && (m.subject !== 'match' || ['highestCheckout', 'highestVisit', 'dartsThrown'].includes(m.kind))
 }
@@ -87,6 +88,8 @@ const higher = (i: number, arr: Int16Array | Int32Array) => Math.max(arr[2 * i] 
 export function valueOf(kind: MarketKind, subject: Subject, store: ScenarioStore, i: number): number | null {
   const at = 2 * i + player(subject)
   switch (kind) {
+    case 'legsWon':
+      return subject === 'match' ? null : (store.legs[at] ?? 0)
     case 'highestCheckout':
       return subject === 'match' ? higher(i, store.maxCheckout) : (store.maxCheckout[at] ?? 0)
     case 'highestVisit':
@@ -190,6 +193,8 @@ export function describeSimMarket(m: Market, names: { a: string; b: string }): s
   switch (m.kind) {
     case 'winner':
       return `${who} wins the match`
+    case 'legsWon':
+      return `${who}: legs won ${cond}`
     case 'legScore':
       return `Final score ${names.a} ${m.x} – ${m.y} ${names.b}`
     case 'highestCheckout':

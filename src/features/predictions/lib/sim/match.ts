@@ -60,7 +60,7 @@ const MAX_TRIES = 400
 export type Scratch = [SoloLeg, SoloLeg]
 export const newScratch = (): Scratch => [newSoloLeg(), newSoloLeg()]
 
-function add(store: ScenarioStore, i: number, p: number, leg: SoloLeg, visits: number, won: boolean): void {
+export function add(store: ScenarioStore, i: number, p: number, leg: SoloLeg, visits: number, won: boolean): void {
   const at = 2 * i + p
   let points = 0
   let darts = 0

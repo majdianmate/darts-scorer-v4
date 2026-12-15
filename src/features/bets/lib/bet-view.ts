@@ -1,3 +1,4 @@
+import type { BetModel } from './bet-model'
 import type { Metric, Op, SubjectKind } from './claim'
 
 export type BetStatusName = 'OPEN' | 'SETTLED' | 'REFUNDED'
@@ -30,6 +31,10 @@ export interface BetView {
   op: Op | null
   line: number | null
   matchLabel: string
+  /** Az alany neve (játékos / csapat / "Match"). */
+  subjectName: string
+  /** A nyitáskor rögzített modell-pillanatkép (görbe, 90%-os sáv); a régi fogadásoknál null. */
+  model: BetModel | null
   clubName: string | null
   status: BetStatusName
   winningSide: BetSideName | null

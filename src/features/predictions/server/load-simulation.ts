@@ -106,12 +106,28 @@ const CACHE_MS = 5 * 60_000
 const populationCache = new Map<string, { at: number; data: SimPopulation }>()
 
 /** MINDENKI összesítése (vendégekkel együtt), lapozva; öt percig gyorsítótárban. */
-export async function loadSimulationPopulation(db: Db, startingScore: number | null): Promise<SimPopulation> {
-  const key = `${startingScore ?? 'any'}`
+export async function loadSimulationPopulation(db: Db, startingScore: number | null, cap?: number): Promise<SimPopulation> {
+  const key = `${startingScore ?? 'any'}:${cap ?? 'all'}`
   const cached = populationCache.get(key)
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.data
 
   const acc = newAcc()
+  if (cap !== undefined) {
+    // Csak a legutóbbi `cap` meccs (gyorsabb, a fogadások árazásához elég)
+    const recent = await db.match.findMany({
+      where: { status: 'ENDED', gameMode: { in: X01_MODES }, ...scoreFilter(startingScore) },
+      orderBy: { endedAt: { sort: 'desc', nulls: 'last' } },
+      take: cap,
+      select: { settings: true, turns: { orderBy: { seq: 'asc' }, select: TURN_SELECT } },
+    })
+    for (const m of recent) {
+      const game = gameOf(m.settings)
+      if (game.outMode === 'DOUBLE') tally(m.turns, game.startingScore, acc)
+    }
+    const data: SimPopulation = { byValue: toList(acc.byValue), profile: acc.profile }
+    populationCache.set(key, { at: Date.now(), data })
+    return data
+  }
   let cursor: string | undefined
   for (;;) {
     const matches = await db.match.findMany({
