@@ -6,6 +6,7 @@ import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { formatWolfram } from '#/features/wallet/lib/kinds'
 import { cn } from '#/lib/utils'
 import { useMatchBets } from '../hooks/use-bets'
+import { BET_WINDOW_MS } from '../lib/window'
 import { BetCard } from './bet-card'
 import { NewBetBuilder, type BuilderTeam } from './new-bet-builder'
 
@@ -35,7 +36,7 @@ function Countdown({ ms, onEnd }: { ms: number; onEnd: () => void }) {
     tick()
     return () => clearInterval(id)
   }, [ms])
-  const urgent = left < 30_000
+  const urgent = left < 10_000
   return (
     <p role="timer" aria-live="off" className={cn('mt-box-sm flex items-center justify-between gap-3 px-3 py-2 font-mono text-xs font-black uppercase', urgent ? 'animate-pulse bg-foreground text-background' : 'bg-muted')}>
       <span>Betting closes in</span>
@@ -98,7 +99,7 @@ export function MatchBetsDialog({ matchId, teams, onClose }: Props) {
                 {open.length === 0 && closed.length === 0 && <p className="font-bold text-muted-foreground">No bets on this match yet.</p>}
                 {open.map((b) => <BetCard key={b.id} bet={b} />)}
                 {closed.map((b) => <BetCard key={b.id} bet={b} />)}
-                {!data.canOpen && !data.participant && open.length > 0 && <p className="font-mono text-[10px] font-bold uppercase text-muted-foreground">Betting closes 3 minutes after the first dart.</p>}
+                {!data.canOpen && !data.participant && open.length > 0 && <p className="font-mono text-[10px] font-bold uppercase text-muted-foreground">Betting closes {Math.round(BET_WINDOW_MS / 1000)} seconds after the first dart.</p>}
               </>
             )}
           </>

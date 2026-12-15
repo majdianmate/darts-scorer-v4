@@ -1,7 +1,7 @@
 /** A fogadások hibakódjai és az olvasható üzenetük. */
 export const BET_ERROR_MESSAGES = {
   NOT_FOUND: 'This bet or match could not be found.',
-  CLOSED: 'Betting is closed — it ends 3 minutes after the first dart.',
+  CLOSED: 'Betting is closed — it ends 30 seconds after the first dart.',
   NOT_ELIGIBLE: 'You can’t bet on this match.',
   OWN_MATCH: 'You can’t bet on a match you are part of.',
   STAKE_RANGE: 'The stake must be between 10 and 500 Wolfram.',
