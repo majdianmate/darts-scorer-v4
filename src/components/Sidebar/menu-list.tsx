@@ -1,11 +1,13 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { NavItem, type NavBadge } from './nav-item'
+import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
 
 export interface MenuEntry {
   to: string
   label: string
   icon: ReactNode
   badge?: NavBadge
+  admin?: boolean
 }
 
 interface MenuListProps {
@@ -24,6 +26,8 @@ export function MenuList({ items, activeTo, collapsed, onNavigate, quiet }: Menu
   const list = useRef<HTMLUListElement>(null)
   const [box, setBox] = useState<{ top: number; height: number } | null>(null)
   const activeIndex = items.findIndex((i) => i.to === activeTo)
+
+  const { profile: me } = useCurrentUser()
 
   useLayoutEffect(() => {
     const ul = list.current
@@ -51,9 +55,13 @@ export function MenuList({ items, activeTo, collapsed, onNavigate, quiet }: Menu
           <span className="absolute right-0 top-0 size-4 bg-warning [clip-path:polygon(0_0,100%_0,100%_100%)]" />
         </span>
       )}
-      {items.map((item, i) => (
-        <NavItem key={item.to} {...item} index={i} active={item.to === activeTo} collapsed={collapsed} onNavigate={onNavigate} quiet={quiet} />
-      ))}
+      {items.map((item, i) => {
+        if((item.admin && me?.isAdmin) || !item.admin) {
+          return (
+            <NavItem key={item.to} {...item} index={i} active={item.to === activeTo} collapsed={collapsed} onNavigate={onNavigate} quiet={quiet} />
+          )
+        }
+      })}
     </ul>
   )
 }

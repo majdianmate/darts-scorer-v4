@@ -27,6 +27,7 @@ import { Route as AuthenticatedInventoryRouteImport } from './routes/_authentica
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedWalletRouteImport } from './routes/_authenticated/wallet'
 import { Route as AuthenticatedAdminAdminRouteImport } from './routes/_authenticated/_admin/admin'
+import { Route as AuthenticatedAdminPredictionsRouteImport } from './routes/_authenticated/_admin/predictions'
 import { Route as AuthenticatedClubsIndexRouteImport } from './routes/_authenticated/clubs.index'
 import { Route as AuthenticatedClubsClubIdRouteImport } from './routes/_authenticated/clubs.$clubId'
 import { Route as AuthenticatedMatchIndexRouteImport } from './routes/_authenticated/match.index'
@@ -124,6 +125,12 @@ const AuthenticatedAdminAdminRoute = AuthenticatedAdminAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminPredictionsRoute =
+  AuthenticatedAdminPredictionsRouteImport.update({
+    id: '/predictions',
+    path: '/predictions',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedClubsIndexRoute = AuthenticatedClubsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -190,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/wallet': typeof AuthenticatedWalletRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
+  '/predictions': typeof AuthenticatedAdminPredictionsRoute
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
   '/match/new': typeof AuthenticatedMatchNewRoute
@@ -215,6 +223,7 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/wallet': typeof AuthenticatedWalletRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
+  '/predictions': typeof AuthenticatedAdminPredictionsRoute
   '/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
   '/match/new': typeof AuthenticatedMatchNewRoute
@@ -245,6 +254,7 @@ export interface FileRoutesById {
   '/_authenticated/wallet': typeof AuthenticatedWalletRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/_admin/admin': typeof AuthenticatedAdminAdminRoute
+  '/_authenticated/_admin/predictions': typeof AuthenticatedAdminPredictionsRoute
   '/_authenticated/clubs/$clubId': typeof AuthenticatedClubsClubIdRoute
   '/_authenticated/match/$matchId': typeof AuthenticatedMatchMatchIdRoute
   '/_authenticated/match/new': typeof AuthenticatedMatchNewRoute
@@ -273,6 +283,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/wallet'
     | '/admin'
+    | '/predictions'
     | '/clubs/$clubId'
     | '/match/$matchId'
     | '/match/new'
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/wallet'
     | '/admin'
+    | '/predictions'
     | '/clubs/$clubId'
     | '/match/$matchId'
     | '/match/new'
@@ -327,6 +339,7 @@ export interface FileRouteTypes {
     | '/_authenticated/wallet'
     | '/_authenticated/'
     | '/_authenticated/_admin/admin'
+    | '/_authenticated/_admin/predictions'
     | '/_authenticated/clubs/$clubId'
     | '/_authenticated/match/$matchId'
     | '/_authenticated/match/new'
@@ -474,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAdminRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/_admin/predictions': {
+      id: '/_authenticated/_admin/predictions'
+      path: '/predictions'
+      fullPath: '/predictions'
+      preLoaderRoute: typeof AuthenticatedAdminPredictionsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/clubs/': {
       id: '/_authenticated/clubs/'
       path: '/'
@@ -556,10 +576,12 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAdminRoute: typeof AuthenticatedAdminAdminRoute
+  AuthenticatedAdminPredictionsRoute: typeof AuthenticatedAdminPredictionsRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAdminRoute: AuthenticatedAdminAdminRoute,
+  AuthenticatedAdminPredictionsRoute: AuthenticatedAdminPredictionsRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =

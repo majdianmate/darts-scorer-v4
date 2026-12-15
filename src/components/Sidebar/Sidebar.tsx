@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, Dices, Layers, LayoutDashboard, Megaphone, Menu, Settings, Shield, ShoppingBag, Swords, Target, Trophy, Users, X } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, Dices, Layers, LayoutDashboard, Megaphone, Menu, Settings, Shield, ShoppingBag, Swords, Target, Trophy, User, Users, X } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
 import { useOpenBets } from '#/features/bets/hooks/use-bets'
 import { useWallet } from '#/features/wallet/hooks/use-wallet'
@@ -72,6 +72,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
     { to: '/shop', label: 'Shop', icon: <ShoppingBag {...ICON} /> },
     { to: '/cards', label: 'Cards', icon: <Layers {...ICON} /> },
     { to: '/passes', label: 'Passes', icon: <Trophy {...ICON} /> },
+    { to: '/predictions', label: 'Predictions', icon: <User {...ICON} />, admin: true },
   ]
 
   const more: MenuEntry[] = [
