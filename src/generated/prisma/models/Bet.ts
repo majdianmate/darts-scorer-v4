@@ -1746,6 +1746,9 @@ export type $BetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     settledAt: Date | null
     multiplierAgree: number
     multiplierAgainst: number
+    /**
+     * A nyitáskor rögzített modell-pillanatkép (esély, 90%-os tartomány, görbe, bizonyíték): az "Why these odds?" panel és a történet mini-grafikonja ebből rajzol
+     */
     model: runtime.JsonValue | null
   }, ExtArgs["result"]["bet"]>
   composites: {}

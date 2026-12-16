@@ -12,7 +12,8 @@
 export const ScoreEntry = {
   TOTAL: 'TOTAL',
   DARTS: 'DARTS',
-  DARTS_TARGETS: 'DARTS_TARGETS'
+  DARTS_TARGETS: 'DARTS_TARGETS',
+  BOARD: 'BOARD'
 } as const
 
 export type ScoreEntry = (typeof ScoreEntry)[keyof typeof ScoreEntry]

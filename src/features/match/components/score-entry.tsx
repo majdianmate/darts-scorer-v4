@@ -99,7 +99,9 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
       const t = e.target as HTMLElement | null
       if (t?.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return
       const k = e.key.toLowerCase()
-      const commands = mode === 'TOTAL' ? ['r'] : ['s', 'd', 't']
+      // Az Enter bármelyik módban megnyitja a panelt (így nyitva át lehet váltani Boardra is); egy fókuszált gombon / linken az Enter marad a sajátja
+      if (k === 'enter' && t?.closest('button, a, summary')) return
+      const commands = mode === 'TOTAL' ? ['r', 'enter'] : mode === 'BOARD' ? ['b', 'enter'] : ['s', 'd', 't', 'enter']
       if (!/^\d$/.test(k) && !commands.includes(k)) return
       e.preventDefault()
       setSeed(k)
@@ -153,12 +155,12 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
 
   return (
     <>
-      {/* Telefonon / tableten nincs billentyű: ez a gomb nyitja a panelt */}
+      {/* Telefonon / tableten (és Board módban asztali gépen is) ez a gomb nyitja a panelt */}
       {!open && !pending && enabled && (
         <button
           type="button"
           onClick={() => { setSeed(undefined); setOpen(true) }}
-          className="mt-box mt-press fixed left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 bg-warning px-7 py-4 text-lg font-black uppercase text-[#1F2937] lg:hidden"
+          className={cn('mt-box mt-press fixed left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 bg-warning px-7 py-4 text-lg font-black uppercase text-[#1F2937]', mode !== 'BOARD' && 'lg:hidden')}
           style={{ bottom: `calc(1rem + ${keyboard}px)` }}
         >
           <Keyboard className="size-5" strokeWidth={3} /> Enter score
