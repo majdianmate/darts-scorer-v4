@@ -87,7 +87,7 @@ export const toTurnRow = (t: TurnPayload): TurnRow => ({
   createdAt: t.createdAt.toISOString(),
 })
 
-const entryMode = (v: string | null | undefined): ScoreEntryMode => (v === 'DARTS' || v === 'DARTS_TARGETS' ? v : 'TOTAL')
+const entryMode = (v: string | null | undefined): ScoreEntryMode => (v === 'DARTS' || v === 'DARTS_TARGETS' || v === 'BOARD' ? v : 'TOTAL')
 
 export function toMatchView(row: ViewRow, canScore: boolean, viewerScoreEntry: string | null): MatchView {
   const { mode, structure, game, match } = parseSettings(row.gameMode, row.settings)

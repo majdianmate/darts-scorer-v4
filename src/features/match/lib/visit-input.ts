@@ -9,6 +9,12 @@ export interface DartEntry {
   /** Célzott érték (csak "dart + target" módban). */
   aimValue: number | null
   aimMult: Mult | null
+  /** Board módban: a nyíl helye a táblán (a tábla sugara = 1, közép = 0,0); a gyors "Miss" gombnál nincs. */
+  x?: number | null
+  y?: number | null
+  /** Board módban: a célzott pont helye. */
+  aimX?: number | null
+  aimY?: number | null
 }
 
 /** Kiszállónál (total módban) megadott adatok: hány nyíl ment el, és ebből hány a kiszállóra. */

@@ -1,6 +1,7 @@
 import type { prisma } from '#/db'
 import type { Prisma } from '#/generated/prisma/client'
 import { gameOf } from '#/features/predictions/server/load-checkouts'
+import type { AsOf } from '#/features/predictions/server/filters'
 import { parseSettings } from '#/features/match/settings/stored'
 import type { Metric, SubjectKind } from '../lib/claim'
 import { offeredMetrics } from '../lib/pricing/spec'
@@ -13,6 +14,8 @@ export interface CtxPlayer {
   name: string
   /** A regisztrált fiók (közvetlen, vagy a klubtag mögötti); null: vendég. */
   userId: string | null
+  /** A meccs előtti ELO (lezárt, rangsorolt meccsnél). */
+  eloBefore: number | null
 }
 
 export interface CtxTeam {
@@ -29,6 +32,8 @@ export interface MatchCtx {
   status: string
   version: number
   firstThrowAt: Date | null
+  /** Lezárt meccsnél az "akkori" állapot határa: csak az ez előtt lezárt meccsekből tanul a modell (és nem a meccs maga). Élő meccsnél null. */
+  asOf: AsOf | null
   createdById: string
   clubId: string | null
   clubName: string | null
@@ -54,6 +59,7 @@ export async function loadMatchContext(db: Db, matchId: string): Promise<MatchCt
       id: true,
       status: true,
       version: true,
+      endedAt: true,
       createdById: true,
       clubId: true,
       club: { select: { name: true } },
@@ -62,7 +68,7 @@ export async function loadMatchContext(db: Db, matchId: string): Promise<MatchCt
       turns: { where: { seq: 1 }, take: 1, select: { createdAt: true } },
       teams: {
         orderBy: { position: 'asc' },
-        select: { id: true, name: true, color: true, position: true, players: { orderBy: { position: 'asc' }, select: { id: true, name: true, userId: true, clubMember: { select: { userId: true } } } } },
+        select: { id: true, name: true, color: true, position: true, players: { orderBy: { position: 'asc' }, select: { id: true, name: true, userId: true, eloBefore: true, clubMember: { select: { userId: true } } } } },
       },
     },
   })
@@ -77,7 +83,7 @@ export async function loadMatchContext(db: Db, matchId: string): Promise<MatchCt
     name: t.name,
     color: t.color,
     position: t.position,
-    players: t.players.map((p) => ({ id: p.id, name: p.name, userId: p.userId ?? p.clubMember?.userId ?? null })),
+    players: t.players.map((p) => ({ id: p.id, name: p.name, userId: p.userId ?? p.clubMember?.userId ?? null, eloBefore: p.eloBefore })),
   }))
   const sizes = teams.map((t) => t.players.length)
   const teamSize = sizes.length > 0 && sizes.every((s) => s === 1) ? 1 : 2
@@ -90,6 +96,7 @@ export async function loadMatchContext(db: Db, matchId: string): Promise<MatchCt
     status: m.status,
     version: m.version,
     firstThrowAt: m.turns.at(0)?.createdAt ?? null,
+    asOf: m.status === 'ENDED' && (m.turns.at(0)?.createdAt ?? m.endedAt) ? { before: (m.turns.at(0)?.createdAt ?? m.endedAt) as Date, excludeId: m.id } : null,
     createdById: m.createdById,
     clubId: m.clubId,
     clubName: m.club?.name ?? null,

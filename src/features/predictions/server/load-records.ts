@@ -1,5 +1,6 @@
 import type { prisma } from '#/db'
-import { playedBy, scoreFilter } from './filters'
+import { asOfFilter, playedBy, scoreFilter } from './filters'
+import type { AsOf } from './filters'
 import type { PairRecord, PlayerForm, PredictionUser } from '../lib/types'
 
 type Db = typeof prisma
@@ -42,9 +43,9 @@ export async function loadPredictionUsers(db: Db): Promise<PredictionUser[]> {
 }
 
 /** Egy játékos legutóbbi `last` lezárt meccsének mérlege meccsben és legben (a legfrissebb elöl). */
-async function recordOf(db: Db, userId: string, last: number, startingScore: number | null) {
+async function recordOf(db: Db, userId: string, last: number, startingScore: number | null, asOf?: AsOf | null) {
   const matches = await db.match.findMany({
-    where: { ...finished, ...scoreFilter(startingScore), ...playedBy(userId) },
+    where: { ...finished, ...scoreFilter(startingScore), ...asOfFilter(asOf), ...playedBy(userId) },
     orderBy: { endedAt: { sort: 'desc', nulls: 'last' } },
     take: last,
     select: matchSelect,
@@ -68,9 +69,9 @@ async function recordOf(db: Db, userId: string, last: number, startingScore: num
 }
 
 /** A két játékos egymás elleni meccsei és legjei (csak ahol ellenfelek voltak, nem csapattársak). */
-async function pairOf(db: Db, aId: string, bId: string, last: number, startingScore: number | null): Promise<PairRecord> {
+async function pairOf(db: Db, aId: string, bId: string, last: number, startingScore: number | null, asOf?: AsOf | null): Promise<PairRecord> {
   const matches = await db.match.findMany({
-    where: { ...finished, ...scoreFilter(startingScore), AND: [playedBy(aId), playedBy(bId)] },
+    where: { ...finished, ...scoreFilter(startingScore), ...asOfFilter(asOf), AND: [playedBy(aId), playedBy(bId)] },
     orderBy: { endedAt: { sort: 'desc', nulls: 'last' } },
     take: last,
     select: matchSelect,
@@ -94,11 +95,11 @@ async function pairOf(db: Db, aId: string, bId: string, last: number, startingSc
 }
 
 /** A kijelölt játékosok formája és az összes párjuk egymás elleni mérlege. */
-export async function loadWinRecords(db: Db, userIds: string[], last: number, startingScore: number | null): Promise<{ players: PlayerForm[]; pairs: PairRecord[] }> {
+export async function loadWinRecords(db: Db, userIds: string[], last: number, startingScore: number | null, asOf?: AsOf | null): Promise<{ players: PlayerForm[]; pairs: PairRecord[] }> {
   const ids = [...new Set(userIds)]
   const [users, records] = await Promise.all([
     db.user.findMany({ where: { id: { in: ids } }, select: { id: true, displayName: true, username: true, image: true, elo: true, eloMatches: true } }),
-    Promise.all(ids.map((id) => recordOf(db, id, last, startingScore))),
+    Promise.all(ids.map((id) => recordOf(db, id, last, startingScore, asOf))),
   ])
   const players = ids.flatMap((id, i): PlayerForm[] => {
     const u = users.find((x) => x.id === id)
@@ -108,6 +109,6 @@ export async function loadWinRecords(db: Db, userIds: string[], last: number, st
 
   const pairIds: [string, string][] = []
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairIds.push([ids[i], ids[j]])
-  const pairs = await Promise.all(pairIds.map(([a, b]) => pairOf(db, a, b, last, startingScore)))
+  const pairs = await Promise.all(pairIds.map(([a, b]) => pairOf(db, a, b, last, startingScore, asOf)))
   return { players, pairs }
 }

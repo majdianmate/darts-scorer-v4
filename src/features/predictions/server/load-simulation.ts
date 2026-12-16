@@ -4,7 +4,8 @@ import type { FinishCount } from '../lib/checkout/types'
 import { emptyProfile, MAX_VISIT } from '../lib/sim/types'
 import type { ActualStats, ScoreProfile, SimPlayer, SimPopulation } from '../lib/sim/types'
 import { gameOf } from './load-checkouts'
-import { playedBy, scoreFilter } from './filters'
+import { asOfFilter, playedBy, scoreFilter } from './filters'
+import type { AsOf } from './filters'
 
 type Db = typeof prisma
 
@@ -65,9 +66,9 @@ function tally(turns: TurnRow[], startingScore: number, acc: Acc, accept?: (play
   acc.actual.legsPlayed += legs.size
 }
 
-async function playerAcc(db: Db, userId: string, last: number, startingScore: number | null): Promise<{ acc: Acc; matchesFound: number; matchesUsed: number }> {
+async function playerAcc(db: Db, userId: string, last: number, startingScore: number | null, asOf?: AsOf | null): Promise<{ acc: Acc; matchesFound: number; matchesUsed: number }> {
   const matches = await db.match.findMany({
-    where: { status: 'ENDED', gameMode: { in: X01_MODES }, ...scoreFilter(startingScore), ...playedBy(userId) },
+    where: { status: 'ENDED', gameMode: { in: X01_MODES }, ...scoreFilter(startingScore), ...asOfFilter(asOf), ...playedBy(userId) },
     orderBy: { endedAt: { sort: 'desc', nulls: 'last' } },
     take: last,
     select: {
@@ -89,11 +90,11 @@ async function playerAcc(db: Db, userId: string, last: number, startingScore: nu
 }
 
 /** A kijelölt játékosok kör szintű története a szimulációhoz (double out meccsek). */
-export async function loadSimulationPlayers(db: Db, userIds: string[], last: number, startingScore: number | null): Promise<SimPlayer[]> {
+export async function loadSimulationPlayers(db: Db, userIds: string[], last: number, startingScore: number | null, asOf?: AsOf | null): Promise<SimPlayer[]> {
   const ids = [...new Set(userIds)]
   const [users, accs] = await Promise.all([
     db.user.findMany({ where: { id: { in: ids } }, select: { id: true, displayName: true, username: true, image: true } }),
-    Promise.all(ids.map((id) => playerAcc(db, id, last, startingScore))),
+    Promise.all(ids.map((id) => playerAcc(db, id, last, startingScore, asOf))),
   ])
   return ids.flatMap((id, i): SimPlayer[] => {
     const u = users.find((x) => x.id === id)
@@ -106,8 +107,8 @@ const CACHE_MS = 5 * 60_000
 const populationCache = new Map<string, { at: number; data: SimPopulation }>()
 
 /** MINDENKI összesítése (vendégekkel együtt), lapozva; öt percig gyorsítótárban. */
-export async function loadSimulationPopulation(db: Db, startingScore: number | null, cap?: number): Promise<SimPopulation> {
-  const key = `${startingScore ?? 'any'}:${cap ?? 'all'}`
+export async function loadSimulationPopulation(db: Db, startingScore: number | null, cap?: number, asOf?: AsOf | null): Promise<SimPopulation> {
+  const key = `${startingScore ?? 'any'}:${cap ?? 'all'}:${asOf ? `${asOf.before.toISOString()}:${asOf.excludeId}` : 'now'}`
   const cached = populationCache.get(key)
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.data
 
@@ -115,7 +116,7 @@ export async function loadSimulationPopulation(db: Db, startingScore: number | n
   if (cap !== undefined) {
     // Csak a legutóbbi `cap` meccs (gyorsabb, a fogadások árazásához elég)
     const recent = await db.match.findMany({
-      where: { status: 'ENDED', gameMode: { in: X01_MODES }, ...scoreFilter(startingScore) },
+      where: { status: 'ENDED', gameMode: { in: X01_MODES }, ...scoreFilter(startingScore), ...asOfFilter(asOf) },
       orderBy: { endedAt: { sort: 'desc', nulls: 'last' } },
       take: cap,
       select: { settings: true, turns: { orderBy: { seq: 'asc' }, select: TURN_SELECT } },
@@ -126,6 +127,8 @@ export async function loadSimulationPopulation(db: Db, startingScore: number | n
     }
     const data: SimPopulation = { byValue: toList(acc.byValue), profile: acc.profile }
     populationCache.set(key, { at: Date.now(), data })
+    // A régebbi meccsek "akkori" állapota sokféle lehet: a gyorsítótár ne nőjön korlátlanul
+    if (populationCache.size > 60) populationCache.delete(populationCache.keys().next().value as string)
     return data
   }
   let cursor: string | undefined

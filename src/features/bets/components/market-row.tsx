@@ -11,13 +11,13 @@ interface Props {
   selected: boolean
   /** A kiválasztott oldal (a slipben), ha ez a sor van kijelölve. */
   side: SlipSide
-  /** Csak a sort jelöli ki (a kártya / "Why?"); `side` nélkül az oldalt nem állítja. */
+  /** Csak a sort jelöli ki (a "Why?" link); `side` nélkül az oldalt nem állítja. */
   onSelect: (side?: SlipSide) => void
 }
 
 const x = (n: number) => `×${n.toFixed(2)}`
 
-/** Egy piac sora: az állítás, az esély + "Why?", a saját tétem és az IGEN / NEM csempe a szorzóval. A teljes kártya kattintható. */
+/** Egy piac sora: az állítás, az esély + "Why?", a saját tétem és az IGEN / NEM csempe a szorzóval. */
 export function MarketRow({ bet, selected, side, onSelect }: Props) {
   const p = bet.model?.p ?? null
   const done = bet.status !== 'OPEN'
@@ -34,16 +34,7 @@ export function MarketRow({ bet, selected, side, onSelect }: Props) {
           {selected ? (
             <span className="text-foreground">Chart shown</span>
           ) : (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                onSelect()
-              }}
-              className="underline"
-            >
-              Why?
-            </button>
+            <button type="button" onClick={(e) => { e.stopPropagation(); onSelect() }} className="underline">Why?</button>
           )}
           {bet.my && (
             <span className="inline-flex items-center gap-1 text-foreground">

@@ -52,9 +52,10 @@ async function build(db: Db, matchId: string): Promise<Bundle | null> {
 
   const uids = [...new Set(ctx.teams.flatMap((t) => t.players.map((p) => p.userId)).filter((u): u is string => !!u))]
   const users = uids.length > 0 ? await db.user.findMany({ where: { id: { in: uids } }, select: { id: true, elo: true } }) : []
-  const elo = (ids: (string | null)[]) => average(ids.map((u) => users.find((x) => x.id === u)?.elo ?? 1000))
-  const eloA = elo(teamA.players.map((p) => p.userId))
-  const eloB = elo(teamB.players.map((p) => p.userId))
+  // Lezárt meccsnél a meccs előtti ELO (ha rögzítve van), különben a mostani
+  const eloOf = (p: { userId: string | null; eloBefore: number | null }) => p.eloBefore ?? users.find((x) => x.id === p.userId)?.elo ?? 1000
+  const eloA = average(teamA.players.map(eloOf))
+  const eloB = average(teamB.players.map(eloOf))
 
   const oneVsOne = ctx.teamSize === 1
   const playerA = teamA.players.at(0)
@@ -68,18 +69,20 @@ async function build(db: Db, matchId: string): Promise<Bundle | null> {
   let simPlayers: SimPlayer[] = []
   let population = { byValue: [] as SimPlayer['byValue'], profile: { scores: new Array<number>(181).fill(0), finishDarts: [0, 0, 0] as [number, number, number] } }
   if (full && uids.length > 0) {
-    ;[simPlayers, population] = await Promise.all([loadSimulationPlayers(db, uids, PRICING.history, null), loadSimulationPopulation(db, null, PRICING.populationMatches)])
+    ;[simPlayers, population] = await Promise.all([loadSimulationPlayers(db, uids, PRICING.history, null, ctx.asOf), loadSimulationPopulation(db, null, PRICING.populationMatches, ctx.asOf)])
   } else if (full) {
-    population = await loadSimulationPopulation(db, null, PRICING.populationMatches)
+    population = await loadSimulationPopulation(db, null, PRICING.populationMatches, ctx.asOf)
   }
 
   // A leg-nyerési esély görbéje: a Win modellek keveréke (ha mindkét játékosnak van története), különben az ELO
   let legCurve: Curve = eloCurve(eloA, eloB, legsToWin)
   if (oneVsOne && !winnerOnly && playerA?.userId && playerB?.userId && playerA.userId !== playerB.userId) {
-    const records = await loadWinRecords(db, [playerA.userId, playerB.userId], PRICING.history, null)
-    const a = records.players.find((p) => p.id === playerA.userId)
-    const b = records.players.find((p) => p.id === playerB.userId)
-    if (a && b) {
+    const records = await loadWinRecords(db, [playerA.userId, playerB.userId], PRICING.history, null, ctx.asOf)
+    const recA = records.players.find((p) => p.id === playerA.userId)
+    const recB = records.players.find((p) => p.id === playerB.userId)
+    if (recA && recB) {
+      const a = { ...recA, elo: eloOf(playerA) }
+      const b = { ...recB, elo: eloOf(playerB) }
       const blended = createWinEngine().run(winInputFor(a, b, records.pairs, legsToWin)).blended
       if (blended) legCurve = toLegCurve(blended, legsToWin)
     }

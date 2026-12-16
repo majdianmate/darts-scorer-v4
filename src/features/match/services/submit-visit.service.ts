@@ -19,7 +19,8 @@ import { parseSettings } from '../settings/stored'
 import { settleMatchBets } from '#/features/bets/server/settle-bets'
 import { applyMatchRewards } from '#/features/wallet/server/match-rewards'
 import { awardMatchXp } from '#/features/darts-pass/server/pass-xp'
-import { awardCheckoutCard, type CardAward } from '#/features/checkout_cards/server/award-checkout-cards'
+import { awardCheckoutCard  } from '#/features/checkout_cards/server/award-checkout-cards'
+import type {CardAward} from '#/features/checkout_cards/server/award-checkout-cards';
 
 const mult = z.enum(['S', 'D', 'T'])
 const dart = z.object({
@@ -28,6 +29,11 @@ const dart = z.object({
   /** Célzott érték (csak "dart + target" bevitelnél). */
   aimValue: z.number().int().min(0).max(25).nullable().optional(),
   aimMult: mult.nullable().optional(),
+  /** Board bevitel: a nyíl és a cél helye (tábla-sugár egység; a fal miatt kicsit a táblán túl is lehet). */
+  x: z.number().min(-2).max(2).nullable().optional(),
+  y: z.number().min(-2).max(2).nullable().optional(),
+  aimX: z.number().min(-2).max(2).nullable().optional(),
+  aimY: z.number().min(-2).max(2).nullable().optional(),
 })
 
 export const submitVisitSchema = z.object({

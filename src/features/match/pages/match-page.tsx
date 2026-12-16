@@ -43,6 +43,7 @@ import { matchStats } from '../lib/match-stats'
 import { leaderOf, STAT_TILES } from '../lib/stats-tiles'
 import { toVisitPayload } from '../lib/to-visit-input'
 import type { Visit } from '../lib/visit-input'
+import { SimulationButton, SimulationDialog } from '#/features/match-sim/components/simulation-dialog'
 
 /** /match/$matchId: az élő meccs. Az állást a szerver-visszaigazolt állapot adja, a pontbevitel a felhasználó saját módjában. */
 export function MatchPage({ matchId }: { matchId: string }) {
@@ -62,6 +63,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
   const [resultOpen, setResultOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [betsOpen, setBetsOpen] = useState(false)
+  const [simOpen, setSimOpen] = useState(false)
 
   // Memo: a körök és a statisztika csak új körnél számolódnak újra
   const rows = useMemo(() => (m ? turnRows(m) : []), [m])
@@ -250,7 +252,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
         >
           <BarChart3 className="size-4" strokeWidth={3} /> Visits
         </button>
-
+        <SimulationButton onClick={() => setSimOpen(true)} />
         <button type="button" onClick={() => setBetsOpen(true)} className="mt-box-sm mt-press inline-flex items-center gap-2 bg-card px-3 py-2 text-sm font-black uppercase text-foreground">
           <Dices className="size-4" strokeWidth={3} /> Bets
         </button>
@@ -324,7 +326,7 @@ export function MatchPage({ matchId }: { matchId: string }) {
           onSubmit={save}
         />
       )}
-
+      {simOpen && <SimulationDialog matchId={matchId} match={m} stats={stats} onClose={() => setSimOpen(false)} />}
       {betsOpen && <MatchBetsDialog matchId={matchId} teams={m.teams.map((t) => ({ id: t.id, name: t.name, color: t.color, players: t.players.map((p) => ({ id: p.id, name: p.name })) }))} onClose={() => setBetsOpen(false)} />}
 
       {settingsOpen && live && <MatchSettingsDialog match={m} onClose={() => setSettingsOpen(false)} />}

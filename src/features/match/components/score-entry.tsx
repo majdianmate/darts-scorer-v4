@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Keyboard, X } from 'lucide-react'
-import { SCORE_ENTRIES, SCORE_ENTRY_SHORT, type ScoreEntryMode } from '../lib/score-entry'
+import { SCORE_ENTRIES, SCORE_ENTRY_SHORT  } from '../lib/score-entry'
+import type {ScoreEntryMode} from '../lib/score-entry';
 import { cn } from '#/lib/utils'
 import { maxFinishDarts } from '../lib/finish-hints'
-import { MULT_VALUE, type DartEntry, type Finish, type OutMode, type Visit } from '../lib/visit-input'
+import { MULT_VALUE     } from '../lib/visit-input'
+import type {DartEntry, Finish, OutMode, Visit} from '../lib/visit-input';
 import { CheckoutDialog, DoublesDialog } from './checkout-dialog'
+import { BoardEntry } from './board-entry'
 import { DartsEntry, DartsTargetEntry } from './darts-entry'
 import { TotalEntry } from './total-entry'
 
@@ -27,7 +30,7 @@ type Pending =
   | { kind: 'checkout'; visit: Visit; knownDarts: number | null }
   | { kind: 'doubles'; visit: Visit; max: number }
 
-const DIGIT_CODES = ['Digit1', 'Digit2', 'Digit3']
+const DIGIT_CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4']
 
 /** Hányadik nyílnál lett nulla a maradék (ismert nyilaknál), különben null. */
 function dartsToFinish(darts: DartEntry[], remaining: number): number | null {
@@ -61,7 +64,7 @@ function useKeyboardInset() {
  * A pontbeviteli felület. Asztali gépen alapból rejtett: egy szám vagy parancs-billentyű (total: r, nyilankénti: s / d / t)
  * leütésére jelenik meg, az első leütés már bekerül a mezőbe. Telefonon (1024 px alatt) egy nagy "Enter score" gomb nyitja.
  * Sikeres mentés után eltűnik, Esc-re vagy az X gombra is bezárul.
- * Nyitva lehet ideiglenesen módot váltani (Alt+1 / 2 / 3 vagy a gombok), ez a user beállítását nem módosítja.
+ * Nyitva lehet ideiglenesen módot váltani (Alt+1 / 2 / 3 / 4 vagy a gombok), ez a user beállítását nem módosítja.
  *
  * Checkout-kérdések (ha be van kapcsolva; straight outnál sosem kérdez duplát):
  *  - kiszállónál: hány nyíl ment el (total módban) és ebből hány a duplára / triplára
@@ -203,6 +206,8 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
 
           {shown === 'DARTS' ? (
             <DartsEntry key="DARTS" {...common} />
+          ) : shown === 'BOARD' ? (
+            <BoardEntry key="BOARD" {...common} />
           ) : shown === 'DARTS_TARGETS' ? (
             <DartsTargetEntry key="DARTS_TARGETS" {...common} />
           ) : (
