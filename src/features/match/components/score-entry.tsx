@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Keyboard, X } from 'lucide-react'
-import { SCORE_ENTRIES, SCORE_ENTRY_SHORT  } from '../lib/score-entry'
-import type {ScoreEntryMode} from '../lib/score-entry';
+import { SCORE_ENTRIES, SCORE_ENTRY_SHORT, type ScoreEntryMode } from '../lib/score-entry'
 import { cn } from '#/lib/utils'
 import { maxFinishDarts } from '../lib/finish-hints'
-import { MULT_VALUE     } from '../lib/visit-input'
-import type {DartEntry, Finish, OutMode, Visit} from '../lib/visit-input';
+import { MULT_VALUE, type DartEntry, type Finish, type OutMode, type Visit } from '../lib/visit-input'
 import { CheckoutDialog, DoublesDialog } from './checkout-dialog'
 import { BoardEntry } from './board-entry'
 import { DartsEntry, DartsTargetEntry } from './darts-entry'
@@ -155,7 +153,7 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
 
   return (
     <>
-      {/* Telefonon / tableten (és Board módban asztali gépen is) ez a gomb nyitja a panelt */}
+      {/* Telefonon / tableten nincs billentyű: ez a gomb nyitja a panelt */}
       {!open && !pending && enabled && (
         <button
           type="button"
@@ -169,7 +167,7 @@ export function ScoreEntry({ mode, remaining, outMode, lastVisit, enabled, askCh
 
       {open && (
         <div
-          className="fixed left-1/2 z-50 w-[min(48rem,calc(100vw-1rem))] -translate-x-1/2 space-y-2 sm:w-[min(48rem,calc(100vw-2rem))]"
+          className={cn('fixed left-1/2 z-50 -translate-x-1/2 space-y-2', shown === 'BOARD' ? 'w-[min(68rem,calc(100vw-1rem))] sm:w-[min(68rem,calc(100vw-2rem))]' : 'w-[min(48rem,calc(100vw-1rem))] sm:w-[min(48rem,calc(100vw-2rem))]')}
           style={{ bottom: `calc(1rem + ${keyboard}px)` }}
         >
           <div className="flex items-center justify-between gap-2">

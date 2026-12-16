@@ -1,14 +1,23 @@
-import { useRef, useState   } from 'react'
-import type {KeyboardEvent, PointerEvent} from 'react';
+import { useRef, useState } from 'react'
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 import { ZoomIn, ZoomOut } from 'lucide-react'
 import { cn } from '#/lib/utils'
-import { hitAt, hitLabel, RINGS, SEGMENTS, WALL   } from '../lib/board'
-import type {BoardAim, BoardDart} from '../lib/board';
+import { hitAt, hitLabel, RINGS, SEGMENTS, WALL } from '../lib/board'
+import type { BoardAim, BoardDart } from '../lib/board'
 
 /** A három nyíl színe (a jelölőkön és a nyíl-mezőkön). */
 export const DART_COLORS = ['#F59E0B', '#2DD4BF', '#F472B6'] as const
 
-const COLORS = { dark: '#1E2430', light: '#EADFC2', red: '#D8434F', green: '#1FA774', wire: '#9AA3B2', wall: 'var(--muted)', ink: 'var(--mt-ink)', numbers: '#EADFC2' }
+const COLORS = {
+  dark: '#1E2430',
+  light: '#EADFC2',
+  red: '#D8434F',
+  green: '#1FA774',
+  wire: '#9AA3B2',
+  wall: 'var(--muted)',
+  ink: 'var(--mt-ink)',
+  numbers: '#EADFC2',
+}
 
 const U = 100 // SVG-egység egy tábla-sugárra
 const pt = (r: number, deg: number) => {
@@ -28,7 +37,13 @@ const WEDGES = SEGMENTS.flatMap((n, i) =>
   BANDS.map((b, j) => ({
     key: `${n}-${j}`,
     d: sector(b.r0, b.r1, i * 18 - 9, i * 18 + 9),
-    fill: b.scoring ? (i % 2 === 0 ? COLORS.red : COLORS.green) : i % 2 === 0 ? COLORS.dark : COLORS.light,
+    fill: b.scoring
+      ? i % 2 === 0
+        ? COLORS.red
+        : COLORS.green
+      : i % 2 === 0
+        ? COLORS.dark
+        : COLORS.light,
   })),
 )
 const clamp = (v: number, lim: number) => Math.max(-lim, Math.min(lim, v))
@@ -43,6 +58,7 @@ interface Props {
   onTap: (x: number, y: number) => void
   onLongPress: (x: number, y: number) => void
   className?: string
+  style?: CSSProperties
 }
 
 interface Drag {
@@ -60,11 +76,24 @@ interface Drag {
  * Kattintás = találat / cél · hosszú nyomás = a szelet gyűrűjének felülírása · Zoom: kétszeres nagyítás, húzással mozgatható
  * · billentyűzet: nyilak mozgatják a célkeresztet, Enter jóváhagyja.
  */
-export function Dartboard({ darts, aims, aiming, dim, disabled, onTap, onLongPress, className }: Props) {
+export function Dartboard({
+  darts,
+  aims,
+  aiming,
+  dim,
+  disabled,
+  onTap,
+  onLongPress,
+  className,
+  style,
+}: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const [zoom, setZoom] = useState(false)
   const [centre, setCentre] = useState({ x: 0, y: 0 })
-  const [cursor, setCursor] = useState({ x: 0, y: -(RINGS.tripleIn + RINGS.tripleOut) / 2 })
+  const [cursor, setCursor] = useState({
+    x: 0,
+    y: -(RINGS.tripleIn + RINGS.tripleOut) / 2,
+  })
   const [focused, setFocused] = useState(false)
   const drag = useRef<Drag | null>(null)
 
@@ -87,7 +116,15 @@ export function Dartboard({ darts, aims, aiming, dim, disabled, onTap, onLongPre
   const down = (e: PointerEvent<SVGSVGElement>) => {
     if (disabled || (e.pointerType === 'mouse' && e.button !== 0)) return
     const p = pointAt(e.clientX, e.clientY)
-    const d: Drag = { sx: e.clientX, sy: e.clientY, cx: centre.x, cy: centre.y, moved: false, long: false, timer: null }
+    const d: Drag = {
+      sx: e.clientX,
+      sy: e.clientY,
+      cx: centre.x,
+      cy: centre.y,
+      moved: false,
+      long: false,
+      timer: null,
+    }
     d.timer = setTimeout(() => {
       if (d.moved) return
       d.long = true
@@ -127,12 +164,20 @@ export function Dartboard({ darts, aims, aiming, dim, disabled, onTap, onLongPre
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
     if (disabled) return
     const step = e.shiftKey ? 0.1 : 0.02
-    const dir: Record<string, [number, number] | undefined> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }
+    const dir: Record<string, [number, number] | undefined> = {
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+    }
     const v = dir[e.key]
     if (v) {
       e.preventDefault()
       e.stopPropagation()
-      const next = { x: clamp(cursor.x + v[0] * step, WALL), y: clamp(cursor.y + v[1] * step, WALL) }
+      const next = {
+        x: clamp(cursor.x + v[0] * step, WALL),
+        y: clamp(cursor.y + v[1] * step, WALL),
+      }
       setCursor(next)
       if (zoom) setCentre({ x: clamp(next.x, lim), y: clamp(next.y, lim) })
     } else if (e.key === 'Enter' || e.key === ' ') {
@@ -146,7 +191,10 @@ export function Dartboard({ darts, aims, aiming, dim, disabled, onTap, onLongPre
   const edge = WALL * U
 
   return (
-    <div className={cn('relative aspect-square w-full', className)}>
+    <div
+      className={cn('relative aspect-square w-full', className)}
+      style={style}
+    >
       <div
         data-board
         tabIndex={disabled ? -1 : 0}
@@ -166,29 +214,90 @@ export function Dartboard({ darts, aims, aiming, dim, disabled, onTap, onLongPre
           onPointerUp={up}
           onPointerCancel={cancel}
           onContextMenu={(e) => e.preventDefault()}
-          className={cn('block h-full w-full select-none', zoom ? 'cursor-grab touch-none' : 'touch-manipulation', aiming ? 'cursor-crosshair' : !zoom && 'cursor-pointer', disabled && 'pointer-events-none')}
+          className={cn(
+            'block h-full w-full select-none',
+            zoom ? 'cursor-grab touch-none' : 'touch-manipulation',
+            aiming ? 'cursor-crosshair' : !zoom && 'cursor-pointer',
+            disabled && 'pointer-events-none',
+          )}
         >
           {/* Fal: ide kattintva mellé dobás */}
-          <rect x={-edge} y={-edge} width={2 * edge} height={2 * edge} fill={COLORS.wall} />
-          <rect x={-edge + 5} y={-edge + 5} width={2 * edge - 10} height={2 * edge - 10} fill="none" stroke="var(--foreground)" strokeOpacity={0.45} strokeWidth={1.2} strokeDasharray="6 5" />
-          <text x={-edge + 12} y={edge - 13} fontSize={8} fontWeight={700} letterSpacing={1} fill="var(--foreground)" fillOpacity={0.7} className="font-mono">
+          <rect
+            x={-edge}
+            y={-edge}
+            width={2 * edge}
+            height={2 * edge}
+            fill={COLORS.wall}
+          />
+          <rect
+            x={-edge + 5}
+            y={-edge + 5}
+            width={2 * edge - 10}
+            height={2 * edge - 10}
+            fill="none"
+            stroke="var(--foreground)"
+            strokeOpacity={0.45}
+            strokeWidth={1.2}
+            strokeDasharray="6 5"
+          />
+          <text
+            x={-edge + 12}
+            y={edge - 13}
+            fontSize={8}
+            fontWeight={700}
+            letterSpacing={1}
+            fill="var(--foreground)"
+            fillOpacity={0.7}
+            className="font-mono"
+          >
             OFF THE BOARD
           </text>
           <g opacity={dim ? 0.6 : 1}>
-            <circle r={128} fill={COLORS.dark} stroke={COLORS.ink} strokeWidth={2} />
+            <circle
+              r={128}
+              fill={COLORS.dark}
+              stroke={COLORS.ink}
+              strokeWidth={2}
+            />
             {SEGMENTS.map((n, i) => {
               const a = (i * 18 * Math.PI) / 180
               return (
-                <text key={n} x={114 * Math.sin(a)} y={-114 * Math.cos(a)} fontSize={14} fontWeight={800} textAnchor="middle" dominantBaseline="central" fill={COLORS.numbers} className="tabular-nums">
+                <text
+                  key={n}
+                  x={114 * Math.sin(a)}
+                  y={-114 * Math.cos(a)}
+                  fontSize={14}
+                  fontWeight={800}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill={COLORS.numbers}
+                  className="tabular-nums"
+                >
                   {n}
                 </text>
               )
             })}
             {WEDGES.map((w) => (
-              <path key={w.key} d={w.d} fill={w.fill} stroke={COLORS.wire} strokeWidth={0.5} />
+              <path
+                key={w.key}
+                d={w.d}
+                fill={w.fill}
+                stroke={COLORS.wire}
+                strokeWidth={0.5}
+              />
             ))}
-            <circle r={RINGS.outerBull * U} fill={COLORS.green} stroke={COLORS.wire} strokeWidth={0.5} />
-            <circle r={RINGS.bull * U} fill={COLORS.red} stroke={COLORS.wire} strokeWidth={0.5} />
+            <circle
+              r={RINGS.outerBull * U}
+              fill={COLORS.green}
+              stroke={COLORS.wire}
+              strokeWidth={0.5}
+            />
+            <circle
+              r={RINGS.bull * U}
+              fill={COLORS.red}
+              stroke={COLORS.wire}
+              strokeWidth={0.5}
+            />
           </g>
 
           {/* Cél → találat vonalak, célkeresztek, találat-pontok */}
@@ -199,32 +308,85 @@ export function Dartboard({ darts, aims, aiming, dim, disabled, onTap, onLongPre
               const s = 6 * k
               return (
                 <g key={`aim-${i}`}>
-                  {d?.x != null && d.y != null ? <line x1={a.x * U} y1={a.y * U} x2={d.x * U} y2={d.y * U} stroke="white" strokeWidth={1.6 * k} strokeDasharray={`${4 * k} ${3 * k}`} /> : null}
+                  {d?.x != null && d.y != null ? (
+                    <line
+                      x1={a.x * U}
+                      y1={a.y * U}
+                      x2={d.x * U}
+                      y2={d.y * U}
+                      stroke="white"
+                      strokeWidth={1.6 * k}
+                      strokeDasharray={`${4 * k} ${3 * k}`}
+                    />
+                  ) : null}
                   <g transform={`translate(${a.x * U} ${a.y * U})`}>
-                    <circle r={s} fill="none" stroke={COLORS.ink} strokeWidth={3.2 * k} />
-                    <circle r={s} fill="none" stroke={DART_COLORS[i]} strokeWidth={1.6 * k} />
-                    <path d={`M${-s * 1.6},0 H${s * 1.6} M0,${-s * 1.6} V${s * 1.6}`} stroke={COLORS.ink} strokeWidth={3 * k} />
-                    <path d={`M${-s * 1.6},0 H${s * 1.6} M0,${-s * 1.6} V${s * 1.6}`} stroke="white" strokeWidth={1.2 * k} />
+                    <circle
+                      r={s}
+                      fill="none"
+                      stroke={COLORS.ink}
+                      strokeWidth={3.2 * k}
+                    />
+                    <circle
+                      r={s}
+                      fill="none"
+                      stroke={DART_COLORS[i]}
+                      strokeWidth={1.6 * k}
+                    />
+                    <path
+                      d={`M${-s * 1.6},0 H${s * 1.6} M0,${-s * 1.6} V${s * 1.6}`}
+                      stroke={COLORS.ink}
+                      strokeWidth={3 * k}
+                    />
+                    <path
+                      d={`M${-s * 1.6},0 H${s * 1.6} M0,${-s * 1.6} V${s * 1.6}`}
+                      stroke="white"
+                      strokeWidth={1.2 * k}
+                    />
                   </g>
                 </g>
               )
             })}
             {darts.map((d, i) =>
               d?.x != null && d.y != null ? (
-                <g key={`dot-${i}-${d.x}-${d.y}`} transform={`translate(${d.x * U} ${d.y * U}) scale(${k})`}>
+                <g
+                  key={`dot-${i}-${d.x}-${d.y}`}
+                  transform={`translate(${d.x * U} ${d.y * U}) scale(${k})`}
+                >
                   <circle r={7.5} fill={COLORS.ink} />
                   <circle r={6.2} fill={DART_COLORS[i]} />
-                  <circle r={4.6} fill="white" stroke={COLORS.ink} strokeWidth={0.8} />
-                  <text fontSize={7} fontWeight={800} textAnchor="middle" dominantBaseline="central" fill="#1F2937" className="tabular-nums">
+                  <circle
+                    r={4.6}
+                    fill="white"
+                    stroke={COLORS.ink}
+                    strokeWidth={0.8}
+                  />
+                  <text
+                    fontSize={7}
+                    fontWeight={800}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fill="#1F2937"
+                    className="tabular-nums"
+                  >
                     {i + 1}
                   </text>
                 </g>
               ) : null,
             )}
             {focused && !disabled && (
-              <g transform={`translate(${cursor.x * U} ${cursor.y * U}) scale(${k})`}>
-                <path d="M-12,0 H-3 M3,0 H12 M0,-12 V-3 M0,3 V12" stroke={COLORS.ink} strokeWidth={4} />
-                <path d="M-12,0 H-3 M3,0 H12 M0,-12 V-3 M0,3 V12" stroke="white" strokeWidth={1.6} />
+              <g
+                transform={`translate(${cursor.x * U} ${cursor.y * U}) scale(${k})`}
+              >
+                <path
+                  d="M-12,0 H-3 M3,0 H12 M0,-12 V-3 M0,3 V12"
+                  stroke={COLORS.ink}
+                  strokeWidth={4}
+                />
+                <path
+                  d="M-12,0 H-3 M3,0 H12 M0,-12 V-3 M0,3 V12"
+                  stroke="white"
+                  strokeWidth={1.6}
+                />
               </g>
             )}
           </g>
@@ -238,11 +400,22 @@ export function Dartboard({ darts, aims, aiming, dim, disabled, onTap, onLongPre
         aria-pressed={zoom}
         onClick={() => {
           setZoom((z) => !z)
-          setCentre(zoom ? { x: 0, y: 0 } : { x: clamp(cursor.x, WALL / 2), y: clamp(cursor.y, WALL / 2) })
+          setCentre(
+            zoom
+              ? { x: 0, y: 0 }
+              : { x: clamp(cursor.x, WALL / 2), y: clamp(cursor.y, WALL / 2) },
+          )
         }}
-        className={cn('mt-box-sm mt-press absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-foreground', zoom ? 'bg-warning text-[#1F2937]' : 'bg-card')}
+        className={cn(
+          'mt-box-sm mt-press absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-foreground',
+          zoom ? 'bg-warning text-[#1F2937]' : 'bg-card',
+        )}
       >
-        {zoom ? <ZoomOut className="size-3.5" aria-hidden /> : <ZoomIn className="size-3.5" aria-hidden />}
+        {zoom ? (
+          <ZoomOut className="size-3.5" aria-hidden />
+        ) : (
+          <ZoomIn className="size-3.5" aria-hidden />
+        )}
         Zoom
       </button>
     </div>

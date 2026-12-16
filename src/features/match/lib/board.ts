@@ -2,8 +2,17 @@ import type { Mult, OutMode } from './visit-input'
 
 /** Darts tábla geometria és találat-számítás (tiszta függvények). A tábla sugara = 1, a közép (0, 0), az y lefelé nő. */
 
-export const SEGMENTS = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5] as const
-export const RINGS = { bull: 0.037, outerBull: 0.094, tripleIn: 0.58, tripleOut: 0.63, doubleIn: 0.94, doubleOut: 1 } as const
+export const SEGMENTS = [
+  20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5,
+] as const
+export const RINGS = {
+  bull: 0.037,
+  outerBull: 0.094,
+  tripleIn: 0.58,
+  tripleOut: 0.63,
+  doubleIn: 0.94,
+  doubleOut: 1,
+} as const
 /** A tábla körüli, kattintható "fal" fél-mérete (a tábla sugarában): ami ide esik, az mellé dobás. */
 export const WALL = 1.45
 
@@ -34,14 +43,19 @@ export function segmentIndexAt(x: number, y: number): number {
   const deg = ((Math.atan2(x, -y) * 180) / Math.PI + 369) % 360
   return Math.floor(deg / 18) % 20
 }
-const segmentAt = (x: number, y: number): number => SEGMENTS.at(segmentIndexAt(x, y)) ?? 20
+const segmentAt = (x: number, y: number): number =>
+  SEGMENTS.at(segmentIndexAt(x, y)) ?? 20
 
 export function makeHit(ring: BoardRing, number: number | null): BoardHit {
   if (ring === 'MISS') return { ring, number: null, value: 0 }
   if (ring === 'SB') return { ring, number: null, value: 25 }
   if (ring === 'DB') return { ring, number: null, value: 50 }
   const n = number ?? 0
-  return { ring, number: n, value: n * (ring === 'T' ? 3 : ring === 'D' ? 2 : 1) }
+  return {
+    ring,
+    number: n,
+    value: n * (ring === 'T' ? 3 : ring === 'D' ? 2 : 1),
+  }
 }
 
 /** A pont alatti gyűrű és szelet; a dupla gyűrűn kívül minden mellé dobás. */
@@ -73,9 +87,17 @@ export function aimLabel(a: AimTarget): string {
 export function targetPoint(t: AimTarget): { x: number; y: number } {
   if (t.ring === 'DB') return { x: 0, y: 0 }
   if (t.ring === 'SB') return { x: 0, y: -(RINGS.bull + RINGS.outerBull) / 2 }
-  const i = Math.max(0, SEGMENTS.findIndex((s) => s === t.number))
+  const i = Math.max(
+    0,
+    SEGMENTS.findIndex((s) => s === t.number),
+  )
   const a = (i * 18 * Math.PI) / 180
-  const r = t.ring === 'T' ? (RINGS.tripleIn + RINGS.tripleOut) / 2 : t.ring === 'D' ? (RINGS.doubleIn + RINGS.doubleOut) / 2 : (RINGS.tripleOut + RINGS.doubleIn) / 2
+  const r =
+    t.ring === 'T'
+      ? (RINGS.tripleIn + RINGS.tripleOut) / 2
+      : t.ring === 'D'
+        ? (RINGS.doubleIn + RINGS.doubleOut) / 2
+        : (RINGS.tripleOut + RINGS.doubleIn) / 2
   return { x: r * Math.sin(a), y: -r * Math.cos(a) }
 }
 
@@ -91,11 +113,17 @@ export function snapAim(x: number, y: number): BoardAim {
 }
 
 /** Az (érték, szorzó) pár, ahogy a meglévő beviteli módok tárolják: 25 = külső bull, dupla 25 = bull, 0 = mellé. */
-export function toValueMult(h: BoardHit | AimTarget): { value: number; mult: Mult } {
+export function toValueMult(h: BoardHit | AimTarget): {
+  value: number
+  mult: Mult
+} {
   if (h.ring === 'MISS') return { value: 0, mult: 'S' }
   if (h.ring === 'SB') return { value: 25, mult: 'S' }
   if (h.ring === 'DB') return { value: 25, mult: 'D' }
-  return { value: h.number ?? 0, mult: h.ring === 'T' ? 'T' : h.ring === 'D' ? 'D' : 'S' }
+  return {
+    value: h.number ?? 0,
+    mult: h.ring === 'T' ? 'T' : h.ring === 'D' ? 'D' : 'S',
+  }
 }
 
 export const DEFAULT_AIMS: AimTarget[] = [
@@ -107,11 +135,15 @@ export const DEFAULT_AIMS: AimTarget[] = [
 ]
 
 /** A legutóbbi célok elöl, különbözőek, legfeljebb öt. */
-export function pushRecentAims(list: readonly AimTarget[], used: readonly AimTarget[]): AimTarget[] {
+export function pushRecentAims(
+  list: readonly AimTarget[],
+  used: readonly AimTarget[],
+): AimTarget[] {
   const out: AimTarget[] = []
   for (const a of [...[...used].reverse(), ...list]) {
     if (out.length >= 5) break
-    if (!out.some((o) => o.ring === a.ring && o.number === a.number)) out.push({ ring: a.ring, number: a.number })
+    if (!out.some((o) => o.ring === a.ring && o.number === a.number))
+      out.push({ ring: a.ring, number: a.number })
   }
   return out
 }

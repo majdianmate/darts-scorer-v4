@@ -19,8 +19,7 @@ import { parseSettings } from '../settings/stored'
 import { settleMatchBets } from '#/features/bets/server/settle-bets'
 import { applyMatchRewards } from '#/features/wallet/server/match-rewards'
 import { awardMatchXp } from '#/features/darts-pass/server/pass-xp'
-import { awardCheckoutCard  } from '#/features/checkout_cards/server/award-checkout-cards'
-import type {CardAward} from '#/features/checkout_cards/server/award-checkout-cards';
+import { awardCheckoutCard, type CardAward } from '#/features/checkout_cards/server/award-checkout-cards'
 
 const mult = z.enum(['S', 'D', 'T'])
 const dart = z.object({

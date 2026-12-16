@@ -10,14 +10,11 @@ import {
   makeHit,
   pushRecentAims,
   snapAim,
-  toValueMult
-  
-  
-  
+  toValueMult,
 } from '../lib/board'
-import type {AimTarget, BoardAim, BoardDart} from '../lib/board';
-import { checkDarts    } from '../lib/visit-input'
-import type {Check, OutMode, Visit} from '../lib/visit-input';
+import type { AimTarget, BoardAim, BoardDart } from '../lib/board'
+import { checkDarts } from '../lib/visit-input'
+import type { Check, OutMode, Visit } from '../lib/visit-input'
 import { DART_COLORS, Dartboard } from './dartboard'
 import { EnterButton, EntryPanel, KeyCap, Message, Tile } from './entry-parts'
 
@@ -54,7 +51,10 @@ function writeJson(key: string, value: unknown) {
   }
 }
 
-const first = <T,>(xs: readonly T[], pred: (x: T, i: number) => boolean): number => xs.findIndex(pred)
+const first = <T,>(
+  xs: readonly T[],
+  pred: (x: T, i: number) => boolean,
+): number => xs.findIndex(pred)
 
 /**
  * Darts tábla bevitel: a nyilakat a táblára kattintva adod meg, a táblán KÍVÜLI kattintás mellé dobás (0).
@@ -68,17 +68,25 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
   const [sel, setSel] = useState(0)
   const [reaim, setReaim] = useState(false)
   const [trackAim, setTrackAim] = useState(() => readJson(KEY_AIM, false))
-  const [recent] = useState<AimTarget[]>(() => readJson(KEY_RECENT, DEFAULT_AIMS))
-  const [picker, setPicker] = useState<{ x: number; y: number; number: number } | null>(null)
+  const [recent] = useState<AimTarget[]>(() =>
+    readJson(KEY_RECENT, DEFAULT_AIMS),
+  )
+  const [picker, setPicker] = useState<{
+    x: number
+    y: number
+    number: number
+  } | null>(null)
 
-  const aimStep = trackAim && ((!aims[sel] && !slots[sel] && !noAim[sel]) || reaim)
+  const aimStep =
+    trackAim && ((!aims[sel] && !slots[sel] && !noAim[sel]) || reaim)
   const prevAim = sel > 0 ? aims[sel - 1] : null
 
   const check: Check = (() => {
     const last = slots.reduce((acc, s, i) => (s ? i : acc), -1)
     if (last < 0) return { state: 'empty' }
     const gap = first(slots, (s, i) => !s && i < last)
-    if (gap >= 0) return { state: 'error', message: `Dart ${gap + 1} is missing` }
+    if (gap >= 0)
+      return { state: 'error', message: `Dart ${gap + 1} is missing` }
     const cells = slots.map((s) => {
       if (!s) return { text: '', mult: 'S' as const }
       const vm = toValueMult(s)
@@ -145,7 +153,8 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
   const pickRing = (ring: 'S' | 'D' | 'T') => {
     if (!picker) return
     if (aimStep) setAim(sel, aimAt({ ring, number: picker.number }))
-    else place(sel, { ...makeHit(ring, picker.number), x: picker.x, y: picker.y })
+    else
+      place(sel, { ...makeHit(ring, picker.number), x: picker.x, y: picker.y })
     setPicker(null)
   }
   const miss = () => {
@@ -159,7 +168,13 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
     const darts = check.visit.darts?.map((d, i) => {
       const s = slots[i]
       const a = aims[i]
-      return { ...d, x: s?.x ?? null, y: s?.y ?? null, aimX: a?.x ?? null, aimY: a?.y ?? null }
+      return {
+        ...d,
+        x: s?.x ?? null,
+        y: s?.y ?? null,
+        aimX: a?.x ?? null,
+        aimY: a?.y ?? null,
+      }
     })
     const used = aims.filter((a): a is BoardAim => !!a)
     if (used.length > 0) writeJson(KEY_RECENT, pushRecentAims(recent, used))
@@ -187,7 +202,11 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const hint = aimStep ? 'Tap your target' : trackAim ? 'Now tap where it landed' : 'Tap where your dart landed'
+  const hint = aimStep
+    ? 'Tap your target'
+    : trackAim
+      ? 'Now tap where it landed'
+      : 'Tap where your dart landed'
 
   return (
     <EntryPanel
@@ -200,19 +219,44 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
         </>
       }
     >
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="space-y-2">
           <p className={cn(label, 'text-muted-foreground')}>{hint}</p>
-          <Dartboard darts={slots} aims={trackAim ? aims : NO_AIMS} aiming={aimStep} dim={slots.every(Boolean)} onTap={tap} onLongPress={longPress} className="mx-auto max-w-[26rem]" />
+          <Dartboard
+            darts={slots}
+            aims={trackAim ? aims : NO_AIMS}
+            aiming={aimStep}
+            dim={slots.every(Boolean)}
+            onTap={tap}
+            onLongPress={longPress}
+            className="mx-auto"
+            style={{ maxWidth: 'min(100%, max(18rem, calc(100vh - 17rem)))' }}
+          />
           {picker && (
-            <div className="mt-box-sm flex items-center gap-2 bg-card p-2" role="group" aria-label={`Ring for ${picker.number}`}>
-              <span className={cn(label, 'flex-1')}>Segment {picker.number}</span>
+            <div
+              className="mt-box-sm flex items-center gap-2 bg-card p-2"
+              role="group"
+              aria-label={`Ring for ${picker.number}`}
+            >
+              <span className={cn(label, 'flex-1')}>
+                Segment {picker.number}
+              </span>
               {(['S', 'D', 'T'] as const).map((r) => (
-                <button key={r} type="button" onClick={() => pickRing(r)} className="mt-box-sm mt-press h-9 w-12 bg-muted text-sm font-black">
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => pickRing(r)}
+                  className="mt-box-sm mt-press h-9 w-12 bg-muted text-sm font-black"
+                >
                   {r}
                 </button>
               ))}
-              <button type="button" onClick={() => setPicker(null)} aria-label="Close" className="mt-box-sm mt-press grid size-9 place-items-center bg-card">
+              <button
+                type="button"
+                onClick={() => setPicker(null)}
+                aria-label="Close"
+                className="mt-box-sm mt-press grid size-9 place-items-center bg-card"
+              >
                 <X className="size-4" strokeWidth={3} />
               </button>
             </div>
@@ -231,18 +275,42 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
                     onClick={() => select(i)}
                     aria-pressed={active}
                     aria-label={`Dart ${i + 1}: ${d ? hitLabel(d) : 'empty'}`}
-                    className={cn('mt-box-sm mt-press flex min-h-16 w-full flex-col items-start justify-center px-2 py-1 text-left', active ? 'bg-warning text-[#1F2937]' : 'bg-card text-foreground')}
+                    className={cn(
+                      'mt-box-sm mt-press flex min-h-16 w-full flex-col items-start justify-center px-2 py-1 text-left',
+                      active
+                        ? 'bg-warning text-[#1F2937]'
+                        : 'bg-card text-foreground',
+                    )}
                   >
                     <span className={cn(label, 'flex items-center gap-1')}>
-                      <span className="size-2.5 rounded-full border border-[var(--mt-ink)]" style={{ background: DART_COLORS[i] }} aria-hidden />
+                      <span
+                        className="size-2.5 rounded-full border border-[var(--mt-ink)]"
+                        style={{ background: DART_COLORS[i] }}
+                        aria-hidden
+                      />
                       {i + 1}
                     </span>
-                    <span className="text-xl font-black leading-tight tabular-nums">{d ? hitLabel(d) : '—'}</span>
-                    {d && <span className="font-mono text-[10px] font-bold">= {d.value}</span>}
-                    {trackAim && <span className={cn(label, 'truncate')}>Aim: {a ? aimLabel(a) : noAim[i] ? 'none' : '—'}</span>}
+                    <span className="text-xl font-black leading-tight tabular-nums">
+                      {d ? hitLabel(d) : '—'}
+                    </span>
+                    {d && (
+                      <span className="font-mono text-[10px] font-bold">
+                        = {d.value}
+                      </span>
+                    )}
+                    {trackAim && (
+                      <span className={cn(label, 'truncate')}>
+                        Aim: {a ? aimLabel(a) : noAim[i] ? 'none' : '—'}
+                      </span>
+                    )}
                   </button>
                   {(d || a) && (
-                    <button type="button" onClick={() => clearSlot(i)} aria-label={`Clear dart ${i + 1}`} className="mt-box-sm absolute -right-1 -top-1 grid size-6 place-items-center bg-card text-foreground">
+                    <button
+                      type="button"
+                      onClick={() => clearSlot(i)}
+                      aria-label={`Clear dart ${i + 1}`}
+                      className="mt-box-sm absolute -right-1 -top-1 grid size-6 place-items-center bg-card text-foreground"
+                    >
                       <X className="size-3" strokeWidth={3} />
                     </button>
                   )}
@@ -252,41 +320,99 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
           </div>
 
           <div className="flex gap-2">
-            <Tile label="Visit total" value={total} className="flex-1 py-2 [&>p:last-child]:text-3xl" />
+            <Tile
+              label="Visit total"
+              value={total}
+              className="flex-1 py-2 [&>p:last-child]:text-3xl"
+            />
           </div>
 
           <div className="mt-box-sm space-y-2 bg-card p-2">
-            <button type="button" role="switch" aria-checked={trackAim} onClick={() => setTrackAim((v) => !v)} className="flex w-full items-center justify-between gap-3 text-left">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={trackAim}
+              onClick={() => setTrackAim((v) => !v)}
+              className="flex w-full items-center justify-between gap-3 text-left"
+            >
               <span className={label}>Track what I aimed at</span>
-              <span className={cn('relative h-6 w-11 shrink-0 border-2 border-[var(--mt-ink)]', trackAim ? 'bg-warning' : 'bg-muted')}>
-                <span className={cn('absolute top-0.5 size-4 border-2 border-[var(--mt-ink)] bg-card transition-all', trackAim ? 'left-5' : 'left-0.5')} />
+              <span
+                className={cn(
+                  'relative h-6 w-11 shrink-0 border-2 border-[var(--mt-ink)]',
+                  trackAim ? 'bg-warning' : 'bg-muted',
+                )}
+              >
+                <span
+                  className={cn(
+                    'absolute top-0.5 size-4 border-2 border-[var(--mt-ink)] bg-card transition-all',
+                    trackAim ? 'left-5' : 'left-0.5',
+                  )}
+                />
               </span>
             </button>
             {trackAim && (
               <div className="space-y-2">
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Quick aims for dart ${sel + 1}`}>
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  role="group"
+                  aria-label={`Quick aims for dart ${sel + 1}`}
+                >
                   {recent.map((a) => (
                     <button
                       key={aimLabel(a)}
                       type="button"
                       onClick={() => quickAim(a)}
-                      className={cn('mt-box-sm mt-press h-8 px-2 text-sm font-black tabular-nums', aims[sel] && aimLabel(aims[sel]) === aimLabel(a) ? 'bg-[#2DD4BF] text-[#1F2937]' : 'bg-muted')}
+                      className={cn(
+                        'mt-box-sm mt-press h-8 px-2 text-sm font-black tabular-nums',
+                        aims[sel] && aimLabel(aims[sel]) === aimLabel(a)
+                          ? 'bg-[#2DD4BF] text-[#1F2937]'
+                          : 'bg-muted',
+                      )}
                     >
                       {aimLabel(a)}
                     </button>
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  <button type="button" disabled={!prevAim} onClick={() => prevAim && quickAim(prevAim)} className={cn(label, 'mt-box-sm mt-press flex h-8 items-center gap-1.5 bg-card px-2')}>
+                  <button
+                    type="button"
+                    disabled={!prevAim}
+                    onClick={() => prevAim && quickAim(prevAim)}
+                    className={cn(
+                      label,
+                      'mt-box-sm mt-press flex h-8 items-center gap-1.5 bg-card px-2',
+                    )}
+                  >
                     <Repeat className="size-3.5" aria-hidden /> Same as last
                   </button>
                   {aims[sel] ? (
-                    <button type="button" onClick={() => { setAims((a) => a.map((v, j) => (j === sel ? null : v))); setReaim(true) }} className={cn(label, 'mt-box-sm mt-press h-8 bg-card px-2')}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAims((a) => a.map((v, j) => (j === sel ? null : v)))
+                        setReaim(true)
+                      }}
+                      className={cn(
+                        label,
+                        'mt-box-sm mt-press h-8 bg-card px-2',
+                      )}
+                    >
                       Change aim
                     </button>
                   ) : (
                     aimStep && (
-                      <button type="button" onClick={() => setNoAim((n) => n.map((v, j) => (j === sel ? true : v)))} className={cn(label, 'mt-box-sm mt-press h-8 bg-card px-2')}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setNoAim((n) =>
+                            n.map((v, j) => (j === sel ? true : v)),
+                          )
+                        }
+                        className={cn(
+                          label,
+                          'mt-box-sm mt-press h-8 bg-card px-2',
+                        )}
+                      >
                         No aim
                       </button>
                     )
@@ -296,14 +422,29 @@ export function BoardEntry({ remaining, outMode, onSubmit }: Props) {
             )}
           </div>
 
-          <button type="button" onClick={miss} className="mt-box-sm mt-press h-11 w-full bg-muted text-base font-black uppercase">
+          <button
+            type="button"
+            onClick={miss}
+            className="mt-box-sm mt-press h-11 w-full bg-muted text-base font-black uppercase"
+          >
             Miss <span className="font-mono text-xs">· 0</span>
           </button>
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={undo} className={cn(label, 'mt-box-sm mt-press flex h-10 items-center justify-center gap-1.5 bg-card')}>
+            <button
+              type="button"
+              onClick={undo}
+              className={cn(
+                label,
+                'mt-box-sm mt-press flex h-10 items-center justify-center gap-1.5 bg-card',
+              )}
+            >
               <Undo2 className="size-4" aria-hidden /> Undo dart
             </button>
-            <button type="button" onClick={clearAll} className={cn(label, 'mt-box-sm mt-press h-10 bg-card')}>
+            <button
+              type="button"
+              onClick={clearAll}
+              className={cn(label, 'mt-box-sm mt-press h-10 bg-card')}
+            >
               Clear visit
             </button>
           </div>
