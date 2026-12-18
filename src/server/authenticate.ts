@@ -8,16 +8,21 @@ export interface AuthDeps {
   findProfile(userId: string): Promise<{ isOnboarded: boolean } | null>
 }
 
+/** Ki hívja a szerver-függvényt. */
+export interface Caller {
+  userId: string
+  isOnboarded: boolean
+}
+
 /** Az `Authorization: Bearer <token>` fejlécből a token. */
 export const bearerToken = (header: string | null | undefined): string | undefined =>
   header?.replace(/^Bearer\s+/i, '') || undefined
 
 /**
- * Eldönti, ki hívja a szerver-függvényt. Visszaadja a felhasználó azonosítóját, vagy hibát dob:
- *  - UNAUTHENTICATED: nincs token, érvénytelen, vagy nincs hozzá profil
- *  - FORBIDDEN: be van lépve, de az onboardingot még nem fejezte be
+ * Eldönti, ki hívja a szerver-függvényt (belépett-e). Hibát dob (UNAUTHENTICATED), ha nincs token,
+ * érvénytelen, vagy nincs hozzá profil. Az onboardingot NEM vizsgálja: azt a `requireOnboarded` teszi.
  */
-export async function authenticate(header: string | null | undefined, deps: AuthDeps): Promise<string> {
+export async function authenticate(header: string | null | undefined, deps: AuthDeps): Promise<Caller> {
   const token = bearerToken(header)
   if (!token) throw new AppError('UNAUTHENTICATED')
 
@@ -26,7 +31,12 @@ export async function authenticate(header: string | null | undefined, deps: Auth
 
   const profile = await deps.findProfile(userId)
   if (!profile) throw new AppError('UNAUTHENTICATED')
-  if (!profile.isOnboarded) throw new AppError('FORBIDDEN')
 
-  return userId
+  return { userId, isOnboarded: profile.isOnboarded }
+}
+
+/** Csak az onboardingot befejezett felhasználónak: egyébként FORBIDDEN. Visszaadja az azonosítót. */
+export function requireOnboarded(caller: Caller): string {
+  if (!caller.isOnboarded) throw new AppError('FORBIDDEN')
+  return caller.userId
 }

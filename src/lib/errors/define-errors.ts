@@ -21,11 +21,12 @@ const COMMON_MESSAGES = {
    *   WalletError.from(e)                     // a kliensen: bármilyen hibából WalletError, olvasható üzenettel
    *
    * Az adatbázis-függvények hibaüzenetét a `db` térkép fordítja kóddá: { WALLET_INSUFFICIENT: 'INSUFFICIENT' }.
+   * A `fields` térkép megmondja, melyik űrlapmezőhöz tartozik egy hiba: { USERNAME_TAKEN: 'username' }. Így az űrlap a mező alatt mutatja.
    */
   export function defineErrors<const M extends Record<string, string>>(
     name: string,
     messages: M,
-    options: { db?: Record<string, keyof M & string> } = {},
+    options: { db?: Record<string, keyof M & string>; fields?: Partial<Record<keyof M & string, string>> } = {},
   ) {
     const all = { ...COMMON_MESSAGES, ...messages } as Record<string, string> & M & typeof COMMON_MESSAGES
     type Code = (keyof M | keyof typeof COMMON_MESSAGES) & string
@@ -40,7 +41,7 @@ const COMMON_MESSAGES = {
         super(message, { cause: opts.cause })
         Object.setPrototypeOf(this, new.target.prototype)
         this.code = code
-        this.field = opts.field
+        this.field = opts.field ?? (options.fields as Record<string, string> | undefined)?.[code]
       }
   
       static is(error: unknown): error is DomainError {
