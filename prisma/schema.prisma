@@ -595,3 +595,49 @@ model PassClaim {
   @@map("pass_claims")
   @@schema("public")
 }
+/// Edzés (meccs nélküli gyakorlás): egy alkalom a játékos dobásaival. A dobásokból tanul a saját pontosság-modell.
+model TrainingSession {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  /// FREE (szabad dobás, minden nyílhoz cél) vagy TARGET (egy kijelölt célra dobás)
+  mode      String
+  startedAt DateTime  @default(now()) @map("started_at") @db.Timestamptz
+  endedAt   DateTime? @map("ended_at") @db.Timestamptz
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  throws TrainingThrow[]
+
+  @@index([userId, startedAt(sort: Desc)])
+  @@map("training_sessions")
+  @@schema("public")
+}
+
+/// Egy edzésnyíl: a cél, a találat helye és eredménye. A pozíciók tábla-sugárban (közép 0,0; az y lefelé nő; a tábla sugara = 1).
+model TrainingThrow {
+  id            String   @id @default(uuid()) @db.Uuid
+  sessionId     String   @map("session_id") @db.Uuid
+  /// A gyorsabb modell-lekérdezéshez (a session tulajdonosa)
+  userId        String   @map("user_id") @db.Uuid
+  round         Int
+  dartIndex     Int      @map("dart_index")
+  /// Csak célzott gyakorlásnál: az adott blokk rögzített célja
+  targetRing    String?  @map("target_ring")
+  targetNumber  Int?     @map("target_number")
+  aimRing       String   @map("aim_ring")
+  aimNumber     Int?     @map("aim_number")
+  aimX          Float    @map("aim_x")
+  aimY          Float    @map("aim_y")
+  landingRing   String   @map("landing_ring")
+  landingNumber Int?     @map("landing_number")
+  landingValue  Int      @map("landing_value")
+  landingX      Float    @map("landing_x")
+  landingY      Float    @map("landing_y")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  session TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, round, dartIndex])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("training_throws")
+  @@schema("public")
+}

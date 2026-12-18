@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { cn } from '#/lib/utils'
 import { useTilt } from '../hooks/use-tilt'
@@ -13,14 +13,15 @@ export function RarityTag({ rarity }: { rarity: ShopItem['rarity'] }) {
 }
 
 /** A kártya váza (shop és inventory közös): ritkaság-csík, előnézet, név, típus, ritkaság és a lent lévő tartalom. */
-export function ItemCard({ item, highlight = false, index = 0, children }: { item: ShopItem; highlight?: boolean; index?: number; children: ReactNode }) {
+export function ItemCard({ item, highlight = false, isNew = false, children }: { item: ShopItem; highlight?: boolean; index?: number; isNew?: boolean; children: ReactNode }) {
   const to = { to: '/shop/$itemId' as never, params: { itemId: item.id } as never }
   const tilt = useTilt<HTMLElement>()
   const Action = KIND_UI[item.type].Action
   return (
-    <article {...tilt} className={cn('mt-box shop-card shop-rise flex flex-col overflow-hidden bg-card text-foreground', highlight && 'outline outline-[3px] outline-offset-2 outline-warning')} style={{ '--i': index } as CSSProperties}>
+    <article {...tilt} data-rarity={item.rarity} className={cn('mt-box shop-card flex flex-col overflow-hidden bg-card text-foreground', highlight && 'outline outline-[3px] outline-offset-2 outline-warning')}>
       <span aria-hidden className="shop-streak" />
-      <div className={cn('h-2 shrink-0', item.rarity === 'LEGENDARY' && 'shop-shine')} style={{ background: RARITY_META[item.rarity].stripe }} />
+      {isNew && <span className="shop-new">New</span>}
+      <div className={cn('h-2 shrink-0', `shop-mood-${item.rarity.toLowerCase()}`)} style={{ background: RARITY_META[item.rarity].stripe }} />
       <div className="relative">
         <Link {...to} aria-label={`Open ${item.name}`} className="mt-dots grid h-36 place-items-center border-b-[3px] border-[var(--mt-ink)] px-3 no-underline">
           <span className="shop-parallax"><ItemPreview item={item} /></span>

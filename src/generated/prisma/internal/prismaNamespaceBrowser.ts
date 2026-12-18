@@ -71,7 +71,9 @@ export const ModelName = {
   PassProgress: 'PassProgress',
   PassXpEvent: 'PassXpEvent',
   PassEntitlement: 'PassEntitlement',
-  PassClaim: 'PassClaim'
+  PassClaim: 'PassClaim',
+  TrainingSession: 'TrainingSession',
+  TrainingThrow: 'TrainingThrow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -408,6 +410,41 @@ export const PassClaimScalarFieldEnum = {
 } as const
 
 export type PassClaimScalarFieldEnum = (typeof PassClaimScalarFieldEnum)[keyof typeof PassClaimScalarFieldEnum]
+
+
+export const TrainingSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  mode: 'mode',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TrainingSessionScalarFieldEnum = (typeof TrainingSessionScalarFieldEnum)[keyof typeof TrainingSessionScalarFieldEnum]
+
+
+export const TrainingThrowScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  userId: 'userId',
+  round: 'round',
+  dartIndex: 'dartIndex',
+  targetRing: 'targetRing',
+  targetNumber: 'targetNumber',
+  aimRing: 'aimRing',
+  aimNumber: 'aimNumber',
+  aimX: 'aimX',
+  aimY: 'aimY',
+  landingRing: 'landingRing',
+  landingNumber: 'landingNumber',
+  landingValue: 'landingValue',
+  landingX: 'landingX',
+  landingY: 'landingY',
+  createdAt: 'createdAt'
+} as const
+
+export type TrainingThrowScalarFieldEnum = (typeof TrainingThrowScalarFieldEnum)[keyof typeof TrainingThrowScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -1,0 +1,5 @@
+/* A saját, még futó tétem sora: halk, lassú pulzálás */
+@keyframes bet-live { 0%, 100% { box-shadow: 4px 4px 0 var(--mt-ink); } 50% { box-shadow: 4px 4px 0 var(--mt-ink), 0 0 0 3px rgb(250 204 21 / 0.55); } }
+.bet-live { animation: bet-live 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bet-live { animation: none; } }
+html[data-reduce-motion='true'] .bet-live { animation: none; }

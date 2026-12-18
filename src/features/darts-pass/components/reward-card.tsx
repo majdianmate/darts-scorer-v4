@@ -57,6 +57,7 @@ export function RewardCard({ reward, track, level, state, milestone, next, selec
   return (
     <div
       onClick={onSelect}
+      data-claim-card={`${track}:${level}`}
       aria-label={level === 0 ? `Starter gift: ${view.title}` : `${track === 'FREE' ? 'Free' : 'Premium'} level ${level}: ${view.title}`}
       className={cn(
         'mt-box-sm relative flex h-full w-full cursor-pointer flex-col overflow-hidden bg-card text-left text-foreground',

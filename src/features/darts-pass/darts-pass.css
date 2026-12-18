@@ -98,3 +98,12 @@
 @media (prefers-reduced-motion: reduce) {
   .dp-mythic, .dp-mythic::after, .dp-pulse, .dp-node.current { animation: none; }
 }
+/* Átvétel-animáció: a felfedett kártyán futó csillanás (ugyanaz a fény, mint a Mythic kártyákon) */
+.dp-sheen {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.75) 48%, transparent 66%);
+  background-size: 250% 100%;
+  animation: dp-shine 1.8s ease-in-out infinite;
+}
+.dp-back-pattern { background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.12) 0 8px, transparent 8px 16px), linear-gradient(135deg, var(--dp-accent-deep), var(--dp-accent)); }
+@media (prefers-reduced-motion: reduce) { .dp-sheen { animation: none; } }

@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { Gift, Swords } from 'lucide-react'
-import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
-import { cn } from '#/lib/utils'
+import { motion } from 'motion/react'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import '#/features/clubs/clubs.css'
 import { useClaimDaily } from '../hooks/use-claim-daily'
 import { useLedger, useWallet } from '../hooks/use-wallet'
-import { KIND_META, formatWolfram, signed } from '../lib/kinds'
+import { BalanceCard } from '../components/balance-card'
+import { LedgerList } from '../components/ledger-list'
+import { WeekChart } from '../components/week-chart'
 import { Link } from '@tanstack/react-router'
 
 const PAGE = 30
-const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
 
 /** A Wolfram-pénztárca: egyenleg, napi jutalom és a teljes mozgás-történet (mikor, miért, mennyi). */
 export function WalletPage() {
@@ -30,17 +30,7 @@ export function WalletPage() {
       </header>
 
       <div className="grid gap-6 md:grid-cols-3">
-        <section className="mt-box bg-card p-5 md:col-span-2">
-          <p className="font-mono text-[11px] font-black uppercase tracking-wider text-muted-foreground">Balance</p>
-          <p className="mt-1 flex items-center gap-3">
-            <WolframIcon className="size-10" />
-            <span className="cl-display text-7xl tabular-nums" style={{ lineHeight: 1 }}>{formatWolfram(data.balance)}</span>
-          </p>
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs font-black uppercase text-muted-foreground">
-            <span>Earned <span className="text-foreground">{formatWolfram(data.earned)}</span></span>
-            <span>Spent <span className="text-foreground">{formatWolfram(data.spent)}</span></span>
-          </div>
-        </section>
+        <BalanceCard balance={data.balance} earned={data.earned} spent={data.spent} />
 
         <section className="mt-box flex flex-col justify-between gap-4 bg-warning p-5 text-[#1F2937]">
           <div>
@@ -53,10 +43,12 @@ export function WalletPage() {
             onClick={() => claim.mutate()}
             className="mt-box-sm mt-press inline-flex items-center justify-center gap-2 bg-white px-4 py-3 font-black uppercase text-[#1F2937] disabled:opacity-60"
           >
-            <Gift className="size-5" strokeWidth={3} /> {data.claimedToday ? 'Claimed today' : claim.isPending ? 'Claiming…' : 'Claim'}
+            <motion.span className="inline-flex" animate={data.claimedToday || claim.isPending ? { rotate: 0 } : { rotate: [0, -14, 14, -10, 10, 0], y: [0, -3, 0] }} transition={{ duration: 0.7, repeat: Infinity, repeatDelay: 2.2 }}><Gift className="size-5" strokeWidth={3} /></motion.span> {data.claimedToday ? 'Claimed today' : claim.isPending ? 'Claiming…' : 'Claim'}
           </button>
         </section>
       </div>
+
+      {!ledger.isPending && !ledger.error && <WeekChart entries={ledger.data.entries} />}
 
       <section>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -74,20 +66,7 @@ export function WalletPage() {
           <p className="font-bold text-muted-foreground">No movements yet.</p>
         ) : (
           <>
-            <ul className="space-y-3">
-              {ledger.data.entries.map((e) => {
-                const meta = KIND_META[e.kind]
-                return (
-                  <li key={e.id} className="mt-box-sm flex flex-wrap items-center gap-3 bg-card px-4 py-3">
-                    <span className={cn('border-2 border-black px-2 py-0.5 text-[10px] font-black uppercase text-black', meta.cls)}>{meta.label}</span>
-                    <span className="min-w-0 flex-1 truncate font-black">{e.reason}</span>
-                    <span className="font-mono text-xs font-bold uppercase text-muted-foreground">{when(e.createdAt)}</span>
-                    <span className={cn('rounded-sm border-2 border-black px-2 py-0.5 font-mono text-sm font-black tabular-nums', e.amount > 0 ? 'bg-emerald-400 text-black' : 'bg-red-400 text-black')}>{signed(e.amount)}</span>
-                    <span className="w-24 text-right font-mono text-xs font-bold tabular-nums text-muted-foreground">= {formatWolfram(e.balanceAfter)}</span>
-                  </li>
-                )
-              })}
-            </ul>
+            <LedgerList entries={ledger.data.entries} />
             {ledger.data.hasMore && (
               <button type="button" onClick={() => setLimit((l) => l + PAGE)} className="mt-box-sm mt-press mt-4 bg-card px-5 py-2 text-sm font-black uppercase">
                 Load more

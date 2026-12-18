@@ -3,7 +3,7 @@ import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 import { ZoomIn, ZoomOut } from 'lucide-react'
 import { cn } from '#/lib/utils'
 import { hitAt, hitLabel, RINGS, SEGMENTS, WALL } from '../lib/board'
-import type { BoardAim, BoardDart } from '../lib/board'
+import type { AimTarget, BoardAim, BoardDart } from '../lib/board'
 
 /** A három nyíl színe (a jelölőkön és a nyíl-mezőkön). */
 export const DART_COLORS = ['#F59E0B', '#2DD4BF', '#F472B6'] as const
@@ -48,6 +48,84 @@ const WEDGES = SEGMENTS.flatMap((n, i) =>
 )
 const clamp = (v: number, lim: number) => Math.max(-lim, Math.min(lim, v))
 
+
+/** A tábla rajza (szegmensek, gyűrűk, számok): a kattintható tábla és a kiértékelő ábrák közös alapja. */
+export function BoardFace({ opacity = 1 }: { opacity?: number }) {
+  return (
+    <g opacity={opacity}>
+            <circle
+              r={128}
+              fill={COLORS.dark}
+              stroke={COLORS.ink}
+              strokeWidth={2}
+            />
+            {SEGMENTS.map((n, i) => {
+              const a = (i * 18 * Math.PI) / 180
+              return (
+                <text
+                  key={n}
+                  x={114 * Math.sin(a)}
+                  y={-114 * Math.cos(a)}
+                  fontSize={14}
+                  fontWeight={800}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill={COLORS.numbers}
+                  className="tabular-nums"
+                >
+                  {n}
+                </text>
+              )
+            })}
+            {WEDGES.map((w) => (
+              <path
+                key={w.key}
+                d={w.d}
+                fill={w.fill}
+                stroke={COLORS.wire}
+                strokeWidth={0.5}
+              />
+            ))}
+            <circle
+              r={RINGS.outerBull * U}
+              fill={COLORS.green}
+              stroke={COLORS.wire}
+              strokeWidth={0.5}
+            />
+            <circle
+              r={RINGS.bull * U}
+              fill={COLORS.red}
+              stroke={COLORS.wire}
+              strokeWidth={0.5}
+            />
+    </g>
+  )
+}
+
+/** Egy cél körvonalai (SVG-útvonalak, a tábla 100-as egységében): a kiemeléshez. */
+export function targetOutline(t: AimTarget): string[] {
+  const circle = (r: number) => `M${r * U},0 A${r * U},${r * U} 0 1 0 ${-r * U},0 A${r * U},${r * U} 0 1 0 ${r * U},0 Z`
+  if (t.ring === 'DB') return [circle(RINGS.bull)]
+  if (t.ring === 'SB') return [circle(RINGS.outerBull), circle(RINGS.bull)]
+  const i = Math.max(0, SEGMENTS.findIndex((n) => n === t.number))
+  const a0 = i * 18 - 9
+  const a1 = i * 18 + 9
+  if (t.ring === 'T') return [sector(RINGS.tripleIn, RINGS.tripleOut, a0, a1)]
+  if (t.ring === 'D') return [sector(RINGS.doubleIn, RINGS.doubleOut, a0, a1)]
+  return [sector(RINGS.outerBull, RINGS.tripleIn, a0, a1), sector(RINGS.tripleOut, RINGS.doubleIn, a0, a1)]
+}
+
+/** A kiemelt cél (edzés: a kijelölt célpont): arany kitöltés és vastag körvonal. */
+export function TargetHighlight({ target, scale = 1 }: { target: AimTarget; scale?: number }) {
+  return (
+    <g pointerEvents="none">
+      {targetOutline(target).map((d, i) => (
+        <path key={i} d={d} fill="#F59E0B" fillOpacity={0.38} stroke="#F59E0B" strokeWidth={3 * scale} className="animate-pulse" />
+      ))}
+    </g>
+  )
+}
+
 interface Props {
   darts: readonly (BoardDart | null)[]
   aims: readonly (BoardAim | null)[]
@@ -59,6 +137,8 @@ interface Props {
   onLongPress: (x: number, y: number) => void
   className?: string
   style?: CSSProperties
+  /** Edzés: a kijelölt célpont kiemelése. */
+  highlight?: AimTarget | null
 }
 
 interface Drag {
@@ -86,6 +166,7 @@ export function Dartboard({
   onLongPress,
   className,
   style,
+  highlight,
 }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const [zoom, setZoom] = useState(false)
@@ -252,53 +333,8 @@ export function Dartboard({
           >
             OFF THE BOARD
           </text>
-          <g opacity={dim ? 0.6 : 1}>
-            <circle
-              r={128}
-              fill={COLORS.dark}
-              stroke={COLORS.ink}
-              strokeWidth={2}
-            />
-            {SEGMENTS.map((n, i) => {
-              const a = (i * 18 * Math.PI) / 180
-              return (
-                <text
-                  key={n}
-                  x={114 * Math.sin(a)}
-                  y={-114 * Math.cos(a)}
-                  fontSize={14}
-                  fontWeight={800}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fill={COLORS.numbers}
-                  className="tabular-nums"
-                >
-                  {n}
-                </text>
-              )
-            })}
-            {WEDGES.map((w) => (
-              <path
-                key={w.key}
-                d={w.d}
-                fill={w.fill}
-                stroke={COLORS.wire}
-                strokeWidth={0.5}
-              />
-            ))}
-            <circle
-              r={RINGS.outerBull * U}
-              fill={COLORS.green}
-              stroke={COLORS.wire}
-              strokeWidth={0.5}
-            />
-            <circle
-              r={RINGS.bull * U}
-              fill={COLORS.red}
-              stroke={COLORS.wire}
-              strokeWidth={0.5}
-            />
-          </g>
+          <BoardFace opacity={dim ? 0.6 : 1} />
+          {highlight ? <TargetHighlight target={highlight} /> : null}
 
           {/* Cél → találat vonalak, célkeresztek, találat-pontok */}
           <g pointerEvents="none">

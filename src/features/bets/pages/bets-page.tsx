@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { AnimatePresence } from 'motion/react'
+import { CountUp } from '#/components/fx/count-up'
+import { StaggerItem } from '#/components/fx/stagger-item'
 import { Link } from '@tanstack/react-router'
 import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { cn } from '#/lib/utils'
@@ -8,6 +11,7 @@ import { formatWolfram, signed } from '#/features/wallet/lib/kinds'
 import { BetCard } from '../components/bet-card'
 import { ModelChart } from '../components/model-chart'
 import { useMyBets, useOpenBets } from '../hooks/use-bets'
+import { useSettleWatcher } from '../hooks/use-settle-watcher'
 import { netOf  } from '../lib/bet-view'
 import type {BetView} from '../lib/bet-view';
 
@@ -30,11 +34,11 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'REFUNDED', label: 'Refunded' },
 ]
 
-function Stat({ label, value, tone, icon }: { label: string; value: string; tone?: string; icon?: boolean }) {
+function Stat({ label, value, tone, icon, plus }: { label: string; value: number; tone?: string; icon?: boolean; plus?: boolean }) {
   return (
     <div>
       <p className="font-mono text-xs font-black uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className={cn('mt-1 inline-flex items-center gap-2 text-3xl font-black tabular-nums', tone)}>{icon && <WolframIcon className="size-5" />} {value}</p>
+      <p className={cn('mt-1 inline-flex items-center gap-2 text-3xl font-black tabular-nums', tone)}>{icon && <WolframIcon className="size-5" />} <CountUp value={value} format={plus ? signed : formatWolfram} duration={1} /> W</p>
     </div>
   )
 }
@@ -50,7 +54,7 @@ function HistoryRow({ bet }: { bet: BetView }) {
   const net = netOf(my)
   const mult = my.side === 'AGREE' ? bet.multiplierAgree : bet.multiplierAgainst
   return (
-    <li className="mt-box bg-card p-4">
+    <div className="mt-box bg-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 className="min-w-0 flex-1 basis-64 text-2xl font-black uppercase leading-tight">{bet.claim}</h3>
         <span className={cn('border-2 border-black px-2.5 py-0.5 text-xs font-black uppercase text-white', my.status === 'WON' ? 'bg-emerald-600' : my.status === 'LOST' ? 'bg-red-600' : 'bg-muted text-foreground')}>{RESULT[my.status].label}</span>
@@ -77,7 +81,7 @@ function HistoryRow({ bet }: { bet: BetView }) {
           </span>
         </div>
       </div>
-    </li>
+    </div>
   )
 }
 
@@ -87,6 +91,7 @@ export function BetsPage() {
   const [filter, setFilter] = useState<Filter>('all')
   const open = useOpenBets()
   const mine = useMyBets()
+  const settled = useSettleWatcher(mine.data)
 
   const active = (mine.data ?? []).filter((b) => b.status === 'OPEN')
   const history = (mine.data ?? []).filter((b) => b.status !== 'OPEN')
@@ -102,6 +107,7 @@ export function BetsPage() {
 
   return (
     <div className="clubs w-full min-w-0 max-w-4xl space-y-8 px-5">
+      {settled}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs font-black uppercase tracking-widest text-muted-foreground">Bets</p>
@@ -115,7 +121,7 @@ export function BetsPage() {
       <div role="tablist" className="flex flex-wrap gap-3">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} type="button" onClick={() => setTab(t.id)} className={cn('mt-box-sm mt-press px-4 py-2 font-black uppercase', tab === t.id ? 'bg-warning text-[#1F2937]' : 'bg-card')}>
-            {t.label} <span className="ml-1 rounded-sm bg-black px-1.5 py-0.5 font-mono text-xs text-white">{t.count}</span>
+            {t.label} <span className="ml-1 rounded-sm bg-black px-1.5 py-0.5 font-mono text-xs text-white"><CountUp value={t.count} duration={0.4} /></span>
           </button>
         ))}
       </div>
@@ -128,7 +134,7 @@ export function BetsPage() {
         ) : open.data.length === 0 ? (
           <Empty>No open bets right now. Open one from a live match of your club or a friend.</Empty>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">{open.data.map((b) => <BetCard key={b.id} bet={b} linkToMatch />)}</div>
+          <div className="grid gap-5 md:grid-cols-2"><AnimatePresence mode="popLayout">{open.data.map((b, k) => <StaggerItem key={b.id} index={k}><BetCard bet={b} linkToMatch /></StaggerItem>)}</AnimatePresence></div>
         ))}
 
       {tab === 'active' &&
@@ -139,7 +145,7 @@ export function BetsPage() {
         ) : active.length === 0 ? (
           <Empty>You have no active bets.</Empty>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">{active.map((b) => <BetCard key={b.id} bet={b} linkToMatch />)}</div>
+          <div className="grid gap-5 md:grid-cols-2"><AnimatePresence mode="popLayout">{active.map((b, k) => <StaggerItem key={b.id} index={k}><BetCard bet={b} linkToMatch /></StaggerItem>)}</AnimatePresence></div>
         ))}
 
       {tab === 'history' &&
@@ -152,9 +158,9 @@ export function BetsPage() {
         ) : (
           <>
             <div className="mt-box grid grid-cols-3 gap-3 bg-card p-5">
-              <Stat label="Staked" value={`${formatWolfram(staked)} W`} icon />
-              <Stat label="Returned" value={`${formatWolfram(returned)} W`} icon />
-              <Stat label="Profit" value={`${signed(nets)} W`} icon tone={nets > 0 ? 'text-emerald-500' : nets < 0 ? 'text-red-500' : undefined} />
+              <Stat label="Staked" value={staked} icon />
+              <Stat label="Returned" value={returned} icon />
+              <Stat label="Profit" value={nets} plus icon tone={nets > 0 ? 'text-emerald-500' : nets < 0 ? 'text-red-500' : undefined} />
             </div>
             <div className="flex flex-wrap gap-2">
               {FILTERS.map((f) => (
@@ -163,7 +169,7 @@ export function BetsPage() {
                 </button>
               ))}
             </div>
-            <ul className="space-y-3">{shown.map((b) => <HistoryRow key={b.id} bet={b} />)}</ul>
+            <ul className="space-y-3"><AnimatePresence mode="popLayout">{shown.map((b, k) => <StaggerItem as="li" key={b.id} index={k}><HistoryRow bet={b} /></StaggerItem>)}</AnimatePresence></ul>
           </>
         ))}
     </div>

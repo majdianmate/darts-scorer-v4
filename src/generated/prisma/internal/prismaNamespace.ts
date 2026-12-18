@@ -417,7 +417,9 @@ export const ModelName = {
   PassProgress: 'PassProgress',
   PassXpEvent: 'PassXpEvent',
   PassEntitlement: 'PassEntitlement',
-  PassClaim: 'PassClaim'
+  PassClaim: 'PassClaim',
+  TrainingSession: 'TrainingSession',
+  TrainingThrow: 'TrainingThrow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -433,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship" | "userItem" | "currencyTransaction" | "bet" | "betEntry" | "checkoutCard" | "checkoutCardAward" | "passProgress" | "passXpEvent" | "passEntitlement" | "passClaim"
+    modelProps: "user" | "match" | "matchTeam" | "matchPlayer" | "leg" | "turn" | "club" | "clubMember" | "clubSquad" | "clubSquadMember" | "friendship" | "userItem" | "currencyTransaction" | "bet" | "betEntry" | "checkoutCard" | "checkoutCardAward" | "passProgress" | "passXpEvent" | "passEntitlement" | "passClaim" | "trainingSession" | "trainingThrow"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1991,6 +1993,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TrainingSession: {
+      payload: Prisma.$TrainingSessionPayload<ExtArgs>
+      fields: Prisma.TrainingSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrainingSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.TrainingSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrainingSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>
+        }
+        findMany: {
+          args: Prisma.TrainingSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>[]
+        }
+        create: {
+          args: Prisma.TrainingSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>
+        }
+        createMany: {
+          args: Prisma.TrainingSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrainingSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.TrainingSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>
+        }
+        update: {
+          args: Prisma.TrainingSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrainingSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrainingSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrainingSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrainingSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.TrainingSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingSession>
+        }
+        groupBy: {
+          args: Prisma.TrainingSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrainingSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    TrainingThrow: {
+      payload: Prisma.$TrainingThrowPayload<ExtArgs>
+      fields: Prisma.TrainingThrowFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingThrowFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrainingThrowFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>
+        }
+        findFirst: {
+          args: Prisma.TrainingThrowFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrainingThrowFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>
+        }
+        findMany: {
+          args: Prisma.TrainingThrowFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>[]
+        }
+        create: {
+          args: Prisma.TrainingThrowCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>
+        }
+        createMany: {
+          args: Prisma.TrainingThrowCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrainingThrowCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>[]
+        }
+        delete: {
+          args: Prisma.TrainingThrowDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>
+        }
+        update: {
+          args: Prisma.TrainingThrowUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrainingThrowDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrainingThrowUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrainingThrowUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrainingThrowUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingThrowPayload>
+        }
+        aggregate: {
+          args: Prisma.TrainingThrowAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingThrow>
+        }
+        groupBy: {
+          args: Prisma.TrainingThrowGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingThrowGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrainingThrowCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingThrowCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2348,6 +2498,41 @@ export const PassClaimScalarFieldEnum = {
 } as const
 
 export type PassClaimScalarFieldEnum = (typeof PassClaimScalarFieldEnum)[keyof typeof PassClaimScalarFieldEnum]
+
+
+export const TrainingSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  mode: 'mode',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TrainingSessionScalarFieldEnum = (typeof TrainingSessionScalarFieldEnum)[keyof typeof TrainingSessionScalarFieldEnum]
+
+
+export const TrainingThrowScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  userId: 'userId',
+  round: 'round',
+  dartIndex: 'dartIndex',
+  targetRing: 'targetRing',
+  targetNumber: 'targetNumber',
+  aimRing: 'aimRing',
+  aimNumber: 'aimNumber',
+  aimX: 'aimX',
+  aimY: 'aimY',
+  landingRing: 'landingRing',
+  landingNumber: 'landingNumber',
+  landingValue: 'landingValue',
+  landingX: 'landingX',
+  landingY: 'landingY',
+  createdAt: 'createdAt'
+} as const
+
+export type TrainingThrowScalarFieldEnum = (typeof TrainingThrowScalarFieldEnum)[keyof typeof TrainingThrowScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2778,6 +2963,8 @@ export type GlobalOmitConfig = {
   passXpEvent?: Prisma.PassXpEventOmit
   passEntitlement?: Prisma.PassEntitlementOmit
   passClaim?: Prisma.PassClaimOmit
+  trainingSession?: Prisma.TrainingSessionOmit
+  trainingThrow?: Prisma.TrainingThrowOmit
 }
 
 /* Types for Logging */

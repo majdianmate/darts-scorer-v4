@@ -1,4 +1,5 @@
 import { Check, Search } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '#/lib/utils'
 import { SORTS, type ItemFilter, type SortKey } from '../lib/filters'
 import { RARITY_META, TYPE_META } from '../lib/meta'
@@ -26,9 +27,12 @@ export function FilterBar({ value, onChange, types, withSort = true, allOn = fal
               type="button"
               aria-pressed={on}
               onClick={() => toggle(t)}
-              className={cn('mt-box-sm mt-press px-3 py-2 text-xs font-black uppercase', on ? 'bg-warning text-[#1F2937]' : 'bg-card text-foreground')}
+              className={cn('mt-box-sm mt-press relative overflow-hidden px-3 py-2 text-xs font-black uppercase', on ? 'text-[#1F2937]' : 'bg-card text-foreground')}
             >
-              {allOn && on && <Check className="mr-1.5 inline size-3" strokeWidth={4} />}{TYPE_META[t].label}
+              <AnimatePresence initial={false}>
+                {on && <motion.span key="fill" aria-hidden="true" className="absolute inset-0 origin-left bg-warning" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} exit={{ scaleX: 0, originX: 1 }} transition={{ duration: 0.22, ease: 'easeOut' }} />}
+              </AnimatePresence>
+              <span className="relative">{allOn && on && <Check className="mr-1.5 inline size-3" strokeWidth={4} />}{TYPE_META[t].label}</span>
             </button>
           )
         })}

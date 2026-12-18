@@ -2,6 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMedia } from '#/components/Sidebar/use-media'
 import { cn } from '#/lib/utils'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
+import { ClaimCeremony } from '../components/claim-ceremony'
+import { HaulCeremony } from '../components/haul-ceremony'
+import type { HaulData } from '../components/haul-ceremony'
+import { ceremonyOf, type CeremonyData } from '../lib/claim-ceremony'
 import { ChoiceDialog } from '../components/choice-dialog'
 import { ExclusivePreview } from '../components/exclusive-preview'
 import { PassHeader } from '../components/pass-header'
@@ -36,6 +40,9 @@ export function PassPage({ passId, onSwitch }: Props) {
   const [picked, setPicked] = useState<Selection | null>(null)
   const [choice, setChoice] = useState<Selection | null>(null)
   const [premiumOpen, setPremiumOpen] = useState(false)
+  // Az átvétel-animáció (a szerver visszaigazolása után indul)
+  const [ceremony, setCeremony] = useState<CeremonyData | null>(null)
+  const [haul, setHaul] = useState<HaulData | null>(null)
   // A kártya szeme: a jutalom tétele(i) a saját animációjukkal / váltásukkal
   const [look, setLook] = useState<Selection | null>(null)
   // Telefonon nincs hely a háttérnek: a részletek felugró ablakban nyílnak (a kártyára koppintva)
@@ -69,10 +76,17 @@ export function PassPage({ passId, onSwitch }: Props) {
   const back = Object.values(def.rewards.PREMIUM).reduce((n, r) => n + (r.kind === 'wolfram' ? r.amount : 0), 0)
   const busyKey = claim.isPending && claim.variables ? `${claim.variables.track}:${claim.variables.level}` : null
 
+  const runClaim = (s: Selection, choiceId?: string, after?: () => void) => {
+    const from = document.querySelector<HTMLElement>(`[data-claim-card="${s.track}:${s.level}"]`)?.getBoundingClientRect() ?? null
+    claim.mutate(
+      { passId, level: s.level, track: s.track, ...(choiceId ? { choice: choiceId } : {}) },
+      { onSuccess: (m) => { setCeremony({ ...ceremonyOf(m.summary), from }); after?.() } },
+    )
+  }
   const doClaim = (s: Selection) => {
     const reward = def.rewards[s.track][s.level]
     if (reward?.kind === 'choice') setChoice(s)
-    else claim.mutate({ passId, level: s.level, track: s.track })
+    else runClaim(s)
   }
   const choiceReward = choice ? def.rewards[choice.track][choice.level] : undefined
 
@@ -92,7 +106,7 @@ export function PassPage({ passId, onSwitch }: Props) {
     <PassThemeProvider passId={passId} className="clubs w-full overflow-hidden" setEl={fill.setEl} style={fill.style}>
       <div ref={root} className="flex h-full flex-col overflow-hidden">
         <div className={cn('dp-stage flex min-h-0 flex-col', data.hasPremium ? 'md:flex-[40_1_0%]' : 'md:flex-[64_1_0%]')}>
-          <PassHeader state={data} busy={claimAll.isPending} onClaimAll={() => claimAll.mutate({ passId })} onPremium={() => setPremiumOpen(true)} onSwitch={onSwitch} />
+          <PassHeader state={data} busy={claimAll.isPending} onClaimAll={() => claimAll.mutate({ passId }, { onSuccess: (r) => { if (r.count > 0) setHaul({ kind: 'haul', count: r.count, wolfram: r.wolfram, items: r.items, from: null }) } })} onPremium={() => setPremiumOpen(true)} onSwitch={onSwitch} />
           {wide ? <PassStage state={data} selected={selected} busy={claim.isPending} onClaim={() => doClaim(selected)} onPremium={() => setPremiumOpen(true)} /> : <div className="h-3" />}
         </div>
         <PassTrack
@@ -121,7 +135,7 @@ export function PassPage({ passId, onSwitch }: Props) {
           back={back}
           balance={data.balance}
           busy={buy.isPending}
-          onBuy={() => buy.mutate({ passId }, { onSuccess: () => setPremiumOpen(false) })}
+          onBuy={() => buy.mutate({ passId }, { onSuccess: () => { setPremiumOpen(false); setHaul({ kind: 'premium', name: data.name, from: null }) } })}
           onClose={() => setPremiumOpen(false)}
         />
       )}
@@ -129,10 +143,12 @@ export function PassPage({ passId, onSwitch }: Props) {
         <ChoiceDialog
           options={viewReward(choiceReward).options ?? []}
           busy={claim.isPending}
-          onPick={(itemId) => claim.mutate({ passId, level: choice.level, track: choice.track, choice: itemId }, { onSuccess: () => setChoice(null) })}
+          onPick={(itemId) => runClaim(choice, itemId, () => setChoice(null))}
           onClose={() => setChoice(null)}
         />
       )}
+      {ceremony && <ClaimCeremony data={ceremony} onDone={() => setCeremony(null)} />}
+      {haul && <HaulCeremony data={haul} onDone={() => setHaul(null)} />}
     </PassThemeProvider>
   )
 }

@@ -146,3 +146,13 @@ export type PassEntitlement = Prisma.PassEntitlementModel
  * 
  */
 export type PassClaim = Prisma.PassClaimModel
+/**
+ * Model TrainingSession
+ * Edzés (meccs nélküli gyakorlás): egy alkalom a játékos dobásaival. A dobásokból tanul a saját pontosság-modell.
+ */
+export type TrainingSession = Prisma.TrainingSessionModel
+/**
+ * Model TrainingThrow
+ * Egy edzésnyíl: a cél, a találat helye és eredménye. A pozíciók tábla-sugárban (közép 0,0; az y lefelé nő; a tábla sugara = 1).
+ */
+export type TrainingThrow = Prisma.TrainingThrowModel

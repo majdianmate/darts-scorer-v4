@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, Dices, Layers, LayoutDashboard, Megaphone, Menu, Settings, Shield, ShoppingBag, Swords, Target, Trophy, User, Users, X } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, CircleHelp, Coins, Crosshair, Dices, House, Layers, LayoutDashboard, Megaphone, Menu, Settings, Shield, ShoppingBag, Swords, Target, Trophy, Users, X } from 'lucide-react'
 import { useIncomingRequests } from '#/features/friends/hooks/use-friends'
 import { useOpenBets } from '#/features/bets/hooks/use-bets'
 import { useWallet } from '#/features/wallet/hooks/use-wallet'
@@ -62,9 +62,11 @@ export function Sidebar({ children }: { children: ReactNode }) {
   }, [mobileOpen])
 
   const menu: MenuEntry[] = [
-    { to: '/', label: 'Dashboard', icon: <LayoutDashboard {...ICON} /> },
+    { to: '/', label: 'Home', icon: <House {...ICON} /> },
+    { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard {...ICON} /> },
     { to: '/clubs', label: 'Clubs', icon: <Shield {...ICON} />, badge: { count: CLUB_INVITES } },
     { to: '/match', label: 'Match', icon: <Swords {...ICON} />, badge: { dot: !!liveMatch } },
+    { to: '/training', label: 'Training', icon: <Crosshair {...ICON} /> },
     { to: '/friends', label: 'Friends', icon: <Users {...ICON} />, badge: { count: incoming?.length ?? 0 } },
     // Pont a jelvényen: a mai napi jutalom még felvehető
     { to: '/bets', label: 'Bets', icon: <Dices {...ICON} />, badge: { count: openBets?.length ?? 0 } },
@@ -72,7 +74,6 @@ export function Sidebar({ children }: { children: ReactNode }) {
     { to: '/shop', label: 'Shop', icon: <ShoppingBag {...ICON} /> },
     { to: '/cards', label: 'Cards', icon: <Layers {...ICON} /> },
     { to: '/passes', label: 'Passes', icon: <Trophy {...ICON} /> },
-    { to: '/predictions', label: 'Predictions', icon: <User {...ICON} />, admin: true },
   ]
 
   const more: MenuEntry[] = [

@@ -34,10 +34,11 @@ function useRefresh() {
 /** Egy jutalom átvétele. Nincs optimista frissítés: a szerver válaszára frissül. */
 export function useClaimReward() {
   const refresh = useRefresh()
-  return useMutation<{ title: string; description?: string }, PassError, { passId: PassId; level: number; track: Track; choice?: string }>({
+  return useMutation<{ title: string; description?: string; summary: RewardSummary }, PassError, { passId: PassId; level: number; track: Track; choice?: string }>({
     mutationFn: async (input) => {
       try {
-        return describe((await claimRewardFn({ data: input })).summary)
+        const { summary } = await claimRewardFn({ data: input })
+        return { ...describe(summary), summary }
       } catch (e) {
         throw PassError.from(e)
       }

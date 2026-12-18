@@ -12,6 +12,8 @@ import { InventoryItemCard } from '../components/inventory-item-card'
 import { MiniThumb } from '../components/item-art'
 import { PlayerPreview } from '../components/player-preview'
 import { ShopHeader } from '../components/shop-header'
+import { SwapIn } from '#/components/fx/swap-in'
+import { useNewItems } from '../hooks/use-new-items'
 import { useEquip } from '../hooks/use-shop-actions'
 import { useInventory } from '../hooks/use-inventory'
 import { getItem, slotOf } from '../lib/catalog'
@@ -31,6 +33,8 @@ export function InventoryPage() {
 
   const owned = useMemo(() => itemsOf((data?.owned ?? []).map((o) => o.itemId)).filter((i) => slotOf(i.type) !== null), [data])
   const shown = useMemo(() => applyFilter(owned, filter), [owned, filter])
+  const ownedIds = useMemo(() => owned.map((i) => i.id), [owned])
+  const fresh = useNewItems(ownedIds)
 
   if (isPending) return <PageSpinner />
   if (error || !data) return <p className="p-8 font-bold text-muted-foreground">{error?.message ?? 'Could not load your inventory.'}</p>
@@ -63,10 +67,10 @@ export function InventoryPage() {
               const item = data.equipped[slot] ? getItem(data.equipped[slot]) : undefined
               return (
                 <li key={slot} className="shop-slide flex items-center gap-3 px-3 py-2.5" style={{ '--i': SLOTS.indexOf(slot) } as CSSProperties}>
-                  <MiniThumb item={item} size={40} />
+                  <SwapIn id={item?.id ?? 'empty'}><MiniThumb item={item} size={40} /></SwapIn>
                   <span className="min-w-0 flex-1">
                     <span className="block font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground">{SLOT_LABEL[slot]}</span>
-                    <span className="block truncate font-black">{item?.name ?? 'Empty'}</span>
+                    <SwapIn id={item?.id ?? 'empty'}><span className="block truncate font-black">{item?.name ?? 'Empty'}</span></SwapIn>
                   </span>
                   {item && (
                     <button type="button" disabled={equip.isPending} onClick={() => equip.mutate({ slot, itemId: null })} className="mt-box-sm mt-press bg-card px-3 py-1.5 text-[11px] font-black uppercase text-foreground">
@@ -111,6 +115,7 @@ export function InventoryPage() {
                   <InventoryItemCard
                     key={i.id}
                     index={k}
+                    isNew={fresh.has(i.id)}
                     item={i}
                     equipped={data.equipped[slot] === i.id}
                     pending={equip.isPending}

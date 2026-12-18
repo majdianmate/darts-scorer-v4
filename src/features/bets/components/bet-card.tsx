@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import type { MouseEvent } from 'react'
+import { CountUp } from '#/components/fx/count-up'
 import { Link } from '@tanstack/react-router'
 import { cn } from '#/lib/utils'
 import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { formatWolfram, signed } from '#/features/wallet/lib/kinds'
 import { useJoinBet } from '../hooks/use-bet-actions'
+import { usePlaceFx } from '../hooks/use-place-fx'
 import { netOf  } from '../lib/bet-view'
 import type {BetView} from '../lib/bet-view';
 import { BET_MIN, maxStake } from '../lib/limits'
@@ -30,17 +33,22 @@ const x = (n: number) => `×${n.toFixed(2)}`
 export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatch?: boolean }) {
   const { data: wallet } = useWallet()
   const join = useJoinBet()
+  const place = usePlaceFx()
   const [stake, setStake] = useState(BET_MIN)
   const balance = wallet?.balance ?? 0
   const trueShare = bet.pot === 0 ? 50 : Math.round((bet.agree.stake / bet.pot) * 100)
   const canAfford = maxStake(balance) >= BET_MIN
   const amount = Math.min(Math.max(stake, BET_MIN), Math.max(maxStake(balance), BET_MIN))
 
-  const send = (side: 'AGREE' | 'AGAINST') => join.mutate({ betId: bet.id, side, stake: amount })
+  const send = (side: 'AGREE' | 'AGAINST', e: MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    join.mutate({ betId: bet.id, side, stake: amount }, { onSuccess: () => place.fire(rect, amount) })
+  }
   const mySide = bet.my ? (bet.my.side === 'AGREE' ? bet.agree : bet.against) : null
 
   return (
-    <article className="mt-box bg-card p-4">
+    <article className="mt-box relative bg-card p-4">
+      {place.fx}
       <header className="flex items-start justify-between gap-3">
         <h3 className="cl-display text-2xl uppercase" style={{ lineHeight: 1.05 }}>
           {linkToMatch && bet.matchId ? (
@@ -66,7 +74,7 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
 
       {/* A pot két oldala: TRUE (bal, zöldeskék) / FALSE (jobb, borostyán) */}
       <div className="mt-4 flex h-9 overflow-hidden rounded-sm border-2 border-black">
-        <div className="flex items-center bg-primary px-3 font-mono text-sm font-black text-primary-foreground" style={{ width: `${trueShare}%`, minWidth: bet.agree.stake > 0 ? '2.5rem' : 0 }}>
+        <div className="flex items-center bg-primary px-3 font-mono text-sm font-black text-primary-foreground transition-[width] duration-700 ease-out" style={{ width: `${trueShare}%`, minWidth: bet.agree.stake > 0 ? '2.5rem' : 0 }}>
           {bet.agree.stake > 0 ? formatWolfram(bet.agree.stake) : ''}
         </div>
         <div className="flex flex-1 items-center justify-end bg-warning px-3 font-mono text-sm font-black text-[#1F2937]">{bet.against.stake > 0 ? formatWolfram(bet.against.stake) : ''}</div>
@@ -87,7 +95,7 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
             You backed {bet.my.side === 'AGREE' ? 'YES' : 'NO'}: {formatWolfram(bet.my.stake)}
           </span>
           {bet.my.status === 'ACTIVE' ? (
-            <span>pays {formatWolfram(winnerPayout(bet.my.stake, bet.my.side === 'AGREE' ? bet.multiplierAgree : bet.multiplierAgainst, mySide.stake, (bet.my.side === 'AGREE' ? bet.against : bet.agree).stake))}</span>
+            <span>pays <CountUp duration={0.6} format={formatWolfram} value={winnerPayout(bet.my.stake, bet.my.side === 'AGREE' ? bet.multiplierAgree : bet.multiplierAgainst, mySide.stake, (bet.my.side === 'AGREE' ? bet.against : bet.agree).stake)} /></span>
           ) : (
             <span className="font-mono tabular-nums">{signed(netOf(bet.my))}</span>
           )}
@@ -100,11 +108,11 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
             <>
               <StakePicker value={stake} onChange={setStake} balance={balance} />
               <div className="grid grid-cols-2 gap-3">
-                <button type="button" disabled={join.isPending} onClick={() => send('AGREE')} className="mt-box-sm mt-press flex flex-col items-center bg-primary px-3 py-2.5 font-black uppercase text-primary-foreground disabled:opacity-60">
+                <button type="button" disabled={join.isPending} onClick={(e) => send('AGREE', e)} className="mt-box-sm mt-press flex flex-col items-center bg-primary px-3 py-2.5 font-black uppercase text-primary-foreground disabled:opacity-60">
                   Back Yes
                   <span className="font-mono text-[11px] font-bold normal-case">pays {formatWolfram(winnerPayout(amount, bet.multiplierAgree, bet.agree.stake + amount, bet.against.stake))}</span>
                 </button>
-                <button type="button" disabled={join.isPending} onClick={() => send('AGAINST')} className="mt-box-sm mt-press flex flex-col items-center bg-warning px-3 py-2.5 font-black uppercase text-[#1F2937] disabled:opacity-60">
+                <button type="button" disabled={join.isPending} onClick={(e) => send('AGAINST', e)} className="mt-box-sm mt-press flex flex-col items-center bg-warning px-3 py-2.5 font-black uppercase text-[#1F2937] disabled:opacity-60">
                   Back No
                   <span className="font-mono text-[11px] font-bold normal-case">pays {formatWolfram(winnerPayout(amount, bet.multiplierAgainst, bet.against.stake + amount, bet.agree.stake))}</span>
                 </button>
@@ -116,7 +124,7 @@ export function BetCard({ bet, linkToMatch = false }: { bet: BetView; linkToMatc
         </div>
       )}
 
-      <p className="mt-3 font-mono text-[11px] font-bold uppercase text-muted-foreground">by {bet.openedBy.name} · pot {formatWolfram(bet.pot)}</p>
+      <p className="mt-3 font-mono text-[11px] font-bold uppercase text-muted-foreground">by {bet.openedBy.name} · pot <CountUp value={bet.pot} format={formatWolfram} duration={0.6} /></p>
     </article>
   )
 }

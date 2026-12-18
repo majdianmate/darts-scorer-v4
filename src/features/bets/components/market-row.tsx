@@ -1,7 +1,10 @@
+import { motion } from 'motion/react'
+import { useReduceMotion } from '#/components/fx/reduce-motion'
 import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { formatWolfram } from '#/features/wallet/lib/kinds'
 import { cn } from '#/lib/utils'
 import type { BetView } from '../lib/bet-view'
+import '../bets.css'
 import { HatchTile } from './hatch-tile'
 
 export type SlipSide = 'AGREE' | 'AGAINST'
@@ -21,11 +24,19 @@ const x = (n: number) => `×${n.toFixed(2)}`
 export function MarketRow({ bet, selected, side, onSelect }: Props) {
   const p = bet.model?.p ?? null
   const done = bet.status !== 'OPEN'
+  const reduce = useReduceMotion()
+  // az épp most felvett piac beúszik és aranyra villan; a saját aktív tétem sora halkan pulzál
+  const fresh = Date.now() - new Date(bet.createdAt).getTime() < 20_000
+  const live = bet.my?.status === 'ACTIVE' && bet.status === 'OPEN'
   return (
     // A teljes kártya kattintható: kijelöli a piacot (a grafikon és a szelvény megnyílik); a Yes / No csempe emellett az oldalt is állítja
-    <li
+    <motion.li
+      layout={reduce ? false : 'position'}
+      initial={fresh && !reduce ? { opacity: 0, y: -24, backgroundColor: '#FACC15' } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
       onClick={() => onSelect()}
-      className={cn('mt-box-sm flex cursor-pointer flex-wrap items-center justify-between gap-3 p-4', selected ? 'bg-[#3a2f14]' : 'bg-card hover:bg-muted')}
+      className={cn('mt-box-sm flex cursor-pointer flex-wrap items-center justify-between gap-3 p-4', selected ? 'bg-[#3a2f14]' : 'bg-card hover:bg-muted', live && !reduce && 'bet-live')}
     >
       <div className="min-w-0 flex-1 basis-56">
         <p className="text-xl font-black leading-tight">{bet.claim}</p>
@@ -48,6 +59,6 @@ export function MarketRow({ bet, selected, side, onSelect }: Props) {
         <HatchTile label="Yes" disabled={done} on={selected && side === 'AGREE'} onClick={() => onSelect('AGREE')}>{x(bet.multiplierAgree)}</HatchTile>
         <HatchTile label="No" disabled={done} on={selected && side === 'AGAINST'} tone="warning" onClick={() => onSelect('AGAINST')}>{x(bet.multiplierAgainst)}</HatchTile>
       </div>
-    </li>
+    </motion.li>
   )
 }

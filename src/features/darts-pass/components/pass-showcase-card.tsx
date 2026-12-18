@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Crown, Infinity as InfinityIcon, Sparkles, Timer } from 'lucide-react'
+import { cn } from '#/lib/utils'
 import { useTilt } from '#/features/shop/hooks/use-tilt'
 import '../passes-list.css'
 import { usePass } from '../hooks/use-pass'
@@ -32,7 +33,7 @@ const SPARKS = [
  * Egérrel a kártya megnő, megdől (3D) és átfut rajta a fény; az egész kártyára kattintva megnyílik a pass (az exkluzív kis kártyák kivétel: azok az előnézetet nyitják, és ők is megdőlnek).
  * A prémiumos passnál az "Open pass" mellett "Buy premium" gomb van. A jobb felső sarokban átlós szalag mutatja, meddig szerezhető.
  */
-export function PassShowcaseCard({ passId, index = 0 }: { passId: PassId; index?: number }) {
+export function PassShowcaseCard({ passId, index = 0, compact = false }: { passId: PassId; index?: number; compact?: boolean }) {
   const def = passDef(passId)
   const { data } = usePass(passId)
   const tilt = useTilt<HTMLElement>(4)
@@ -62,14 +63,14 @@ export function PassShowcaseCard({ passId, index = 0 }: { passId: PassId; index?
         {/* A teljes kártyát lefedő link: a tartalom átengedi rajta a kattintást (pointer-events), kivéve a gombokat és a kis kártyákat */}
         <Link to="/passes/$passId" params={{ passId }} aria-label={`Open ${def.name}`} className="absolute inset-0 z-[5]" />
 
-        <div className="pointer-events-none relative z-10 grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+        <div className={cn('pointer-events-none relative z-10 grid gap-6', compact ? 'p-4 sm:p-5' : 'p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8')}>
           {/* Bal: név, szint, XP, elérhetőség, gombok */}
           <div className="flex min-w-0 flex-col gap-4">
             <div className="pr-16 sm:pr-0">
               <p className="dp-accent-text flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-widest">
                 <Sparkles className="size-3.5" strokeWidth={3} /> Battle pass
               </p>
-              <h2 className="cl-display text-4xl sm:text-5xl" style={{ lineHeight: 0.95 }}>{def.name}</h2>
+              <h2 className={cn('cl-display', compact ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl')} style={{ lineHeight: 0.95 }}>{def.name}</h2>
             </div>
 
             <div className="space-y-2">
@@ -107,7 +108,7 @@ export function PassShowcaseCard({ passId, index = 0 }: { passId: PassId; index?
           </div>
 
           {/* Jobb: az exkluzív jutalmak mindkét sávból (kattintásra megnézhetők) */}
-          <div className="min-w-0 lg:pt-10">
+          <div className={cn('min-w-0', !compact && 'lg:pt-10')}>
             <p className="mb-3 flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-widest text-white/60">
               <span className="dp-mythic relative inline-block overflow-hidden px-2 py-0.5 text-[9px] text-[#0B1220]"><span className="relative z-10">Exclusive</span></span>
               Only from this pass · tap to preview

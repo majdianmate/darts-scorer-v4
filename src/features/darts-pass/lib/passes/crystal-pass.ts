@@ -5,7 +5,7 @@ import { CRYSTAL_PASS_REWARDS } from "./rewards/rewards-crystal-pass";
 /** Prémiumos, határidős pass: 1000 Wolframért vehető meg, a prémium sáv Wolfram-jutalmai ennek 90%-át (900) adják vissza. */
 export default definePass({
   id: 'crystal-pass',
-  order: 10,
+  order: 1,
   name: 'Crystal Pass',
   maxLevel: 30,
   levelCost: (n) => 100 + 10 * n,

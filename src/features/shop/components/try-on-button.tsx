@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Eye, X } from 'lucide-react'
+import { motion } from 'motion/react'
+import { useReduceMotion } from '#/components/fx/reduce-motion'
+import { SwapIn } from '#/components/fx/swap-in'
 import { useCurrentUser } from '#/features/auth/hooks/use-current-user'
 import { useDisplayName } from '../hooks/use-display-name'
 import { useInventory } from '../hooks/use-inventory'
@@ -15,6 +18,7 @@ export function TryOnButton({ item }: { item: ShopItem }) {
   const { data } = useInventory()
   const { profile } = useCurrentUser()
   const name = useDisplayName()
+  const reduce = useReduceMotion()
   const slot = slotOf(item.type)
   const equipped = slot ? { ...(data?.equipped ?? {}), [slot]: item.id } : (data?.equipped ?? {})
   return (
@@ -24,8 +28,8 @@ export function TryOnButton({ item }: { item: ShopItem }) {
       </button>
       {open &&
         createPortal(
-          <div role="dialog" aria-label={`Preview ${item.name}`} className="fixed inset-0 z-[60] grid place-items-center bg-black/70 p-4" onClick={() => setOpen(false)}>
-            <div className="relative" onClick={(e) => e.stopPropagation()}>
+          <motion.div role="dialog" aria-label={`Preview ${item.name}`} className="fixed inset-0 z-[60] grid place-items-center bg-black/70 p-4" onClick={() => setOpen(false)} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }}>
+            <motion.div className="relative" onClick={(e) => e.stopPropagation()} initial={reduce ? false : { scale: 0.8, y: 30, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 24 }}>
               <button
                 type="button"
                 aria-label="Close preview"
@@ -34,12 +38,15 @@ export function TryOnButton({ item }: { item: ShopItem }) {
               >
                 <X className="size-5" strokeWidth={3} />
               </button>
-              <div className="origin-center scale-125 px-6 py-4">
-                <PlayerPreview name={name} image={profile?.image ?? null} equipped={equipped} />
+              <div className="relative origin-center scale-125 px-6 py-4">
+                <SwapIn id={item.id}>
+                  <PlayerPreview name={name} image={profile?.image ?? null} equipped={equipped} />
+                </SwapIn>
+                {!reduce && <motion.div key={item.id} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-white" initial={{ opacity: 0.7 }} animate={{ opacity: 0 }} transition={{ duration: 0.45 }} />}
               </div>
               <p className="mt-4 text-center font-mono text-xs font-black uppercase text-white/80">Preview: {item.name}</p>
-            </div>
-          </div>,
+            </motion.div>
+          </motion.div>,
           document.body,
         )}
     </>

@@ -6,6 +6,7 @@ import { BundleCard } from '../components/bundle-card'
 import { BuyDialog } from '../components/buy-dialog'
 import { FilterBar } from '../components/filter-bar'
 import { ItemSections } from '../components/item-sections'
+import { Reveal } from '../components/reveal'
 import { ShopHeader } from '../components/shop-header'
 import { ShopItemCard } from '../components/shop-item-card'
 import { useBuyFlow } from '../hooks/use-buy-flow'
@@ -43,7 +44,9 @@ export function ShopPage() {
           <h2 className="cl-display text-3xl uppercase">Featured bundles</h2>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {BUNDLES.map((b, k) => (
-              <BundleCard key={b.id} index={k} bundle={b} owned={ownedIds} balance={data.balance} onBuy={() => flow.open({ kind: 'bundle', bundle: b, price: bundlePrice(b) })} />
+              <Reveal key={b.id} index={k}>
+                <BundleCard bundle={b} owned={ownedIds} balance={data.balance} onBuy={() => flow.open({ kind: 'bundle', bundle: b, price: bundlePrice(b) })} />
+              </Reveal>
             ))}
           </div>
         </section>

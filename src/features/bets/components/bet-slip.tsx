@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import type { MouseEvent } from 'react'
+import { CountUp } from '#/components/fx/count-up'
 import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { formatWolfram } from '#/features/wallet/lib/kinds'
 import { useJoinBet } from '../hooks/use-bet-actions'
+import { usePlaceFx } from '../hooks/use-place-fx'
 import type { BetView } from '../lib/bet-view'
 import { BET_MIN, maxStake } from '../lib/limits'
 import { winnerPayout } from '../lib/odds'
@@ -20,12 +23,14 @@ interface Props {
 export function BetSlip({ bet, side, onSide }: Props) {
   const { data: wallet } = useWallet()
   const join = useJoinBet()
+  const place = usePlaceFx()
   const [stake, setStake] = useState(BET_MIN)
   const balance = wallet?.balance ?? 0
   const amount = Math.min(Math.max(stake, BET_MIN), Math.max(maxStake(balance), BET_MIN))
 
   return (
-    <section className="mt-box bg-card p-4">
+    <section className="mt-box relative bg-card p-4">
+      {place.fx}
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-black uppercase">Bet slip</h3>
         <span className="mt-box-sm inline-flex items-center gap-1.5 bg-[#3a2f14] px-2.5 py-1 font-mono text-sm font-black">
@@ -56,15 +61,22 @@ export function BetSlip({ bet, side, onSide }: Props) {
                     <span className="font-mono text-xs uppercase text-muted-foreground">Payout if it wins</span>
                     <span className="inline-flex items-center gap-1 font-mono">
                       <WolframIcon className="size-4" />
-                      {formatWolfram(
-                        side === 'AGREE'
-                          ? winnerPayout(amount, bet.multiplierAgree, bet.agree.stake + amount, bet.against.stake)
-                          : winnerPayout(amount, bet.multiplierAgainst, bet.against.stake + amount, bet.agree.stake),
-                      )}{' '}
+                      <CountUp
+                        duration={0.35}
+                        format={formatWolfram}
+                        value={
+                          side === 'AGREE'
+                            ? winnerPayout(amount, bet.multiplierAgree, bet.agree.stake + amount, bet.against.stake)
+                            : winnerPayout(amount, bet.multiplierAgainst, bet.against.stake + amount, bet.agree.stake)
+                        }
+                      />{' '}
                       W
                     </span>
                   </p>
-                  <button type="button" disabled={join.isPending} onClick={() => join.mutate({ betId: bet.id, side, stake: amount })} className="mt-box-sm mt-press w-full bg-warning px-5 py-3 text-lg font-black uppercase text-[#1F2937] disabled:opacity-60">
+                  <button type="button" disabled={join.isPending} onClick={(e: MouseEvent<HTMLButtonElement>) => {
+                      const rect = e.currentTarget.getBoundingClientRect()
+                      join.mutate({ betId: bet.id, side, stake: amount }, { onSuccess: () => place.fire(rect, amount) })
+                    }} className="mt-box-sm mt-press w-full bg-warning px-5 py-3 text-lg font-black uppercase text-[#1F2937] disabled:opacity-60">
                     {join.isPending ? 'Placing…' : 'Place bet'}
                   </button>
                 </>

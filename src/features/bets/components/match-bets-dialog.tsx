@@ -1,5 +1,6 @@
 import { ChevronRight, Lock, Plus, Tv } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { motion } from 'motion/react'
 import { PageSpinner } from '#/features/auth/components/page-spinner'
 import { Dialog } from '#/features/match/components/dialog'
 import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
@@ -7,6 +8,7 @@ import { useWallet } from '#/features/wallet/hooks/use-wallet'
 import { formatWolfram } from '#/features/wallet/lib/kinds'
 import { cn } from '#/lib/utils'
 import { useMatchBets } from '../hooks/use-bets'
+import { useSettleWatcher } from '../hooks/use-settle-watcher'
 import type { BetView } from '../lib/bet-view'
 import { BetSlip } from './bet-slip'
 import { CreateBetModal } from './create-bet-modal'
@@ -47,7 +49,11 @@ function Countdown({ ms, onEnd }: { ms: number; onEnd: () => void }) {
   }, [ms])
   return (
     <span role="timer" aria-live="off" className={cn('mt-box-sm inline-flex items-center gap-2 px-3 py-2 font-mono text-sm font-black uppercase tabular-nums', left < 30_000 ? 'animate-pulse bg-foreground text-background' : 'bg-muted')}>
-      Betting closes in {clock(left)}
+      Betting closes in{' '}
+      {/* az utolsó 10 másodpercben minden másodperc "ver" */}
+      <motion.span key={left < 10_000 ? Math.ceil(left / 1000) : 'calm'} className="inline-block" initial={left < 10_000 ? { scale: 1.5 } : false} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 600, damping: 14 }}>
+        {clock(left)}
+      </motion.span>
     </span>
   )
 }
@@ -85,6 +91,7 @@ export function MatchBetsDialog({ matchId, onClose }: Props) {
   const [whyNot, setWhyNot] = useState(false)
 
   const bets = useMemo(() => data?.bets ?? [], [data])
+  const settled = useSettleWatcher(data?.bets)
   const groups = useMemo(() => {
     const all = [...SECTIONS.map((s) => ({ id: s.id, label: s.label })), { id: 'scoring', label: 'Scoring' }]
     return all.map((g) => ({ ...g, bets: bets.filter((b) => sectionOf(b) === g.id) })).filter((g) => g.bets.length > 0)
@@ -208,6 +215,7 @@ export function MatchBetsDialog({ matchId, onClose }: Props) {
           </>
         )}
       </div>
+      {settled}
       {creating && data?.match && (
         <CreateBetModal
           matchId={matchId}

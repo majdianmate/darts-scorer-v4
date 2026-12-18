@@ -1,17 +1,27 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
+import { motion } from 'motion/react'
+import { CountUp } from '#/components/fx/count-up'
+import { FlyBurst } from '#/components/fx/fly-burst'
+import { useReduceMotion } from '#/components/fx/reduce-motion'
+import { Spark } from '#/components/fx/sparks'
 import { Dialog } from '#/features/match/components/dialog'
+import { WolframIcon } from '#/features/wallet/components/wolfram-icon'
 import { formatWolfram } from '#/features/wallet/lib/kinds'
 import { bundleItems, slotOf } from '../lib/catalog'
 import type { Bundle, ShopItem } from '../lib/types'
-import { ItemPreview } from './item-art'
+import { ItemPreview, MiniThumb } from './item-art'
 import { Price } from './price'
 
-/** Szikrák a siker pillanatában (12 apró négyzet szétrepül; a mozgáscsökkentés kikapcsolja). */
-const SPARKS = Array.from({ length: 12 }, (_, i) => {
-  const a = (i / 12) * Math.PI * 2
-  return { sx: Math.round(Math.cos(a) * 110), sy: Math.round(Math.sin(a) * 70), c: ['#FACC15', '#2DD4BF', '#F472B6', '#38BDF8'][i % 4] }
-})
+const RARITY_SPARK: Record<ShopItem['rarity'], string[]> = {
+  COMMON: ['#9CA3AF', '#E5E7EB'],
+  RARE: ['#3B82F6', '#93C5FD'],
+  EPIC: ['#8B5CF6', '#F472B6'],
+  LEGENDARY: ['#F59E0B', '#FDE68A'],
+  MYTHIC: ['#E11D48', '#FB923C', '#FDE68A'],
+}
+const SPARK_COUNT: Record<ShopItem['rarity'], number> = { COMMON: 8, RARE: 12, EPIC: 16, LEGENDARY: 22, MYTHIC: 28 }
+const INVENTORY = ['/inventory', '/shop'] as const
 
 export type BuyTarget = { kind: 'item'; item: ShopItem } | { kind: 'bundle'; bundle: Bundle; price: number }
 
@@ -33,17 +43,45 @@ export function BuyDialog({ target, balanceBefore, pending, done, onConfirm, onE
   const title = target.kind === 'item' ? target.item.name : target.bundle.name
   const equippable = target.kind === 'item' && slotOf(target.item.type) !== null
   const after = balanceBefore - price
+  const reduce = useReduceMotion()
+  const box = useRef<HTMLDivElement>(null)
+  const [from, setFrom] = useState<DOMRect | null>(null)
+  const rarity = target.kind === 'item' ? target.item.rarity : 'EPIC'
+  const colors = RARITY_SPARK[rarity]
+  const list = target.kind === 'item' ? [target.item] : bundleItems(target.bundle)
+
+  // a siker után (a szerver válasza után) kis szünettel az érmék a Walletbe, a tétel(ek) az Inventoryba repülnek
+  useEffect(() => {
+    if (!done) return
+    const id = window.setTimeout(() => setFrom(box.current?.getBoundingClientRect() ?? null), reduce ? 200 : 1100)
+    return () => window.clearTimeout(id)
+  }, [done, reduce])
 
   return (
     <Dialog title={done ? 'Unlocked!' : 'Confirm purchase'} onClose={onClose} tone="bg-warning text-[#1F2937]">
       <div className="space-y-5 p-5">
-        <div className="mt-dots relative grid min-h-32 place-items-center overflow-hidden border-[3px] border-[var(--mt-ink)] p-4">
-          {done && SPARKS.map((s, i) => <span key={i} aria-hidden className="shop-spark" style={{ background: s.c, '--sx': `${s.sx}px`, '--sy': `${s.sy}px`, '--d': `${i * 20}ms` } as CSSProperties} />)}
-          {target.kind === 'item' ? (
-            <div className={done ? 'shop-pop' : undefined}><ItemPreview item={target.item} /></div>
-          ) : (
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              {bundleItems(target.bundle).map((i) => <div key={i.id} className="scale-75"><ItemPreview item={i} /></div>)}
+        <div ref={box} className="relative">
+          <div className="mt-dots relative grid min-h-32 place-items-center overflow-hidden border-[3px] border-[var(--mt-ink)] p-4">
+            {done && !reduce && <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-white" initial={{ opacity: 0.95 }} animate={{ opacity: 0 }} transition={{ duration: 0.5 }} />}
+            {target.kind === 'item' ? (
+              <motion.div animate={done && !reduce ? { scale: [1, 1.35, 0.92, 1.08, 1], rotate: [0, -8, 6, -2, 0], y: [0, -26, 0] } : { scale: 1 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
+                <ItemPreview item={target.item} />
+              </motion.div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                {list.map((i, k) => (
+                  <motion.div key={i.id} className="scale-75" animate={done && !reduce ? { y: [0, -24, 0], scale: [0.75, 0.95, 0.75] } : undefined} transition={{ duration: 0.5, delay: k * 0.12 }}>
+                    <ItemPreview item={i} />
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </div>
+          {done && !reduce && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              {Array.from({ length: SPARK_COUNT[rarity] }, (_, i) => (
+                <Spark key={i} i={i} k={7} color={colors[i % colors.length] ?? '#FACC15'} reach={[60, 150]} delay={0.05 + (i % 6) * 0.03} dur={0.9} size={[8, 18]} />
+              ))}
             </div>
           )}
         </div>
@@ -57,7 +95,7 @@ export function BuyDialog({ target, balanceBefore, pending, done, onConfirm, onE
           <dt className="text-muted-foreground">{done ? 'Spent' : 'Cost'}</dt>
           <dd className="text-right tabular-nums">−{formatWolfram(price)} W</dd>
           <dt className="text-muted-foreground">After</dt>
-          <dd className="text-right tabular-nums">{formatWolfram(after)} W</dd>
+          <dd className="text-right tabular-nums">{done ? <CountUp value={after} from={balanceBefore} delay={0.45} duration={0.9} format={formatWolfram} /> : formatWolfram(after)} W</dd>
         </dl>
         <div className="flex flex-wrap justify-end gap-3">
           {done ? (
@@ -79,6 +117,18 @@ export function BuyDialog({ target, balanceBefore, pending, done, onConfirm, onE
           )}
         </div>
       </div>
+      {from && (
+        <FlyBurst
+          from={from}
+          onDone={() => setFrom(null)}
+          items={[
+            ...Array.from({ length: Math.min(6, Math.max(3, Math.round(price / 400))) }, (_, k) => ({ node: <WolframIcon key={k} className="size-8" />, to: '/wallet' })),
+            ...list.map((i) => ({ node: <MiniThumb key={i.id} item={i} size={56} />, to: INVENTORY })),
+          ]}
+          stagger={0.08}
+          delay={0.1}
+        />
+      )}
     </Dialog>
   )
 }

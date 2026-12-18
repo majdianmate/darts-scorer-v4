@@ -20,7 +20,7 @@ function SoundWave({ item }: { item: ShopItem }) {
       </span>
       <span className="flex h-12 items-center gap-[3px]" aria-hidden>
         {bars.map((b, i) => (
-          <span key={i} className="w-[5px] border-[1.5px] border-[#0B1220]" style={{ height: b, background: item.art.color }} />
+          <span key={i} className="shop-bar w-[5px] border-[1.5px] border-[#0B1220]" style={{ height: b, background: item.art.color, animationDelay: `${i * 70}ms` }} />
         ))}
       </span>
     </span>
